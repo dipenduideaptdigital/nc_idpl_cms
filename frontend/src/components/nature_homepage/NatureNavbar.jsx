@@ -252,7 +252,7 @@ const NatureNavbar = ({ forceDark = false, solidBackground = false }) => {
                     <button onClick={() => setOpenDropdownId(openDropdownId === link.id ? null : link.id)} aria-expanded={openDropdownId === link.id} className="font-kanit text-sm font-medium tracking-wide text-inherit hover:text-[#7BA641] uppercase py-1 relative flex items-center gap-1 cursor-pointer">
                       <span>{link.label}</span>
                       <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${openDropdownId === link.id ? 'rotate-180 text-[#7BA641]' : ''}`} />
-                      <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-[#000000] transition-all duration-300 group-hover:w-full" />
+                      <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-[#7BA641] transition-all duration-300 group-hover:w-full" />
                     </button>
                     {openDropdownId === link.id && (
                       <div className="absolute top-full left-0 mt-2 min-w-[200px] bg-white/95 backdrop-blur-md rounded-xl shadow-xl border border-zinc-200 p-3 z-50 animate-in fade-in slide-in-from-top-2">
@@ -271,12 +271,12 @@ const NatureNavbar = ({ forceDark = false, solidBackground = false }) => {
               return link.url.startsWith('/') ? (
                 <Link key={link.id} to={link.url} className="font-kanit text-sm font-medium tracking-wide text-inherit hover:text-[#7BA641] uppercase py-1 relative group">
                   {link.label}
-                  <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-[#000000] transition-all duration-300 group-hover:w-full" />
+                  <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-[#7BA641] transition-all duration-300 group-hover:w-full" />
                 </Link>
               ) : (
                 <a key={link.id} href={link.url} target="_blank" rel="noopener noreferrer" className="font-kanit text-sm font-medium tracking-wide text-inherit hover:text-[#7BA641] uppercase py-1 relative group">
                   {link.label}
-                  <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-[#000000] transition-all duration-300 group-hover:w-full" />
+                  <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-[#7BA641] transition-all duration-300 group-hover:w-full" />
                 </a>
               );
             })}

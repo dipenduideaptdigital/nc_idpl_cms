@@ -51,7 +51,7 @@ const OurBlogsSection = ({ data }) => {
       <div className="max-w-[1440px] mx-auto">
         
         {/* Header Block */}
-        <Reveal amount={0.3} triggerRef={isDesktop ? sectionTriggerRef : undefined} className="max-w-[400px]">
+        <Reveal direction="right" subtle clip={false} amount={0.3} duration={1.25} triggerRef={isDesktop ? sectionTriggerRef : undefined} className="max-w-[400px]">
           {/* Tag */}
           <span className="font-kanit text-[18px] sm:text-[20px] font-medium text-[#7BA641] tracking-wide block lowercase mb-2">
             {tagline}
@@ -98,6 +98,7 @@ const OurBlogsSection = ({ data }) => {
             return (
               <Reveal
                 key={index}
+                direction="up"
                 amount={0.5}
                 triggerRef={isDesktop ? sectionTriggerRef : undefined}
                 duration={1.6}

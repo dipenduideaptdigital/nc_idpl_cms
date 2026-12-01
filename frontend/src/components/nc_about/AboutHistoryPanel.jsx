@@ -44,7 +44,7 @@ const AboutHistoryPanel = ({ data }) => {
               <img
                 src={image1}
                 alt="ADA Aqua Design Amano"
-                className="max-h-20 sm:max-h-24 w-auto object-contain brightness-0"
+                className="max-h-20 sm:max-h-24 w-auto object-contain"
               />
             </div>
 

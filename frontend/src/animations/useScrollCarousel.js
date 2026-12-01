@@ -36,8 +36,8 @@ export default function useScrollCarousel(count, enabled = true) {
     const wheel = createWheelStepper();
     wheelRef.current = wheel;
     const onWheel = (event) => {
-      // Let the page reach the entrance threshold before capturing carousel scrolls.
-      if (canObserve && !inView) return;
+      // Only the hovered card owns wheel input; everywhere else keeps normal page scrolling.
+      if (!hovered || (canObserve && !inView)) return;
       if (!event.cancelable || event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
       const result = wheel.step(event, indexRef.current, count, performance.now(), window.innerHeight);
       if (result.preventScroll) event.preventDefault();
@@ -49,11 +49,12 @@ export default function useScrollCarousel(count, enabled = true) {
       panel.removeEventListener('wheel', onWheel);
       wheelRef.current = null;
     };
-  }, [count, enabled, select, canObserve, inView]);
+  }, [count, enabled, select, canObserve, inView, hovered]);
 
   useEffect(() => {
+    // Autoplay is deliberately active only while the pointer is within the card.
     if (!enabled || count < 2 || !pageVisible || (canObserve && !inView)
-      || hovered || focused || reduceMotion) return;
+      || !hovered || focused || reduceMotion) return;
     const timer = window.setTimeout(() => select((index + 1) % count), 6000);
     return () => window.clearTimeout(timer);
   }, [enabled, count, pageVisible, canObserve, inView, hovered, focused, reduceMotion, index, select]);

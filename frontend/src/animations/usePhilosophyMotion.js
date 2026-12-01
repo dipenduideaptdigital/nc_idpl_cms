@@ -10,14 +10,14 @@ export default function usePhilosophyMotion(scrollRoot) {
   const reveal = (from, delay = 0) => ({
     initial: immediate ? false : from,
     animate: immediate || inView ? { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 } : from,
-    transition: { duration: immediate ? 0 : 1.15, delay: immediate ? 0 : delay, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: immediate ? 0 : 0.85, delay: immediate ? 0 : delay, ease: [0.22, 1, 0.36, 1] },
   });
 
   return {
     panelRef,
     fade: (delay = 0) => reveal({ opacity: 0 }, delay),
-    text: (delay = 0) => reveal({ x: 90, opacity: 0 }, delay),
-    artwork: (delay = 0) => reveal({ x: -100, opacity: 0 }, delay),
-    fish: (delay = 0) => reveal({ x: 160, y: -18, rotate: -5, opacity: 0 }, delay),
+    text: (delay = 0) => reveal({ x: 56, opacity: 0 }, delay),
+    artwork: (delay = 0) => reveal({ x: -56, opacity: 0 }, delay),
+    fish: (delay = 0) => reveal({ x: 80, rotate: -3, opacity: 0 }, delay),
   };
 }

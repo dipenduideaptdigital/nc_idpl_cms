@@ -4,6 +4,7 @@ import usePhilosophyScroll from '../../animations/usePhilosophyScroll';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import NatureNavbar from '../nature_homepage/NatureNavbar';
 import PanelNavigation from '../shared/PanelNavigation';
+import SiteBreadcrumb from '../shared/SiteBreadcrumb';
 import MandalaPanel1 from './MandalaPanel1';
 import MandalaPanel2 from './MandalaPanel2';
 import MandalaPanel3 from './MandalaPanel3';
@@ -73,7 +74,7 @@ const MandalaHorizontalScroll = ({ data }) => {
     const el = containerRef.current;
     if (!el) return;
     const index = Math.round(el.scrollLeft / el.clientWidth);
-    setActiveStop(Math.round(el.scrollLeft / el.clientWidth * 2));
+    setActiveStop(index);
     if (index >= 0 && index < totalPanels && index !== activePanel) {
       setActivePanel(index);
     }
@@ -121,6 +122,11 @@ const MandalaHorizontalScroll = ({ data }) => {
       
       {/* Top Header Navbar */}
       <NatureNavbar solidBackground />
+
+      {/* Overlay the breadcrumb beneath the fixed header so the panel layout keeps its original height. */}
+      <div className="absolute left-0 right-0 top-[88px] z-40 sm:top-[96px]">
+        <SiteBreadcrumb transparent align="right" />
+      </div>
 
       {/* Horizontal Scroll Track Container */}
       <div
@@ -170,7 +176,7 @@ const MandalaHorizontalScroll = ({ data }) => {
       )}
 
       {/* Right Scroll Navigation Arrow */}
-      {activeStop < (totalPanels - 1) * 2 && (
+      {activeStop < totalPanels - 1 && (
         <button
           onClick={() => { revealNavigation(); step(1); }}
           className="absolute right-6 top-1/2 -translate-y-1/2 z-40 bg-zinc-900/70 hover:bg-zinc-800 text-white p-3 rounded-full backdrop-blur-md border border-white/20 transition-all shadow-xl cursor-pointer"

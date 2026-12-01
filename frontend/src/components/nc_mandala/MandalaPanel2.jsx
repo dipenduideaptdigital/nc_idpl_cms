@@ -11,7 +11,7 @@ const MandalaPanel2 = ({ data, scrollRoot }) => {
     <div ref={panelRef} data-philosophy-panel className="w-screen min-w-[100vw] h-full bg-white text-zinc-800 flex-shrink-0 relative flex flex-col justify-center items-center pt-20 sm:pt-24 lg:pt-28 pb-6 sm:pb-10 px-8 sm:px-14 lg:px-24 select-none font-kanit overflow-hidden">
       
       {/* Main Layout Container matching Second Design Image */}
-      <div className="w-full max-w-5xl mx-auto flex flex-col md:flex-row items-center md:items-start justify-between gap-4 lg:gap-8 pl-12 sm:pl-24 lg:pl-32 pr-4 sm:pr-8">
+      <div className="w-full max-w-5xl mx-auto flex flex-col md:flex-row items-center md:items-start justify-between gap-3 lg:gap-5 pl-12 sm:pl-24 lg:pl-32 pr-4 sm:pr-8">
         
         {/* Left Visual Composition: Top-Left Mandala Pattern + Diagonally Spanning Green Blob + Bottom-Right Plant Branch */}
         <m.div {...artwork()} className="relative flex-shrink-0 w-[260px] sm:w-[320px] lg:w-[380px] h-[280px] sm:h-[340px]">
@@ -39,7 +39,7 @@ const MandalaPanel2 = ({ data, scrollRoot }) => {
         </m.div>
 
         {/* Right Content Area matching exact screenshot text design */}
-        <div className="max-w-xs sm:max-w-sm lg:max-w-md space-y-6 pt-2 md:pt-16 ml-6 sm:ml-10">
+        <div className="max-w-xs sm:max-w-sm lg:max-w-md space-y-5 pt-2 md:pt-16 ml-2 sm:ml-4">
           
           {/* Title: 2-Line "elements of balance" (Dynamic lowercase bold dark font) */}
           <m.h2 {...text(0.12)} className="text-3xl sm:text-3xl lg:text-[40px] font-extrabold text-zinc-900 tracking-tight lowercase font-kanit leading-[0.95] max-w-[260px] sm:max-w-[320px]">

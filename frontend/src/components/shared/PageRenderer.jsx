@@ -45,7 +45,7 @@ import MandalaHorizontalScroll from '../nc_mandala/MandalaHorizontalScroll';
 import NcProjectsHero from '../nc_projects/NcProjectsHero';
 import DynamicFormRenderer from '../dynamic-forms/DynamicFormRenderer';
 
-const BlockMapper = memo(({ block, index }) => {
+const BlockMapper = memo(({ block, index, lightBackground = false }) => {
   const { type, data } = block;
   if (data?.isVisible === false) return null;
 
@@ -157,10 +157,10 @@ const BlockMapper = memo(({ block, index }) => {
     // Rich Text Block
     case 'richText':
       return (
-        <div key={index} className="py-12 md:py-24 overflow-hidden w-full bg-[#070e06] text-white">
+        <div key={index} className={`py-12 md:py-24 overflow-hidden w-full ${lightBackground ? 'bg-white text-[#363636]' : 'bg-[#070e06] text-white'}`}>
           <div className="max-w-4xl mx-auto px-4 sm:px-6 w-full">
             <div 
-              className="prose prose-invert sm:prose-lg max-w-none w-full mx-auto prose-headings:font-semibold prose-a:text-[#7BA641] hover:prose-a:text-[#6b9337] prose-img:rounded-xl prose-img:w-full break-words overflow-x-auto hide-scrollbar"
+              className={`prose sm:prose-lg max-w-none w-full mx-auto prose-headings:font-semibold prose-a:text-[#7BA641] hover:prose-a:text-[#6b9337] prose-img:rounded-xl prose-img:w-full break-words overflow-x-auto hide-scrollbar ${lightBackground ? 'text-[#363636] prose-headings:text-[#06232B]' : 'prose-invert'}`}
               dangerouslySetInnerHTML={{ __html: data?.content || '' }}
             />
           </div>
@@ -172,7 +172,7 @@ const BlockMapper = memo(({ block, index }) => {
   }
 });
 
-const PageRenderer = memo(({ blocks, template }) => {
+const PageRenderer = memo(({ blocks, template, lightBackground = false }) => {
   if (!blocks || blocks.length === 0) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center bg-[#070e06]">
@@ -183,9 +183,9 @@ const PageRenderer = memo(({ blocks, template }) => {
     );
   }
 
-  let wrapperBg = "bg-[#070e06]";
+  let wrapperBg = lightBackground ? "bg-white" : "bg-[#070e06]";
   
-  if (template === 'prakriti-page') {
+  if (!lightBackground && template === 'prakriti-page') {
     wrapperBg = "bg-[#FAFAF7]";
   } else if (template === 'gulmo-page') {
     wrapperBg = "bg-white";
@@ -209,7 +209,7 @@ const PageRenderer = memo(({ blocks, template }) => {
         return (
           <React.Fragment key={block.id || index}>
             {isFirstBlock && supportsBreadcrumb && !isHero && <SiteBreadcrumb />}
-            <BlockMapper block={block} index={index} />
+          <BlockMapper block={block} index={index} lightBackground={lightBackground} />
             {isFirstBlock && supportsBreadcrumb && isHero && <SiteBreadcrumb />}
           </React.Fragment>
         );
