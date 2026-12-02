@@ -21,6 +21,32 @@ const NcContactInfo = ({ data }) => {
   const cleanPhone1 = phone1.replace(/[^0-9+]/g, '');
   const cleanPhone2 = phone2 ? phone2.replace(/[^0-9+]/g, '') : '';
 
+  // Experience Centre
+  const experienceTitle =
+    data?.experienceTitle?.trim() || 'Experience Centre';
+
+  const experienceAddress =
+    data?.experienceAddress?.trim() || address;
+
+  const experiencePhone =
+    data?.experiencePhone?.trim() || phone1;
+
+  const cleanExperiencePhone =
+    experiencePhone.replace(/[^0-9+]/g, '');
+
+  // Corporate Office
+  const corporateTitle =
+    data?.corporateTitle?.trim() || 'Corporate';
+
+  const corporateAddress =
+    data?.corporateAddress?.trim() || address;
+
+  const corporatePhone =
+    data?.corporatePhone?.trim() || phone1;
+
+  const cleanCorporatePhone =
+    corporatePhone.replace(/[^0-9+]/g, '');
+
   // === NEW DYNAMIC FORM INTEGRATION ===
   const assignedSlug = data?.assignedFormSlug || '';
   
@@ -298,24 +324,34 @@ const NcContactInfo = ({ data }) => {
             </div>
 
           </div>
-
+                    
           {/* Row 2: Experience Centre & Corporate Offices */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 max-w-4xl">
-            
+
             {/* Experience Centre */}
             <div className="flex flex-col">
               <h4 className="text-xl sm:text-2xl font-reem text-zinc-900 mb-3">
-                Experience Centre
+                {experienceTitle}
               </h4>
+
               <p className="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-5 whitespace-pre-line">
-                {address}
+                {experienceAddress}
               </p>
+
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#edf5e6] flex items-center justify-center shrink-0">
-                  <img src={call2Icon} alt="Phone Icon" className="w-4 h-4 sm:w-5 sm:h-5 object-contain" />
+                  <img
+                    src={call2Icon}
+                    alt="Phone Icon"
+                    className="w-4 h-4 sm:w-5 sm:h-5 object-contain"
+                  />
                 </div>
-                <a href={`tel:${cleanPhone1}`} className="font-kanit text-base sm:text-lg text-zinc-900 hover:text-[#7BA641] transition-colors">
-                  {phone1}
+
+                <a
+                  href={`tel:${cleanExperiencePhone}`}
+                  className="font-kanit text-base sm:text-lg text-zinc-900 hover:text-[#7BA641] transition-colors"
+                >
+                  {experiencePhone}
                 </a>
               </div>
             </div>
@@ -323,22 +359,33 @@ const NcContactInfo = ({ data }) => {
             {/* Corporate */}
             <div className="flex flex-col">
               <h4 className="text-xl sm:text-2xl font-reem text-zinc-900 mb-3">
-                Corporate
+                {corporateTitle}
               </h4>
+
               <p className="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-5 whitespace-pre-line">
-                {address}
+                {corporateAddress}
               </p>
+
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#edf5e6] flex items-center justify-center shrink-0">
-                  <img src={call2Icon} alt="Phone Icon" className="w-4 h-4 sm:w-5 sm:h-5 object-contain" />
+                  <img
+                    src={call2Icon}
+                    alt="Phone Icon"
+                    className="w-4 h-4 sm:w-5 sm:h-5 object-contain"
+                  />
                 </div>
-                <a href={`tel:${cleanPhone1}`} className="font-kanit text-base sm:text-lg text-zinc-900 hover:text-[#7BA641] transition-colors">
-                  {phone1}
+
+                <a
+                  href={`tel:${cleanCorporatePhone}`}
+                  className="font-kanit text-base sm:text-lg text-zinc-900 hover:text-[#7BA641] transition-colors"
+                >
+                  {corporatePhone}
                 </a>
               </div>
             </div>
 
           </div>
+
 
         </div>
 
