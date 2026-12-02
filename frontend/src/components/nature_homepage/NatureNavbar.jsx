@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import leaveIcon from '../../assets/nc_logo/leave.png';
 import OfferingsMegaMenu from '../layout/OfferingsMegaMenu';
+import { preloadOfferingsMegaMenu } from '../../api/offeringsMegaMenu';
 import apiClient from '../../api/client';
 import useNavbarAppearance from '../../animations/useNavbarAppearance';
 
@@ -20,6 +21,11 @@ const NatureNavbar = ({ forceDark = false, solidBackground = false }) => {
   const location = useLocation();
   const timeoutRef = useRef(null);
   const headerRef = useRef(null);
+
+  // Start the CMS request before the Offerings panel can be opened.
+  useEffect(() => {
+    preloadOfferingsMegaMenu();
+  }, []);
 
   const closeOfferings = () => {
     clearTimeout(timeoutRef.current);

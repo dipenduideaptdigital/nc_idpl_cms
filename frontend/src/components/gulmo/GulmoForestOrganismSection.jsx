@@ -1,10 +1,129 @@
-import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useId } from 'react';
 import designJar from '../../assets/nc_home/design_jar.png';
 import brush2 from '../../assets/nc_logo/brush2.png';
 import lightStand from '../../assets/gulmo/light-stand-z.png';
 import jungleSoil from '../../assets/gulmo/jungle-soil.png';
 import forestPlant from '../../assets/gulmo/forest-plant.png';
 import maintenanceTool from '../../assets/gulmo/layout-maintenance-tool.png';
+
+// Only transforms change while dragging; the terrarium does not rerender.
+const PullChain = ({ night, onToggle }) => {
+  const metalId = useId();
+  const assemblyRef = useRef(null);
+  const gestureRef = useRef(null);
+  const frameRef = useRef(null);
+  const animationRef = useRef(null);
+  const rest = night ? 30 : 0;
+
+  useEffect(() => () => {
+    cancelAnimationFrame(frameRef.current);
+    animationRef.current?.cancel();
+  }, []);
+
+  const settle = (from, to, angle = 0) => {
+    cancelAnimationFrame(frameRef.current);
+    frameRef.current = null;
+    animationRef.current?.cancel();
+    const element = assemblyRef.current;
+    element.style.transform = `translateY(${to}px)`;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    animationRef.current = element.animate([
+      { transform: `translateY(${from}px) rotate(${angle}deg)`, offset: 0 },
+      { transform: `translateY(${to - 4}px) rotate(-3deg)`, offset: 0.38 },
+      { transform: `translateY(${to + 2}px) rotate(1.5deg)`, offset: 0.65 },
+      { transform: `translateY(${to}px) rotate(-0.5deg)`, offset: 0.84 },
+      { transform: `translateY(${to}px) rotate(0deg)`, offset: 1 },
+    ], { duration: 650, easing: 'ease-out' });
+  };
+
+  const finish = (event, cancelled = false) => {
+    const gesture = gestureRef.current;
+    if (!gesture || gesture.id !== event.pointerId) return;
+    gestureRef.current = null;
+    const activate = !cancelled && gesture.distance >= 22;
+    if (gesture.distance > 0 || gesture.angle !== 0) {
+      settle(rest + gesture.distance, activate ? (night ? 0 : 30) : rest, gesture.angle);
+    }
+    if (activate) onToggle();
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+    event.currentTarget.style.cursor = '';
+  };
+
+  return (
+    <button
+      type="button"
+      aria-label="Night view: drag chain down and release to switch"
+      aria-pressed={night}
+      title="Drag down and release to switch day/night"
+      onPointerDown={(event) => {
+        if (!event.isPrimary || event.button !== 0 || gestureRef.current) return;
+        event.stopPropagation();
+        event.currentTarget.focus({ preventScroll: true });
+        animationRef.current?.cancel();
+        assemblyRef.current.style.transform = `translateY(${rest}px)`;
+        gestureRef.current = { id: event.pointerId, x: event.clientX, y: event.clientY, distance: 0, angle: 0 };
+        event.currentTarget.setPointerCapture(event.pointerId);
+        event.currentTarget.style.cursor = 'grabbing';
+      }}
+      onPointerMove={(event) => {
+        const gesture = gestureRef.current;
+        if (!gesture || gesture.id !== event.pointerId) return;
+        const dy = event.clientY - gesture.y;
+        const dx = event.clientX - gesture.x;
+        // Increasing resistance towards the end of the pull.
+        gesture.distance = 44 * (1 - Math.exp(-Math.max(0, dy) / 50));
+        gesture.angle = Math.max(-4, Math.min(4, -dx / 12));
+        if (frameRef.current !== null) return;
+        frameRef.current = requestAnimationFrame(() => {
+          frameRef.current = null;
+          assemblyRef.current.style.transform = `translateY(${rest + gesture.distance}px) rotate(${gesture.angle}deg)`;
+        });
+      }}
+      onPointerUp={(event) => finish(event)}
+      onPointerCancel={(event) => finish(event, true)}
+      onLostPointerCapture={(event) => finish(event, true)}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && gestureRef.current) {
+          finish({ currentTarget: event.currentTarget, pointerId: gestureRef.current.id }, true);
+        }
+      }}
+      onClick={(event) => {
+        event.preventDefault();
+        event.stopPropagation();
+      }}
+      className="group relative h-[172px] w-24 touch-none cursor-grab select-none rounded-lg font-kanit focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6CA844]"
+    >
+      <span className={`absolute inset-x-0 top-0 text-center text-[9px] font-normal uppercase tracking-[0.18em] ${night ? 'text-[#EBF3DF]' : 'text-[#48682E]'}`}>
+        {night ? 'Pull for day' : 'Pull for night'}
+      </span>
+      <span aria-hidden="true" className="pointer-events-none absolute left-0 top-7 h-[194px] w-24 overflow-hidden">
+        <span ref={assemblyRef} className="absolute left-0 top-0 block w-24 origin-top" style={{ transform: `translateY(${rest}px)` }}>
+          {/* Interlocked links feed through the mount instead of stretching. */}
+          <svg className="absolute left-[42px] top-[-96px] h-[160px] w-3" viewBox="0 0 12 160">
+            <defs>
+              <linearGradient id={metalId} x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor="#737b78" />
+                <stop offset="0.3" stopColor="#e7ebe8" />
+                <stop offset="0.55" stopColor="#a6ada9" />
+                <stop offset="0.8" stopColor="#f4f6f4" />
+                <stop offset="1" stopColor="#737b78" />
+              </linearGradient>
+            </defs>
+            {Array.from({ length: 25 }, (_, index) => (
+              <rect key={index} x={index % 2 ? 4.5 : 3} y={index * 6} width={index % 2 ? 3 : 6} height="10" rx="3" fill="none" stroke={`url(#${metalId})`} strokeWidth="1.8" />
+            ))}
+          </svg>
+          <span className="absolute left-[43px] top-[57px] h-3 w-2.5 rounded-t-full border border-[#8e9691] bg-[#cdd3cf]" />
+          {/* Plain, rounded lamp pull in the site's muted green. */}
+          <span className="absolute left-[34px] top-16 h-11 w-7 rounded-full border border-[#48682E] bg-[#6CA844] shadow-[inset_1px_1px_2px_#ffffff30,0_2px_3px_#06232b20]" />
+        </span>
+      </span>
+      <span aria-hidden="true" className="pointer-events-none absolute left-[34px] top-6 h-3 w-7 rounded-full border border-[#8e9691] bg-[#cdd3cf] shadow-sm" />
+    </button>
+  );
+};
 
 const GulmoForestOrganismSection = ({ data }) => {
   const features = [
@@ -80,6 +199,7 @@ const GulmoForestOrganismSection = ({ data }) => {
   ];
 
   const [activeId, setActiveId] = useState('glass');
+  const [isNightMode, setIsNightMode] = useState(false);
   const [cardPosition, setCardPosition] = useState(null);
   const [bottomSpace, setBottomSpace] = useState(0);
   const containerRef = useRef(null);
@@ -88,6 +208,11 @@ const GulmoForestOrganismSection = ({ data }) => {
 
   const activeFeature = features.find((f) => f.id === activeId);
   const cardSide = activeFeature?.side;
+  const inactiveLabelColor = isNightMode ? 'text-[#edf4e7]' : 'text-[#363636]';
+  const cardSurfaceClass = isNightMode
+    ? 'border-white/15 bg-[#95A2AB]/[0.18] shadow-[0_12px_32px_rgba(0,0,0,0.42),inset_0_1px_0_rgba(255,255,255,0.16)]'
+    : 'border-white/50 bg-[#95A2AB]/[0.11] shadow-[0_12px_32px_rgba(6,35,43,0.14),inset_0_1px_0_rgba(255,255,255,0.55)]';
+  const cardTextColor = isNightMode ? 'text-[#eef4e8]' : 'text-[#503A3A]';
 
   useLayoutEffect(() => {
     const diagram = diagramRef.current;
@@ -178,16 +303,25 @@ const GulmoForestOrganismSection = ({ data }) => {
     <section
       ref={containerRef}
       onClick={() => setActiveId(null)}
-      className="w-full bg-[#fdfdfc] text-[#374151] pt-16 sm:pt-20 md:pt-24 pb-4 sm:pb-6 px-4 sm:px-8 overflow-hidden select-none font-kanit cursor-default"
+      data-night-mode={isNightMode || undefined}
+      className={`w-full pt-16 sm:pt-20 md:pt-24 pb-4 sm:pb-6 px-4 sm:px-8 overflow-hidden select-none font-kanit cursor-default transition-colors duration-700 ${
+        isNightMode ? 'bg-[#071419] text-[#edf4e7]' : 'bg-[#fdfdfc] text-[#374151]'
+      }`}
     >
       <div className="max-w-6xl mx-auto">
-        {/* Main Heading */}
-        <h2
-          style={{ fontFamily: "'Caveat', 'Architects Daughter', 'Patrick Hand', cursive" }}
-          className="font-caveat text-4xl sm:text-5xl md:text-6xl lg:text-5xl text-[#7BA641] font-normal tracking-wide text-center mb-14 md:mb-24"
-        >
-          {data?.mainTitle || 'The Forest Is A Peculiar Organism'}
-        </h2>
+        {/* The control is beside the title only where the layout has room for it. */}
+        <div className="relative mb-10 md:mb-16 lg:mb-32">
+          <h2
+            style={{ fontFamily: "'Caveat', 'Architects Daughter', 'Patrick Hand', cursive" }}
+            className="font-caveat text-4xl sm:text-5xl md:text-6xl lg:text-5xl text-[#7BA641] font-normal tracking-wide text-center"
+          >
+            {data?.mainTitle || 'The Forest Is A Peculiar Organism'}
+          </h2>
+
+          <div className="mt-4 flex justify-center lg:absolute lg:right-1 lg:top-[-18px] lg:mt-0">
+            <PullChain night={isNightMode} onToggle={() => setIsNightMode((current) => !current)} />
+          </div>
+        </div>
 
         {/* Main Diagram Area */}
         <div
@@ -202,7 +336,7 @@ const GulmoForestOrganismSection = ({ data }) => {
             <img
               src={data?.brushImage || brush2}
               alt="Organic Green Brush Splash"
-              className="w-[340px] sm:w-[480px] md:w-[580px] lg:w-[500px] h-auto object-contain opacity-85 transform translate-y-6 md:translate-y-10"
+              className={`w-[340px] sm:w-[480px] md:w-[580px] lg:w-[500px] h-auto object-contain transform translate-y-6 md:translate-y-10 transition-opacity duration-700 ${isNightMode ? 'opacity-20' : 'opacity-85'}`}
             />
           </div>
 
@@ -211,14 +345,16 @@ const GulmoForestOrganismSection = ({ data }) => {
             <img
               src={data?.jarImage || designJar}
               alt="Exploded Terrarium Design Jar"
-              className="relative z-10 block w-full h-auto object-contain drop-shadow-xl"
+              className={`relative z-10 block w-full h-auto object-contain drop-shadow-xl transition-[filter] duration-700 ${isNightMode ? 'brightness-90 contrast-110' : ''}`}
             />
 
             {/* The supplied product components are intentionally layered over the glass assembly. */}
             <img
               src={lightStand}
               alt="Light stand Z"
-              className="absolute z-20 left-1/2 top-[-19%] w-[118%] h-auto origin-center -translate-x-1/2 scale-y-[1.3] object-contain"
+              className={`absolute z-20 left-1/2 top-[-19%] w-[118%] h-auto origin-center -translate-x-1/2 scale-y-[1.3] object-contain transition-[filter] duration-700 ${
+                isNightMode ? 'brightness-105' : ''
+              }`}
             />
             <img
               src={maintenanceTool}
@@ -228,13 +364,52 @@ const GulmoForestOrganismSection = ({ data }) => {
             <img
               src={forestPlant}
               alt="Forest plant"
-              className="absolute z-30 left-1/2 top-[25%] w-[84%] h-auto -translate-x-1/2 object-contain"
+              className={`absolute z-30 left-1/2 top-[25%] w-[84%] h-auto -translate-x-1/2 object-contain transition-[filter] duration-700 ${
+                isNightMode ? 'brightness-105 saturate-105' : ''
+              }`}
             />
             <img
               src={jungleSoil}
               alt="Jungle soil"
-              className="absolute z-20 left-1/2 top-[64%] w-[98%] h-auto -translate-x-1/2 object-contain"
+              className={`absolute z-20 left-1/2 top-[64%] w-[98%] h-auto -translate-x-1/2 object-contain transition-[filter] duration-700 ${
+                isNightMode ? 'brightness-105 contrast-105' : ''
+              }`}
             />
+
+            {/* Night view lighting: CSS layers are intentionally kept inside the
+                diagram so this effect never affects the rest of the page. */}
+            <div
+              aria-hidden="true"
+              className={`pointer-events-none absolute z-[35] left-1/2 top-[-19%] h-[132%] w-[270%] -translate-x-1/2 overflow-hidden transition-opacity duration-1000 ease-out motion-reduce:transition-none ${
+                isNightMode ? 'opacity-100' : 'opacity-0'
+              }`}
+            >
+              {/* Compact steady glow at the fixture, with no artificial LED bar. */}
+              <div className="absolute left-1/2 top-[11%] h-[3%] w-[10%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(255,241,178,0.7),rgba(255,237,160,0.22)_40%,transparent_72%)] mix-blend-screen" />
+
+              {/* Blur the wrapper after clipping its child to feather the cone's
+                  silhouette as well as the light inside it. Static layers only. */}
+              <div className="absolute inset-x-0 top-[11.5%] h-[88.5%] blur-[8px]">
+                <div
+                  className="h-full w-full bg-[linear-gradient(180deg,rgba(255,225,110,0.48)_0%,rgba(255,225,110,0.34)_24%,rgba(255,225,110,0.24)_58%,rgba(255,225,110,0.08)_78%,transparent_95%)]"
+                  style={{ clipPath: 'polygon(49.1% 0%, 50.9% 0%, 98% 100%, 2% 100%)' }}
+                />
+              </div>
+
+              {/* Restrained reflected light near the plant and soil, without
+                  a broad luminous haze over the entire illustration. */}
+              <div className="absolute left-1/2 top-[54%] h-[28%] w-[44%] -translate-x-1/2 bg-[radial-gradient(ellipse,rgba(255,225,130,0.14),transparent_70%)] mix-blend-screen" />
+            </div>
+
+            {/* Fine highlights follow the glass rim and sides in jar coordinates. */}
+            <div
+              aria-hidden="true"
+              className={`pointer-events-none absolute inset-0 z-[36] transition-opacity duration-1000 motion-reduce:transition-none ${isNightMode ? 'opacity-100' : 'opacity-0'}`}
+            >
+              <div className="absolute left-[10%] top-[1.5%] h-[2%] w-[80%] rounded-[50%] border-t border-white/25" />
+              <div className="absolute left-[6.5%] top-[6%] h-[53%] w-[2px] bg-[linear-gradient(180deg,transparent,rgba(245,250,247,0.28)_18%,rgba(245,250,247,0.09)_68%,transparent)]" />
+              <div className="absolute right-[7%] top-[7%] h-[51%] w-px bg-[linear-gradient(180deg,transparent,rgba(245,250,247,0.2)_20%,transparent_90%)]" />
+            </div>
           {/* Keep hotspots in the jar's coordinate system at every breakpoint. */}
           {features.map((feature) => {
             const isActive = feature.id === activeId;
@@ -277,12 +452,12 @@ const GulmoForestOrganismSection = ({ data }) => {
                 left: cardPosition?.left ?? 0,
                 visibility: cardPosition ? 'visible' : 'hidden',
               }}
-              className="hidden md:flex absolute z-30 h-auto max-h-60 w-60 flex-col justify-start overflow-y-auto break-words rounded-none border border-white/50 bg-[#95A2AB]/[0.11] p-3 backdrop-blur-[12px] shadow-[0_12px_32px_rgba(6,35,43,0.14),inset_0_1px_0_rgba(255,255,255,0.55)]"
+              className={`hidden md:flex absolute z-30 h-auto max-h-60 w-60 flex-col justify-start overflow-y-auto break-words rounded-none border p-3 backdrop-blur-[12px] ${cardSurfaceClass}`}
             >
-              <h4 className="shrink-0 font-kanit text-base leading-6 font-light text-[#503A3A] uppercase mb-2">
+              <h4 className={`shrink-0 font-kanit text-base leading-6 font-light uppercase mb-2 ${cardTextColor}`}>
                 {activeFeature.title}
               </h4>
-              <p className="shrink-0 font-kanit text-sm leading-[22px] font-light text-[#503A3A]">
+              <p className={`shrink-0 font-kanit text-sm leading-[22px] font-light ${cardTextColor}`}>
                 {activeFeature.description}
               </p>
             </div>
@@ -310,7 +485,7 @@ const GulmoForestOrganismSection = ({ data }) => {
                   >
                     <span
                       className={`block font-kanit font-medium text-xl sm:text-2xl lg:text-[34px] xl:text-[33px] leading-tight lg:leading-[45px] tracking-normal uppercase transition-colors ${
-                        isActive ? 'text-[#7BA641]' : 'text-[#363636]'
+                        isActive ? 'text-[#7BA641]' : inactiveLabelColor
                       }`}
                     >
                       {item.label}
@@ -318,7 +493,7 @@ const GulmoForestOrganismSection = ({ data }) => {
                     {item.subLabel && (
                       <span
                         className={`block font-kanit font-medium text-xl sm:text-2xl lg:text-[30px] xl:text-[35px] leading-tight lg:leading-[45px] tracking-normal uppercase transition-colors ${
-                          isActive ? 'text-[#7BA641]' : 'text-[#363636]'
+                          isActive ? 'text-[#7BA641]' : inactiveLabelColor
                         }`}
                       >
                         {item.id === 'tool' ? <>{'MAINTENANCE'}<br />{'TOOL'}</> : item.subLabel}
@@ -348,7 +523,7 @@ const GulmoForestOrganismSection = ({ data }) => {
                   >
                     <span
                       className={`block font-kanit font-medium text-xl sm:text-2xl lg:text-[30px] xl:text-[33px] leading-tight lg:leading-[45px] tracking-normal uppercase transition-colors ${
-                        isActive ? 'text-[#7BA641]' : 'text-[#363636]'
+                        isActive ? 'text-[#7BA641]' : inactiveLabelColor
                       }`}
                     >
                       {item.label}
@@ -356,7 +531,7 @@ const GulmoForestOrganismSection = ({ data }) => {
                     {item.subLabel && (
                       <span
                         className={`block font-kanit font-medium text-xl sm:text-2xl lg:text-[34px] xl:text-[32px] leading-tight lg:leading-[45px] tracking-normal uppercase transition-colors ${
-                          isActive ? 'text-[#7BA641]' : 'text-[#363636]'
+                          isActive ? 'text-[#7BA641]' : inactiveLabelColor
                         }`}
                       >
                         {item.subLabel}
@@ -375,11 +550,11 @@ const GulmoForestOrganismSection = ({ data }) => {
             onClick={(e) => e.stopPropagation()}
             className={`mt-8 space-y-6 z-30 relative ${cardPosition ? 'block md:hidden' : 'block'}`}
           >
-            <div className="flex h-auto max-h-60 w-60 mx-auto flex-col justify-start overflow-y-auto break-words rounded-none border border-white/50 bg-[#95A2AB]/[0.11] p-3 backdrop-blur-[12px] shadow-[0_12px_32px_rgba(6,35,43,0.14),inset_0_1px_0_rgba(255,255,255,0.55)]">
-              <h4 className="shrink-0 font-kanit text-base leading-6 font-light text-[#503A3A] uppercase mb-2">
+            <div className={`flex h-auto max-h-60 w-60 mx-auto flex-col justify-start overflow-y-auto break-words rounded-none border p-3 backdrop-blur-[12px] ${cardSurfaceClass}`}>
+              <h4 className={`shrink-0 font-kanit text-base leading-6 font-light uppercase mb-2 ${cardTextColor}`}>
                 {activeFeature.title}
               </h4>
-              <p className="shrink-0 font-kanit text-sm leading-[22px] font-light text-[#503A3A]">
+              <p className={`shrink-0 font-kanit text-sm leading-[22px] font-light ${cardTextColor}`}>
                 {activeFeature.description}
               </p>
             </div>

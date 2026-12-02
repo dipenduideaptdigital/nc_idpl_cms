@@ -11,9 +11,28 @@ function FallbackImage({ image, fallback, className }) {
     onError={event => { if (event.currentTarget.getAttribute('src') !== fallback) event.currentTarget.src = fallback; }} />;
 }
 
-const safePath = (value, fallback) => /^\/(?![\/\\])[^\\\s]*$/.test(value || '') ? value : fallback;
+const safePath = (value, fallback) => /^\/(?![/\\])[^\\\s]*$/.test(value || '') ? value : fallback;
 
-export default function OfferingsMegaMenuPanel({ links, content, onClose, onMouseEnter, onMouseLeave }) {
+export default function OfferingsMegaMenuPanel({ links, content, isLoading = false, onClose, onMouseEnter, onMouseLeave }) {
+  if (isLoading) {
+    return (
+      <div
+        id="offerings-mega-menu"
+        className="absolute inset-x-0 top-full z-[100] border-t-2 border-[#6ca844] bg-[#f6faef] font-outfit shadow-[0_16px_24px_rgb(0_0_0_/_8%)] max-lg:hidden"
+        onMouseEnter={onMouseEnter}
+        onMouseLeave={onMouseLeave}
+        aria-busy="true"
+        aria-label="Loading offerings"
+      >
+        <div className="mx-auto grid w-[89.4%] max-w-[1600px] grid-cols-[1fr_1.16fr_1.02fr] gap-[clamp(28px,5.5vw,88px)] py-[clamp(32px,3.8vw,64px)] motion-safe:animate-pulse">
+          <div className="space-y-6 pt-2"><span className="block h-[5px] w-[86px] bg-[#6ca844]/45" /><span className="block h-10 w-4/5 rounded bg-[#dce8d1]" /><span className="block h-6 w-full rounded bg-[#dce8d1]/70" /></div>
+          <div className="space-y-6"><span className="block h-[138px] rounded bg-white/70" /><span className="block h-[138px] rounded bg-white/70" /></div>
+          <span className="block min-h-[300px] rounded bg-[#06232b]/75" />
+        </div>
+      </div>
+    );
+  }
+
   const menu = mergeMegaMenu(content);
   return (
     <div

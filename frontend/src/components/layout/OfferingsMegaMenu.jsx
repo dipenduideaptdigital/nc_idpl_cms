@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import apiClient from '../../api/client';
-import { DEFAULT_MEGA_MENU, MEGA_MENU_KEY, mergeMegaMenu } from '../../config/offeringsMegaMenu';
 import OfferingsMegaMenuPanel from './OfferingsMegaMenuPanel';
+import { getCachedOfferingsMegaMenu, preloadOfferingsMegaMenu } from '../../api/offeringsMegaMenu';
 
 const defaultLinks = {
   ripple: '/ripples',
@@ -10,13 +10,13 @@ const defaultLinks = {
 };
 
 export default function OfferingsMegaMenu({ links, ...props }) {
-  const [content, setContent] = useState(DEFAULT_MEGA_MENU);
+  const [content, setContent] = useState(getCachedOfferingsMegaMenu);
   useEffect(() => {
-    const controller = new AbortController();
-    apiClient.get(`/cms/section/${MEGA_MENU_KEY}`, { signal: controller.signal })
-      .then(res => { if (!controller.signal.aborted) setContent(mergeMegaMenu(res.data?.data?.content)); })
-      .catch(error => { if (!controller.signal.aborted) console.warn('Mega menu fallback:', error.message); });
-    return () => controller.abort();
+    let active = true;
+    preloadOfferingsMegaMenu().then((nextContent) => {
+      if (active) setContent(nextContent);
+    });
+    return () => { active = false; };
   }, []);
   const [resolvedLinks, setResolvedLinks] = useState(defaultLinks);
 
@@ -39,5 +39,5 @@ export default function OfferingsMegaMenu({ links, ...props }) {
     return () => { active = false; };
   }, [links]);
 
-  return <OfferingsMegaMenuPanel {...props} content={content} links={{ ...resolvedLinks, ...links }} />;
+  return <OfferingsMegaMenuPanel {...props} content={content} isLoading={!content} links={{ ...resolvedLinks, ...links }} />;
 }
