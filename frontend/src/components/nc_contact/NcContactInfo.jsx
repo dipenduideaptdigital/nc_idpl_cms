@@ -1,6 +1,7 @@
 import React from 'react';
 import { Loader2, CheckCircle, AlertCircle } from 'lucide-react';
 import { useDynamicForm } from '../dynamic-forms/useDynamicForm';
+import SwimmingFish from '../../animations/SwimmingFish';
 
 import fishImg from '../../assets/nc_mandala/fish.png';
 import callIcon from '../../assets/nc_contact/call.png';
@@ -52,7 +53,7 @@ const NcContactInfo = ({ data }) => {
   
   const { 
     schema, settings, formData, fieldErrors, 
-    status: formStatus, handleFieldChange, submitForm, resetStatus 
+    status: formStatus, handleFieldChange, submitForm
   } = useDynamicForm(assignedSlug);
 
   const handleSubmit = async (e) => {
@@ -94,22 +95,22 @@ const NcContactInfo = ({ data }) => {
 
           {/* Floating Fishes from nc_mandala */}
           {/* Background Fish (Small, Blurred, Top Right) */}
-          <div className="absolute right-0 sm:right-4 md:right-2 lg:right-[-10px] -top-6 sm:-top-10 md:-top-14 w-24 sm:w-32 md:w-40 lg:w-40 pointer-events-none z-10 transition-transform duration-700 hover:scale-105">
+          <SwimmingFish depth="background" className="absolute right-0 sm:right-4 md:right-2 lg:right-[-10px] -top-6 sm:-top-10 md:-top-14 w-24 sm:w-32 md:w-40 lg:w-40 pointer-events-none z-10">
             <img 
               src={fishImg} 
               alt="NatureCube Tetra Fish Background" 
               className="w-full h-auto object-contain filter drop-shadow-sm blur-[3px] opacity-80"
             />
-          </div>
+          </SwimmingFish>
 
           {/* Foreground Fish (Large, Sharp, Bottom Left) */}
-          <div className="absolute right-12 sm:right-24 md:right-32 lg:right-40 top-2 sm:top-6 md:top-10 w-36 sm:w-52 md:w-64 lg:w-[180px] pointer-events-none z-20 transition-transform duration-700 hover:scale-105">
+          <SwimmingFish className="absolute right-12 sm:right-24 md:right-32 lg:right-40 top-2 sm:top-6 md:top-10 w-36 sm:w-52 md:w-64 lg:w-[180px] pointer-events-none z-20">
             <img 
               src={fishImg} 
               alt="NatureCube Tetra Fish Foreground" 
               className="w-full h-auto object-contain filter drop-shadow-xl"
             />
-          </div>
+          </SwimmingFish>
         </div>
 
         {/* Main Floating Contact Form Box */}

@@ -1,7 +1,6 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import DOMPurify from 'dompurify';
 import Reveal from '../../animations/Reveal';
-import Typewriter from '../../animations/Typewriter';
 import HeadingReveal from '../../animations/HeadingReveal';
 import CarouselSlide from '../../animations/CarouselSlide';
 import PanelEntrance from '../../animations/PanelEntrance';
@@ -30,7 +29,6 @@ const defaultTabData = [
 ];
 
 const LivingArtSection = ({ data }) => {
-  const footerRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
   // Dynamic Data Bindings with Fallbacks
@@ -100,11 +98,6 @@ const LivingArtSection = ({ data }) => {
 
         {/* Right Column: Dark Card - extends to right edge */}
         <div
-          ref={carousel.panelRef}
-          {...carousel.panelEvents}
-          role="region"
-          aria-roledescription="carousel"
-          aria-label="Living art collections"
           className="w-full lg:flex-1 relative mt-4 lg:mt-0 lg:pt-10 flex flex-col min-w-0"
         >
           <PanelEntrance triggerRef={carousel.panelRef}>
@@ -125,7 +118,14 @@ const LivingArtSection = ({ data }) => {
             </div>
 
             {/* Main Dark Card Container - no right rounding, bleeds to edge */}
-            <div className="relative bg-[#0e2129] rounded-tl-xs rounded-tr-none p-6 sm:p-10 lg:p-14 text-white shadow-2xl overflow-visible min-h-[420px] sm:min-h-[460px] lg:min-h-[600px] flex flex-col justify-between flex-1">
+            <div
+              ref={carousel.panelRef}
+              {...carousel.panelEvents}
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Living art collections"
+              className="relative bg-[#0e2129] rounded-tl-xs rounded-tr-none p-6 sm:p-10 lg:p-14 text-white shadow-2xl overflow-visible min-h-[420px] sm:min-h-[460px] lg:min-h-[600px] flex flex-col justify-between flex-1"
+            >
 
               <div className="max-w-xs sm:max-w-sm lg:max-w-md relative z-30 space-y-6 lg:space-y-5">
                 {/* Overlapping grid cells reserve the tallest slide's height. */}
@@ -197,25 +197,22 @@ const LivingArtSection = ({ data }) => {
       </div>
 
       {/* Bottom Section: Footer Quote */}
-      <div
-        ref={footerRef}
-        className="mt-12 sm:mt-16 lg:mt-40 text-center max-w-6xl mx-auto px-4 space-y-4"
+      <Reveal
+        direction="fade"
+        amount={0.3}
+        className="mt-12 sm:mt-16 lg:mt-40 text-center max-w-6xl mx-auto px-4"
+        contentClassName="space-y-4"
       >
-        <Typewriter
-          text={footerTagline}
-          triggerRef={footerRef}
-          className="font-kanit text-sm sm:text-base font-semibold text-[#6CAB44] tracking-wide block lowercase"
-        />
-        <Reveal
-          amount={0.3}
-          triggerRef={footerRef}
+        <span className="font-kanit text-sm sm:text-base font-semibold text-[#6CAB44] tracking-wide block lowercase">
+          {footerTagline}
+        </span>
+        <div
           role="heading"
           aria-level={4}
-          className="font-larken text-[28px] sm:text-[38px] lg:text-[50px] italic font-semibold text-[#222222] leading-[1.2] tracking-normal text-center"
-          contentClassName="[&>p]:m-0"
+          className="font-larken text-[28px] sm:text-[38px] lg:text-[50px] italic font-semibold text-[#222222] leading-[1.2] tracking-normal text-center [&>p]:m-0"
           dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(footerQuote) }}
         />
-      </div>
+      </Reveal>
 
       {/* Video Modal Placeholder */}
       {isPlaying && (

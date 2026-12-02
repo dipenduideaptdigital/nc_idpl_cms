@@ -1,5 +1,4 @@
 import DOMPurify from 'dompurify';
-import HeadingReveal from '../../animations/HeadingReveal';
 import Reveal from '../../animations/Reveal';
 import PartnerColumn from '../../animations/PartnerColumn';
 
@@ -49,7 +48,7 @@ const OurPartnersSection = ({ data }) => {
 
       <div className="relative z-10 mx-auto grid max-w-[1200px] min-w-0 grid-cols-1 items-start gap-8 min-[360px]:gap-10 lg:grid-cols-12 lg:gap-8">
         <div className="flex min-w-0 flex-col items-start pt-0 pr-0 lg:col-span-5 lg:pt-1 lg:pr-6">
-          <HeadingReveal className="mb-6 sm:mb-8">
+          <Reveal direction="right" subtle clip={false} amount={0.3} duration={1.25} className="mb-6 sm:mb-8">
             <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
               <span className="font-reem text-[28px] font-bold uppercase leading-[0.9] text-black min-[360px]:text-3xl sm:text-4xl lg:text-[42px]">
                 {mainTitle1}
@@ -58,20 +57,30 @@ const OurPartnersSection = ({ data }) => {
                 {italicTitle}
               </span>
             </span>
-          </HeadingReveal>
+          </Reveal>
 
           <Reveal
+            direction="right"
+            subtle
+            clip={false}
+            amount={0.3}
+            duration={1.25}
             className="mt-2 mb-6 max-w-lg break-words font-kanit text-[26px] font-medium leading-[1.18] text-[#363636] min-[360px]:text-[28px] sm:mt-4 sm:mb-8 sm:text-4xl lg:text-[40px] lg:leading-[111%] [&_*]:max-w-full [&_*]:break-words"
             contentClassName="[&>p]:m-0"
             dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(headline) }}
           />
           <Reveal
-            delay={0.15}
+            direction="right"
+            subtle
+            clip={false}
+            amount={0.3}
+            delay={0.16}
+            duration={1.25}
             className="mb-6 max-w-lg break-words font-kanit text-[15px] font-light leading-relaxed text-[#6A6A6A] min-[360px]:text-base sm:mb-8 sm:text-xl lg:text-[22px] lg:leading-[34px] [&_*]:max-w-full [&_*]:break-words"
             contentClassName="[&>p]:m-0"
             dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(paragraph) }}
           />
-          <Reveal delay={0.2} className="px-1 pb-1 -mx-1">
+          <Reveal direction="right" subtle clip={false} amount={0.3} delay={0.3} duration={1.25} className="px-1 pb-1 -mx-1">
             <a
               href={buttonLink}
               className="inline-flex items-center gap-3 bg-[#6CA844] hover:bg-[#5a9436] text-white px-5 py-2.5 mt-1 sm:mt-2 rounded-xs transition-colors shadow-sm group"
@@ -88,8 +97,12 @@ const OurPartnersSection = ({ data }) => {
 
         <div className="mt-1 w-full min-w-0 lg:col-span-7 lg:-mt-6">
           <div className="mx-auto grid w-full max-w-[600px] min-w-0 grid-cols-2 items-start gap-x-0 min-[360px]:gap-x-1 sm:gap-x-4 lg:mx-0 lg:gap-x-2 xl:ml-auto">
-            <PartnerColumn logos={column1Partners} direction="up" />
-            <PartnerColumn logos={column2Partners} direction="down" className="mt-10 lg:mt-16" />
+            <Reveal direction="fade" amount={0.25} duration={0.8} className="min-w-0">
+              <PartnerColumn logos={column1Partners} direction="up" />
+            </Reveal>
+            <Reveal direction="fade" amount={0.25} delay={0.15} duration={0.8} className="min-w-0 mt-10 lg:mt-16">
+              <PartnerColumn logos={column2Partners} direction="down" />
+            </Reveal>
           </div>
         </div>
       </div>

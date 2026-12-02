@@ -42,7 +42,7 @@ const MandalaPanel3 = ({ data, scrollRoot }) => {
       </m.div>
 
       {/* Main Container holding Split Dark Mandala & Text */}
-      <div className="w-full max-w-5xl mr-auto flex flex-col md:flex-row items-center md:items-start justify-start md:justify-start gap-8 lg:gap-16 pl-0 sm:pl-4 lg:pl-8 pr-4 sm:pr-8">
+      <div className="w-full max-w-5xl mr-auto flex flex-col md:flex-row items-center md:items-start justify-start md:justify-start gap-5 lg:gap-8 pl-0 sm:pl-4 lg:pl-8 pr-4 sm:pr-8">
         
         {/* Left Visual Composition: Green Blob + Split Dark Mandala Artwork */}
         <m.div {...artwork()} className="relative flex-shrink-0 w-[260px] sm:w-[320px] md:w-[360px] lg:w-[400px] aspect-square flex items-center justify-center">
@@ -60,7 +60,7 @@ const MandalaPanel3 = ({ data, scrollRoot }) => {
         </m.div>
 
         {/* Right Text Description & Tagline matching screenshot */}
-        <div className="relative z-10 max-w-xs sm:max-w-sm lg:max-w-md space-y-6 pt-2 md:pt-4">
+        <div className="relative z-10 max-w-xs sm:max-w-sm lg:max-w-md space-y-4 pt-2 md:pt-4">
           
           {/* Title: "elements of balance" (lowercase bold dark text) */}
           <m.h2 {...text(0.12)} className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-zinc-900 tracking-tight lowercase font-kanit">

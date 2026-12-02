@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import Reveal from '../../animations/Reveal';
 import partner1Img from '../../assets/nc_home/partner1.jpg';
 import partner2Img from '../../assets/nc_home/partner2.jpg';
 import brushBg from '../../assets/nc_logo/bush3.png';
@@ -72,7 +73,13 @@ const WhatTheySaySection = ({ data }) => {
       <div className="relative z-10 mx-auto grid max-w-[1200px] min-w-0 grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
         
         {/* Left Column */}
-        <div className="flex min-w-0 flex-col items-start pt-0 lg:col-span-5 lg:pt-4">
+        <Reveal
+          direction="right"
+          amount={0.25}
+          duration={0.9}
+          className="min-w-0 lg:col-span-5"
+          contentClassName="flex min-w-0 flex-col items-start pt-0 lg:pt-4"
+        >
           <span className="font-kanit text-[18px] sm:text-[20px] font-medium text-[#6CA844] tracking-wide block lowercase mb-3">
             {tagline}
           </span>
@@ -124,10 +131,17 @@ const WhatTheySaySection = ({ data }) => {
               </button>
             </div>
           )}
-        </div>
+        </Reveal>
 
         {/* Right Column: Featured Single Primary Card for Mobile/Tablet & Desktop */}
-        <div className="mt-4 flex w-full min-w-0 max-w-[600px] flex-col items-center lg:col-span-6 lg:mt-60 lg:items-start">
+        <Reveal
+          direction="left"
+          amount={0.25}
+          delay={0.15}
+          duration={0.9}
+          className="mt-4 w-full min-w-0 max-w-[600px] lg:col-span-6 lg:mt-60"
+          contentClassName="flex w-full flex-col items-center lg:items-start"
+        >
           <div className="relative mx-auto mt-0 ml-0 w-full overflow-hidden rounded-xs shadow-2xl lg:mx-0">
             <div className="w-full aspect-[4/5] max-h-[360px] xs:max-h-[420px] sm:max-h-[500px] lg:max-h-[630px] relative">
               <img src={getImageUrl(activeItem.image)} alt={activeItem.name || 'Testimonial'} className="w-full h-full object-cover object-left" />
@@ -161,7 +175,7 @@ const WhatTheySaySection = ({ data }) => {
               </button>
             </div>
           )}
-        </div>
+        </Reveal>
 
       </div>
     </section>

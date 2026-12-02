@@ -6,14 +6,26 @@ const startingPositions = {
   up: { x: '0%', y: '100%' },
   right: { x: '-100%', y: '0%' },
   left: { x: '100%', y: '0%' },
+  fade: { x: '0%', y: '0%', opacity: 0 },
+};
+
+// A short directional movement paired with opacity avoids the hard masked
+// reveal while still showing which side the content enters from.
+const subtleStartingPositions = {
+  up: { x: 0, y: 28, opacity: 0 },
+  right: { x: -40, y: 0, opacity: 0 },
+  left: { x: 40, y: 0, opacity: 0 },
+  fade: { x: 0, y: 0, opacity: 0 },
 };
 
 // Delay uses seconds, matching Motion's transition API.
 export default function Reveal({
-  direction = 'up',
+  direction = 'right',
   amount = 0.5,
   delay = 0,
   duration = 1.5,
+  subtle = false,
+  clip = true,
   triggerRef,
   className = '',
   contentClassName = '',
@@ -35,7 +47,7 @@ export default function Reveal({
   return (
     <div
       ref={containerRef}
-      className={`overflow-hidden ${className}`}
+      className={`${clip ? 'overflow-hidden' : 'overflow-visible'} ${className}`}
       onFocusCapture={(event) => {
         setHasFocused(true);
         onFocusCapture?.(event);
@@ -48,8 +60,8 @@ export default function Reveal({
           initial={showImmediately ? false : 'hidden'}
           animate={showImmediately || isInView ? 'visible' : 'hidden'}
           variants={{
-            hidden: startingPositions[direction],
-            visible: { x: '0%', y: '0%' },
+            hidden: subtle ? subtleStartingPositions[direction] : startingPositions[direction],
+            visible: { x: '0%', y: '0%', opacity: 1 },
           }}
           transition={showImmediately
             ? { duration: 0, delay: 0 }

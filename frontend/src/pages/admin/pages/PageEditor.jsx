@@ -21,6 +21,8 @@ import { Puck } from '@measured/puck';
 import '@measured/puck/puck.css';
 import { ncPuckConfig } from '../../../config/ncPuck.config';
 import Can from '../../../components/shared/Can';
+import MediaPickerModal from '../../../components/admin/MediaPickerModal';
+import { resolveAssetUrl } from '../../../utils/assetResolver';
 
 // ==== NEW TEMPLATE ENGINE IMPORTS ====
 import { TemplatePicker } from '../../../components/admin/templates/TemplatePicker';
@@ -47,6 +49,7 @@ const PageEditor = () => {
 
   //TEMPLATE ENGINE STATE 
   const [showTemplatePicker, setShowTemplatePicker] = useState(!isEditMode);
+  const [isFeaturedImagePickerOpen, setIsFeaturedImagePickerOpen] = useState(false);
 
   useEffect(() => {
     if (isPuckMode) {
@@ -101,6 +104,7 @@ const PageEditor = () => {
     metaTitle: '', metaDescription: '', metaKeywords: '',
     includeInSitemap: true, noIndex: false, noFollow: false,
     canonicalUrl: '', ogTitle: '', ogDescription: '', ogImageId: null,
+    featuredImageId: null, featuredImageUrl: '',
     scheduledUpdateAt: ''
   });
 
@@ -153,6 +157,8 @@ const PageEditor = () => {
         ogTitle: data.data.ogTitle || '',
         ogDescription: data.data.ogDescription || '',
         ogImageId: data.data.ogImageId || null,
+        featuredImageId: data.data.featuredImageId || null,
+        featuredImageUrl: data.data.featuredImage?.url || '',
         scheduledUpdateAt: data.data.scheduledUpdateAt ? new Date(data.data.scheduledUpdateAt).toISOString().slice(0, 16) : ''
       });
 
@@ -255,6 +261,7 @@ const PageEditor = () => {
     e.preventDefault();
 
     const payload = { ...formData };
+    delete payload.featuredImageUrl;
     
     if (isServicesMode) {
       if (payload.slug && !payload.slug.startsWith('services/')) {
@@ -335,6 +342,7 @@ const PageEditor = () => {
       setIsPuckMode(false);
 
       const payload = { ...formData, content: updatedContent };
+      delete payload.featuredImageUrl;
 
       if (isServicesMode) {
         if (payload.slug && !payload.slug.startsWith('services/')) {
@@ -696,6 +704,44 @@ const PageEditor = () => {
 
         {/* Sidebar Area */}
         <div className="space-y-6">
+          {['privacy', 'terms'].includes(formData.slug) && (
+            <div className="bg-white dark:bg-zinc-900 p-6 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800 space-y-4 transition-colors duration-300">
+              <div>
+                <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-100 transition-colors duration-300">Legal Page Banner</h2>
+                <p className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400 transition-colors duration-300">
+                  Select the banner image shown on this legal page. If empty, the site uses its standard Naturecube image.
+                </p>
+              </div>
+
+              {formData.featuredImageUrl ? (
+                <div className="group relative aspect-[16/8] overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800">
+                  <img
+                    src={resolveAssetUrl(formData.featuredImageUrl)}
+                    alt="Selected legal page banner"
+                    className="h-full w-full object-cover"
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center gap-2 bg-black/55 opacity-0 transition-opacity group-hover:opacity-100">
+                    <button type="button" onClick={() => setIsFeaturedImagePickerOpen(true)} className="rounded-lg bg-white px-3 py-2 text-xs font-bold text-zinc-900 transition-colors hover:bg-zinc-100">
+                      Change image
+                    </button>
+                    <button type="button" onClick={() => setFormData(prev => ({ ...prev, featuredImageId: null, featuredImageUrl: '' }))} className="rounded-lg bg-red-600 px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-red-700">
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setIsFeaturedImagePickerOpen(true)}
+                  className="flex min-h-32 w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-zinc-300 bg-zinc-50 px-4 text-center text-sm font-semibold text-zinc-600 transition-colors hover:border-blue-500 hover:bg-blue-50/50 hover:text-blue-600 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:bg-blue-500/10 dark:hover:text-blue-400"
+                >
+                  Choose banner image
+                  <span className="mt-1 text-xs font-normal text-zinc-400 dark:text-zinc-500">Use an image from the media library</span>
+                </button>
+              )}
+            </div>
+          )}
+
           <div className="bg-white dark:bg-zinc-900 p-6 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800 space-y-6 transition-colors duration-300">
             <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-100 border-b border-zinc-100 dark:border-zinc-800 pb-2 flex items-center gap-2 transition-colors duration-300">
               <Settings className="w-5 h-5 text-zinc-400 dark:text-zinc-500" /> Advanced SEO
@@ -784,6 +830,12 @@ const PageEditor = () => {
           {saving ? 'Saving...' : 'Save'}
         </button>
       </div>
+
+      <MediaPickerModal
+        isOpen={isFeaturedImagePickerOpen}
+        onClose={() => setIsFeaturedImagePickerOpen(false)}
+        onSelect={(url, id) => setFormData(prev => ({ ...prev, featuredImageId: id, featuredImageUrl: url }))}
+      />
     </form>
   );
 };

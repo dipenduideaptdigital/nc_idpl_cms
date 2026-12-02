@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import DOMPurify from 'dompurify';
 import { Link } from 'react-router-dom';
 import Reveal from '../../animations/Reveal';
@@ -27,6 +27,11 @@ const getAssetUrl = (path) => {
 };
 
 const NatureShowcaseSection = ({ data }) => {
+  // Each showcase row owns its trigger so the following row never starts just
+  // because the previous one has entered the viewport.
+  const ripplesTriggerRef = useRef(null);
+  const gulmoharTriggerRef = useRef(null);
+
   // --- ROW 1 DATA ---
   const row1Logo = data?.row1Logo ? getAssetUrl(data.row1Logo) : defaultLogoImg;
   const row1Desc = data?.row1Desc || "NatureCube brings the beauty and tranquility of nature right into your living spaces. We offer a curated selection of products and services designed to create serene and vibrant natural environments within your home.";
@@ -79,14 +84,14 @@ const NatureShowcaseSection = ({ data }) => {
         </div>
 
         {/* Row 2: Ripples Aquatic Studio */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-center relative mt-12 lg:mt-16">
+        <div ref={ripplesTriggerRef} className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-center relative mt-12 lg:mt-16">
           <div className="lg:col-span-5 flex justify-center items-center">
-            <Reveal direction="right" amount={0.3} className="w-[190px] sm:w-[230px] lg:w-[300px]">
+            <Reveal direction="right" subtle clip={false} triggerRef={ripplesTriggerRef} amount={0.3} duration={1.25} className="w-[190px] sm:w-[230px] lg:w-[300px]">
               <img src={row2Logo} alt="Ripples Logo" className="w-full h-auto object-contain" />
             </Reveal>
           </div>
 
-          <Reveal amount={0.3} delay={0.1} className="lg:col-span-4 ml-0 lg:ml-12 text-center lg:text-left" contentClassName="space-y-4">
+          <Reveal direction="left" subtle clip={false} triggerRef={ripplesTriggerRef} amount={0.3} delay={0.2} duration={1.25} className="lg:col-span-4 ml-0 lg:ml-12 text-center lg:text-left" contentClassName="space-y-4">
             <p
               className="font-kanit text-base sm:text-lg lg:text-[22px] text-[#676767] leading-relaxed lg:leading-[37px] tracking-[0%] font-light max-w-md lg:max-w-[450px] mx-auto lg:mx-0 [&>b]:font-medium [&>b]:text-[#676767] [&>strong]:font-bold [&>strong]:text-[#676767]"
               dangerouslySetInnerHTML={{ __html: row2Desc }}
@@ -112,25 +117,35 @@ const NatureShowcaseSection = ({ data }) => {
             </div>
           </Reveal>
 
-          <div className="hidden lg:flex lg:col-span-3 relative min-h-[180px] items-center justify-end lg:-translate-y-10">
+          <Reveal
+            direction="left"
+            subtle
+            clip={false}
+            triggerRef={ripplesTriggerRef}
+            amount={0.3}
+            delay={0.38}
+            duration={1.25}
+            className="hidden lg:block lg:col-span-3"
+            contentClassName="relative flex min-h-[180px] items-center justify-end lg:-translate-y-10"
+          >
             <SwimmingFish depth="background" className="absolute top-[-60px] right-[-20px] w-[220px] pointer-events-none opacity-30 filter blur-[2px] transform -translate-x-7 -scale-x-100">
               <img src={row2FloatingImg} alt="" className="w-full h-auto object-contain" />
             </SwimmingFish>
             <SwimmingFish className="relative z-10 w-[380px] pointer-events-none transform -translate-x-6 -scale-x-100">
               <img src={row2FloatingImg} alt="Floating Fish" className="w-full h-auto object-contain filter drop-shadow-lg" />
             </SwimmingFish>
-          </div>
+          </Reveal>
         </div>
 
         {/* Row 3: Gulmohar Concept Gardening */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start mt-12 lg:mt-18 pb-12 lg:pb-16">
+        <div ref={gulmoharTriggerRef} className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start mt-12 lg:mt-18 pb-12 lg:pb-16">
           <div className="lg:col-span-4 flex justify-center lg:justify-start order-2 lg:order-1 lg:mt-20">
-            <Reveal amount={0.3} className="w-[160px] sm:w-[200px] lg:w-[260px] xl:w-[280px] pointer-events-none">
+            <Reveal direction="right" subtle clip={false} triggerRef={gulmoharTriggerRef} amount={0.3} duration={1.25} className="w-[160px] sm:w-[200px] lg:w-[260px] xl:w-[280px] pointer-events-none">
               <img src={row3FloatingImg} alt="Terrarium" className="w-full h-auto object-contain filter drop-shadow-xl" />
             </Reveal>
           </div>
 
-          <Reveal amount={0.3} delay={0.1} className="lg:col-span-8 lg:pl-6 text-center lg:text-left order-1 lg:order-2" contentClassName="space-y-4">
+          <Reveal direction="left" subtle clip={false} triggerRef={gulmoharTriggerRef} amount={0.3} delay={0.2} duration={1.25} className="lg:col-span-8 lg:pl-6 text-center lg:text-left order-1 lg:order-2" contentClassName="space-y-4">
             <div className="w-[160px] sm:w-[220px] lg:w-[225px] mx-auto lg:mx-0">
               <img src={row3Logo} alt="Gulmohar Logo" className="w-full h-auto object-contain" />
             </div>

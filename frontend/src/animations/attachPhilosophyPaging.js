@@ -1,4 +1,4 @@
-// Each pair of scenes has a quiet half-screen stop between them.
+// Each gesture advances directly to the next complete philosophy scene.
 export default function attachPhilosophyPaging(el, reducedMotion = false) {
   let frame = 0;
   let destination = el.scrollLeft;
@@ -7,10 +7,7 @@ export default function attachPhilosophyPaging(el, reducedMotion = false) {
   let distance = 0;
   let width = el.clientWidth;
   const panels = () => [...el.querySelectorAll('[data-philosophy-panel]')];
-  const stops = () => panels().flatMap((panel, index, all) =>
-    index < all.length - 1
-      ? [panel.offsetLeft, (panel.offsetLeft + all[index + 1].offsetLeft) / 2]
-      : [panel.offsetLeft]);
+  const stops = () => panels().map(panel => panel.offsetLeft);
   const cancel = () => {
     cancelAnimationFrame(frame);
     frame = 0;
@@ -23,8 +20,11 @@ export default function attachPhilosophyPaging(el, reducedMotion = false) {
     const start = el.scrollLeft;
     const startedAt = performance.now();
     const tick = (time) => {
-      const progress = Math.min(1, (time - startedAt) / 1050);
-      el.scrollLeft = start + (destination - start) * (1 - Math.pow(1 - progress, 3));
+      const progress = Math.min(1, (time - startedAt) / 1400);
+      const easedProgress = progress < 0.5
+        ? 4 * progress * progress * progress
+        : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+      el.scrollLeft = start + (destination - start) * easedProgress;
       frame = progress < 1 ? requestAnimationFrame(tick) : 0;
     };
     frame = requestAnimationFrame(tick);
@@ -47,7 +47,7 @@ export default function attachPhilosophyPaging(el, reducedMotion = false) {
     const now = performance.now();
     if (now - lastWheelAt > 220) { gestureUsed = false; distance = 0; }
     lastWheelAt = now;
-    // Consume trackpad momentum so one gesture cannot skip the intermediate view.
+    // Consume trackpad momentum so one gesture cannot skip a complete panel.
     if (frame || gestureUsed) { event.preventDefault(); gestureUsed = true; return; }
     const direction = Math.sign(raw);
     const positions = stops();

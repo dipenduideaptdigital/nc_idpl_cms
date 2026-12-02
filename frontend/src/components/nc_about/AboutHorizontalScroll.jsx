@@ -2,6 +2,7 @@ import React, { useRef, useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import NatureNavbar from '../nature_homepage/NatureNavbar';
 import PanelNavigation from '../shared/PanelNavigation';
+import SiteBreadcrumb from '../shared/SiteBreadcrumb';
 import AboutHeroPanel from './AboutHeroPanel';
 import AboutJourneyPanel from './AboutJourneyPanel';
 import AboutAwardsPanel from './AboutAwardsPanel';
@@ -191,6 +192,11 @@ const AboutHorizontalScroll = ({ data }) => {
 
       {/* Persistent Navigation Bar across all panels */}
       <NatureNavbar solidBackground />
+
+      {/* Matches the Philosophy page: a transparent breadcrumb overlay at the top-right. */}
+      <div className="absolute left-0 right-0 top-[88px] z-40 sm:top-[96px]">
+        <SiteBreadcrumb transparent align="right" />
+      </div>
 
       {/* Horizontal Scroll Track */}
       <div

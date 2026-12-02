@@ -8,6 +8,7 @@ import SEOHead from '../components/shared/SEOHead';
 import MainLayout from '../components/layout/MainLayout';
 import WhatsAppButton from '../components/shared/WhatsAppButton';
 import { TemplateRenderer } from '../templates/shared/runtime/TemplateRenderer';
+import LegalPageBanner from '../components/shared/LegalPageBanner';
 
 const DynamicPage = () => {
   const location = useLocation();
@@ -77,6 +78,7 @@ const DynamicPage = () => {
   }
 
   const blocks = page.content?.blocks || [];
+  const isLegalPage = ['/privacy', '/terms'].includes(page.fullPath);
 
   const hasAboutHorizontalBlock = blocks.some(
     block => block.type === 'aboutHorizontalScroll'
@@ -115,7 +117,12 @@ const DynamicPage = () => {
   return (
     <MainLayout showBreadcrumb={false}>
       <SEOHead data={page} type="page" />
-      <PageRenderer blocks={page.content?.blocks} template={page.template} />
+      {isLegalPage && <LegalPageBanner title={page.title} image={page.featuredImage?.url} />}
+      <PageRenderer
+        blocks={page.content?.blocks}
+        template={page.template}
+        lightBackground={isLegalPage}
+      />
     </MainLayout>
   );
 };

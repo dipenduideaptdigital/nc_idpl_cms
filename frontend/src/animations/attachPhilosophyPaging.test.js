@@ -47,42 +47,42 @@ function setup(t, { reduced = false, count = 3 } = {}) {
   return { el, paging, advance, wheel, frames, listeners, windowListeners };
 }
 
-test('four fresh scroll gestures reach the four stops after the opening view, then release the page', t => {
+test('each fresh scroll gesture reaches the next complete panel, then releases the page', t => {
   const { el, advance, wheel } = setup(t);
-  for (const destination of [500, 1000, 1500, 2000]) {
+  for (const destination of [1000, 2000]) {
     assert.equal(wheel(), true);
-    advance(1100);
+    advance(1600);
     assert.equal(el.scrollLeft, destination);
   }
   assert.equal(wheel(), false);
   advance(300);
   assert.equal(wheel(-100), true);
-  advance(1100);
-  assert.equal(el.scrollLeft, 1500);
+  advance(1600);
+  assert.equal(el.scrollLeft, 1000);
 });
 
-test('fast wheel input and a long trackpad tail cannot skip the tree stop', t => {
+test('fast wheel input and a long trackpad tail cannot skip a complete panel', t => {
   const { el, advance, wheel } = setup(t);
   wheel(2000);
   advance(300);
-  assert.ok(el.scrollLeft > 0 && el.scrollLeft < 500);
+  assert.ok(el.scrollLeft > 0 && el.scrollLeft < 1000);
   for (let i = 0; i < 15; i++) { wheel(30); advance(100); }
-  assert.equal(el.scrollLeft, 500);
+  assert.equal(el.scrollLeft, 1000);
   advance(300);
   wheel();
-  advance(1100);
-  assert.equal(el.scrollLeft, 1000);
+  advance(1600);
+  assert.equal(el.scrollLeft, 2000);
 });
 
 test('reduced motion uses the same stops immediately; dots jump to a complete scene', t => {
   const { el, paging, wheel, frames } = setup(t, { reduced: true });
   wheel();
-  assert.equal(el.scrollLeft, 500);
+  assert.equal(el.scrollLeft, 1000);
   assert.equal(frames.size, 0);
   paging.scrollToPanel(2);
   assert.equal(el.scrollLeft, 2000);
   paging.step(-1);
-  assert.equal(el.scrollLeft, 1500);
+  assert.equal(el.scrollLeft, 1000);
 });
 
 test('zoom passes through, pointer input cancels easing, and cleanup removes callbacks', t => {
@@ -92,7 +92,7 @@ test('zoom passes through, pointer input cancels easing, and cleanup removes cal
   advance(200);
   listeners.get('pointerdown')();
   const position = el.scrollLeft;
-  advance(1100);
+  advance(1600);
   assert.equal(el.scrollLeft, position);
   paging.step(1);
   paging.destroy();
@@ -104,10 +104,7 @@ test('zoom passes through, pointer input cancels easing, and cleanup removes cal
 test('hidden panels produce only valid stops, and a single panel does not trap scrolling', t => {
   const { el, paging, advance } = setup(t, { count: 2 });
   paging.step(1);
-  advance(1100);
-  assert.equal(el.scrollLeft, 500);
-  paging.step(1);
-  advance(1100);
+  advance(1600);
   assert.equal(el.scrollLeft, 1000);
   assert.equal(paging.step(1), false);
 });

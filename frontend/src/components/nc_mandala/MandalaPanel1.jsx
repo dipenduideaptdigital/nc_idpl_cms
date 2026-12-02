@@ -1,7 +1,6 @@
 import React from 'react';
 import * as m from 'motion/react-m';
 import usePhilosophyMotion from '../../animations/usePhilosophyMotion';
-import Typewriter from '../../animations/Typewriter';
 import mandalaImg from '../../assets/nc_mandala/mandala.png';
 import mountainImg from '../../assets/nc_mandala/mountain.png';
 import { resolveAssetUrl } from '../../utils/assetResolver';
@@ -14,9 +13,9 @@ const MandalaPanel1 = ({ data, scrollRoot }) => {
       
       {/* Top Title & Subtitle matching second image layout */}
       <m.div {...fade()} className="space-y-1 relative z-10 max-w-2xl pl-2 sm:pl-6 lg:pl-8">
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-black tracking-wide uppercase leading-tight font-kanit">
-          <Typewriter text={data?.title || 'LIVING MANDALAS'} triggerRef={panelRef} amount={0.95} />
-        </h1>
+        <m.h1 {...text()} className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-black tracking-wide uppercase leading-tight font-kanit">
+          {data?.title || 'LIVING MANDALAS'}
+        </m.h1>
         
         {/* Subtitle block indented to the right under LIVING MANDALAS */}
         <m.div {...fade(0.35)} className="pl-16 sm:pl-24 lg:pl-32 font-kanit text-base sm:text-xl lg:text-2xl font-bold text-[#4B6B2E] tracking-tight leading-snug space-y-0.5 pt-0.5">
@@ -29,7 +28,7 @@ const MandalaPanel1 = ({ data, scrollRoot }) => {
       </m.div>
 
       {/* Main Content Showcase Section */}
-      <div className="relative z-10 w-full max-w-5xl mx-auto my-auto flex flex-col lg:flex-row items-center justify-between gap-4 lg:gap-8 pl-2 sm:pl-6 lg:pl-40 pr-6 lg:pr-28">
+      <div className="relative z-10 w-full max-w-5xl mx-auto my-auto flex flex-col lg:flex-row items-center justify-between gap-3 lg:gap-5 pl-2 sm:pl-6 lg:pl-40 pr-6 lg:pr-28">
         
         {/* Left Visual Composition: Green Blob + Mandala Artwork + Mountain Overlay */}
         <m.div {...artwork(0.12)} className="relative flex-shrink-0 w-[220px] sm:w-[260px] md:w-[300px] lg:w-[320px] aspect-square flex items-center justify-center">
