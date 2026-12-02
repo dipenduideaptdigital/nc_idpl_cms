@@ -9,8 +9,22 @@ const ContactPageCustomization = () => {
     bannerTitle: 'Contact Us', bannerImage: '',
     contactHeading: 'Our Contacts', contactSubtext: 'Ensuring the best return on investment for your bespoke SEO campaign requirement.',
     address: '30 B/3 Sarat Ghosh Garden Road.\nDhakuria, Kolkata, India. Pin 700031',
-    email: 'sales@naturecube.in', phone1: '+ 91-9830009691', phone2: '+ 91-9830086975',
-    teamBannerImage: '', mapEmbedCode: ''
+    email: 'sales@naturecube.in',
+    phone1: '+ 91-9830009691',
+    phone2: '+ 91-9830086975',
+
+    // Experience Centre
+    experienceTitle: 'Experience Centre',
+    experienceAddress: '',
+    experiencePhone: '',
+
+    // Corporate Office
+    corporateTitle: 'Corporate',
+    corporateAddress: '',
+    corporatePhone: '',
+
+    teamBannerImage: '',
+    mapEmbedCode: ''
   });
   const [loading, setLoading] = useState(true);
   const [publishedForms, setPublishedForms] = useState([]);
@@ -88,10 +102,72 @@ const ContactPageCustomization = () => {
           <h2 className="font-bold text-lg border-b border-zinc-100 dark:border-zinc-800 pb-2 mb-4 mt-6 text-zinc-900 dark:text-zinc-100">Contact Information</h2>
           <div><label className={labelClass}>Address</label><textarea rows="2" name="address" value={formData.address} onChange={handleChange} className={`${fieldClass} resize-none`} /></div>
           <div><label className={labelClass}>Email</label><input type="email" name="email" value={formData.email} onChange={handleChange} className={fieldClass} /></div>
+          
           <div className="grid grid-cols-2 gap-4">
-            <div><label className={labelClass}>Phone 1</label><input type="text" name="phone1" value={formData.phone1} onChange={handleChange} className={fieldClass} /></div>
-            <div><label className={labelClass}>Phone 2 (Optional)</label><input type="text" name="phone2" value={formData.phone2} onChange={handleChange} className={fieldClass} /></div>
+            <div>
+              <label className={labelClass}>Phone 1</label>
+              <input
+                type="text"
+                name="phone1"
+                value={formData.phone1}
+                onChange={handleChange}
+                className={fieldClass}
+              />
+            </div>
+
+            <div>
+              <label className={labelClass}>Phone 2 (Optional)</label>
+              <input
+                type="text"
+                name="phone2"
+                value={formData.phone2}
+                onChange={handleChange}
+                className={fieldClass}
+              />
+            </div>
           </div>
+
+          {/* Experience Centre */}
+          <h2 className="font-bold text-lg border-b border-zinc-100 dark:border-zinc-800 pb-2 mb-4 mt-6 text-zinc-900 dark:text-zinc-100">
+            Experience Centre
+          </h2>
+
+          <div>
+            <label className={labelClass}>Section Title</label>
+            <input
+              type="text"
+              name="experienceTitle"
+              value={formData.experienceTitle || ''}
+              onChange={handleChange}
+              className={fieldClass}
+              maxLength={100}
+            />
+          </div>
+
+          <div>
+            <label className={labelClass}>Address</label>
+            <textarea
+              rows="3"
+              name="experienceAddress"
+              value={formData.experienceAddress || ''}
+              onChange={handleChange}
+              className={`${fieldClass} resize-y`}
+              maxLength={1000}
+            />
+          </div>
+
+          <div>
+            <label className={labelClass}>Phone Number</label>
+            <input
+              type="tel"
+              name="experiencePhone"
+              value={formData.experiencePhone || ''}
+              onChange={handleChange}
+              className={fieldClass}
+              maxLength={50}
+            />
+          </div>
+
         </div>
 
         <div className="bg-white dark:bg-zinc-900 p-6 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800 space-y-6">
@@ -110,6 +186,49 @@ const ContactPageCustomization = () => {
               className="w-full px-4 py-3 border border-zinc-200 dark:border-zinc-700 rounded-xl resize-none focus:outline-none focus:ring-2 focus:ring-blue-500/40 dark:focus:ring-blue-400/40 focus:border-blue-400 dark:focus:border-blue-500 transition-colors text-sm bg-zinc-50 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 font-mono placeholder-zinc-400 dark:placeholder-zinc-500" 
             />
             <p className="text-xs text-zinc-400 dark:text-zinc-500 mt-1">Go to Google Maps &gt; Share &gt; Embed a map &gt; Copy HTML and paste it here.</p>
+          </div>
+
+          {/* Corporate Office */}
+          <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800 mt-6 space-y-4">
+            <h2 className="font-bold text-lg border-b border-zinc-100 dark:border-zinc-800 pb-2 mb-4 text-zinc-900 dark:text-zinc-100">
+              Corporate Office
+            </h2>
+
+            <div>
+              <label className={labelClass}>Section Title</label>
+              <input
+                type="text"
+                name="corporateTitle"
+                value={formData.corporateTitle || ''}
+                onChange={handleChange}
+                className={fieldClass}
+                maxLength={100}
+              />
+            </div>
+
+            <div>
+              <label className={labelClass}>Address</label>
+              <textarea
+                rows="3"
+                name="corporateAddress"
+                value={formData.corporateAddress || ''}
+                onChange={handleChange}
+                className={`${fieldClass} resize-y`}
+                maxLength={1000}
+              />
+            </div>
+
+            <div>
+              <label className={labelClass}>Phone Number</label>
+              <input
+                type="tel"
+                name="corporatePhone"
+                value={formData.corporatePhone || ''}
+                onChange={handleChange}
+                className={fieldClass}
+                maxLength={50}
+              />
+            </div>
           </div>
         </div>
       </div>

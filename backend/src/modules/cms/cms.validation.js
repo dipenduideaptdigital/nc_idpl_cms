@@ -345,6 +345,17 @@ export const ncContactPageSchema = z.object({
     email: z.string().optional(),
     phone1: z.string().optional(),
     phone2: z.string().optional(),
+
+    // Experience Centre
+    experienceTitle: z.string().max(100).optional(),
+    experienceAddress: z.string().max(1000).optional(),
+    experiencePhone: z.string().max(50).optional(),
+
+    // Corporate Office
+    corporateTitle: z.string().max(100).optional(),
+    corporateAddress: z.string().max(1000).optional(),
+    corporatePhone: z.string().max(50).optional(),
+
     teamBannerImage: z.string().optional(),
     mapEmbedCode: z.string().max(3000).optional()
   }).catchall(z.any())
