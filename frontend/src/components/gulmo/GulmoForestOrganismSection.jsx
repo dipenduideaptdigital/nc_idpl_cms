@@ -266,9 +266,10 @@ const GulmoForestOrganismSection = ({ data }) => {
       const next = { left, top };
       setCardPosition((previous) => previous?.left === left && previous?.top === top ? previous : next);
 
-      // Reserve room for the lowest card even when it is closed, avoiding jumps.
+      // Keep a compact clearance for the lowest card without leaving a large
+      // empty area before the following section.
       const lowestLabel = Math.max(...labels.map((element) => element.getBoundingClientRect().bottom));
-      setBottomSpace(Math.max(0, lowestLabel - bounds.bottom + 240));
+      setBottomSpace(Math.max(0, lowestLabel - bounds.bottom + 96));
     };
 
     placeCard();
@@ -304,13 +305,13 @@ const GulmoForestOrganismSection = ({ data }) => {
       ref={containerRef}
       onClick={() => setActiveId(null)}
       data-night-mode={isNightMode || undefined}
-      className={`w-full pt-16 sm:pt-20 md:pt-24 pb-4 sm:pb-6 px-4 sm:px-8 overflow-hidden select-none font-kanit cursor-default transition-colors duration-700 ${
+      className={`w-full pt-8 sm:pt-10 md:pt-12 pb-4 sm:pb-6 px-4 sm:px-8 overflow-hidden select-none font-kanit cursor-default transition-colors duration-700 ${
         isNightMode ? 'bg-[#071419] text-[#edf4e7]' : 'bg-[#fdfdfc] text-[#374151]'
       }`}
     >
       <div className="max-w-6xl mx-auto">
         {/* The control is beside the title only where the layout has room for it. */}
-        <div className="relative mb-10 md:mb-16 lg:mb-32">
+        <div className="relative mb-10 md:mb-16 lg:mb-24">
           <h2
             style={{ fontFamily: "'Caveat', 'Architects Daughter', 'Patrick Hand', cursive" }}
             className="font-caveat text-4xl sm:text-5xl md:text-6xl lg:text-5xl text-[#7BA641] font-normal tracking-wide text-center"
