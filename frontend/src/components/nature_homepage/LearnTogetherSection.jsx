@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import brush2Img from '../../assets/nc_logo/brush2.png';
 import { resolveAssetUrl } from '../../utils/assetResolver';
+import PlusIcon from '../shared/PlusIcon';
 
 const LearnTogetherSection = ({ data }) => {
   const tagline = data?.tagline || "learn together";
@@ -57,10 +58,8 @@ const LearnTogetherSection = ({ data }) => {
         {/* Button */}
         <div className="pt-4 w-full max-w-md flex justify-end">
           <Link to={buttonLink} className="group inline-flex items-center gap-3.5 text-[#505A5C] hover:text-[#48682E] transition-colors cursor-pointer">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#f4f7f0] group-hover:bg-[#4A712E] text-[#6CAB44] group-hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm group-hover:shadow-[0_2px_12px_rgba(72,104,46,0.35)] group-active:scale-95">
-              <svg className="w-5 h-5 transition-transform duration-300 group-hover:rotate-90" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-              </svg>
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#DFDFDF] group-hover:bg-[#4A712E] text-[#6CA844] group-hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm group-hover:shadow-[0_2px_12px_rgba(72,104,46,0.35)] group-active:scale-95">
+              <PlusIcon className="w-5 h-5 transition-transform duration-300 group-hover:rotate-90" />
             </div>
             <span className="font-kanit text-[15px] sm:text-[16px] font-medium tracking-normal lowercase text-[#505A5C] group-hover:text-[#48682E] transition-colors">
               {buttonText}

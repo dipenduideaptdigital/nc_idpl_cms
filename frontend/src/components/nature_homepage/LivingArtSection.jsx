@@ -12,6 +12,7 @@ import brush1Img from '../../assets/nc_logo/brush1.png';
 import card1Img from '../../assets/nc_home/card1.png';
 import card2Img from '../../assets/nc_home/card2.png';
 import card3Img from '../../assets/nc_home/card3.png';
+import PlusIcon from '../shared/PlusIcon';
 
 const getAssetUrl = (path) => {
   if (!path) return '';
@@ -38,7 +39,10 @@ const LivingArtSection = ({ data }) => {
   const subHeadline = data?.subHeadline || "It is a long established fact that a reader will be distracted.";
   const paragraph = data?.paragraph || "It is a long established fact that a reader will be distracted.";
   const footerTagline = data?.footerTagline || "what we do";
-  const footerQuote = data?.footerQuote || "Nature showed it to us twice – once in the Ripples on water and once in the flowers of the Gulmohar";
+  const footerQuote = (data?.footerQuote || "Nature showed it to us twice - once in the Ripples on water and once in the flowers of the Gulmohar")
+    .replace(/\.{3}|…| — /g, ' - ')
+    .replace(/once in the\s+(?!<br\s*\/?>)/i, 'once in the<br/>')
+    .replace(/(Gulmohar)[.!?]+/gi, '$1');
   const videoUrl = data?.videoUrl || "";
   const tabsToRender = (data?.tabs && data.tabs.length > 0) ? data.tabs : defaultTabData;
   const carousel = useScrollCarousel(tabsToRender.length, data?.isVisible !== false && !isPlaying);
@@ -150,19 +154,11 @@ const LivingArtSection = ({ data }) => {
                 </div>
 
                 <div className="pt-4">
-                  <button className="group inline-flex items-center gap-3.5 text-[#505A5C] hover:text-[#48682E] transition-colors cursor-pointer">
-                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#EBF3DF] group-hover:bg-[#4A712E] text-[#6CAB44] group-hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm group-hover:shadow-[0_2px_12px_rgba(72,104,46,0.35)] group-active:scale-95">
-                      <svg
-                        className="w-6 h-6 transition-transform duration-300 group-hover:rotate-90"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        strokeWidth="2.4"
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                      </svg>
+                  <button className="group inline-flex items-center gap-3.5 text-[#DFDFDF] hover:text-[#48682E] transition-colors cursor-pointer">
+                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#DFDFDF]/10 group-hover:bg-[#4A712E] text-[#6CA844] group-hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm group-hover:shadow-[0_2px_12px_rgba(72,104,46,0.35)] group-active:scale-95">
+                      <PlusIcon className="w-5 h-5 transition-transform duration-300 group-hover:rotate-90" />
                     </div>
-                    <span className="font-kanit text-[14.5px] sm:text-[15.5px] font-medium tracking-normal lowercase text-[#505A5C] group-hover:text-[#48682E] transition-colors">
+                    <span className="font-kanit text-[14.5px] sm:text-[15.5px] font-medium tracking-normal lowercase text-[#DFDFDF] group-hover:text-[#48682E] transition-colors">
                       explore the art
                     </span>
                   </button>
@@ -170,7 +166,7 @@ const LivingArtSection = ({ data }) => {
               </div>
 
               {/* Background Paint Splash (bush3) */}
-              <div className="absolute bottom-[-40px] sm:bottom-[-50px] lg:bottom-[-170px]  right-[25%] lg:right-[32%] w-[220px] sm:w-[280px] lg:w-[420px]  h-[220px] sm:h-[280px] lg:h-[380px] pointer-events-none z-10 opacity-100 transform scale-y-[-1] rotate-180">
+              <div className="absolute bottom-[-40px] sm:bottom-[-50px] lg:bottom-[-220px] 2xl:bottom-[-250px] right-[14%] lg:right-[16%] w-[220px] sm:w-[280px] lg:w-[520px] 2xl:w-[600px] h-[220px] sm:h-[280px] lg:h-[460px] 2xl:h-[540px] pointer-events-none z-10 opacity-100 transform scale-y-[-1] rotate-180">
                 <img
                   src={brush1Img}
                   alt=""
@@ -179,7 +175,7 @@ const LivingArtSection = ({ data }) => {
               </div>
 
               {/* Terrarium / Paludarium Box Image */}
-              <div className="relative lg:absolute self-end lg:self-auto mt-6 lg:mt-0 right-[20%] lg:right-[25%] lg:bottom-[-60px] xl:bottom-[-80px] z-20 w-[180px] xs:w-[220px] sm:w-[260px] md:w-[280px] lg:w-[280px] xl:w-[310px] 2xl:w-[340px] pointer-events-none grid items-end">
+              <div className="relative lg:absolute self-end lg:self-auto mt-6 lg:mt-0 right-[20%] lg:right-[4%] lg:bottom-[-120px] xl:bottom-[-140px] 2xl:bottom-[-160px] z-20 w-[180px] xs:w-[220px] sm:w-[260px] md:w-[280px] lg:w-[360px] xl:w-[440px] 2xl:w-[500px] pointer-events-none grid items-end">
                 {tabsToRender.map((tab, index) => (
                   <CarouselSlide key={tab.id} active={carousel.index === index} image>
                     <img
@@ -209,7 +205,8 @@ const LivingArtSection = ({ data }) => {
         <div
           role="heading"
           aria-level={4}
-          className="font-larken text-[28px] sm:text-[38px] lg:text-[50px] italic font-semibold text-[#222222] leading-[1.2] tracking-normal text-center [&>p]:m-0"
+          className="font-serif text-[28px] sm:text-[38px] lg:text-[50px] italic font-medium text-[#222222] leading-[1.2] tracking-normal text-center [&>p]:m-0"
+          style={{ fontFamily: "'Larken-MediumItalic', 'Larken-LightItalic', 'Cormorant Garamond', 'Instrument Serif', serif", fontWeight: 500, fontStyle: 'italic' }}
           dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(footerQuote) }}
         />
       </Reveal>

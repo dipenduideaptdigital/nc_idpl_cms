@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import defaultMandalaImg from '../../assets/nc_home/mandala.png';
+import mandalaVideo from '../../assets/nc_home/mandala-loop-alpha.webm';
 import brush1Img from '../../assets/nc_logo/brush1.png';
 import brush2Img from '../../assets/nc_logo/brush2.png';
+import PlusIcon from '../shared/PlusIcon';
 
 const getAssetUrl = (path) => {
   if (!path) return '';
@@ -14,6 +16,10 @@ const getAssetUrl = (path) => {
 };
 
 const LivingMandalasSection = ({ data }) => {
+  const artworkRef = useRef(null);
+  const videoRef = useRef(null);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const [isArtworkVisible, setIsArtworkVisible] = useState(false);
   const tagline = data?.tagline || "what we believe";
   const mainTitle = data?.mainTitle || "LIVING MANDALAS";
   const headingLine1 = data?.headingLine1 || "A quest to";
@@ -24,6 +30,36 @@ const LivingMandalasSection = ({ data }) => {
   const buttonText = data?.buttonText || "explore the mandala";
   const bottomQuote = data?.bottomQuote || 'This eternal circle of life\nis playing constantly in\nand around us.';
   const mandalaImage = data?.mandalaImage ? getAssetUrl(data.mandalaImage) : defaultMandalaImg;
+
+  useEffect(() => {
+    const artwork = artworkRef.current;
+    if (!artwork) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setShouldLoadVideo(true);
+      setIsArtworkVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsArtworkVisible(entry.isIntersecting);
+      if (entry.isIntersecting) setShouldLoadVideo(true);
+    }, { rootMargin: '250px 0px', threshold: 0 });
+
+    observer.observe(artwork);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (isArtworkVisible && shouldLoadVideo) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }, [isArtworkVisible, shouldLoadVideo]);
 
   if (data?.isVisible === false) return null;
 
@@ -67,11 +103,20 @@ const LivingMandalasSection = ({ data }) => {
         </p>
 
         {/* Central Mandala Artwork */}
-        <div className="relative w-[280px] xs:w-[340px] sm:w-[420px] md:w-[460px] lg:w-[460px] xl:w-[500px] 2xl:w-[520px] aspect-square flex-shrink-0 flex items-center justify-center z-10 order-2 lg:order-2 my-4 lg:my-0 mx-auto">
-          <img
-            src={mandalaImage}
-            alt="Living Mandala Artwork"
-            className="w-full h-full object-contain filter drop-shadow-[0_12px_28px_rgba(0,0,0,0.06)]transition-transform duration-700 hover:scale-105"
+        <div ref={artworkRef} className="relative w-[280px] xs:w-[340px] sm:w-[420px] md:w-[460px] lg:w-[480px] xl:w-[520px] 2xl:w-[540px] aspect-square flex-shrink-0 flex items-center justify-center z-10 order-2 lg:order-2 my-4 lg:my-0 mx-auto lg:translate-y-14 xl:translate-y-16">
+          <video
+            ref={videoRef}
+            src={shouldLoadVideo ? mandalaVideo : undefined}
+            muted
+            loop
+            playsInline
+            preload="none"
+            poster={mandalaImage}
+            aria-label="Animated living mandala artwork"
+            onCanPlay={(event) => {
+              if (isArtworkVisible) event.currentTarget.play().catch(() => {});
+            }}
+            className="w-full h-full object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.06)]"
           />
           {/* Floating circular bubble accents matching Figma design */}
           <svg className="absolute inset-0 w-full h-full pointer-events-none z-20" viewBox="0 0 500 500">
@@ -87,17 +132,17 @@ const LivingMandalasSection = ({ data }) => {
         </div>
 
         {/* Right Block (Top-right & Bottom-right on Desktop) */}
-        <div className="w-full lg:w-[32%] xl:w-[30%] text-center lg:text-left z-20 flex flex-col justify-between order-3 lg:order-3 self-center lg:self-stretch py-2 lg:py-5 space-y-8 lg:space-y-0">
+        <div className="w-full lg:w-[32%] xl:w-[30%] text-center lg:text-left z-20 flex flex-col justify-between order-3 lg:order-3 self-center lg:self-stretch py-2 lg:py-5 space-y-8 lg:space-y-0 lg:-translate-x-5 xl:-translate-x-8">
 
           {/* Top Right Quote */}
           <div className="space-y-0 max-w-sm mx-auto lg:mx-0">
-            <h3 className="font-kanit text-2xl sm:text-3xl lg:text-[30px] xl:text-[33px] font-extrabold text-[#4A712E] tracking-tight leading-[1.15]">
+            <h3 className="font-kanit text-2xl sm:text-3xl lg:text-[30px] xl:text-[35px] font-semibold text-[#4A712E] tracking-tight leading-[1.15]">
               {headingLine1}
             </h3>
-            <h3 className="font-kanit text-2xl sm:text-3xl lg:text-[30px] xl:text-[33px] font-extrabold text-[#48682E] tracking-tight leading-[1.15]">
+            <h3 className="font-kanit text-2xl sm:text-3xl lg:text-[30px] xl:text-[35px] font-semibold text-[#48682E] tracking-tight leading-[1.15]">
               {headingLine2}
             </h3>
-            <div className="font-larken text-3xl sm:text-4xl lg:text-[42px] xl:text-[46px] text-[#4A712E] font-normal italic tracking-normal leading-none mt-1">
+            <div className="font-larken text-3xl sm:text-4xl lg:text-[42px] xl:text-[48px] text-[#4A712E] font-normal italic tracking-normal leading-none mt-1">
               {italicWord}
             </div>
           </div>
@@ -115,16 +160,8 @@ const LivingMandalasSection = ({ data }) => {
                 to="/mandala"
                 className="group inline-flex items-center gap-3.5 text-[#505A5C] hover:text-[#48682E] transition-colors cursor-pointer pt-1"
               >
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#EBF3DF] group-hover:bg-[#4A712E] text-[#6CA844] group-hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm group-hover:shadow-[0_2px_12px_rgba(72,104,46,0.35)] group-active:scale-95">
-                  <svg
-                    className="w-6 h-6 transition-transform duration-300 group-hover:rotate-90"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                  </svg>
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#DFDFDF] group-hover:bg-[#4A712E] text-[#6CA844] group-hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm group-hover:shadow-[0_2px_12px_rgba(72,104,46,0.35)] group-active:scale-95">
+                  <PlusIcon className="w-5 h-5 transition-transform duration-300 group-hover:rotate-90" />
                 </div>
                 <span className="font-kanit text-[14.5px] sm:text-[15.5px] font-medium tracking-normal lowercase text-[#505A5C] group-hover:text-[#48682E] transition-colors">
                   {buttonText}

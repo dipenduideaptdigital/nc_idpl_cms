@@ -3,7 +3,7 @@ import DOMPurify from 'dompurify';
 import { Helmet } from 'react-helmet-async';
 import { faqsApi } from '../api/faqs';
 import { Link } from 'react-router-dom';
-import { Plus } from 'lucide-react';
+import PlusIcon from '../components/shared/PlusIcon';
 import SEOHead from '../components/shared/SEOHead';
 import NcContactBanner from '../components/nc_contact/NcContactBanner';
 import SiteBreadcrumb from '../components/shared/SiteBreadcrumb';
@@ -129,10 +129,8 @@ const openQuestion = hoveredQuestion ?? activeQuestion;
                         {item.question}
                       </span>
 
-                      <Plus
-                        size={22}
-                        aria-hidden="true"
-                        className={`
+                      <PlusIcon
+                        className={`h-5 w-5
                           shrink-0 text-[#6ca844]
                           transition-transform duration-300 ease-in-out
                           motion-reduce:transition-none

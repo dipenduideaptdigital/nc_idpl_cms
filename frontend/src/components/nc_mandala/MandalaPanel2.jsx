@@ -1,12 +1,31 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import { useInView } from 'motion/react';
 import * as m from 'motion/react-m';
 import usePhilosophyMotion from '../../animations/usePhilosophyMotion';
 import patternImg from '../../assets/nc_mandala/pattern.png';
 import branchImg from '../../assets/nc_mandala/branch.png';
+import treeVideo from '../../assets/nc_mandala/philosophy-tree.webm';
 import { resolveAssetUrl } from '../../utils/assetResolver';
 import brush1 from '../../assets/nc_logo/brush1.png';
 const MandalaPanel2 = ({ data, scrollRoot }) => {
   const { panelRef, text, artwork } = usePhilosophyMotion(scrollRoot);
+  const videoRef = useRef(null);
+  const videoInView = useInView(videoRef, { root: scrollRoot, amount: 0.15 });
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (videoInView) {
+      // Load the original transparent clip only when its panel comes into view.
+      if (!video.getAttribute('src')) video.src = treeVideo;
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+
+    return () => video.pause();
+  }, [videoInView]);
   return (
     <div ref={panelRef} data-philosophy-panel className="w-screen min-w-[100vw] h-full bg-white text-zinc-800 flex-shrink-0 relative flex flex-col justify-center items-center pt-20 sm:pt-24 lg:pt-28 pb-6 sm:pb-10 px-8 sm:px-14 lg:px-24 select-none font-kanit overflow-hidden">
       
@@ -28,11 +47,18 @@ const MandalaPanel2 = ({ data, scrollRoot }) => {
             />
           </div>
 
-          {/* Bottom-Right Black Line-Art Plant Branch Artwork (Dynamic) */}
+          {/* Transparent tree loop, with the admin image as its poster. */}
           <div className="absolute bottom-[-100px] right-2 sm:right-[-20px] z-20 w-[130px] sm:w-[160px] lg:w-[190px]">
-            <img
-              src={data?.branchImage ? resolveAssetUrl(data.branchImage) : branchImg}
-              alt="Plant Branch Art"
+            <video
+              ref={videoRef}
+              muted
+              loop
+              playsInline
+              preload="none"
+              width={130}
+              height={199}
+              poster={data?.branchImage ? resolveAssetUrl(data.branchImage) : branchImg}
+              aria-label="Animated plant branch artwork"
               className="w-full h-auto object-contain filter drop-shadow-sm"
             />
           </div>

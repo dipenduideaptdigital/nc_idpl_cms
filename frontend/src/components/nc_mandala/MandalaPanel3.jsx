@@ -1,14 +1,33 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import { useInView } from 'motion/react';
 import * as m from 'motion/react-m';
 import usePhilosophyMotion from '../../animations/usePhilosophyMotion';
 import SwimmingFish from '../../animations/SwimmingFish';
 import darkMandalaImg from '../../assets/nc_mandala/dark_Mandala.png';
+import mandalaVideo from '../../assets/nc_mandala/philosophy-mandala.webm';
 import fishImg from '../../assets/nc_mandala/fish.png';
 import { resolveAssetUrl } from '../../utils/assetResolver';
 import bush3 from '../../assets/nc_logo/bush3.png';
 
 const MandalaPanel3 = ({ data, scrollRoot }) => {
   const { panelRef, text, artwork, fish } = usePhilosophyMotion(scrollRoot);
+  const videoRef = useRef(null);
+  const videoInView = useInView(videoRef, { root: scrollRoot, amount: 0.15 });
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (videoInView) {
+      // Load the original transparent clip only when its panel comes into view.
+      if (!video.getAttribute('src')) video.src = mandalaVideo;
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+
+    return () => video.pause();
+  }, [videoInView]);
   // Dynamic variables with default fallbacks
   const title = data?.title || "elements of balance";
   const desc = data?.desc || "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis.</p>";
@@ -51,10 +70,15 @@ const MandalaPanel3 = ({ data, scrollRoot }) => {
           {/* <div className="absolute inset-0 z-0 bg-[#E5EED7]/75 rounded-full blur-2xl scale-105 pointer-events-none" /> */}
           <img src={bush3} alt="Bush3" className="absolute top-1/2 -translate-y-1/2 -right-16 sm:-right-24 lg:-right-32 z-0 w-[280px] sm:w-[340px] lg:w-[380px] h-auto object-contain rotate-[12deg] pointer-events-none" />
 
-          {/* Split Dark Mandala Circle Image */}
-          <img
-            src={mandalaImageSrc}
-            alt="Dark Split Mandala Art"
+          {/* Transparent mandala loop, with the admin image as its poster. */}
+          <video
+            ref={videoRef}
+            muted
+            loop
+            playsInline
+            preload="none"
+            poster={mandalaImageSrc}
+            aria-label="Animated dark split mandala artwork"
             className="relative z-10 w-full h-full object-contain filter drop-shadow-[0_8px_24px_rgba(0,0,0,0.15)] transition-transform duration-500 hover:scale-[1.02]"
           />
         </m.div>

@@ -48,6 +48,13 @@ const NatureFooter = () => {
   const col2Links = [...col1Links, ...savedCol2Links].some(isFaqLink)
     ? savedCol2Links
     : [...savedCol2Links, { id: 'static-faq', label: 'FAQS', url: '/faq' }];
+  const linksTitle1 = footerData?.linksTitle1 && !/^column\s*1$/i.test(footerData.linksTitle1.trim())
+    ? footerData.linksTitle1
+    : 'EXPLORE';
+  const savedLinksTitle2 = footerData?.linksTitle2?.trim();
+  const linksTitle2 = savedLinksTitle2 && !/^(column\s*2|faqs?)$/i.test(savedLinksTitle2)
+    ? savedLinksTitle2
+    : 'SUPPORT CENTER';
 
   // Dynamic Social Links (Uses the new Drag & Drop array from backend)
   const socialLinks = footerData?.socialLinks?.length > 0 ? footerData.socialLinks : [
@@ -62,7 +69,6 @@ const NatureFooter = () => {
   const copyrightText = footerData?.copyrightText || "© NATURECUBE 2026. ALL RIGHTS RESERVED.";
   const privacyUrl = footerData?.privacyUrl || "/privacy";
   const termsUrl = footerData?.termsUrl || "/terms";
-  const sitemapUrl = footerData?.sitemapUrl || "/sitemap";
 
   return (
     <footer className="relative w-full bg-[#06232B] text-white pt-12 sm:pt-16 lg:pt-20 pb-10 px-6 sm:px-12 lg:px-20 overflow-hidden select-none">
@@ -114,6 +120,7 @@ const NatureFooter = () => {
 
               {/* Column 1 */}
               <div className="flex flex-col space-y-3.5 sm:space-y-4">
+                <h3 className="mb-1 font-kanit text-sm sm:text-base font-semibold tracking-wider text-white uppercase">{linksTitle1}</h3>
                 {col1Links.map((link) => (
                   <a
                     key={link.id}
@@ -123,10 +130,17 @@ const NatureFooter = () => {
                     {link.label}
                   </a>
                 ))}
+                <a
+                  href="/shop"
+                  className="mt-2 w-[130px] sm:w-[145px] h-[38px] sm:h-[42px] bg-[#6CA844] hover:bg-[#5f973a] text-white font-kanit font-normal text-base sm:text-lg uppercase rounded-md transition-all duration-300 flex items-center justify-center shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.98]"
+                >
+                  STORE
+                </a>
               </div>
 
               {/* Column 2 */}
               <div className="flex flex-col space-y-3.5 sm:space-y-4">
+                <h3 className="mb-1 font-kanit text-sm sm:text-base font-semibold tracking-wider text-white uppercase">{linksTitle2}</h3>
                 {col2Links.map((link) => (
                   <a
                     key={link.id}
@@ -137,15 +151,6 @@ const NatureFooter = () => {
                   </a>
                 ))}
 
-                {/* Store Button below Column 2 links */}
-                <div className="pt-2 sm:pt-3">
-                  <a
-                    href="/shop"
-                    className="w-[130px] sm:w-[145px] h-[38px] sm:h-[42px] bg-[#6CA844] hover:bg-[#5f973a] text-white font-kanit font-normal text-base sm:text-lg uppercase rounded-md transition-all duration-300 flex items-center justify-center shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.98]"
-                  >
-                    STORE
-                  </a>
-                </div>
               </div>
 
               {/* Column 3 - Social Links */}
@@ -170,37 +175,34 @@ const NatureFooter = () => {
         </div>
 
         {/* Bottom Legal / Copyright Bar */}
-        <div className="border-t border-zinc-800/80 pt-8 flex flex-col lg:flex-row items-center lg:items-end justify-evenly gap-6 text-xs sm:text-sm text-zinc-400 font-kanit font-light">
-
-          {/* Left Copyright */}
-          <div className="flex flex-col items-center lg:items-start gap-1 sm:gap-1.5 text-center sm:text-left uppercase">
-            <span>{copyrightText}</span>
-            <span>
-              DESIGNED & DEVELOPED BY{' '}
-              <a
-                href="https://ideaptdigital.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white transition-colors underline underline-offset-2"
-              >
-                IDEAPTDIGITAL
-              </a>
-            </span>
+        <div className="border-t-[0.5px] border-zinc-700/70 pt-6 sm:pt-7 grid grid-cols-1 lg:grid-cols-3 items-center gap-5 text-xs sm:text-sm text-zinc-400 font-kanit font-light">
+          {/* Left: Copyright */}
+          <div className="text-center lg:text-left lg:justify-self-start uppercase">
+            {copyrightText}
           </div>
 
-          {/* Right Legal Links */}
-          <div className="flex items-center gap-6 sm:gap-8 tracking-wider mt-4 lg:mt-0">
+          {/* Center: Design credit */}
+          <div className="text-center lg:justify-self-center uppercase tracking-wider">
+            DESIGNED &amp; DEVELOPED BY{' '}
+            <a
+              href="https://ideaptdigital.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors underline underline-offset-2"
+            >
+              DPI DIGITAL
+            </a>
+          </div>
+
+          {/* Right: Legal links */}
+          <div className="flex flex-wrap items-center justify-center lg:justify-self-end gap-x-6 sm:gap-x-8 gap-y-2 tracking-wider">
             <a href={privacyUrl} className="hover:text-white transition-colors uppercase">
               PRIVACY POLICY
             </a>
             <a href={termsUrl} className="hover:text-white transition-colors uppercase">
               TERMS & CONDITIONS
             </a>
-            <a href={sitemapUrl} className="hover:text-white transition-colors uppercase">
-              SITEMAP
-            </a>
           </div>
-
         </div>
 
       </div>

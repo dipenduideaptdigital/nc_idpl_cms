@@ -1,5 +1,6 @@
 import React from 'react';
 import { resolveAssetUrl } from '../../shared/utils/assetResolver';
+import PlusIcon from '../../../components/shared/PlusIcon';
 
 const NatureAquarium = ({ data }) => {
   if (!data) return null;
@@ -20,7 +21,7 @@ const NatureAquarium = ({ data }) => {
                 <div className="font-kanit text-[13px] xs:text-sm sm:text-[15px] font-light text-zinc-200/90 leading-snug xs:leading-relaxed" dangerouslySetInnerHTML={{ __html: data.card1Description }} />
                 <div className="pt-1">
                   <button onClick={() => window.dispatchEvent(new CustomEvent('open-consultation-modal'))} className="group/btn inline-flex items-center gap-2 text-zinc-200 hover:text-[#7BA641] transition-colors cursor-pointer">
-                    <div className="w-5 h-5 xs:w-6 xs:h-6 sm:w-7 sm:h-7 rounded-full bg-white/20 backdrop-blur-sm group-hover/btn:bg-[#7BA641] text-zinc-200 flex items-center justify-center transition-all duration-300 shadow-sm"><svg className="w-3 h-3 xs:w-3.5 xs:h-3.5 transition-transform duration-300 group-hover/btn:rotate-90" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg></div>
+                    <div className="w-5 h-5 xs:w-6 xs:h-6 sm:w-7 sm:h-7 rounded-full bg-[#DFDFDF] group-hover/btn:bg-[#4A712E] text-[#6CA844] group-hover/btn:text-white flex items-center justify-center transition-all duration-300 shadow-sm"><PlusIcon className="w-3 h-3 xs:w-3.5 xs:h-3.5 transition-transform duration-300 group-hover/btn:rotate-90" /></div>
                     <span className="font-kanit text-[13px] xs:text-sm sm:text-sm font-semibold tracking-wide lowercase">explore</span>
                   </button>
                 </div>

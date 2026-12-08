@@ -104,11 +104,13 @@ const ServicesSection = ({ data }) => {
         </Reveal>
       </div>
 
-      <ScrollCardStack>
-        {servicesToRender.map((service, index) => (
-          <ServiceCard key={index} service={{ ...service, image: getAssetUrl(service.image) }} index={index} />
-        ))}
-      </ScrollCardStack>
+      <div className="w-full max-w-[1280px] mx-auto">
+        <ScrollCardStack maxCardHeight={560}>
+          {servicesToRender.map((service, index) => (
+            <ServiceCard key={index} service={{ ...service, image: getAssetUrl(service.image) }} index={index} />
+          ))}
+        </ScrollCardStack>
+      </div>
     </section>
   );
 };
