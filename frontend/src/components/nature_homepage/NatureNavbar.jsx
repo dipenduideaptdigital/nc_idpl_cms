@@ -354,10 +354,6 @@ const NatureNavbar = ({ forceDark = false, solidBackground = false }) => {
   // ================= DARK BACKGROUND NAVBAR =================
   return (
     <header ref={headerRef} className={`fixed isolate top-0 left-0 right-0 z-50 pt-6 pb-4 px-6 md:px-12 border-b border-transparent ${headerSurfaceClass}`}>
-      <div
-        aria-hidden="true"
-        className={`absolute inset-0 -z-10 pointer-events-none bg-gradient-to-b from-black/80 via-black/40 to-transparent motion-safe:transition-opacity motion-safe:duration-500 ${lightText ? 'opacity-100' : 'opacity-0'}`}
-      />
       <div data-navbar-content className="relative isolate max-w-7xl min-[1921px]:max-w-[70vw] mx-auto flex items-center justify-between">
         {/* Logo */}
         {navbarWordmark}

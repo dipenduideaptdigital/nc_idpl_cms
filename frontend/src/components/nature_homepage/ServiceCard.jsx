@@ -2,7 +2,7 @@ import DOMPurify from 'dompurify';
 
 export default function ServiceCard({ service, index }) {
   return (
-    <article className="relative w-full overflow-hidden shadow-xl bg-[#06232b] lg:aspect-[1.9/1] lg:h-full">
+    <article className="relative w-full overflow-hidden shadow-xl bg-[#06232b] lg:aspect-[2.3/1] lg:min-h-[420px] lg:max-h-[560px] lg:h-full">
       <div className="relative h-[240px] sm:h-[300px] lg:absolute lg:inset-0 lg:h-full overflow-hidden">
         <img
           src={service.image}

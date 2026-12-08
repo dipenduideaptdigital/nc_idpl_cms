@@ -57,7 +57,7 @@ function PinnedStack({ cards, layout }) {
   );
 }
 
-export default function ScrollCardStack({ children }) {
+export default function ScrollCardStack({ children, maxCardHeight = Infinity }) {
   const frameRef = useRef(null);
   const reduceMotion = useReducedMotion();
   const [layout, setLayout] = useState(null);
@@ -69,7 +69,7 @@ export default function ScrollCardStack({ children }) {
       // Pin behind the fixed navbar, with room for the real stacked edges below.
       const top = 16;
       const visibleEdges = Math.min(Math.max(cards.length - 1, 0), MAX_VISIBLE_EDGES);
-      const cardHeight = window.innerHeight - top - visibleEdges * EDGE_SPACING - 40;
+      const cardHeight = Math.min(window.innerHeight - top - visibleEdges * EDGE_SPACING - 40, maxCardHeight);
       // Keep every service readable on phones, short windows, and with reduced motion.
       const next = window.innerWidth >= 1024 && cardHeight >= 460
         ? { top, cardHeight, travel: window.innerHeight * 0.8 } : null;
@@ -83,7 +83,7 @@ export default function ScrollCardStack({ children }) {
       observer.disconnect();
       window.removeEventListener('resize', measure);
     };
-  }, [cards.length]);
+  }, [cards.length, maxCardHeight]);
 
   return (
     <div ref={frameRef} className="w-full min-w-0">

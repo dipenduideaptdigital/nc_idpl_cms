@@ -1,5 +1,6 @@
 import React from 'react';
 import { resolveAssetUrl } from '../../../utils/assetResolver';
+import PlusIcon from '../../../components/shared/PlusIcon';
 
 const Intro = ({ contentData, designData }) => {
   if (!contentData) return null;
@@ -47,10 +48,8 @@ const Intro = ({ contentData, designData }) => {
                   onClick={() => window.dispatchEvent(new CustomEvent('open-consultation-modal'))}
                   className="nc-intro-btn group inline-flex items-center gap-3 text-zinc-700 hover:text-[#7BA641] transition-colors cursor-pointer"
                 >
-                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-zinc-200/80 group-hover:bg-[#7BA641] text-zinc-700 group-hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm group-hover:shadow-[0_0_14px_rgba(123,166,65,0.45)] group-active:scale-95">
-                    <svg className="w-4 h-4 transition-transform duration-300 group-hover:rotate-90" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                    </svg>
+                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#DFDFDF] group-hover:bg-[#4A712E] text-[#6CA844] group-hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm group-hover:shadow-[0_0_14px_rgba(123,166,65,0.45)] group-active:scale-95">
+                    <PlusIcon className="w-4 h-4 transition-transform duration-300 group-hover:rotate-90" />
                   </div>
                   <span className="font-kanit text-xs sm:text-sm font-semibold tracking-wide lowercase text-zinc-800 group-hover:text-[#7BA641] transition-colors">
                     explore

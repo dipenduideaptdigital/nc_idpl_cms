@@ -1,6 +1,7 @@
 import React from 'react';
 import aqua1 from '../../assets/nc_home/aqua1.png';
 import aqua2 from '../../assets/nc_home/aqua2.png';
+import PlusIcon from '../shared/PlusIcon';
 
 const getAssetUrl = (path) => {
   if (!path) return '';
@@ -63,16 +64,8 @@ const RipplesNatureAquariumSection = ({ data }) => {
                     }}
                     className="group/btn inline-flex items-center gap-3 cursor-pointer"
                   >
-                    <div className="w-8 h-8 md:w-8 md:h-8 rounded-full bg-white/20 backdrop-blur-md text-white border border-white/30 flex items-center justify-center transition-all duration-300 group-hover/btn:bg-[#7BA641] group-hover/btn:border-[#7BA641] group-hover/btn:shadow-[0_4px_14px_rgba(123,166,65,0.4)] group-active/btn:scale-95">
-                      <svg 
-                        className="w-3 h-3 transition-transform duration-300 group-hover/btn:rotate-90" 
-                        fill="none" 
-                        viewBox="0 0 24 24" 
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                      </svg>
+                    <div className="w-8 h-8 md:w-8 md:h-8 rounded-full bg-[#DFDFDF] text-[#6CA844] flex items-center justify-center transition-all duration-300 group-hover/btn:bg-[#4A712E] group-hover/btn:text-white group-hover/btn:shadow-[0_4px_14px_rgba(123,166,65,0.4)] group-active/btn:scale-95">
+                      <PlusIcon className="w-4 h-4 transition-transform duration-300 group-hover/btn:rotate-90" />
                     </div>
                     <span className="font-kanit text-sm md:text-[15px] font-medium tracking-wide lowercase text-zinc-100 group-hover/btn:text-[#7BA641] transition-colors">
                       explore

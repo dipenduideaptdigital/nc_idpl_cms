@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLocation } from 'react-router-dom';
 import personImg from '../../assets/nc_home/person.png';
+import PlusIcon from '../shared/PlusIcon';
 
 const getAssetUrl = (path) => {
   if (!path) return '';
@@ -65,16 +66,8 @@ const RipplesIntroSection = ({ data, showQuoteBanner }) => {
                 }}
                 className="group inline-flex items-center gap-4 lg:gap-5 cursor-pointer"
               >
-                <div className="w-8 h-8 md:w-14 md:h-14 rounded-full bg-[#f4f4f4] text-[#7BA641] flex items-center justify-center transition-all duration-300 group-hover:bg-[#7BA641] group-hover:text-white group-hover:shadow-[0_4px_14px_rgba(123,166,65,0.4)] group-active:scale-95">
-                  <svg 
-                    className="w-5 h-5 md:w-6 md:h-6 transition-transform duration-300 group-hover:rotate-90" 
-                    fill="none" 
-                    viewBox="0 0 24 24" 
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                  </svg>
+                <div className="w-8 h-8 md:w-14 md:h-14 rounded-full bg-[#DFDFDF] text-[#6CA844] flex items-center justify-center transition-all duration-300 group-hover:bg-[#4A712E] group-hover:text-white group-hover:shadow-[0_4px_14px_rgba(123,166,65,0.4)] group-active:scale-95">
+                  <PlusIcon className="w-4 h-4 md:w-5 md:h-5 transition-transform duration-300 group-hover:rotate-90" />
                 </div>
                 <span className="font-kanit text-lg md:text-[20px] font-normal tracking-wide lowercase text-[#111827] group-hover:text-[#7BA641] transition-colors">
                   explore

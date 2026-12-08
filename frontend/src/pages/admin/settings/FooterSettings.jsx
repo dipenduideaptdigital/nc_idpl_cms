@@ -16,9 +16,9 @@ const FooterSettings = () => {
     phone2: '',
     email: '',
     email2: '',
-    linksTitle1: 'Column 1',
+    linksTitle1: 'Explore',
     links1: [],
-    linksTitle2: 'Column 2',
+    linksTitle2: 'Support Center',
     links2: [],
     socialLinks: []
   });

@@ -1,29 +1,13 @@
-import React from 'react';
+import React, { useId } from 'react';
 import heroVideo from '../../assets/nc_home/Naturecueb Header V03.mp4';
 import NatureFeaturesBar from './NatureFeaturesBar';
 
-// Helper to resolve the correct image URL from your backend
-const getAssetUrl = (path) => {
-  if (!path) return '';
-  if (typeof path === 'object' && path.url) return getAssetUrl(path.url);
-  const pathStr = String(path);
-  if (
-    pathStr.startsWith('http') || 
-    pathStr.startsWith('data:') || 
-    pathStr.startsWith('blob:') || 
-    pathStr.startsWith('/src/') || 
-    pathStr.startsWith('/assets/') ||
-    pathStr.startsWith('/@fs/')
-  ) {
-    return pathStr;
-  }
-  const baseUrl = import.meta.env.VITE_API_URL 
-    ? import.meta.env.VITE_API_URL.replace('/api/v1', '') 
-    : 'http://localhost:5000';
-  return `${baseUrl}${pathStr.startsWith('/') ? pathStr : `/${pathStr}`}`;
-};
+// Even-odd fill leaves the wireframe window clear without an offscreen SVG mask.
+// Coordinates match the 1920x1080 video before its object-cover crop.
+const HERO_SHADE_PATH = 'M0 0H1920V1080H0Z M1068 378L1647 374L1759 393V654L1647 705L1068 617Z';
 
 const NatureHero = ({ data }) => {
+  const overlayId = useId();
   const titleLine1 = data?.titleLine1 || "NATURE HAS";
   const titleLine2 = data?.titleLine2 || "ALWAYS BEEN CALLING.";
   const subHeadline = data?.subHeadline || "WE SIMPLY HELP YOU";
@@ -33,17 +17,42 @@ const NatureHero = ({ data }) => {
   
   return (
     <section className="relative min-h-screen min-h-[100dvh] w-full flex flex-col justify-between bg-[#060e05] text-white overflow-hidden pt-24 xs:pt-28 md:pt-36 lg:pt-40">
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 isolate z-0 scale-100 sm:scale-102 md:scale-105">
         <video
           src={heroVideo}
           autoPlay
           loop
           muted
           playsInline
-          className="w-full h-full object-cover object-[center_35%] md:object-center scale-100 sm:scale-102 md:scale-105 filter brightness-100 contrast-100 transition-all duration-700"
+          className="absolute inset-0 z-0 w-full h-full object-cover object-[center_35%] md:object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/50 sm:from-black/40 lg:from-black/25 via-black/20 lg:via-black/10 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/50 sm:from-black/40 lg:from-black/25 via-transparent to-black/20 lg:to-black/10" />
+        {/* Match the video's cover crop and scale, including the clear wireframe window. */}
+        <svg
+          className="pointer-events-none absolute inset-0 z-10 hidden h-full w-full [transform:translateZ(0)] [backface-visibility:hidden] md:block"
+          viewBox="0 0 1920 1080"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id={`${overlayId}-shade`} x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor="#041008" stopOpacity="0.96" />
+              <stop offset="0.28" stopColor="#061b0a" stopOpacity="0.9" />
+              <stop offset="0.52" stopColor="#061508" stopOpacity="0.52" />
+              <stop offset="0.72" stopColor="#020503" stopOpacity="0.42" />
+              <stop offset="1" stopColor="#000000" stopOpacity="0.96" />
+            </linearGradient>
+            <linearGradient id={`${overlayId}-edges`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#000000" stopOpacity="0.22" />
+              <stop offset="0.35" stopColor="#000000" stopOpacity="0" />
+              <stop offset="0.7" stopColor="#000000" stopOpacity="0" />
+              <stop offset="1" stopColor="#000000" stopOpacity="0.3" />
+            </linearGradient>
+          </defs>
+          <path d={HERO_SHADE_PATH} fillRule="evenodd" fill={`url(#${overlayId}-shade)`} />
+          <path d={HERO_SHADE_PATH} fillRule="evenodd" fill={`url(#${overlayId}-edges)`} />
+        </svg>
+        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-black/55 via-black/20 to-transparent md:hidden" />
+        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/55 via-transparent to-black/20 md:hidden" />
       </div>
 
       {/* Main Hero Content */}
