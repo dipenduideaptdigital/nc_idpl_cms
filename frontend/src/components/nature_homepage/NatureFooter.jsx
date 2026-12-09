@@ -190,7 +190,7 @@ const NatureFooter = () => {
               rel="noopener noreferrer"
               className="hover:text-white transition-colors underline underline-offset-2"
             >
-              DPI DIGITAL
+              IDEAPTDIGITAL
             </a>
           </div>
 

@@ -199,12 +199,15 @@ const PageRenderer = memo(({ blocks, template, lightBackground = false }) => {
     wrapperBg = "bg-white";
   }
 
+  // Prakriti renders its breadcrumb inside the hero beneath the navbar.
+  const hasPrakritiHero = blocks.some((block) => block.type === 'prakritiHero' && block.data?.isVisible !== false);
+
   return (
     <div className={`animate-in fade-in duration-700 min-h-screen w-full ${wrapperBg}`}>
       {blocks.map((block, index) => {
         const isFirstBlock = index === 0;
         const isHero = ['ripplesHero', 'gulmoHero', 'prakritiHero', 'workshopHero', 'projectsBanner'].includes(block.type);
-        const supportsBreadcrumb = !['about-page', 'mandala-page'].includes(template);
+        const supportsBreadcrumb = !['about-page', 'mandala-page'].includes(template) && !hasPrakritiHero;
 
         return (
           <React.Fragment key={block.id || index}>

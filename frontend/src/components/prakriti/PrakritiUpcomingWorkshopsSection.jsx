@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import DOMPurify from 'dompurify';
 import Reveal from '../../animations/Reveal';
 import bush3 from '../../assets/nc_logo/bush3.png';
 import card1 from '../../assets/nc_home/plab3.png';
@@ -36,11 +37,10 @@ const PrakritiUpcomingWorkshopsSection = (props) => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const heading = blockData.heading || "UPCOMING WORKSHOPS";
-  const subtext = blockData.subtext || "It is a long\nestablished fact\nthat a reader will\nbe distracted.";
-  const buttonText = blockData.buttonText || "Reserve Your Seat";
+  const subtext = blockData.subtext || 'Learn together through hands-on experiences with nature.';
 
   const dynamicWorkshops = blockData.workshops || blockData.cards || blockData.items || [];
-  const workshops = dynamicWorkshops.length > 0 ? dynamicWorkshops : defaultWorkshops;
+  const workshops = Array.isArray(dynamicWorkshops) ? dynamicWorkshops : [];
   const safeIndex = currentIndex >= workshops.length ? 0 : currentIndex;
   const currentWorkshop = workshops[safeIndex] || workshops[0];
   const currentWorkshopUrl = currentWorkshop?.url || currentWorkshop?.buttonUrl || '';
@@ -49,12 +49,19 @@ const PrakritiUpcomingWorkshopsSection = (props) => {
     setCurrentIndex((prev) => (prev + 1) % workshops.length);
   };
 
-  const handleReserve = () => {
-    window.dispatchEvent(new CustomEvent('open-consultation-modal'));
-  };
+  if (!workshops.length) {
+    return (
+      <section className="bg-white px-6 py-12 sm:px-12 lg:px-20 font-kanit text-[#06232B]">
+        <div className="mx-auto max-w-7xl">
+          <h2 className="text-2xl sm:text-3xl font-semibold uppercase">{heading}</h2>
+          <p className="mt-5 text-base sm:text-lg text-[#727272]">New experiences will be announced soon. Explore the Archive to see our past events.</p>
+        </div>
+      </section>
+    );
+  }
 
   return (
-    <section data-prakriti-step="workshops" data-nav-theme="light" className="relative w-full min-h-[100svh] bg-[#FAFAF7] text-zinc-900 pt-28 pb-10 px-4 sm:px-12 lg:px-20 xl:px-24 overflow-hidden select-none font-kanit flex items-center">
+    <section data-prakriti-step="workshops" data-nav-theme="light" className={`relative w-full bg-[#FAFAF7] text-zinc-900 px-4 sm:px-12 lg:px-20 xl:px-24 overflow-hidden select-none font-kanit flex items-center ${props.embedded ? 'py-12 sm:py-16' : 'min-h-[100svh] pt-28 pb-10'}`}>
       
       {/* Top-Left Paint Splash */}
       <div className="absolute -top-20 -left-20 sm:-top-28 sm:-left-24 md:-top-32 md:-left-28 w-[320px] sm:w-[520px] md:w-[620px] aspect-square pointer-events-none z-0">
@@ -75,26 +82,9 @@ const PrakritiUpcomingWorkshopsSection = (props) => {
           
           <div 
             className="font-kanit font-bold text-xl sm:text-[28px] text-[#6A6A6A] leading-snug whitespace-pre-line tiptap-content"
-            dangerouslySetInnerHTML={{ __html: subtext }}
+            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(subtext) }}
           />
 
-          <div className="pt-4 sm:pt-10">
-            {currentWorkshopUrl ? (
-              <Link
-                to={currentWorkshopUrl}
-                className="font-kanit font-semibold text-lg text-[#7BA641] pb-1 border-b-2 border-[#7BA641] hover:opacity-80 transition-all duration-300 inline-flex items-center gap-2 cursor-pointer group"
-              >
-                <span>{buttonText}</span>
-              </Link>
-            ) : (
-              <button
-                onClick={handleReserve}
-                className="font-kanit font-semibold text-lg text-[#7BA641] pb-1 border-b-2 border-[#7BA641] hover:opacity-80 transition-all duration-300 inline-flex items-center gap-2 cursor-pointer group"
-              >
-                <span>{buttonText}</span>
-              </button>
-            )}
-          </div>
         </Reveal>
 
         {/* Right Column: Dynamic Stacked Cards Loop */}

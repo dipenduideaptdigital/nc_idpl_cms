@@ -1,5 +1,6 @@
 import React from 'react';
 import Reveal from '../../animations/Reveal';
+import SiteBreadcrumb from '../shared/SiteBreadcrumb';
 import brush2Img from '../../assets/nc_logo/brush2.png';
 
 const getAssetUrl = (path) => {
@@ -38,7 +39,10 @@ const PrakritiHero = ({ data }) => {
   const brushBg = data?.brushImage ? getAssetUrl(data.brushImage) : brush2Img;
 
   return (
-    <section data-prakriti-step="hero" data-nav-theme="light" className="relative w-full min-h-[100svh] -mt-24 bg-[#FAFAF7] overflow-hidden select-none flex items-center pt-28 pb-10 px-4 sm:px-8 md:px-12 lg:px-20 xl:px-24">
+    <section data-prakriti-step="hero" data-nav-theme="light" className="relative w-full min-h-[100svh] -mt-24 bg-[#FAFAF7] overflow-hidden select-none flex items-center pt-40 pb-10 px-4 sm:px-8 md:px-12 lg:px-20 xl:px-24">
+      <div className="absolute inset-x-0 top-24 z-20">
+        <SiteBreadcrumb transparent />
+      </div>
       {/* Background Radial Ambient Glow */}
       <div 
         className="absolute inset-0 pointer-events-none opacity-60"

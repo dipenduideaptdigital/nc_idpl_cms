@@ -7,6 +7,7 @@ import { pagesApi } from '../../../api/pages';
 import { ncPuckConfig } from '../../../config/ncPuck.config';
 import ImageField from '../../../components/admin/ImageField';
 import TipTapEditor from '../../../components/admin/TipTapEditor';
+import { formatWorkshopDates, workshopDateError } from '../../../utils/workshopSchedule';
 
 const DEFAULT_OPT_1 = [
   'DOOA GLASS POT MARU 95',
@@ -48,6 +49,8 @@ export default function WorkshopEditor() {
     // Mapping controls
     activityKey: 'nature-workshops',
     placement: 'upcoming',
+    startDate: '',
+    endDate: '',
     venue: 'NatureCube Experience Centre, Kolkata',
     thumbnail: '',
     // Hero Block
@@ -55,7 +58,7 @@ export default function WorkshopEditor() {
     // Details Block
     title: 'TERRARIUM WORKSHOP',
     mentor: 'GAUTAM GUPTA',
-    date: '22nd March, 2026',
+    date: '',
     fee: '₹ 8500.00',
     feeSubtext: 'inclusive of all taxes',
     buttonText: 'BOOK NOW',
@@ -105,12 +108,14 @@ export default function WorkshopEditor() {
         status: page.status || 'PUBLISHED',
         activityKey: page.content?.activityKey || 'nature-workshops',
         placement: page.content?.placement || 'upcoming',
+        startDate: page.content?.startDate || '',
+        endDate: page.content?.endDate || '',
         venue: page.content?.venue || 'NatureCube Experience Centre, Kolkata',
         thumbnail: page.content?.thumbnail || '',
         heroImage: hero.backgroundImage || '',
         title: details.title || page.title || 'TERRARIUM WORKSHOP',
         mentor: details.mentor || 'GAUTAM GUPTA',
-        date: details.date || '22nd March, 2026',
+        date: details.date === formatWorkshopDates(page.content?.startDate, page.content?.endDate) ? '' : details.date || '',
         fee: details.fee || '₹ 8500.00',
         feeSubtext: details.feeSubtext || 'inclusive of all taxes',
         buttonText: details.buttonText || 'BOOK NOW',
@@ -163,6 +168,8 @@ export default function WorkshopEditor() {
       content: {
         activityKey: stateData.activityKey || 'nature-workshops',
         placement: stateData.placement || 'upcoming',
+        startDate: stateData.startDate || '',
+        endDate: stateData.endDate || '',
         venue: stateData.venue || 'NatureCube Experience Centre, Kolkata',
         thumbnail: stateData.thumbnail || stateData.heroImage || stateData.image1 || '',
         blocks: [
@@ -179,7 +186,7 @@ export default function WorkshopEditor() {
               isVisible: true,
               title: stateData.title,
               mentor: stateData.mentor,
-              date: stateData.date,
+              date: stateData.date?.trim() || formatWorkshopDates(stateData.startDate, stateData.endDate),
               fee: stateData.fee,
               feeSubtext: stateData.feeSubtext,
               buttonText: stateData.buttonText,
@@ -214,6 +221,12 @@ export default function WorkshopEditor() {
   };
 
   const saveWorkshop = async (stateToSave = formData) => {
+    const dateError = workshopDateError(stateToSave);
+    if (dateError) {
+      setError(dateError);
+      setSuccess(false);
+      return;
+    }
     setSaving(true);
     setError(null);
     setSuccess(false);
@@ -257,7 +270,7 @@ export default function WorkshopEditor() {
           isVisible: true,
           title: formData.title,
           mentor: formData.mentor,
-          date: formData.date,
+          date: formData.date || formatWorkshopDates(formData.startDate, formData.endDate),
           fee: formData.fee,
           feeSubtext: formData.feeSubtext,
           buttonText: formData.buttonText,
@@ -301,7 +314,7 @@ export default function WorkshopEditor() {
       heroImage: heroProps.backgroundImage ?? formData.heroImage,
       title: detailProps.title ?? formData.title,
       mentor: detailProps.mentor ?? formData.mentor,
-      date: detailProps.date ?? formData.date,
+      date: detailProps.date === formatWorkshopDates(formData.startDate, formData.endDate) ? '' : detailProps.date ?? formData.date,
       fee: detailProps.fee ?? formData.fee,
       feeSubtext: detailProps.feeSubtext ?? formData.feeSubtext,
       buttonText: detailProps.buttonText ?? formData.buttonText,
@@ -424,7 +437,7 @@ export default function WorkshopEditor() {
             </select>
           </div>
           <div>
-            <label className={labelClass}>Target Section on that Page *</label>
+            <label className={labelClass}>Placement without dates *</label>
             <select name="placement" value={formData.placement} onChange={handleChange} className={fieldClass}>
               <option value="upcoming">Upcoming Section</option>
               <option value="archive">Archive Section</option>
@@ -518,10 +531,28 @@ export default function WorkshopEditor() {
             <input type="text" name="mentor" value={formData.mentor} onChange={handleChange} className={fieldClass} />
           </div>
           <div>
-            <label className={labelClass}>Workshop Date</label>
+            <label className={labelClass}>Display Date (optional)</label>
             <input type="text" name="date" value={formData.date} onChange={handleChange} className={fieldClass} />
+            <p className="mt-1 text-xs text-zinc-500">Leave empty to display the dates below automatically.</p>
           </div>
         </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label className={labelClass} htmlFor="workshop-start-date">Start Date</label>
+            <input id="workshop-start-date" type="date" name="startDate" value={formData.startDate}
+              onChange={handleChange} className={fieldClass} />
+          </div>
+          <div>
+            <label className={labelClass} htmlFor="workshop-end-date">End Date</label>
+            <input id="workshop-end-date" type="date" name="endDate" value={formData.endDate}
+              min={formData.startDate || undefined} onChange={handleChange} className={fieldClass} />
+          </div>
+        </div>
+        <p className="text-xs text-zinc-500 dark:text-zinc-400">
+          Dated events appear in Upcoming through their end date, then move to Archive automatically (India time).
+          Leave the end date empty for a one-day event. Without dates, the placement selected above is used.
+        </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
