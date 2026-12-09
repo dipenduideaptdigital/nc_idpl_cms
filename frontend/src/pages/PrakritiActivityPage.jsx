@@ -3,6 +3,8 @@ import { Navigate, useLocation, useParams } from 'react-router-dom';
 import { pagesApi } from '../api/pages';
 import ActivityDetail from '../components/prakriti/ActivityDetail';
 import SEOHead from '../components/shared/SEOHead';
+import { workshopPageToCard } from '../utils/workshopSchedule';
+import { getPublicWorkshopPages } from '../api/workshops';
 
 const ALIASES = {
   'expert-led-nature-workshop': 'nature-workshops',
@@ -26,10 +28,11 @@ export default function PrakritiActivityPage() {
     const fetchActivityAndWorkshops = async () => {
       try {
         setLoading(true);
+        setPageData(null);
 
         const [pageRes, workshopsRes] = await Promise.allSettled([
           pagesApi.getPublicPageBySlug(`prakriti-lab/activities/${normalizedSlug}`),
-          pagesApi.getPublicPages({ template: 'workshop-page', limit: 100 }),
+          getPublicWorkshopPages(),
         ]);
 
         if (!isMounted) return;
@@ -75,8 +78,8 @@ export default function PrakritiActivityPage() {
 
         // Extract mapped Workshop Pages for this specific Activity Page
         const allWorkshopPages =
-          workshopsRes.status === 'fulfilled' && Array.isArray(workshopsRes.value?.data)
-            ? workshopsRes.value.data
+          workshopsRes.status === 'fulfilled' && Array.isArray(workshopsRes.value)
+            ? workshopsRes.value
             : [];
 
         const matchedWorkshops = allWorkshopPages.filter((wp) => {
@@ -84,61 +87,9 @@ export default function PrakritiActivityPage() {
           return targetActivity === normalizedSlug;
         });
 
-        const mappedUpcoming = [];
-        const mappedArchive = [];
-
-        matchedWorkshops.forEach((wp) => {
-          const blocks = wp.content?.blocks || [];
-          const heroBlock = blocks.find((b) => b.type === 'workshopHero')?.data || {};
-          const detailsBlock = blocks.find((b) => b.type === 'workshopDetails')?.data || {};
-          const galleryBlock = blocks.find((b) => b.type === 'workshopGallery')?.data || {};
-
-          const cardImage =
-            wp.content?.thumbnail ||
-            heroBlock.backgroundImage ||
-            galleryBlock.image1 ||
-            wp.featuredImage?.url ||
-            '';
-
-          const targetUrl = wp.fullPath || `/${wp.slug}`;
-          const placement = wp.content?.placement || 'upcoming';
-
-          if (placement === 'archive') {
-            mappedArchive.push({
-              id: wp.id,
-              title: detailsBlock.title || wp.title,
-              venue: wp.content?.venue || detailsBlock.venue || 'NatureCube Experience Centre, Kolkata',
-              date: detailsBlock.date || 'Completed',
-              image: cardImage,
-              linkUrl: targetUrl,
-            });
-          } else {
-            mappedUpcoming.push({
-              id: wp.id,
-              title: detailsBlock.title || wp.title,
-              image: cardImage,
-              date: detailsBlock.date || '',
-              venue: wp.content?.venue || detailsBlock.venue || '',
-              url: targetUrl,
-              buttonUrl: targetUrl,
-            });
-          }
-        });
-
-        // Merge mapped Workshop pages with any manually added items
-        if (mappedUpcoming.length > 0) {
-          baseActivity.events = {
-            ...baseActivity.events,
-            items: [...mappedUpcoming, ...(baseActivity.events.items || [])],
-          };
-        }
-
-        if (mappedArchive.length > 0) {
-          baseActivity.archive = {
-            ...baseActivity.archive,
-            items: [...mappedArchive, ...(baseActivity.archive.items || [])],
-          };
-        }
+        // Date classification also runs in the tabs when the calendar day changes.
+        baseActivity.workshops = matchedWorkshops.map(workshopPageToCard);
+        baseActivity.workshopsError = workshopsRes.status === 'rejected';
 
         setActivityData(baseActivity);
       } catch (err) {

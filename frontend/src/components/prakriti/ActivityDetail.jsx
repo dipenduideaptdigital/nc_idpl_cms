@@ -3,8 +3,7 @@ import workshopHero from '../../assets/nc_home/Workshop_hero.png';
 import fieldImage from '../../assets/nc_home/card4.png';
 import communityImage from '../../assets/nc_home/plab1.png';
 import ActivityIntroduction from './ActivityIntroduction';
-import ActivityArchive from './ActivityArchive';
-import PrakritiUpcomingWorkshopsSection from './PrakritiUpcomingWorkshopsSection';
+import ActivityWorkshops from './ActivityWorkshops';
 import GetStartedCtaSection from '../nature_homepage/GetStartedCtaSection';
 import { resolveAssetUrl } from '../../utils/assetResolver';
 import SiteBreadcrumb from '../shared/SiteBreadcrumb';
@@ -33,14 +32,6 @@ export default function ActivityDetail({ data = {} }) {
 
   const heroImage = hero.image ? resolveAssetUrl(hero.image) : fallbackImg;
   const showHeading = hero.showHeading !== undefined ? hero.showHeading : !isWorkshop;
-
-  // Preserve original PrakritiUpcomingWorkshopsSection fallback unless customized in admin
-  const upcomingData = {
-    heading: events.heading?.trim() || (isWorkshop ? 'UPCOMING WORKSHOPS' : `UPCOMING ${title.toUpperCase()}`),
-    ...(events.description?.trim() ? { subtext: events.description } : {}),
-    ...(events.buttonLabel?.trim() ? { buttonText: events.buttonLabel } : {}),
-    ...(Array.isArray(events.items) && events.items.length > 0 ? { workshops: events.items } : {}),
-  };
 
   // Preserve original GetStartedCtaSection fallback unless customized in admin
   const ctaMappedData = {
@@ -76,9 +67,8 @@ export default function ActivityDetail({ data = {} }) {
 
       <ActivityIntroduction title={isWorkshop ? 'workshops' : title} data={introduction} />
 
-      {events.visible !== false && <PrakritiUpcomingWorkshopsSection data={upcomingData} />}
-
-      <ActivityArchive title={isWorkshop ? 'workshop' : title} data={archive} />
+      <ActivityWorkshops key={activityKey} title={isWorkshop ? 'workshops' : title}
+        events={events} archive={archive} workshops={data.workshops} loadError={data.workshopsError} />
 
       <GetStartedCtaSection data={ctaMappedData} />
     </div>
