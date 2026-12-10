@@ -14,7 +14,7 @@ router.use(authenticate, authorizeSystemRoles("SUPER_ADMIN", "ADMIN"));
 
 router.put(
   "/section/:sectionKey", 
-  (req, res, next) => req.params.sectionKey === "global_offerings_mega_menu"
+  (req, res, next) => ["global_offerings_mega_menu", "knowledge_page"].includes(req.params.sectionKey)
     ? requirePermission("page.edit")(req, res, next)
     : next(),
   dynamicCmsValidator, 

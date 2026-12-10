@@ -1,31 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import DOMPurify from 'dompurify';
+import { Link } from 'react-router-dom';
 import Reveal from '../../animations/Reveal';
-import card1Img from '../../assets/nc_home/card1.png';
-import card2Img from '../../assets/nc_home/card2.png';
-import card3Img from '../../assets/nc_home/card3.png';
-import card4Img from '../../assets/nc_home/card4.png';
-
-// Helper to resolve the correct image URL from your backend
-const getAssetUrl = (path) => {
-  if (!path) return '';
-  if (path.startsWith('http') || path.startsWith('data:')) return path;
-  const baseUrl = import.meta.env.VITE_API_URL
-    ? import.meta.env.VITE_API_URL.replace('/api/v1', '')
-    : 'http://localhost:5000';
-  return `${baseUrl}${path}`;
-};
-
-const defaultCards = [
-  { title: '01. Initial Consultation', description: 'We Begin By Understanding Your Vision, Goals, And Needs, Followed Antra.', image: card1Img },
-  { title: '02. Design & Planning', description: 'We Begin By Understanding Your Vision, Goals, And Needs, Followed Antra.', image: card2Img },
-  { title: '03. Implementation', description: 'We Begin By Understanding Your Vision, Goals, And Needs, Followed Antra.', image: card3Img },
-  { title: '04. Project Handover', description: 'We Begin By Understanding Your Vision, Goals, And Needs, Followed Antra.', image: card4Img },
-];
+import useHomepageBlogs from '../../hooks/useHomepageBlogs';
+import { resolveAssetUrl } from '../../utils/assetResolver';
+import defaultThumbnail from '../../assets/blog/sample1.png';
 
 const stepClasses = ['lg:mt-45', 'lg:mt-30', 'lg:mt-15', 'lg:mt-0'];
 
 const OurBlogsSection = ({ data }) => {
+  const { posts, loading, error } = useHomepageBlogs();
   const sectionTriggerRef = useRef(null);
   const [isDesktop, setIsDesktop] = useState(() => window.matchMedia('(min-width: 1024px)').matches);
 
@@ -42,7 +26,6 @@ const OurBlogsSection = ({ data }) => {
   const italicTitle = data?.italicTitle || "blogs";
   const subText = data?.subText || "It is a long established fact that a reader will be distracted.";
   const headline = data?.headline || "It is a long established fact that a reader will be distracted.";
-  const cardsToRender = (data?.cards && data.cards.length > 0) ? data.cards : defaultCards;
   if (data?.isVisible === false) return null;
   return (
     <section className="relative w-full bg-white py-8 sm:py-12 lg:py-10 px-6 sm:px-12 lg:px-20 overflow-hidden select-none">
@@ -91,21 +74,37 @@ const OurBlogsSection = ({ data }) => {
         </Reveal>
 
         {/* Restore the reference's staircase, lifting the row to keep the intro gap compact. */}
-        <div className="mt-6 lg:-mt-24 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-start">
-          {cardsToRender.map((card, index) => {
-            const cardImg = typeof card.image === 'string' ? getAssetUrl(card.image) : card.image;
+        {loading && <p role="status" className="sr-only">Loading latest blogs...</p>}
+        {!loading && posts.length === 0 && (
+          <p role="status" className="mt-8 font-kanit text-[#6A6A6A]">
+            {error ? 'Blogs could not be loaded. ' : 'New articles are coming soon. '}
+            <Link to="/blog" className="text-[#6CA844] underline underline-offset-4">Visit our blog</Link>
+          </p>
+        )}
+        <div aria-busy={loading} className="mt-6 lg:-mt-24 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-start">
+          {loading && stepClasses.map((step, index) => (
+            <div key={index} aria-hidden="true" className={`p-3 bg-zinc-50 ${step}`}>
+              <div className="h-[150px] sm:h-[180px] bg-zinc-100 motion-safe:animate-pulse" />
+              <div className="h-6 mt-4 mx-4 bg-zinc-100" />
+              <div className="h-20 mt-3 mx-4 bg-zinc-100" />
+            </div>
+          ))}
+          {posts.map((card, index) => {
+            const cardImg = resolveAssetUrl(card.featuredImage?.url, defaultThumbnail);
               
             return (
               <Reveal
-                key={index}
+                key={card.id}
                 direction="up"
+                subtle={false}
+                clip
                 amount={0.5}
                 triggerRef={isDesktop ? sectionTriggerRef : undefined}
                 duration={1.6}
                 delay={isDesktop ? index * 0.25 : 0}
                 className={`p-3 -mx-3 ${stepClasses[index] || 'lg:mt-0'}`}
               >
-                <div className="bg-white p-5 sm:p-3 lg:min-h-[336px] border border-zinc-100/90 shadow-[0_8px_30px_rgba(0,0,0,0.08)] flex flex-col motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-2">
+                <Link to={`/blog/${card.slug}`} className="bg-white p-5 sm:p-3 lg:min-h-[336px] border border-zinc-100/90 shadow-[0_8px_30px_rgba(0,0,0,0.08)] flex flex-col focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6CA844] motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-2">
                   <div className="w-full h-[150px] sm:h-[180px] lg:h-[180px] overflow-hidden mb-4 bg-zinc-100">
                     <img
                       src={cardImg}
@@ -120,11 +119,10 @@ const OurBlogsSection = ({ data }) => {
                     {card.title}
                   </h3>
 
-                  <div
-                    className="font-kanit font-light text-sm sm:text-base text-zinc-900 leading-relaxed [&>p]:m-0 px-4"
-                    dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(card.description || '') }}
-                  />
-                </div>
+                  <p className="font-kanit font-light text-sm sm:text-base text-zinc-900 leading-relaxed px-4">
+                    {card.excerpt || ''}
+                  </p>
+                </Link>
               </Reveal>
             );
           })}

@@ -47,10 +47,10 @@ const NatureFeaturesBar = ({ featuresData }) => {
           <img src={iconUrl} alt={item.title} className="w-6 h-6 sm:w-8 sm:h-8 2xl:w-12 2xl:h-12 object-contain" />
         </div>
         <div className="flex flex-col text-left text-white min-w-0">
-          <span className={`font-kanit text-xs sm:text-base md:text-xl 2xl:text-2xl tracking-wide leading-tight whitespace-nowrap ${index >= 2 ? 'font-normal' : 'font-bold'} text-white`}>
+          <span className={`font-kanit tracking-wide leading-tight whitespace-nowrap ${index >= 2 ? 'text-[10px] sm:text-xs md:text-base 2xl:text-xl font-normal' : 'text-xs sm:text-base md:text-xl 2xl:text-2xl font-bold'} text-white`}>
             {item.title}
           </span>
-          <span className={`font-kanit text-[10px] sm:text-xs md:text-base 2xl:text-xl tracking-wide leading-tight whitespace-nowrap ${index >= 2 ? 'font-bold' : 'font-normal'} text-white`}>
+          <span className={`font-kanit tracking-wide leading-tight whitespace-nowrap ${index >= 2 ? 'text-xs sm:text-base md:text-xl 2xl:text-2xl font-bold' : 'text-[10px] sm:text-xs md:text-base 2xl:text-xl font-normal'} text-white`}>
             {item.subtitle}
           </span>
         </div>

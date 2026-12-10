@@ -105,7 +105,7 @@ const ServicesSection = ({ data }) => {
       </div>
 
       <div className="w-full max-w-[1280px] mx-auto">
-        <ScrollCardStack maxCardHeight={560}>
+        <ScrollCardStack maxCardHeight={560} pinAlignment="center">
           {servicesToRender.map((service, index) => (
             <ServiceCard key={index} service={{ ...service, image: getAssetUrl(service.image) }} index={index} />
           ))}

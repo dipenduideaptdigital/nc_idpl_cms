@@ -74,12 +74,13 @@ const WhatTheySaySection = ({ data }) => {
         
         {/* Left Column */}
         <Reveal
-          direction="right"
+          direction="fade"
           amount={0.25}
           duration={0.9}
           className="min-w-0 lg:col-span-5"
           contentClassName="flex min-w-0 flex-col items-start pt-0 lg:pt-4"
         >
+          <Reveal direction="right" amount={0.25} duration={1.4} className="w-full">
           <span className="font-kanit text-[18px] sm:text-[20px] font-medium text-[#6CA844] tracking-wide block lowercase mb-3">
             {tagline}
           </span>
@@ -98,15 +99,18 @@ const WhatTheySaySection = ({ data }) => {
             dangerouslySetInnerHTML={{ __html: headline }}
           />
 
+          </Reveal>
           {/* Secondary Card Container - Hidden on smaller screens (`lg:block`) */}
           {testimonials.length > 1 && (
             <div className="hidden lg:block w-full max-w-[360px] relative rounded-xs overflow-hidden shadow-lg group mt-4 sm:mt-6 lg:-mt-4 ml-auto lg:mr-0 z-20">
               <div className="aspect-[4/5] w-full relative">
                 <img src={getImageUrl(secondaryItem.image)} alt={secondaryItem.name || 'Testimonial'} className="w-full h-full object-cover object-left" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 via-40% to-transparent p-6 sm:p-8 flex flex-col justify-end text-white">
+                  <Reveal direction="right" amount={0.25} duration={1.4}>
                   <h4 className="font-kanit font-medium text-lg sm:text-xl text-white mb-1">{secondaryItem.name}</h4>
                   <p className="font-kanit font-medium text-sm sm:text-base text-white/90 mb-2">{secondaryItem.location}</p>
                   <p className="font-kanit font-light text-sm sm:text-[15px] leading-relaxed text-white/95 line-clamp-4">{secondaryItem.comment}</p>
+                  </Reveal>
                 </div>
               </div>
             </div>
@@ -135,7 +139,7 @@ const WhatTheySaySection = ({ data }) => {
 
         {/* Right Column: Featured Single Primary Card for Mobile/Tablet & Desktop */}
         <Reveal
-          direction="left"
+          direction="fade"
           amount={0.25}
           delay={0.15}
           duration={0.9}
@@ -146,9 +150,11 @@ const WhatTheySaySection = ({ data }) => {
             <div className="w-full aspect-[4/5] max-h-[360px] xs:max-h-[420px] sm:max-h-[500px] lg:max-h-[630px] relative">
               <img src={getImageUrl(activeItem.image)} alt={activeItem.name || 'Testimonial'} className="w-full h-full object-cover object-left" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 via-40% to-transparent p-6 sm:p-8 lg:p-10 flex flex-col justify-end text-white">
+                <Reveal direction="left" amount={0.25} duration={1.4}>
                 <h3 className="font-kanit font-medium text-2xl sm:text-3xl lg:text-[32px] text-white mb-1 tracking-tight">{activeItem.name}</h3>
                 <p className="font-kanit font-medium text-sm sm:text-base lg:text-[17px] text-white mb-3 sm:mb-5">{activeItem.location}</p>
                 <p className="font-kanit font-light text-base sm:text-lg lg:text-[19px] leading-snug sm:leading-normal lg:leading-[1.4] text-white/95 max-w-xl">{activeItem.comment}</p>
+                </Reveal>
               </div>
             </div>
           </div>

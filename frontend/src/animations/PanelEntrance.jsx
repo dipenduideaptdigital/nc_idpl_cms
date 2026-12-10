@@ -16,7 +16,7 @@ export default function PanelEntrance({ triggerRef, children }) {
         className="relative flex flex-1 flex-col min-w-0"
         initial={showImmediately ? false : 'hidden'}
         animate={showImmediately || isInView ? 'visible' : 'hidden'}
-        variants={{ hidden: { opacity: 0, x: 96 }, visible: { opacity: 1, x: 0 } }}
+        variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}
         transition={{ duration: showImmediately ? 0 : 1.5, ease: [0.25, 0.1, 0.25, 1] }}
         onFocusCapture={() => setHasFocused(true)}
       >

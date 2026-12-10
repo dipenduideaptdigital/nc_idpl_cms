@@ -119,7 +119,7 @@ export const ncShowcaseSchema = z.object({
     isVisible: z.boolean().optional(),
     row1Logo: z.string().optional(),
     row1Desc: z.string().max(1000).optional(),
-    galleryImages: z.array(z.string()).max(3).optional(),
+    galleryImages: z.array(z.string()).max(30).optional(),
     
     row2Logo: z.string().optional(),
     row2Desc: z.string().max(1000).optional(),
@@ -389,6 +389,14 @@ const megaMenuImage = z.string().trim().max(2048).refine(
   'Use a media URL or an internal media path'
 );
 const megaMenuText = z.string().trim().max(200).optional();
+// Empty strings intentionally remove the visible heading or background image.
+export const knowledgePageSchema = z.object({
+  content: z.object({
+    heading: z.string().trim().max(150),
+    backgroundImage: megaMenuImage.nullable(),
+  }).strict(),
+}).strict();
+
 const megaMenuCard = z.object({ title: megaMenuText, image: megaMenuImage.optional(), href: megaMenuLink.optional() });
 export const offeringsMegaMenuSchema = z.object({
   content: z.object({

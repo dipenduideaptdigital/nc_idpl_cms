@@ -46,13 +46,13 @@ const RipplesGulmoLetsBeginSection = ({ data }) => {
               {data?.title || "Let's begin"}
             </m.h2>
 
-            <m.p {...slide()} className="text-sm sm:text-base md:text-[17px] text-[#555a60] font-kanit font-light leading-relaxed max-w-[500px] whitespace-pre-wrap">
+            <m.p {...slide(0.12)} className="text-sm sm:text-base md:text-[17px] text-[#555a60] font-kanit font-light leading-relaxed max-w-[500px] whitespace-pre-wrap">
               {data?.description || 'Founded in 2014 with a vision of promoting ethical fish keeping, Ripples brings over 40 years of expertise to hobbyists in Kolkata and India.'}
             </m.p>
 
             {/* Store Link & Button */}
             <div className="flex items-center justify-end gap-4 sm:gap-6 md:gap-8 flex-wrap">
-              <m.span {...slide()} className="text-lg sm:text-xl md:text-[22px] font-black tracking-tight text-[#1c2826]">
+              <m.span {...slide(0.24)} className="text-lg sm:text-xl md:text-[22px] font-black tracking-tight text-[#1c2826]">
                 {data?.storeUrlText || 'naturecube.store'}
               </m.span>
 
@@ -72,22 +72,22 @@ const RipplesGulmoLetsBeginSection = ({ data }) => {
             <div className="relative h-[650px] w-[550px]">
               
               {/* Primary Main Image Frame */}
-              <m.div {...slide(0.1, '100vw')} className="absolute top-0 w-[66%] sm:w-[300px] md:w-[320px] lg:w-[380px] h-[230px] xs:h-[280px] sm:h-[370px] md:h-[390px] lg:h-[450px] rounded-xs overflow-hidden shadow-xl bg-zinc-100 transition-[scale] duration-500 hover:scale-[1.01]">
+              <div className="absolute top-0 w-[66%] sm:w-[300px] md:w-[320px] lg:w-[380px] h-[230px] xs:h-[280px] sm:h-[370px] md:h-[390px] lg:h-[450px] rounded-xs overflow-hidden shadow-xl bg-zinc-100 transition-[scale] duration-500 hover:scale-[1.01]">
                 <img
                   src={mainImgSrc}
                   alt="Nature Cube Terrarium Showcase 1"
                   className="w-full h-full object-cover"
                 />
-              </m.div>
+              </div>
 
               {/* Secondary Overlapping Image Frame */}
-              <m.div {...slide(0.45, '100vw')} className="absolute bottom-0 right-10 w-[54%] sm:w-[220px] md:w-[240px] lg:w-[280px] h-[170px] xs:h-[210px] sm:h-[250px] md:h-[270px] lg:h-[300px] rounded-xs overflow-hidden shadow-2xl bg-zinc-100 z-10 border-2 xs:border-4 border-white transition-[scale] duration-500 hover:scale-[1.02]">
+              <div className="absolute bottom-0 right-10 w-[54%] sm:w-[220px] md:w-[240px] lg:w-[280px] h-[170px] xs:h-[210px] sm:h-[250px] md:h-[270px] lg:h-[300px] rounded-xs overflow-hidden shadow-2xl bg-zinc-100 z-10 border-2 xs:border-4 border-white transition-[scale] duration-500 hover:scale-[1.02]">
                 <img
                   src={overlayImgSrc}
                   alt="Nature Cube Terrarium Showcase 2"
                   className="w-full h-full object-cover"
                 />
-              </m.div>
+              </div>
 
             </div>
           </div>

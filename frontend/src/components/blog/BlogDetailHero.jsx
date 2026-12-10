@@ -25,12 +25,6 @@ const BlogDetailHero = ({ post }) => {
         <div className="absolute inset-0 bg-black/25 pointer-events-none z-10" />
       </div>
       
-      {/* Hero Content */}
-      <div className="relative z-20 w-full h-full flex items-center justify-center pt-16 sm:pt-20 px-4 sm:px-6 max-w-5xl mx-auto text-center">
-        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[84px] font-larken-medium font-normal text-white tracking-tight drop-shadow-2xl capitalize leading-tight">
-          our blog
-        </h1>
-      </div>
     </section>
   );
 };

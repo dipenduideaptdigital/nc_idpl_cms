@@ -55,7 +55,7 @@ const LivingMandalasSection = ({ data }) => {
     if (!video) return;
 
     if (isArtworkVisible && shouldLoadVideo) {
-      video.play().catch(() => {});
+      video.play().catch(() => { });
     } else {
       video.pause();
     }
@@ -103,7 +103,7 @@ const LivingMandalasSection = ({ data }) => {
         </p>
 
         {/* Central Mandala Artwork */}
-        <div ref={artworkRef} className="relative w-[280px] xs:w-[340px] sm:w-[420px] md:w-[460px] lg:w-[480px] xl:w-[520px] 2xl:w-[540px] aspect-square flex-shrink-0 flex items-center justify-center z-10 order-2 lg:order-2 my-4 lg:my-0 mx-auto lg:translate-y-14 xl:translate-y-16">
+        <div ref={artworkRef} className="relative w-[280px] xs:w-[340px] sm:w-[420px] md:w-[460px] lg:w-[480px] xl:w-[520px] 2xl:w-[540px] aspect-square flex-shrink-0 flex items-center justify-center z-10 order-2 lg:order-2 my-4 lg:my-0 mx-auto lg:scale-105 lg:-translate-x-6 lg:translate-y-14 xl:translate-y-16">
           <video
             ref={videoRef}
             src={shouldLoadVideo ? mandalaVideo : undefined}
@@ -114,23 +114,11 @@ const LivingMandalasSection = ({ data }) => {
             poster={mandalaImage}
             aria-label="Animated living mandala artwork"
             onCanPlay={(event) => {
-              if (isArtworkVisible) event.currentTarget.play().catch(() => {});
+              if (isArtworkVisible) event.currentTarget.play().catch(() => { });
             }}
             className="w-full h-full object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.06)]"
           />
-          {/* Floating circular bubble accents matching Figma design */}
-          <svg className="absolute inset-0 w-full h-full pointer-events-none z-20" viewBox="0 0 500 500">
-            {/* Top right larger circle */}
-            <circle cx="286" cy="214" r="8" stroke="#8EA4A8" strokeWidth="2.2" fill="none" opacity="0.7" />
-            {/* Tiny circle adjacent to top right */}
-            <circle cx="292" cy="204" r="3.5" stroke="#8EA4A8" strokeWidth="1.8" fill="none" opacity="0.65" />
-            {/* Middle left circle */}
-            <circle cx="272" cy="245" r="5.5" stroke="#8EA4A8" strokeWidth="1.8" fill="none" opacity="0.65" />
-            {/* Lower right circle */}
-            <circle cx="293" cy="268" r="7.5" stroke="#8EA4A8" strokeWidth="2.2" fill="none" opacity="0.7" />
-          </svg>
         </div>
-
         {/* Right Block (Top-right & Bottom-right on Desktop) */}
         <div className="w-full lg:w-[32%] xl:w-[30%] text-center lg:text-left z-20 flex flex-col justify-between order-3 lg:order-3 self-center lg:self-stretch py-2 lg:py-5 space-y-8 lg:space-y-0 lg:-translate-x-5 xl:-translate-x-8">
 

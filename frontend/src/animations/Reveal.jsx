@@ -20,12 +20,13 @@ const subtleStartingPositions = {
 
 // Delay uses seconds, matching Motion's transition API.
 export default function Reveal({
+  enabled = true,
   direction = 'right',
-  amount = 0.5,
+  amount = 0.3,
   delay = 0,
   duration = 1.5,
-  subtle = false,
-  clip = true,
+  subtle = true,
+  clip = false,
   triggerRef,
   className = '',
   contentClassName = '',
@@ -37,7 +38,8 @@ export default function Reveal({
   const containerRef = useRef(null);
   const inactiveRef = useRef(null);
   const [hasFocused, setHasFocused] = useState(false);
-  const showImmediately = reduceMotion || hasFocused || typeof IntersectionObserver === 'undefined';
+  const showImmediately = !enabled || reduceMotion || hasFocused || typeof IntersectionObserver === 'undefined'
+    || (typeof document !== 'undefined' && document.body.classList.contains('puck-mode'));
   // Observe the stationary frame, never the translated content.
   const isInView = useInView(showImmediately ? inactiveRef : (triggerRef ?? containerRef), {
     once: true,

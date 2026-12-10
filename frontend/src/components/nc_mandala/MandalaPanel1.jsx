@@ -13,12 +13,12 @@ const MandalaPanel1 = ({ data, scrollRoot }) => {
       
       {/* Top Title & Subtitle matching second image layout */}
       <m.div {...fade()} className="space-y-1 relative z-10 max-w-2xl pl-2 sm:pl-6 lg:pl-8">
-        <m.h1 {...text()} className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-black tracking-wide uppercase leading-tight font-kanit">
+        <m.h1 {...text(0, 'left')} className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-black tracking-wide uppercase leading-tight font-kanit">
           {data?.title || 'LIVING MANDALAS'}
         </m.h1>
         
         {/* Subtitle block indented to the right under LIVING MANDALAS */}
-        <m.div {...fade(0.35)} className="pl-16 sm:pl-24 lg:pl-32 font-kanit text-base sm:text-xl lg:text-2xl font-bold text-[#4B6B2E] tracking-tight leading-snug space-y-0.5 pt-0.5">
+        <m.div {...text(0.15, 'left')} className="pl-16 sm:pl-24 lg:pl-32 font-kanit text-base sm:text-xl lg:text-2xl font-bold text-[#4B6B2E] tracking-tight leading-snug space-y-0.5 pt-0.5">
           <div>{data?.subLine1 || "A quest to"}</div>
           <div>{data?.subLine2 || "expose the principles of"}</div>
           <div className="font-larken italic text-[#4B6B2E] text-xl sm:text-2xl lg:text-3xl font-normal lowercase">

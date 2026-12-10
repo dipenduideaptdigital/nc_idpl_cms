@@ -88,7 +88,7 @@ const PrakritiUpcomingWorkshopsSection = (props) => {
         </Reveal>
 
         {/* Right Column: Dynamic Stacked Cards Loop */}
-        <Reveal direction="right" amount={0.3} duration={1.3} delay={0.1} className="lg:col-span-8 min-w-0" contentClassName="relative w-full flex flex-col items-center sm:items-stretch lg:items-end justify-center py-8 pl-8 sm:pr-[190px]">
+        <Reveal direction="fade" amount={0.3} duration={1.3} delay={0.1} className="lg:col-span-8 min-w-0" contentClassName="relative w-full flex flex-col items-center sm:items-stretch lg:items-end justify-center py-8 pl-8 sm:pr-[190px]">
           <div className="relative w-full max-w-[500px] lg:max-w-[min(540px,65svh)] aspect-[4/3] sm:aspect-[1.25/1]">
             
             {workshops.map((ws, index) => {
@@ -137,7 +137,7 @@ const PrakritiUpcomingWorkshopsSection = (props) => {
 
             {/* Desktop Attached Dark Overlay Box */}
             <div className="hidden sm:flex absolute right-[-180px] bottom-8 z-40 bg-[#0C1A22] text-white p-5 w-[210px] rounded-xs shadow-2xl flex-col justify-between border border-zinc-800/80 min-h-[175px]">
-              <div className="mb-4">
+              <Reveal direction="left" amount={0.2} duration={1.4} className="mb-4">
                 {currentWorkshopUrl ? (
                   <Link to={currentWorkshopUrl} className="hover:text-[#7BA641] transition-colors">
                     <h3 className="font-kanit font-bold text-lg sm:text-xl tracking-wide uppercase text-white hover:text-[#7BA641] leading-tight transition-all duration-300">
@@ -149,7 +149,7 @@ const PrakritiUpcomingWorkshopsSection = (props) => {
                     {currentWorkshop?.title}
                   </h3>
                 )}
-              </div>
+              </Reveal>
               
               {/* Pagination Counter & Navigation Button */}
               <div className="flex items-center justify-between pt-3 border-t border-zinc-700/60 font-kanit mt-auto">
@@ -170,7 +170,7 @@ const PrakritiUpcomingWorkshopsSection = (props) => {
 
           {/* Mobile Black Card */}
           <div className="sm:hidden w-full max-w-[400px] mt-6 z-40 bg-[#0C1A22] text-white p-4.5 rounded-xl shadow-xl flex flex-col justify-between border border-zinc-800/80">
-            <div className="mb-3">
+            <Reveal direction="left" amount={0.2} duration={1.4} className="mb-3">
               {currentWorkshopUrl ? (
                 <Link to={currentWorkshopUrl}>
                   <h3 className="font-kanit font-bold text-base tracking-wide uppercase text-white hover:text-[#7BA641] leading-tight">
@@ -182,7 +182,7 @@ const PrakritiUpcomingWorkshopsSection = (props) => {
                   {currentWorkshop?.title}
                 </h3>
               )}
-            </div>
+            </Reveal>
 
             <div className="flex items-center justify-between pt-3 border-t border-zinc-700/60 font-kanit">
               <span className="text-sm font-medium tracking-widest text-zinc-200">

@@ -177,6 +177,7 @@ const { hasPermission } = usePermission();
       ]
     },
     { name: 'Workshop Pages', icon: FileText, path: '/admin/workshops', permission: 'page.view' },
+    { name: 'Knowledge', icon: BookOpen, path: '/admin/knowledge', permission: 'page.edit' },
     { 
       name: 'Blogs', 
       icon: BookOpen, 

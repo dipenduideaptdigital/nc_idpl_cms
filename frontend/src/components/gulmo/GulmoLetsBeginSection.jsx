@@ -20,13 +20,13 @@ const GulmoLetsBeginSection = ({ data }) => {
               {data?.title || "Let's begin"}
             </m.h2>
 
-            <m.p {...slide()} className="text-sm sm:text-base md:text-[17px] text-[#555a60] font-kanit font-light leading-relaxed max-w-[420px] whitespace-pre-wrap">
+            <m.p {...slide(0.12)} className="text-sm sm:text-base md:text-[17px] text-[#555a60] font-kanit font-light leading-relaxed max-w-[420px] whitespace-pre-wrap">
               {data?.description || 'Founded in 2014 with a vision of promoting ethical fish keeping, Ripples brings over 40 years of expertise to hobbyists in Kolkata and India.'}
             </m.p>
 
             {/* Store Link & Button */}
             <div className="flex items-center justify-between w-full max-w-[420px] pt-4 sm:pt-6">
-              <m.span {...slide()} className="text-lg sm:text-xl md:text-[22px] font-medium tracking-tight text-zinc-500">
+              <m.span {...slide(0.24)} className="text-lg sm:text-xl md:text-[22px] font-medium tracking-tight text-zinc-500">
                 {data?.storeUrlText || 'naturecube.store'}
               </m.span>
 
@@ -45,22 +45,22 @@ const GulmoLetsBeginSection = ({ data }) => {
             <div className="relative w-[280px] sm:w-[320px] md:w-[340px] lg:w-[380px] h-[340px] sm:h-[380px] md:h-[400px] lg:h-[450px]">
               
               {/* Primary Main Image Frame */}
-              <m.div {...slide(0.1, '100vw')} className="w-full h-full rounded-xs overflow-hidden shadow-xl bg-zinc-100 transition-[scale] duration-500 hover:scale-[1.01]">
+              <div className="w-full h-full rounded-xs overflow-hidden shadow-xl bg-zinc-100 transition-[scale] duration-500 hover:scale-[1.01]">
                 <img
                   src={data?.imageMain || gallery1}
                   alt="Nature Cube Terrarium Showcase 1"
                   className="w-full h-full object-cover"
                 />
-              </m.div>
+              </div>
 
               {/* Secondary Overlapping Image Frame (Starts at 50% left & 50% top) */}
-              <m.div {...slide(0.45, '100vw')} className="absolute top-[50%] left-[50%] w-[75%] aspect-square rounded-xs overflow-hidden shadow-2xl bg-zinc-100 z-10 transition-[scale] duration-500 hover:scale-[1.02]">
+              <div className="absolute top-[50%] left-[50%] w-[75%] aspect-square rounded-xs overflow-hidden shadow-2xl bg-zinc-100 z-10 transition-[scale] duration-500 hover:scale-[1.02]">
                 <img
                   src={data?.imageOverlay || gallery2}
                   alt="Nature Cube Terrarium Showcase 2"
                   className="w-full h-full object-cover"
                 />
-              </m.div>
+              </div>
 
             </div>
           </div>

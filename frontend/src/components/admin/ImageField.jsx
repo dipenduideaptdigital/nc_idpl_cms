@@ -6,6 +6,7 @@ import MediaPickerModal from './MediaPickerModal';
 const ImageField = ({ value, onChange, variant = 'default' }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const isLogoPreview = variant === 'logo';
+  const isGalleryPreview = variant === 'gallery';
 
   const handleSelectMedia = (url) => {
     onChange(url);
@@ -21,7 +22,7 @@ const ImageField = ({ value, onChange, variant = 'default' }) => {
   return (
     <div className="w-full">
       {value ? (
-        <div className={`relative group w-full ${isLogoPreview ? 'h-44 flex items-center justify-center' : 'h-40 bg-zinc-100 dark:bg-zinc-800 rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-700 transition-colors duration-300'}`}>
+        <div className={`relative group w-full ${isLogoPreview ? 'h-44 flex items-center justify-center' : `${isGalleryPreview ? 'aspect-square rounded-none' : 'h-40 rounded-xl'} bg-zinc-100 dark:bg-zinc-800 overflow-hidden border border-zinc-200 dark:border-zinc-700 transition-colors duration-300`}`}>
           <img
             src={displayUrl}
             alt="Selected Preview"
@@ -29,7 +30,7 @@ const ImageField = ({ value, onChange, variant = 'default' }) => {
           />
 
           {/* Overlay Actions */}
-          <div className="absolute inset-0 bg-black/50 dark:bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-3 backdrop-blur-[2px]">
+          <div className="absolute inset-0 bg-black/50 dark:bg-black/70 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity flex flex-col items-center justify-center gap-3 backdrop-blur-[2px]">
             <button
               type="button"
               onClick={() => setIsModalOpen(true)}

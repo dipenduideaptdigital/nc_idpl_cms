@@ -1,8 +1,8 @@
 import apiClient from './client';
 
 export const blogsApi = {
-  getPublicBlogs: async (params = {}) => {
-    const response = await apiClient.get('/blogs', { params });
+  getPublicBlogs: async (params = {}, { signal } = {}) => {
+    const response = await apiClient.get('/blogs', { params, signal });
     return response.data;
   },
 

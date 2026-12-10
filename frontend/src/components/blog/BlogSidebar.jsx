@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Reveal from '../../animations/Reveal';
 import { useNavigate } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import { resolveAssetUrl } from '../../utils/assetResolver';
@@ -56,7 +57,7 @@ export const CategoriesWidget = ({ categories, activeCategorySlug, onCategorySel
   );
 };
 
-const BlogSidebar = ({ sidebarData, onSearchSubmit, activeCategorySlug, onCategorySelect, onTagSelect, isMobileTop = false }) => {
+const BlogSidebar = ({ sidebarData, onSearchSubmit, activeCategorySlug, onCategorySelect, onTagSelect, isMobileTop = false, animateText = false }) => {
   const [localSearchInputTerm, setLocalSearchInputString] = useState('');
   const navigate = useNavigate();
 
@@ -84,7 +85,7 @@ const BlogSidebar = ({ sidebarData, onSearchSubmit, activeCategorySlug, onCatego
   return (
     <div className="space-y-12 font-kanit">
       {/* Desktop Search & Categories */}
-      <div className="hidden lg:block space-y-12">
+      <Reveal enabled={animateText} direction="left" className="hidden lg:block" contentClassName="space-y-12">
         <SearchWidget 
           onSearchSubmit={onSearchSubmit} 
           localSearchInputTerm={localSearchInputTerm} 
@@ -95,12 +96,12 @@ const BlogSidebar = ({ sidebarData, onSearchSubmit, activeCategorySlug, onCatego
           activeCategorySlug={activeCategorySlug} 
           onCategorySelect={onCategorySelect} 
         />
-      </div>
+      </Reveal>
 
       {/* Dynamic Recent Posts Timeline Feeds */}
       {structuralRecentPostsList.length > 0 && (
         <div className="space-y-6 pt-4">
-          <h3 className="font-kanit text-[28px] font-medium leading-none text-zinc-900 mb-6">Recent Posts</h3>
+          <Reveal enabled={animateText} direction="left"><h3 className="font-kanit text-[28px] font-medium leading-none text-zinc-900 mb-6">Recent Posts</h3></Reveal>
           {structuralRecentPostsList.map((post) => {
             const computedThumbImgLink = resolveAssetUrl(post.featuredImage?.thumbnailUrl || post.featuredImage?.url, defaultThumbnailPlaceholder);
             const categoryName = post.categories?.[0]?.name;
@@ -122,7 +123,7 @@ const BlogSidebar = ({ sidebarData, onSearchSubmit, activeCategorySlug, onCatego
                     }}
                   />
                 </div>
-                <div className="flex flex-col justify-center flex-1 min-w-0">
+                <Reveal enabled={animateText} direction="left" className="flex-1 min-w-0" contentClassName="flex flex-col justify-center">
                   <h4 className="font-kanit font-medium text-zinc-900 text-base sm:text-lg mb-3 leading-snug line-clamp-2 text-left">
                     {post.title}
                   </h4>
@@ -136,7 +137,7 @@ const BlogSidebar = ({ sidebarData, onSearchSubmit, activeCategorySlug, onCatego
                       {new Date(post.publishedAt || Date.now()).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                     </span>
                   </div>
-                </div>
+                </Reveal>
               </div>
             );
           })}
@@ -145,7 +146,7 @@ const BlogSidebar = ({ sidebarData, onSearchSubmit, activeCategorySlug, onCatego
 
       {/* Dynamic Taxonomies Tags Matrix Cloud */}
       {structuralPopularTagsList.length > 0 && (
-        <div>
+        <Reveal enabled={animateText} direction="left">
           <h3 className="font-kanit text-[32px] md:text-[43px] font-medium leading-none text-zinc-900 mb-6 mt-6">Popular Tags</h3>
           <div className="flex flex-wrap justify-center gap-2.5">
             {structuralPopularTagsList.map((tag) => (
@@ -158,7 +159,7 @@ const BlogSidebar = ({ sidebarData, onSearchSubmit, activeCategorySlug, onCatego
               </span>
             ))}
           </div>
-        </div>
+        </Reveal>
       )}
     </div>
   );
