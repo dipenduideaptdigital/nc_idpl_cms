@@ -5,8 +5,18 @@ export const DEFAULT_MEGA_MENU = {
   headingLine2: 'Sit Amet, Consectetur',
   description: "Liquid landscapes mirrored in mindful art,\na living mandala's heart.",
   tagline: 'RESET . RENEW . REBUILD',
-  ripple: { title: 'Ripple', image: '', href: '' },
-  gulmo: { title: 'Gulmo', image: '', href: '' },
+  ripple: {
+    title: 'Ripple',
+    image: '',
+    logo: '',
+    href: ''
+  },
+  gulmo: {
+    title: 'Gulmo',
+    image: '',
+    logo: '',
+    href: ''
+  },
   prakriti: { title: 'Prakriti LAB', image: '', href: '', description: 'Elevate your indoor spaces with lush, green gardens tailored to thrive in various home environments.' },
 };
 

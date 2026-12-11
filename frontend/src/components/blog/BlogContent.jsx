@@ -47,7 +47,14 @@ const BlogContent = () => {
         });
 
       } catch (error) {
-        console.error("Failed to load blog lists:", error);
+        console.error(
+          "Failed to load blog lists:",
+          error.response?.data || error
+        );
+
+        setPosts([]);
+        setMeta(null);
+
       } finally {
         setLoading(false);
       }
@@ -58,20 +65,38 @@ const BlogContent = () => {
 
   const updateFilters = (key, value) => {
     const newParams = new URLSearchParams(searchParams);
-    if (value) {
-      newParams.set(key, value);
-      if (key !== 'page') newParams.set('page', 1); // Notun filter apply korle page 1 theke shuru hobe
+
+    const normalizedValue =
+      typeof value === 'string' ? value.trim() : value;
+
+    // Search across all blogs
+    if (key === 'search') {
+      newParams.delete('categorySlug');
+      newParams.delete('tagSlug');
+    }
+
+    if (normalizedValue) {
+      newParams.set(key, normalizedValue);
     } else {
       newParams.delete(key);
     }
+
+    // Reset pagination whenever a filter changes
+    if (key !== 'page') {
+      newParams.set('page', '1');
+    }
+
     setSearchParams(newParams);
-    window.scrollTo({ top: 400, behavior: 'smooth' }); // Scroll back up smoothly
+
+    window.scrollTo({
+      top: 400,
+      behavior: 'smooth'
+    });
   };
 
   return (
     <div className="container mx-auto px-4 md:px-8 max-w-7xl mt-10 sm:mt-16 mb-24 min-h-[600px] font-kanit">
 
-      {/* Smaller Screen Layout: Search & Categories side-by-side right below Hero Banner */}
       <div className="block lg:hidden mb-12 pb-10 border-b border-zinc-200">
         <BlogSidebar
           sidebarData={sidebarData}

@@ -14,6 +14,83 @@ import card2Img from '../../assets/nc_home/card2.png';
 import card3Img from '../../assets/nc_home/card3.png';
 import PlusIcon from '../shared/PlusIcon';
 
+const getVideoEmbedUrl = (value) => {
+  if (typeof value !== 'string' || !value.trim()) {
+    return '';
+  }
+
+  try {
+    const url = new URL(value.trim());
+
+    if (!['http:', 'https:'].includes(url.protocol)) {
+      return '';
+    }
+
+    const hostname = url.hostname.toLowerCase();
+    const segments = url.pathname.split('/').filter(Boolean);
+
+    let videoId = '';
+
+    // YouTube short URL
+    if (hostname === 'youtu.be') {
+      videoId = segments[0] || '';
+    }
+
+    // YouTube watch, embed, shorts and live URLs
+    else if (
+      [
+        'youtube.com',
+        'www.youtube.com',
+        'm.youtube.com',
+        'youtube-nocookie.com',
+        'www.youtube-nocookie.com'
+      ].includes(hostname)
+    ) {
+      if (segments[0] === 'watch') {
+        videoId = url.searchParams.get('v') || '';
+      } else if (
+        ['embed', 'shorts', 'live'].includes(segments[0])
+      ) {
+        videoId = segments[1] || '';
+      }
+    }
+
+    // Valid YouTube video ID
+    if (/^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
+      return `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+    }
+
+    // Vimeo support
+    if (
+      hostname === 'vimeo.com' ||
+      hostname === 'www.vimeo.com' ||
+      hostname === 'player.vimeo.com'
+    ) {
+      const vimeoId =
+        segments[0] === 'video'
+          ? segments[1]
+          : segments[0];
+
+      if (/^\d+$/.test(vimeoId || '')) {
+        const params = new URLSearchParams({
+          autoplay: '1'
+        });
+
+        const hash = url.searchParams.get('h') ||
+          (segments[0] !== 'video' ? segments[1] : '');
+
+        if (hash) params.set('h', hash);
+
+        return `https://player.vimeo.com/video/${vimeoId}?${params}`;
+      }
+    }
+
+    return '';
+  } catch {
+    return '';
+  }
+};
+
 const getAssetUrl = (path) => {
   if (!path) return '';
   if (path.startsWith('http') || path.startsWith('data:')) return path;
@@ -43,7 +120,7 @@ const LivingArtSection = ({ data }) => {
     .replace(/\.{3}|…| — /g, ' - ')
     .replace(/once in the\s+(?!<br\s*\/?>)/i, 'once in the<br/>')
     .replace(/(Gulmohar)[.!?]+/gi, '$1');
-  const videoUrl = data?.videoUrl || "";
+  const videoUrl = getVideoEmbedUrl(data?.videoUrl);
   const tabsToRender = (data?.tabs && data.tabs.length > 0) ? data.tabs : defaultTabData;
   const carousel = useScrollCarousel(tabsToRender.length, data?.isVisible !== false && !isPlaying);
   const currentTab = tabsToRender[carousel.index];
@@ -225,12 +302,17 @@ const LivingArtSection = ({ data }) => {
               <iframe
                 src={videoUrl}
                 className="w-full h-full border-0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
                 allowFullScreen
                 title="NatureCube Video"
-              ></iframe>
+              />
             ) : (
-              <p className="font-reem text-xl text-zinc-300">NatureCube Showcase Video</p>
+              <p className="font-reem text-base text-zinc-300 px-6 text-center">
+                {data?.videoUrl
+                  ? 'The video link is invalid or unsupported.'
+                  : 'NatureCube Showcase Video'}
+              </p>
             )}
           </div>
         </div>
