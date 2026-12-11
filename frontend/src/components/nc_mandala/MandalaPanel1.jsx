@@ -93,7 +93,7 @@ const MandalaPanel1 = ({ data, scrollRoot }) => {
 
         {/* Center-Right Drag Navigation Prompt */}
         <div className="flex items-center gap-3 text-xs sm:text-sm font-medium text-zinc-400 tracking-wider pr-16 sm:pr-32 lg:pr-56">
-          <span>Hold and drag to navigate</span>
+          <span>Click on the arrow to navigate</span>
           <div className="flex items-center text-zinc-400">
             <span className="w-10 sm:w-14 h-[1.5px] bg-zinc-400 inline-block" />
             <svg className="w-4 h-4 -ml-1 fill-current" viewBox="0 0 20 20">

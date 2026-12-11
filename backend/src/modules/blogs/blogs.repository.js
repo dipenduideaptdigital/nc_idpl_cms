@@ -200,10 +200,27 @@ export const findBlogsPaginated = async ({ skip, take, search, status, authorId,
   if (categorySlug) where.categories = { some: { slug: categorySlug } };
   if (tagSlug) where.tags = { some: { slug: tagSlug } };
 
-  if (search) {
+  if (search?.trim()) {
+    const searchTerm = search.trim();
+
     where.OR = [
-      { title: { contains: search, mode: "insensitive" } },
-      { excerpt: { contains: search, mode: "insensitive" } }
+      { title: { contains: searchTerm } },
+      { excerpt: { contains: searchTerm } },
+      { slug: { contains: searchTerm } },
+      {
+        categories: {
+          some: {
+            name: { contains: searchTerm }
+          }
+        }
+      },
+      {
+        tags: {
+          some: {
+            name: { contains: searchTerm }
+          }
+        }
+      }
     ];
   }
 
@@ -323,8 +340,16 @@ export const findCategoryById = async (id) => {
 };
 
 export const countCategoryUsage = async (id) => {
-  const category = await prisma.blogCategory.findUnique({ where: { id }, include: { _count: { select: { blogs: true } } } });
-  return category?._count.blogs || 0;
+  return await prisma.blog.count({
+    where: {
+      deletedAt: null,
+      categories: {
+        some: {
+          id: id
+        }
+      }
+    }
+  });
 };
 
 export const createCategory = async (data) => {
@@ -363,8 +388,16 @@ export const findTagById = async (id) => {
 };
 
 export const countTagUsage = async (id) => {
-  const tag = await prisma.blogTag.findUnique({ where: { id }, include: { _count: { select: { blogs: true } } } });
-  return tag?._count.blogs || 0;
+  return await prisma.blog.count({
+    where: {
+      deletedAt: null,
+      tags: {
+        some: {
+          id: id
+        }
+      }
+    }
+  });
 };
 
 export const createTag = async (data) => {

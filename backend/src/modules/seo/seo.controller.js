@@ -2,12 +2,11 @@ import { asyncHandler } from "../../shared/utils/asyncHandler.js";
 import * as seoService from "./seo.service.js";
 
 const getBaseUrl = () => {
-  return (process.env.CLIENT_URL || "https://subhaakritee.vercel.app").replace(/\/$/, "");
+  return (process.env.CLIENT_URL || "https://naturecube.in").replace(/\/$/, "");
 };
 
 export const getRobotsTxt = asyncHandler(async (req, res) => {
   const content = seoService.generateRobotsTxt(getBaseUrl());
-  // Improvement #7: Cache Control Added (1 Hour)
   res.set("Cache-Control", "public, max-age=3600");
   res.header("Content-Type", "text/plain");
   res.status(200).send(content);

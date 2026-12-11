@@ -90,7 +90,7 @@ describe("SEO Controller", () => {
 
     await seoController.getRobotsTxt(req, res, next);
 
-    expect(seoService.generateRobotsTxt).toHaveBeenCalledWith("https://subhaakritee.vercel.app");
+    expect(seoService.generateRobotsTxt).toHaveBeenCalledWith("https://naturecube.in");
   });
 
   it("SEO-C06: should successfully remove trailing slash from CLIENT_URL", async () => {

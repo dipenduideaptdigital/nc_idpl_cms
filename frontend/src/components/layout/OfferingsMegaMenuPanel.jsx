@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { resolveAssetUrl } from '../../utils/assetResolver';
 import { mergeMegaMenu } from '../../config/offeringsMegaMenu';
 import { Link } from 'react-router-dom';
@@ -9,6 +9,28 @@ import prakritiCardImage from '../../assets/nc_mandala/prakriti-lab-card.png';
 function FallbackImage({ image, fallback, className }) {
   return <img src={resolveAssetUrl(image, fallback)} alt="" className={className}
     onError={event => { if (event.currentTarget.getAttribute('src') !== fallback) event.currentTarget.src = fallback; }} />;
+}
+
+function MenuCardLogo({ logo, label }) {
+  const [imageFailed, setImageFailed] = useState(false);
+
+  useEffect(() => {
+    setImageFailed(false);
+  }, [logo]);
+
+  if (!logo || imageFailed) {
+    return <span className="text-lg">{label}</span>;
+  }
+
+  return (
+    <img
+      src={resolveAssetUrl(logo)}
+      alt={`${label} logo`}
+      className="block w-full max-w-[150px] h-[72px] object-contain object-center"
+      onError={() => setImageFailed(true)}
+      draggable={false}
+    />
+  );
 }
 
 const safePath = (value, fallback) => /^\/(?![/\\])[^\\\s]*$/.test(value || '') ? value : fallback;
@@ -55,14 +77,33 @@ export default function OfferingsMegaMenuPanel({ links, content, isLoading = fal
 
         <div className="grid grid-rows-2 gap-[clamp(24px,2.4vw,38px)]">
           {[
-            { id: 'ripple', label: menu.ripple.title, href: safePath(menu.ripple.href, links.ripple), image: menu.ripple.image, fallback: rippleImage },
-            { id: 'gulmo', label: menu.gulmo.title, href: safePath(menu.gulmo.href, links.gulmo), image: menu.gulmo.image, fallback: gulmoImage },
-          ].map(({ id, label, href, image, fallback }) => (
+            {
+              id: 'ripple',
+              label: menu.ripple.title,
+              href: safePath(menu.ripple.href, links.ripple),
+              image: menu.ripple.image,
+              logo: menu.ripple.logo,
+              fallback: rippleImage
+            },
+            {
+              id: 'gulmo',
+              label: menu.gulmo.title,
+              href: safePath(menu.gulmo.href, links.gulmo),
+              image: menu.gulmo.image,
+              logo: menu.gulmo.logo,
+              fallback: gulmoImage
+            },
+          ].map(({ id, label, href, image, logo, fallback }) => (
             <Link key={id} to={href} onClick={onClose} className="grid min-h-[138px] grid-cols-[56.3%_1fr] overflow-hidden rounded-[3px] bg-white text-[#24383b] no-underline shadow-[0_2px_12px_rgb(0_0_0_/_24%)] transition-[box-shadow,color] duration-[250ms] ease-in-out hover:text-[#4a712e] hover:shadow-[0_4px_16px_rgb(0_0_0_/_28%)] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#6ca844] motion-reduce:transition-none">
               <div className="relative min-w-0 after:absolute after:inset-0 after:bg-[linear-gradient(110deg,transparent_35%,rgb(6_35_43_/_70%))]">
                 <FallbackImage image={image} fallback={fallback} className="absolute size-full object-cover" />
               </div>
-              <span className="flex items-center justify-center p-5 text-lg">{label}</span>
+              <div className="flex min-w-0 items-center justify-center px-4 py-5 xl:px-6">
+                <MenuCardLogo
+                  logo={logo}
+                  label={label}
+                />
+              </div>
             </Link>
           ))}
         </div>

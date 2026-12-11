@@ -24,7 +24,7 @@
         
 //         if (data) {
 //           setPageData(data);
-//           document.title = `${data.title || 'Services'} | Subhaakritee`;
+//           document.title = `${data.title || 'Services'} | Naturecube`;
 //         }
 //       } catch (error) {
 //         console.error("Failed to fetch service page content. Showing static fallback.", error);

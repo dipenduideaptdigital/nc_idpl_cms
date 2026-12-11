@@ -397,7 +397,12 @@ export const knowledgePageSchema = z.object({
   }).strict(),
 }).strict();
 
-const megaMenuCard = z.object({ title: megaMenuText, image: megaMenuImage.optional(), href: megaMenuLink.optional() });
+const megaMenuCard = z.object({
+  title: megaMenuText,
+  image: megaMenuImage.optional(),
+  logo: megaMenuImage.optional(),
+  href: megaMenuLink.optional()
+});
 export const offeringsMegaMenuSchema = z.object({
   content: z.object({
     label: megaMenuText,

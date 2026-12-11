@@ -53,7 +53,12 @@ const prakritiHeroBlockSchema = z.object({ type: z.literal("prakritiHero"), data
 const prakritiIntroBlockSchema = z.object({ type: z.literal("prakritiIntro"), data: z.record(z.string(), z.any()).default({}) });
 const prakritiEducationBlockSchema = z.object({ type: z.literal("prakritiEducation"), data: z.record(z.string(), z.any()).default({}) });
 const prakritiUpcomingWorkshopsBlockSchema = z.object({ type: z.literal("prakritiUpcomingWorkshops"), data: z.record(z.string(), z.any()).default({}) });
-const prakritiLabExperienceBlockSchema = z.object({ type: z.literal("prakritiLabExperience"), data: z.record(z.string(), z.any()).default({}) });
+const prakritiLabExperienceBlockSchema = z.object({
+  type: z.literal("prakritiLabExperience"),
+  data: z.object({
+    testimonialsTitle: z.string().max(150).optional()
+  }).catchall(z.any()).default({})
+});
 const prakritiLabShowcaseBlockSchema = z.object({ type: z.literal("prakritiLabShowcase"), data: z.record(z.string(), z.any()).default({}) });
 const prakritiGetInTouchBlockSchema = z.object({ type: z.literal("prakritiGetInTouch"), data: z.record(z.string(), z.any()).default({}) });
 const prakritiLetsBeginBlockSchema = z.object({ type: z.literal("prakritiLetsBegin"), data: z.record(z.string(), z.any()).default({}) });

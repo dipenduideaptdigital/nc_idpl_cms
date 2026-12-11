@@ -56,6 +56,7 @@ const PrakritiLabExperienceSection = ({ data }) => {
   const [isTransitioning, setIsTransitioning] = useState(true);
 
   const title = data?.title || "PRAKRITI LAB EXPERIENCE";
+  const testimonialsTitle = data?.testimonialsTitle?.trim() || "Testimonials";
   const carouselImages = (data?.galleryImages && data.galleryImages.length > 0) ? data.galleryImages : defaultGalleryImages;
   const testimonials = (data?.testimonials && data.testimonials.length > 0) ? data.testimonials : defaultTestimonials;
 
@@ -205,7 +206,16 @@ const PrakritiLabExperienceSection = ({ data }) => {
         </div>
 
 
-        <PrakritiTestimonialCarousel testimonials={testimonials} getAssetUrl={getAssetUrl} />
+        <div className="max-w-5xl mx-auto">
+        <h2 className="font-kanit font-bold text-2xl sm:text-3xl lg:text-[34px] xl:text-[36px] text-[#1E293B] leading-tight text-left mb-8 sm:mb-10">
+          {testimonialsTitle}
+        </h2>
+
+        <PrakritiTestimonialCarousel
+          testimonials={testimonials}
+          getAssetUrl={getAssetUrl}
+        />
+      </div>
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import Reveal from '../../animations/Reveal';
-import { useNavigate } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import { resolveAssetUrl } from '../../utils/assetResolver';
 import defaultThumbnailPlaceholder from '../../assets/blog/sample1.png';
@@ -58,8 +58,17 @@ export const CategoriesWidget = ({ categories, activeCategorySlug, onCategorySel
 };
 
 const BlogSidebar = ({ sidebarData, onSearchSubmit, activeCategorySlug, onCategorySelect, onTagSelect, isMobileTop = false, animateText = false }) => {
-  const [localSearchInputTerm, setLocalSearchInputString] = useState('');
+  const [searchParams] = useSearchParams();
+  const currentSearch = searchParams.get('search') || '';
+
+  const [localSearchInputTerm, setLocalSearchInputString] =
+    useState(currentSearch);
+
   const navigate = useNavigate();
+
+  useEffect(() => {
+    setLocalSearchInputString(currentSearch);
+  }, [currentSearch]);
 
   const structuralCategoriesList = sidebarData?.categories || [];
   const structuralRecentPostsList = sidebarData?.recentPosts || [];

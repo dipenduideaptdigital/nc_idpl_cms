@@ -373,17 +373,30 @@ const MegaMenuCustomization = () => {
 
                       {/* Card Content */}
                       <div className="min-w-0 space-y-3">
+                        {key === 'prakriti' ? (
                         <Field
                           label="Title"
                           value={data[key].title}
                           onChange={(value) =>
-                            handleCardChange(
-                              key,
-                              'title',
-                              value
-                            )
+                            handleCardChange(key, 'title', value)
                           }
                         />
+                      ) : (
+                        <div className="space-y-1.5">
+                          <label className={labelClass}>
+                            Logo
+                          </label>
+
+                          <div className="w-full max-w-[240px] min-w-0 overflow-hidden rounded-xl [&_img]:!w-full [&_img]:!h-full [&_img]:!object-contain [&_img]:!p-4">
+                            <ImageField
+                              value={data[key].logo || ''}
+                              onChange={(value) =>
+                                handleCardChange(key, 'logo', value)
+                              }
+                            />
+                          </div>
+                        </div>
+                      )}
 
                         <Field
                           label="Destination Path"
