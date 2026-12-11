@@ -542,6 +542,7 @@ const NcHomeCustomization = () => {
         {activeTab === 'nc_plant_display' && (
           <PlantDisplayCustomization 
             data={ncPlantDisplayData} 
+            setData={setNcPlantDisplayData}
             onImageUpload={handleImageUpload} 
           />
         )}

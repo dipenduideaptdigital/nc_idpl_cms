@@ -35,24 +35,24 @@ const RipplesGulmoLetsBeginSection = ({ data }) => {
 
   return (
     <LazyMotion features={domAnimation} strict>
-    <section ref={sectionRef} onFocusCapture={revealOnFocus} className="w-full bg-white text-[#1f2937] py-12 sm:py-24 lg:py-32 px-4 sm:px-10 lg:px-16 overflow-hidden select-none font-kanit">
+    <section ref={sectionRef} onFocusCapture={revealOnFocus} className="w-full bg-white text-[#1f2937] pt-12 pb-6 sm:pt-24 sm:pb-8 lg:pt-32 px-4 sm:px-10 lg:px-16 overflow-hidden select-none font-kanit">
       <div className="max-w-6xl mx-auto">
-        <div className="relative flex justify-end gap-8 md:gap-10 lg:gap-12 items-center">
+        <div className="relative flex flex-col md:flex-row gap-8 md:gap-10 lg:gap-12 items-center">
           
           {/* Left Column: Heading, Intro & Store CTA */}
           
-          <div className=" absolute bottom-0 left-50 space-y-6 md:space-y-8 pr-4">
+          <div className="w-full md:w-1/2 min-w-0 space-y-6 md:space-y-8 md:pr-4 text-left">
             <m.h2 {...slide()} className="text-4xl sm:text-5xl md:text-6xl lg:text-[72px] font-reem tracking-tighter text-[#1c2826] leading-none">
               {data?.title || "Let's begin"}
             </m.h2>
 
-            <m.p {...slide(0.12)} className="text-sm sm:text-base md:text-[17px] text-[#555a60] font-kanit font-light leading-relaxed max-w-[500px] whitespace-pre-wrap">
+            <m.p {...slide()} className="text-sm sm:text-base md:text-[17px] text-[#555a60] font-kanit font-light leading-relaxed max-w-[500px] whitespace-pre-wrap">
               {data?.description || 'Founded in 2014 with a vision of promoting ethical fish keeping, Ripples brings over 40 years of expertise to hobbyists in Kolkata and India.'}
             </m.p>
 
             {/* Store Link & Button */}
-            <div className="flex items-center justify-end gap-4 sm:gap-6 md:gap-8 flex-wrap">
-              <m.span {...slide(0.24)} className="text-lg sm:text-xl md:text-[22px] font-black tracking-tight text-[#1c2826]">
+            <div className="flex items-center justify-between w-full max-w-[500px] gap-4 pt-4 sm:pt-6 flex-wrap">
+              <m.span {...slide()} className="text-lg sm:text-xl md:text-[22px] font-black tracking-tight text-[#1c2826]">
                 {data?.storeUrlText || 'naturecube.store'}
               </m.span>
 
@@ -68,26 +68,26 @@ const RipplesGulmoLetsBeginSection = ({ data }) => {
           </div>
 
           {/* Right Column: 2 Overlapping Gallery Image Frames (Fluid Responsive Layout) */}
-          <div className="relative flex justify-end w-full md:max-w-none mx-auto md:ml-0 pt-4 md:pt-0">
-            <div className="relative h-[650px] w-[550px]">
+          <div className="relative flex justify-center w-full md:w-1/2 min-w-0 pt-4 md:pt-0">
+            <div className="relative w-full max-w-[550px] aspect-[550/650]">
               
               {/* Primary Main Image Frame */}
-              <div className="absolute top-0 w-[66%] sm:w-[300px] md:w-[320px] lg:w-[380px] h-[230px] xs:h-[280px] sm:h-[370px] md:h-[390px] lg:h-[450px] rounded-xs overflow-hidden shadow-xl bg-zinc-100 transition-[scale] duration-500 hover:scale-[1.01]">
+              <m.div {...slide(0.1, '100vw')} className="absolute top-0 left-0 w-[70%] aspect-[380/450] rounded-xs overflow-hidden shadow-xl bg-zinc-100 transition-[scale] duration-500 hover:scale-[1.01]">
                 <img
                   src={mainImgSrc}
                   alt="Nature Cube Terrarium Showcase 1"
                   className="w-full h-full object-cover"
                 />
-              </div>
+              </m.div>
 
               {/* Secondary Overlapping Image Frame */}
-              <div className="absolute bottom-0 right-10 w-[54%] sm:w-[220px] md:w-[240px] lg:w-[280px] h-[170px] xs:h-[210px] sm:h-[250px] md:h-[270px] lg:h-[300px] rounded-xs overflow-hidden shadow-2xl bg-zinc-100 z-10 border-2 xs:border-4 border-white transition-[scale] duration-500 hover:scale-[1.02]">
+              <m.div {...slide(0.45, '100vw')} className="absolute bottom-0 right-[7%] w-[54%] aspect-[280/300] rounded-xs overflow-hidden shadow-2xl bg-zinc-100 z-10 border-2 border-white transition-[scale] duration-500 hover:scale-[1.02]">
                 <img
                   src={overlayImgSrc}
                   alt="Nature Cube Terrarium Showcase 2"
                   className="w-full h-full object-cover"
                 />
-              </div>
+              </m.div>
 
             </div>
           </div>

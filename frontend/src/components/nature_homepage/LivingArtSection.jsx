@@ -38,7 +38,7 @@ const LivingArtSection = ({ data }) => {
   const italicTitle = data?.italicTitle || "art";
   const subHeadline = data?.subHeadline || "It is a long established fact that a reader will be distracted.";
   const paragraph = data?.paragraph || "It is a long established fact that a reader will be distracted.";
-  const footerTagline = data?.footerTagline || "what we do";
+  const footerTagline = data?.footerTagline || " ";
   const footerQuote = (data?.footerQuote || "Nature showed it to us twice - once in the Ripples on water and once in the flowers of the Gulmohar")
     .replace(/\.{3}|…| — /g, ' - ')
     .replace(/once in the\s+(?!<br\s*\/?>)/i, 'once in the<br/>')
@@ -59,7 +59,7 @@ const LivingArtSection = ({ data }) => {
         {/* Left Column */}
         <div className="w-full lg:w-[42%] xl:w-[40%] flex-shrink-0 flex flex-col justify-between px-4 sm:px-8 lg:pl-12 xl:pl-20 2xl:pl-28 lg:pr-8">
           <div>
-            <span className="font-kanit text-sm sm:text-base lg:text-[20px] font-medium text-[#6CAB44] tracking-wide block mb-8 lowercase">
+            <span className="font-kanit text-[20px] sm:text-[30px] font-medium text-[#6CAB44] tracking-wide block mb-8 lowercase">
               {tagline}
             </span>
 
@@ -69,15 +69,15 @@ const LivingArtSection = ({ data }) => {
 
             <Reveal
               duration={1.2}
-              className="font-kanit text-2xl sm:text-3xl lg:text-[48px] font-medium text-[#363636] leading-[1.05] tracking-tight max-w-[340px] lg:max-w-[500px] mb-8"
+              className="font-kanit text-2xl sm:text-3xl lg:text-[48px] font-medium text-[#363636] leading-[1.05] tracking-tight max-w-[340px] lg:max-w-[500px] mb-4 sm:mb-6 lg:mb-12"
               contentClassName="[&>p]:m-0 [&_sub]:static [&_sub]:align-baseline [&_sup]:static [&_sup]:align-baseline"
               dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(subHeadline) }}
             />
 
             <Reveal
               delay={0.15}
-              className="font-kanit text-base sm:text-lg lg:text-[35px] text-zinc-500 font-light leading-tight [&:has(sub_sup)]:leading-[1.05] max-w-[250px] lg:max-w-[440px] mb-8"
-              contentClassName="[&>p]:m-0"
+              className="font-kanit text-lg text-zinc-700 font-normal leading-relaxed max-w-[320px] sm:max-w-[380px] lg:max-w-[440px] mb-8"
+              contentClassName="[&>p]:m-0 [&_*]:!text-[18px]"
               dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(paragraph) }}
             />
           </div>
@@ -102,7 +102,7 @@ const LivingArtSection = ({ data }) => {
 
         {/* Right Column: Dark Card - extends to right edge */}
         <div
-          className="w-full lg:flex-1 relative mt-4 lg:mt-0 lg:pt-10 flex flex-col min-w-0"
+          className="w-full lg:flex-1 relative mt-4 lg:mt-0 flex flex-col min-w-0"
         >
           <PanelEntrance triggerRef={carousel.panelRef}>
 
@@ -141,11 +141,11 @@ const LivingArtSection = ({ data }) => {
                           {tab.title}
                         </h3>
                         <div
-                          className="font-kanit text-sm sm:text-base text-zinc-300/90 leading-relaxed font-light [&>p]:mb-2 last:[&>p]:mb-0"
+                          className="font-kanit text-lg text-zinc-200 leading-relaxed font-normal [&>p]:mb-2 last:[&>p]:mb-0 [&_*]:!text-[18px]"
                           dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(tab.desc1 || '') }}
                         />
                         <div
-                          className="font-kanit text-sm sm:text-base text-zinc-300/90 leading-relaxed font-light [&>p]:mb-2 last:[&>p]:mb-0"
+                          className="font-kanit text-lg text-zinc-200 leading-relaxed font-normal [&>p]:mb-2 last:[&>p]:mb-0 [&_*]:!text-[18px]"
                           dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(tab.desc2 || '') }}
                         />
                       </div>
@@ -166,7 +166,7 @@ const LivingArtSection = ({ data }) => {
               </Reveal>
 
               {/* Background Paint Splash (bush3) */}
-              <div className="absolute bottom-[-40px] sm:bottom-[-50px] lg:bottom-[-220px] 2xl:bottom-[-250px] right-[14%] lg:right-[16%] w-[220px] sm:w-[280px] lg:w-[520px] 2xl:w-[600px] h-[220px] sm:h-[280px] lg:h-[460px] 2xl:h-[540px] pointer-events-none z-10 opacity-100 transform scale-y-[-1] rotate-180">
+              <div className="absolute bottom-[-40px] sm:bottom-[-50px] lg:bottom-[-180px] 2xl:bottom-[-200px] right-[14%] lg:right-[5%] w-[220px] sm:w-[280px] lg:w-[420px] 2xl:w-[480px] h-[220px] sm:h-[280px] lg:h-[380px] 2xl:h-[430px] pointer-events-none z-0 opacity-100 lg:opacity-60 transform scale-y-[-1] rotate-180">
                 <img
                   src={brush1Img}
                   alt=""
@@ -175,7 +175,7 @@ const LivingArtSection = ({ data }) => {
               </div>
 
               {/* Terrarium / Paludarium Box Image */}
-              <div className="relative lg:absolute self-end lg:self-auto mt-6 lg:mt-0 right-[20%] lg:right-[4%] lg:bottom-[-120px] xl:bottom-[-140px] 2xl:bottom-[-160px] z-20 w-[180px] xs:w-[220px] sm:w-[260px] md:w-[280px] lg:w-[360px] xl:w-[440px] 2xl:w-[500px] pointer-events-none grid items-end">
+              <div className="relative lg:absolute self-end lg:self-auto mt-6 lg:mt-0 right-0 lg:bottom-[-80px] xl:bottom-[-95px] 2xl:bottom-[-110px] z-20 w-full max-w-[380px] sm:max-w-[440px] md:w-[360px] lg:max-w-none lg:w-[300px] xl:w-[360px] 2xl:w-[420px] pointer-events-none grid items-end">
                 {tabsToRender.map((tab, index) => (
                   <CarouselSlide key={tab.id} active={carousel.index === index} image>
                     <img
@@ -196,7 +196,7 @@ const LivingArtSection = ({ data }) => {
       <div
         className="mt-12 sm:mt-16 lg:mt-40 text-center max-w-6xl mx-auto px-4 space-y-4"
       >
-        <span className="font-kanit text-sm sm:text-base font-semibold text-[#6CAB44] tracking-wide block lowercase">
+        <span className="font-kanit text-[20px] sm:text-[30px] font-medium text-[#6CAB44] tracking-wide block lowercase">
           {footerTagline}
         </span>
         <div

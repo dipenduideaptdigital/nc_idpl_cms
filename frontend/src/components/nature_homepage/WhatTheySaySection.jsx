@@ -81,7 +81,7 @@ const WhatTheySaySection = ({ data }) => {
           contentClassName="flex min-w-0 flex-col items-start pt-0 lg:pt-4"
         >
           <Reveal direction="right" amount={0.25} duration={1.4} className="w-full">
-          <span className="font-kanit text-[18px] sm:text-[20px] font-medium text-[#6CA844] tracking-wide block lowercase mb-3">
+          <span className="font-kanit text-[20px] sm:text-[30px] font-medium text-[#6CA844] tracking-wide block lowercase mb-3">
             {tagline}
           </span>
 

@@ -81,16 +81,16 @@ const ServicesSection = ({ data }) => {
 
   if (data?.isVisible === false) return null;
   return (
-    <section className="relative w-full bg-white py-12 sm:py-16 lg:py-20 px-4 sm:px-8 lg:px-12 select-none">
+    <section className="relative w-full bg-white pt-12 pb-6 sm:pt-16 sm:pb-8 lg:pt-20 lg:pb-10 px-4 sm:px-8 lg:px-12 select-none">
       {/* Original full-size splash, clipped at the page edge without clipping the sticky stack. */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
         <div className="absolute top-12 sm:top-16 right-0 w-[350px] sm:w-[500px] lg:w-[450px] h-auto opacity-100 translate-x-[30%]">
           <img src={brush2Img} alt="" className="w-full h-auto object-contain rotate-150" />
         </div>
       </div>
-      <div className="relative mb-16 sm:mb-20 lg:mb-24">
+      <div className="relative w-full max-w-[1280px] mx-auto mb-16 sm:mb-20 lg:mb-24">
         <Reveal amount={0.3} duration={1.2} className="relative z-10 max-w-[820px]">
-          <span className="font-kanit text-[20px] sm:text-[30px] font-medium text-[#6CAB44] leading-none block lowercase mb-8 sm:mb-10">
+          <span className="font-kanit text-[20px] sm:text-[30px] font-medium text-[#6CAB44] leading-none block lowercase mb-3 sm:mb-4">
             {tagline}
           </span>
           <div

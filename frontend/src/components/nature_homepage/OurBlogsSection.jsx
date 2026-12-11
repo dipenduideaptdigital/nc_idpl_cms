@@ -36,7 +36,7 @@ const OurBlogsSection = ({ data }) => {
         {/* Header Block */}
         <Reveal direction="right" subtle clip={false} amount={0.3} duration={1.25} triggerRef={isDesktop ? sectionTriggerRef : undefined} className="max-w-[400px]">
           {/* Tag */}
-          <span className="font-kanit text-[18px] sm:text-[20px] font-medium text-[#7BA641] tracking-wide block lowercase mb-2">
+          <span className="font-kanit text-[20px] sm:text-[30px] font-medium text-[#7BA641] tracking-wide block lowercase mb-4 sm:mb-5">
             {tagline}
           </span>
 
@@ -115,7 +115,7 @@ const OurBlogsSection = ({ data }) => {
                     />
                   </div>
 
-                  <h3 className="font-reem-fun font-bold text-lg sm:text-xl text-zinc-900 mb-2.5 px-4">
+                  <h3 className="font-reem font-bold text-lg sm:text-xl text-zinc-900 mb-2.5 px-4">
                     {card.title}
                   </h3>
 
