@@ -286,7 +286,12 @@ export const deleteCategory = async (id) => {
   if (!category) throw new AppError("Category not found.", StatusCodes.NOT_FOUND);
   
   const usageCount = await repo.countCategoryUsage(id);
-  if (usageCount > 0) throw new AppError("Cannot remove: Category is actively bound to live blog posts.", StatusCodes.CONFLICT);
+    if (usageCount > 0) {
+    throw new AppError(
+      `Cannot delete: This category is assigned to ${usageCount} non-deleted blog(s). Remove the category from those blogs first.`,
+      StatusCodes.CONFLICT
+    );
+  }
   
   return await repo.deleteCategoryById(id);
 };
@@ -314,7 +319,12 @@ export const deleteTag = async (id) => {
   if (!tag) throw new AppError("Tag not found.", StatusCodes.NOT_FOUND);
 
   const usageCount = await repo.countTagUsage(id);
-  if (usageCount > 0) throw new AppError("Cannot delete: This tag is assigned to one or more blogs.", StatusCodes.CONFLICT);
+    if (usageCount > 0) {
+    throw new AppError(
+      `Cannot delete: This tag is assigned to ${usageCount} non-deleted blog(s). Remove the tag from those blogs first.`,
+      StatusCodes.CONFLICT
+    );
+  }
 
   return await repo.deleteTagById(id);
 };

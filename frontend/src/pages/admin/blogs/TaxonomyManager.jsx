@@ -62,7 +62,16 @@ const TaxonomyManager = () => {
       else await blogsApi.deleteTag(id);
       fetchData();
     } catch (err) {
-      alert(err.response?.data?.message || `Cannot delete. It is actively linked to a blog post.`);
+      console.error('Taxonomy deletion failed:', {
+        status: err.response?.status,
+        data: err.response?.data,
+        message: err.message
+      });
+
+      alert(
+        err.response?.data?.message ||
+        `Failed to delete ${type}. Please try again.`
+      );
     }
   };
 
