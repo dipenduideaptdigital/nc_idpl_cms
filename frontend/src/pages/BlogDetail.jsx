@@ -70,7 +70,7 @@ const BlogDetail = () => {
       <BlogDetailHero post={blog} />
       <SiteBreadcrumb />
 
-      <div className="container mx-auto px-4 md:px-8 max-w-7xl mt-16 opal-move-up mb-12">
+      <div className="container mx-auto px-4 md:px-8 max-w-7xl mt-16 mb-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
 
           {/* Left Column: Article Body */}
@@ -78,7 +78,7 @@ const BlogDetail = () => {
             <article className="bg-transparent">
               
               {/* Header Badges */}
-              <div className="flex flex-wrap items-center gap-4 mb-6">
+              <div className="flex flex-wrap items-center gap-4 mb-6 opal-move-right">
                 {blog.categories?.map(cat => (
                   <span key={cat.id} className="px-4 py-1.5 bg-[#6CA844] text-white text-xs font-bold rounded-full uppercase tracking-widest">
                     {cat.name}
@@ -90,13 +90,13 @@ const BlogDetail = () => {
                 <span className="text-zinc-400 text-sm font-medium">• {blog.readingTime} min read</span>
               </div>
 
-              <h1 className="font-kanit text-[36px] md:text-[50px] font-medium text-zinc-900 leading-[1.1] tracking-tight mb-8">
+              <h1 className="font-kanit text-[36px] md:text-[50px] font-medium text-zinc-900 leading-[1.1] tracking-tight mb-8 opal-move-right">
                 {blog.title}
               </h1>
 
               {/* Layout Renderer (JSON to HTML) */}
               <div className="blog-content-wrapper">
-                <BlogBlockParser contentPayload={blog.content} />
+                <BlogBlockParser contentPayload={blog.content} animateText />
               </div>
 
               {/* Dynamic Previous / Next Navigation */}
@@ -131,7 +131,7 @@ const BlogDetail = () => {
 
           {/* Right Column: Shared Relational Sidebar */}
           <div className="lg:col-span-4">
-            <BlogSidebar 
+            <BlogSidebar animateText
               sidebarData={sidebar} 
               onSearchSubmit={(term) => navigate(`/blog?search=${term}`)}
               onCategorySelect={(slug) => navigate(`/blog?categorySlug=${slug}`)}

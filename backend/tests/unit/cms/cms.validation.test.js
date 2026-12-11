@@ -135,9 +135,12 @@ describe("CMS Validation Schemas", () => {
       expect(ncHeroSchema.safeParse({ content: { features: Array(5).fill(feature) } }).success).toBe(false);
     });
 
-    it("ncShowcaseSchema should enforce max 3 gallery images and valid strings", () => {
+    it("ncShowcaseSchema supports an expanded gallery while validating its limit and items", () => {
       expect(ncShowcaseSchema.safeParse({ content: { galleryImages: ["img1", "img2", "img3"] } }).success).toBe(true);
-      expect(ncShowcaseSchema.safeParse({ content: { galleryImages: ["img1", "img2", "img3", "img4"] } }).success).toBe(false);
+      expect(ncShowcaseSchema.safeParse({ content: { galleryImages: ["img1", "img2", "img3", "img4"] } }).success).toBe(true);
+      expect(ncShowcaseSchema.safeParse({ content: { galleryImages: Array(30).fill("image.webp") } }).success).toBe(true);
+      expect(ncShowcaseSchema.safeParse({ content: { galleryImages: Array(31).fill("image.webp") } }).success).toBe(false);
+      expect(ncShowcaseSchema.parse({ content: { galleryImages: [] } }).content.galleryImages).toEqual([]);
       expect(ncShowcaseSchema.safeParse({ content: { galleryImages: [123] } }).success).toBe(false);
     });
 

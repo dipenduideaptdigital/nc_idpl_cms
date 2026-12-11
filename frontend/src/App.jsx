@@ -36,6 +36,7 @@ const ActivityEditor = lazy(() => import('./pages/admin/activities/ActivityEdito
 const WorkshopList = lazy(() => import('./pages/admin/workshops/WorkshopList'));
 const WorkshopEditor = lazy(() => import('./pages/admin/workshops/WorkshopEditor'));
 const MegaMenuCustomization = lazy(() => import('./pages/admin/MegaMenuCustomization'));
+const KnowledgeSettings = lazy(() => import('./pages/admin/knowledge/KnowledgeSettings'));
 const NcHomeCustomization = lazy(() => import('./pages/admin/NcHomeCustomization'));
 const AboutCustomization = lazy(() => import('./pages/admin/AboutCustomization'));
 const MandalaCustomization = lazy(() => import('./pages/admin/MandalaCustomization'));
@@ -119,6 +120,7 @@ function App() {
               <Route path="workshops/edit/:id" element={<WorkshopEditor />} />
               <Route path="home-customization" element={<NcHomeCustomization />} />
               <Route path="mega-menu" element={<MegaMenuCustomization />} />
+              <Route path="knowledge" element={<KnowledgeSettings />} />
               <Route path="about-customization" element={<AboutCustomization />} />
               <Route path="mandala-customization" element={<MandalaCustomization />} />
               <Route path="contact-customization" element={<ContactPageCustomization />} />

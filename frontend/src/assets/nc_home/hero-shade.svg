@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#031208" stop-opacity="0.9" />
+      <stop offset="0.5" stop-color="#08180b" stop-opacity="0.3" />
+      <stop offset="1" stop-color="#000000" stop-opacity="0.8" />
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#031208" stop-opacity="0.9" />
+      <stop offset="0.25" stop-color="#031208" stop-opacity="0.4" />
+      <stop offset="0.55" stop-color="#031208" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <!-- Match the video coordinates; the aquarium window stays transparent. -->
+  <path d="M0 0H1920V1080H0Z M1068 378L1647 374L1759 393V654L1647 705L1068 617Z" fill-rule="evenodd" fill="url(#shade)" />
+  <path d="M0 0H1920V1080H0Z M1068 378L1647 374L1759 393V654L1647 705L1068 617Z" fill-rule="evenodd" fill="url(#top)" />
+</svg>

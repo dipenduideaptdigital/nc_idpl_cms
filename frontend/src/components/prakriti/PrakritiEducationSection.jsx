@@ -152,7 +152,7 @@ const PrakritiEducationSection = ({ data }) => {
               {headlineText}
             </h2>
           </Reveal>
-          <Reveal amount={0.3} duration={1.2} delay={0.15} className="md:col-span-6 md:pt-2 md:ml-4 lg:ml-10">
+          <Reveal direction="left" amount={0.3} duration={1.2} delay={0.15} className="md:col-span-6 md:pt-2 md:ml-4 lg:ml-10">
             <div
               className="font-kanit text-sm sm:text-base lg:text-[18px] text-[#6A6A6A] font-normal max-w-[420px] tiptap-content"
               dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(descriptionText) }}

@@ -52,7 +52,7 @@ const PrakritiHero = ({ data }) => {
       />
       
       {/* Bottom-Left Watercolor Brush Element */}
-      <Reveal direction="right" amount={0.15} duration={1.5} className="absolute bottom-0 -left-20 sm:-bottom-16 sm:-left-20 md:-bottom-20 md:-left-24 lg:-bottom-4 lg:-left-24 w-[260px] sm:w-[400px] md:w-[520px] lg:w-[400px] aspect-square pointer-events-none z-0">
+      <Reveal direction="fade" amount={0.15} duration={1.5} className="absolute bottom-0 -left-20 sm:-bottom-16 sm:-left-20 md:-bottom-20 md:-left-24 lg:-bottom-4 lg:-left-24 w-[260px] sm:w-[400px] md:w-[520px] lg:w-[400px] aspect-square pointer-events-none z-0">
         <img
           src={brushBg}
           alt=""
@@ -66,7 +66,7 @@ const PrakritiHero = ({ data }) => {
         <div className="hidden lg:block lg:col-span-5 xl:col-span-6" />
 
         {/* Right Side Main Typography Content */}
-        <Reveal amount={0.3} duration={1.4} delay={0.15} className="lg:col-span-7 xl:col-span-6 pl-2 sm:pl-4 lg:pl-6">
+        <Reveal direction="left" amount={0.3} duration={1.4} delay={0.15} className="lg:col-span-7 xl:col-span-6 pl-2 sm:pl-4 lg:pl-6">
           <h1 className="font-kanit font-bold text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-[64px] xl:text-[58px] text-[#363636] leading-[1.08] tracking-tight space-y-1 sm:space-y-1.5 md:space-y-2 lg:ml-20 xl:ml-32">
             {headlineLines.map((lineObj, idx) => (
               <span

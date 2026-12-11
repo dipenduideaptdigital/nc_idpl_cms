@@ -137,11 +137,11 @@ const PreviewPage = () => {
       {data.isBlog ? (
         <div className="blog-preview-wrapper font-sans">
           <BlogDetailHero post={data.blogData} />
-          <div className="container mx-auto px-4 md:px-8 max-w-7xl mt-16 opal-move-up mb-12">
+          <div className="container mx-auto px-4 md:px-8 max-w-7xl mt-16 mb-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
               <div className="lg:col-span-8">
                 <article className="bg-transparent">
-                  <div className="flex flex-wrap items-center gap-4 mb-6">
+                  <div className="flex flex-wrap items-center gap-4 mb-6 opal-move-right">
                     {data.blogData.categories?.map(cat => (
                       <span key={cat.id || cat.name} className="px-4 py-1.5 bg-[#6CA844] text-white text-xs font-bold rounded-full uppercase tracking-widest">
                         {cat.name}
@@ -151,11 +151,11 @@ const PreviewPage = () => {
                       {data.blogData.publishedAt ? new Date(data.blogData.publishedAt).toLocaleDateString() : 'Draft Mode'}
                     </span>
                   </div>
-                  <h1 className="font-kanit text-[36px] md:text-[50px] font-medium text-zinc-900 leading-[1.1] tracking-tight mb-8">
+                  <h1 className="font-kanit text-[36px] md:text-[50px] font-medium text-zinc-900 leading-[1.1] tracking-tight mb-8 opal-move-right">
                     {data.blogData.title}
                   </h1>
                   <div className="blog-content-wrapper">
-                    <BlogBlockParser contentPayload={data.blogData.content} />
+                    <BlogBlockParser contentPayload={data.blogData.content} animateText />
                   </div>
                 </article>
               </div>

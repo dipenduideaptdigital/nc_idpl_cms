@@ -35,9 +35,9 @@ const NatureShowcaseSection = ({ data }) => {
 
   // --- ROW 1 DATA ---
   const row1Desc = data?.row1Desc || "NatureCube brings the beauty and tranquility of nature right into your living spaces. We offer a curated selection of products and services designed to create serene and vibrant natural environments within your home.";
-  const gal1 = data?.galleryImages?.[0] ? getAssetUrl(data.galleryImages[0]) : defaultGallery1;
-  const gal2 = data?.galleryImages?.[1] ? getAssetUrl(data.galleryImages[1]) : defaultGallery2;
-  const gal3 = data?.galleryImages?.[2] ? getAssetUrl(data.galleryImages[2]) : defaultGallery3;
+  const galleryImages = Array.isArray(data?.galleryImages)
+    ? data.galleryImages.filter(image => typeof image === 'string' && image.trim()).map(getAssetUrl)
+    : [defaultGallery1, defaultGallery2, defaultGallery3];
 
   // --- ROW 2 DATA ---
   const row2Logo = data?.row2Logo ? getAssetUrl(data.row2Logo) : defaultRipplesLogo;
@@ -64,7 +64,7 @@ const NatureShowcaseSection = ({ data }) => {
         {/* Row 1: NatureCube Showcase */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-start">
           <div className="lg:col-span-3 space-y-6 md:space-y-8 pr-0 lg:pr-6 lg:text-left">
-            <Reveal direction="right" className="mx-auto w-fit lg:mx-0">
+            <Reveal direction="fade" className="mx-auto w-fit lg:mx-0">
               <div aria-label="NatureCube — Living Art Under Water" className="inline-flex flex-col text-[#363636]">
                 <span className="flex items-center font-century-gothic uppercase tracking-[0.055em] leading-none">
                   <span className="text-3xl sm:text-4xl lg:text-[40px] font-light">NATURE</span>
@@ -87,17 +87,17 @@ const NatureShowcaseSection = ({ data }) => {
           </div>
 
           <Reveal
-            direction="left"
-            className="lg:col-span-9 min-w-0 -mx-4 sm:mx-0 lg:-mr-20"
+            direction="fade"
+            className="lg:col-span-9 min-w-0 -mx-4 sm:mx-0 lg:-mr-20 lg:relative lg:-left-6"
           >
-            <ImageCarousel images={[gal1, gal2, gal3]} />
+            {galleryImages.length > 0 && <ImageCarousel images={galleryImages} />}
           </Reveal>
         </div>
 
         {/* Row 2: Ripples Aquatic Studio */}
         <div ref={ripplesTriggerRef} className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-4 items-center relative mt-12 lg:mt-16">
           <div className="lg:col-span-4 flex justify-center items-center lg:translate-x-5">
-            <Reveal direction="right" subtle clip={false} triggerRef={ripplesTriggerRef} amount={0.3} duration={1.25} className="w-[190px] sm:w-[230px] lg:w-[300px] lg:translate-y-10">
+            <Reveal direction="fade" triggerRef={ripplesTriggerRef} amount={0.3} duration={1.25} className="w-[190px] sm:w-[230px] lg:w-[300px] lg:translate-y-10">
               <img src={row2Logo} alt="Ripples Logo" className="w-full h-auto object-contain" />
             </Reveal>
           </div>
@@ -121,7 +121,7 @@ const NatureShowcaseSection = ({ data }) => {
           </Reveal>
 
           <Reveal
-            direction="left"
+            direction="fade"
             subtle
             clip={false}
             triggerRef={ripplesTriggerRef}
@@ -143,16 +143,17 @@ const NatureShowcaseSection = ({ data }) => {
         {/* Row 3: Gulmohar Concept Gardening */}
         <div ref={gulmoharTriggerRef} className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-12 items-start mt-12 lg:mt-32 pb-12 lg:pb-16">
           <div className="lg:col-span-4 flex justify-center lg:justify-start order-2 lg:order-1 lg:mt-20">
-            <Reveal direction="right" subtle clip={false} triggerRef={gulmoharTriggerRef} amount={0.3} duration={1.25} className="w-[180px] sm:w-[220px] lg:w-[340px] xl:w-[380px] pointer-events-none">
+            <Reveal direction="fade" triggerRef={gulmoharTriggerRef} amount={0.3} duration={1.25} className="w-[180px] sm:w-[220px] lg:w-[340px] xl:w-[380px] pointer-events-none">
               <img src={row3FloatingImg} alt="Terrarium" className="w-full h-auto object-contain filter drop-shadow-xl" />
             </Reveal>
           </div>
 
-          <Reveal direction="left" subtle clip={false} triggerRef={gulmoharTriggerRef} amount={0.3} delay={0.2} duration={1.25} className="lg:col-span-8 lg:pl-6 text-center lg:text-left order-1 lg:order-2" contentClassName="space-y-4">
+          <div className="lg:col-span-8 lg:pl-6 text-center lg:text-left order-1 lg:order-2 space-y-4">
             <div className="w-[160px] sm:w-[220px] lg:w-[260px] xl:w-[280px] mx-auto lg:mx-0">
               <img src={row3Logo} alt="Gulmohar Logo" className="w-full h-auto object-contain" />
             </div>
 
+            <Reveal direction="left" triggerRef={gulmoharTriggerRef} amount={0.3} delay={0.2} duration={1.25} contentClassName="space-y-4">
             <p
               className="font-kanit ml-0 lg:ml-32 text-base sm:text-lg lg:text-[22px] text-[#676767] leading-relaxed lg:leading-[37px] tracking-[0%] font-light max-w-md lg:max-w-[450px] mx-auto lg:mx-0"
               dangerouslySetInnerHTML={{ __html: row3Desc }}
@@ -168,7 +169,8 @@ const NatureShowcaseSection = ({ data }) => {
                 </span>
               </Link>
             </div>
-          </Reveal>
+            </Reveal>
+          </div>
         </div>
 
       </div>

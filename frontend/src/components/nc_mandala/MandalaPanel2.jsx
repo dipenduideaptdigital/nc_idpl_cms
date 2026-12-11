@@ -48,7 +48,7 @@ const MandalaPanel2 = ({ data, scrollRoot }) => {
           </div>
 
           {/* Transparent tree loop, with the admin image as its poster. */}
-          <div className="absolute bottom-[-100px] right-2 sm:right-[-20px] z-20 w-[130px] sm:w-[160px] lg:w-[190px]">
+          <div className="absolute bottom-[-80px] right-2 sm:right-[-20px] z-20 w-[130px] sm:w-[160px] lg:w-[190px]">
             <video
               ref={videoRef}
               muted

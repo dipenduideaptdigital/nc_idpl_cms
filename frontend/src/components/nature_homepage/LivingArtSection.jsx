@@ -131,7 +131,7 @@ const LivingArtSection = ({ data }) => {
               className="relative bg-[#0e2129] rounded-tl-xs rounded-tr-none p-6 sm:p-10 lg:p-14 text-white shadow-2xl overflow-visible min-h-[420px] sm:min-h-[460px] lg:min-h-[600px] flex flex-col justify-between flex-1"
             >
 
-              <div className="max-w-xs sm:max-w-sm lg:max-w-md relative z-30 space-y-6 lg:space-y-5">
+              <Reveal direction="left" triggerRef={carousel.panelRef} amount={0.3} duration={1.4} className="max-w-xs sm:max-w-sm lg:max-w-md relative z-30" contentClassName="space-y-6 lg:space-y-5">
                 {/* Overlapping grid cells reserve the tallest slide's height. */}
                 <div className="grid">
                   {tabsToRender.map((tab, index) => (
@@ -163,7 +163,7 @@ const LivingArtSection = ({ data }) => {
                     </span>
                   </button>
                 </div>
-              </div>
+              </Reveal>
 
               {/* Background Paint Splash (bush3) */}
               <div className="absolute bottom-[-40px] sm:bottom-[-50px] lg:bottom-[-220px] 2xl:bottom-[-250px] right-[14%] lg:right-[16%] w-[220px] sm:w-[280px] lg:w-[520px] 2xl:w-[600px] h-[220px] sm:h-[280px] lg:h-[460px] 2xl:h-[540px] pointer-events-none z-10 opacity-100 transform scale-y-[-1] rotate-180">
@@ -193,11 +193,8 @@ const LivingArtSection = ({ data }) => {
       </div>
 
       {/* Bottom Section: Footer Quote */}
-      <Reveal
-        direction="fade"
-        amount={0.3}
-        className="mt-12 sm:mt-16 lg:mt-40 text-center max-w-6xl mx-auto px-4"
-        contentClassName="space-y-4"
+      <div
+        className="mt-12 sm:mt-16 lg:mt-40 text-center max-w-6xl mx-auto px-4 space-y-4"
       >
         <span className="font-kanit text-sm sm:text-base font-semibold text-[#6CAB44] tracking-wide block lowercase">
           {footerTagline}
@@ -205,11 +202,11 @@ const LivingArtSection = ({ data }) => {
         <div
           role="heading"
           aria-level={4}
-          className="font-serif text-[28px] sm:text-[38px] lg:text-[50px] italic font-medium text-[#222222] leading-[1.2] tracking-normal text-center [&>p]:m-0"
-          style={{ fontFamily: "'Larken-MediumItalic', 'Larken-LightItalic', 'Cormorant Garamond', 'Instrument Serif', serif", fontWeight: 500, fontStyle: 'italic' }}
+          className="font-serif text-[28px] sm:text-[38px] lg:text-[50px] italic font-black text-[#222222] leading-[1.2] tracking-normal text-center [&>p]:m-0 [&_*]:font-black!"
+          style={{ fontFamily: "'Larken-MediumItalic', 'Larken-LightItalic', 'Cormorant Garamond', 'Instrument Serif', serif", fontWeight: 900, fontStyle: 'italic' }}
           dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(footerQuote) }}
         />
-      </Reveal>
+      </div>
 
       {/* Video Modal Placeholder */}
       {isPlaying && (

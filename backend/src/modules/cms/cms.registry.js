@@ -7,6 +7,7 @@ import {
   footerSchema,
   contactRoutingSettingsSchema,
   ncContactPageSchema,
+  knowledgePageSchema,
 
   // ---- NATURE CUBE SCHEMAS ----
   ncHeroSchema,
@@ -44,6 +45,7 @@ export const CMS_REGISTRY = {
   "global_general_settings": globalGeneralSettingsSchema,
   "contact_routing_settings": contactRoutingSettingsSchema,
   "nc_contact_page": ncContactPageSchema,
+  "knowledge_page": knowledgePageSchema,
   
   // NATURE CUBE SECTIONS
   "nc_homepage_hero": ncHeroSchema,

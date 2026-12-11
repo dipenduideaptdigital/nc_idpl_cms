@@ -1,22 +1,12 @@
 import React from 'react';
 import TipTapEditor from '../TipTapEditor';
 import ImageField from '../ImageField';
+import ShowcaseGalleryEditor from './ShowcaseGalleryEditor';
 
 const ShowcaseCustomization = ({ data, setData }) => {
   
   const handleChange = (field, value) => {
     setData(prev => ({ ...prev, [field]: value }));
-  };
-
-  const handleGalleryChange = (url, index) => {
-    setData(prev => {
-      const newGallery = [...(prev.galleryImages || [])];
-      while (newGallery.length <= index) {
-        newGallery.push('');
-      }
-      newGallery[index] = url;
-      return { ...prev, galleryImages: newGallery };
-    });
   };
 
   return (
@@ -46,20 +36,7 @@ const ShowcaseCustomization = ({ data, setData }) => {
           </div>
         </div>
         
-        <div className="border-t border-zinc-200 dark:border-zinc-800 pt-6 transition-colors duration-300">
-          <label className="block text-sm font-semibold mb-4 text-zinc-700 dark:text-zinc-300 transition-colors duration-300">Gallery Images (3 required)</label>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[0, 1, 2].map(idx => (
-              <div key={idx} className="border border-zinc-200 dark:border-zinc-800 p-4 rounded-xl bg-white dark:bg-zinc-900 shadow-sm transition-colors duration-300">
-                <label className="block text-xs font-semibold text-zinc-500 dark:text-zinc-400 mb-2 uppercase tracking-wider transition-colors duration-300">Image 0{idx + 1}</label>
-                <ImageField 
-                  value={data.galleryImages?.[idx] || ''} 
-                  onChange={url => handleGalleryChange(url, idx)} 
-                />
-              </div>
-            ))}
-          </div>
-        </div>
+        <ShowcaseGalleryEditor value={data.galleryImages} onChange={images => handleChange('galleryImages', images)} />
       </div>
 
       {/* ROW 2: Ripples */}
