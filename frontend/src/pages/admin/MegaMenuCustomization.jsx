@@ -387,13 +387,12 @@ const MegaMenuCustomization = () => {
                             Logo
                           </label>
 
-                          <div className="w-full max-w-[240px]">
+                          <div className="w-full max-w-[240px] min-w-0 overflow-hidden rounded-xl [&_img]:!w-full [&_img]:!h-full [&_img]:!object-contain [&_img]:!p-4">
                             <ImageField
                               value={data[key].logo || ''}
                               onChange={(value) =>
                                 handleCardChange(key, 'logo', value)
                               }
-                              variant="logo"
                             />
                           </div>
                         </div>
