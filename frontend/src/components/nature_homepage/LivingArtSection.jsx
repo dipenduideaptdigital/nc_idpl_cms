@@ -3,6 +3,7 @@ import DOMPurify from 'dompurify';
 import Reveal from '../../animations/Reveal';
 import HeadingReveal from '../../animations/HeadingReveal';
 import CarouselSlide from '../../animations/CarouselSlide';
+import CarouselArtwork from '../../animations/CarouselArtwork';
 import PanelEntrance from '../../animations/PanelEntrance';
 import CarouselOption from '../../animations/CarouselOption';
 import useScrollCarousel from '../../animations/useScrollCarousel';
@@ -128,10 +129,14 @@ const LivingArtSection = ({ data }) => {
   if (data?.isVisible === false) return null;
 
   return (
-    <section className="relative w-full bg-white pt-12 sm:pt-16 lg:pt-20 pb-0 overflow-hidden select-none">
+    <section
+      ref={carousel.interactionRef}
+      {...carousel.interactionEvents}
+      className="relative w-full bg-white pt-12 sm:pt-16 lg:pt-20 pb-0 overflow-hidden select-none"
+    >
 
       {/* Main Content Grid: Left Info & Right Large Dark Card */}
-      <div className="flex flex-col lg:flex-row items-stretch relative">
+      <div ref={carousel.contentRef} className="flex flex-col lg:flex-row items-stretch relative">
 
         {/* Left Column */}
         <div className="w-full lg:w-[42%] xl:w-[40%] flex-shrink-0 flex flex-col justify-between px-4 sm:px-8 lg:pl-12 xl:pl-20 2xl:pl-28 lg:pr-8">
@@ -201,22 +206,29 @@ const LivingArtSection = ({ data }) => {
             {/* Main Dark Card Container - no right rounding, bleeds to edge */}
             <div
               ref={carousel.panelRef}
-              {...carousel.panelEvents}
               role="region"
               aria-roledescription="carousel"
               aria-label="Living art collections"
-              className="relative bg-[#0e2129] rounded-tl-xs rounded-tr-none p-6 sm:p-10 lg:p-14 text-white shadow-2xl overflow-visible min-h-[420px] sm:min-h-[460px] lg:min-h-[600px] flex flex-col justify-between flex-1"
+              className="relative bg-[#0e2129] rounded-tl-xs rounded-tr-none p-6 pt-4 sm:p-10 sm:pt-6 lg:p-6 lg:pt-4 xl:p-10 xl:pt-6 2xl:p-14 2xl:pt-8 text-white shadow-2xl overflow-visible min-h-[420px] sm:min-h-[460px] lg:min-h-[600px] flex flex-col justify-between flex-1 lg:grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-center lg:gap-x-6 lg:gap-y-3 xl:gap-x-8"
             >
 
-              <Reveal direction="left" triggerRef={carousel.panelRef} amount={0.3} duration={1.4} className="max-w-xs sm:max-w-sm lg:max-w-md relative z-30" contentClassName="space-y-6 lg:space-y-5">
+              {/* Give the original-size title a full row above the text and artwork. */}
+              <Reveal direction="left" triggerRef={carousel.panelRef} amount={0.3} duration={1.4} className="relative z-30 min-w-0 mb-3 lg:mb-0 lg:col-span-2" contentClassName="grid">
+                {tabsToRender.map((tab, index) => (
+                  <CarouselSlide key={tab.id} active={carousel.index === index}>
+                    <h3 className="font-larken text-4xl sm:text-5xl lg:text-6xl xl:text-7xl italic font-normal text-white tracking-wide leading-tight break-words">
+                      {tab.title}
+                    </h3>
+                  </CarouselSlide>
+                ))}
+              </Reveal>
+
+              <Reveal direction="left" triggerRef={carousel.panelRef} amount={0.3} duration={1.4} className="min-w-0 max-w-xs sm:max-w-sm lg:max-w-none lg:self-start relative z-30" contentClassName="space-y-6 lg:space-y-5 [&_*]:break-words">
                 {/* Overlapping grid cells reserve the tallest slide's height. */}
                 <div className="grid">
                   {tabsToRender.map((tab, index) => (
                     <CarouselSlide key={tab.id} active={carousel.index === index}>
                       <div className="space-y-6 lg:space-y-5">
-                        <h3 className="font-larken text-4xl sm:text-5xl lg:text-6xl xl:text-7xl italic font-normal text-white tracking-wide leading-tight">
-                          {tab.title}
-                        </h3>
                         <div
                           className="font-kanit text-lg text-zinc-200 leading-relaxed font-normal [&>p]:mb-2 last:[&>p]:mb-0 [&_*]:!text-[18px]"
                           dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(tab.desc1 || '') }}
@@ -242,26 +254,28 @@ const LivingArtSection = ({ data }) => {
                 </div>
               </Reveal>
 
-              {/* Background Paint Splash (bush3) */}
-              <div className="absolute bottom-[-40px] sm:bottom-[-50px] lg:bottom-[-180px] 2xl:bottom-[-200px] right-[14%] lg:right-[5%] w-[220px] sm:w-[280px] lg:w-[420px] 2xl:w-[480px] h-[220px] sm:h-[280px] lg:h-[380px] 2xl:h-[430px] pointer-events-none z-0 opacity-100 lg:opacity-60 transform scale-y-[-1] rotate-180">
-                <img
-                  src={brush1Img}
-                  alt=""
-                  className="w-full h-full object-contain filter brightness-100 contrast-90"
-                />
-              </div>
-
               {/* Terrarium / Paludarium Box Image */}
-              <div className="relative lg:absolute self-end lg:self-auto mt-6 lg:mt-0 right-0 lg:bottom-[-80px] xl:bottom-[-95px] 2xl:bottom-[-110px] z-20 w-full max-w-[380px] sm:max-w-[440px] md:w-[360px] lg:max-w-none lg:w-[300px] xl:w-[360px] 2xl:w-[420px] pointer-events-none grid items-end">
-                {tabsToRender.map((tab, index) => (
-                  <CarouselSlide key={tab.id} active={carousel.index === index} image>
-                    <img
-                      src={typeof tab.image === 'string' && tab.image.trim() ? getAssetUrl(tab.image.trim()) : boxImg}
-                      alt={tab.title}
-                      className="w-full h-auto object-contain filter"
-                    />
-                  </CarouselSlide>
-                ))}
+              <div className="relative isolate self-end mt-6 lg:mt-0 lg:-mb-6 xl:-mb-10 2xl:-mb-14 z-20 w-full min-w-0 max-w-[380px] sm:max-w-[440px] md:w-[360px] lg:w-[calc(100%+1.5rem)] xl:w-[calc(100%+2.5rem)] 2xl:w-[calc(100%+3.5rem)] lg:max-w-none aspect-square lg:aspect-auto lg:h-[460px] xl:h-[500px] 2xl:h-[520px] pointer-events-none">
+                {/* Keep the brush anchored behind the artwork, extending to its left. */}
+                <div
+                  aria-hidden="true"
+                  className="absolute bottom-0 left-[-8%] lg:left-[-22%] w-[115%] lg:w-[125%] h-[90%] z-0 bg-[#6CA844] opacity-40 transform scale-y-[-1] rotate-180"
+                  style={{
+                    maskImage: `url("${brush1Img}")`,
+                    WebkitMaskImage: `url("${brush1Img}")`,
+                    maskSize: 'contain',
+                    WebkitMaskSize: 'contain',
+                    maskRepeat: 'no-repeat',
+                    WebkitMaskRepeat: 'no-repeat',
+                    maskPosition: 'center bottom',
+                    WebkitMaskPosition: 'center bottom',
+                  }}
+                />
+                <CarouselArtwork
+                  src={typeof currentTab.image === 'string' && currentTab.image.trim() ? getAssetUrl(currentTab.image.trim()) : boxImg}
+                  alt={currentTab.title}
+                  fallbackSrc={boxImg}
+                />
               </div>
 
             </div>

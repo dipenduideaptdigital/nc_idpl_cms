@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { SlidersHorizontal, Save, Loader2, CheckCircle2, AlertCircle, Image as ImageIcon, X, FolderOpen } from 'lucide-react';
 import apiClient from '../../../api/client';
 import MediaPickerModal from '../../../components/admin/MediaPickerModal';
+import ImageField from '../../../components/admin/ImageField';
 
 const getAssetUrl = (path) => {
   if (!path) return '';
@@ -20,6 +21,7 @@ const GeneralSettings = () => {
     supportEmail: 'support@naturecube.com',
     faviconImage: '',
     adminLoginLogo: '',
+    popupImage: '',
     errorPageImage: '',
     errorPageTitle: 'Page Not Found',
     errorPageDescription: "The page you are looking for doesn't exist or has been moved.",
@@ -249,6 +251,20 @@ const GeneralSettings = () => {
 
             {/* Right Column: 404 Settings */}
             <div className="space-y-6">
+              <div className="bg-white dark:bg-zinc-900 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800 overflow-hidden transition-colors duration-300">
+                <div className="px-5 py-3 border-b border-zinc-100 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-800/50">
+                  <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">Popup Image</h2>
+                </div>
+                <div className="p-5 space-y-3">
+                  <ImageField
+                    value={formData.popupImage || ''}
+                    onChange={value => setFormData(prev => ({ ...prev, popupImage: value }))}
+                  />
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                    Image shown in the contact popup across the website. Leave empty to use the default image.
+                  </p>
+                </div>
+              </div>
               <div className="bg-white dark:bg-zinc-900 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800 overflow-hidden h-fit transition-colors duration-300">
                 <div className="px-5 py-3 border-b border-zinc-100 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-800/50">
                   <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">404 Error Page (Not Found)</h2>

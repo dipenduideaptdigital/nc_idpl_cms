@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ChevronDown, ChevronRight, X, Loader2, CheckCircle, AlertCircle } from 'lucide-react';
 import defaultGallery4 from '../../assets/nc_home/plant_hero.jpg';
 import apiClient from '../../api/client';
@@ -13,7 +13,26 @@ const getAssetUrl = (path) => {
 };
 
 const GetInTouch = ({ data, isModal = false, onClose }) => {
-  const image = data?.image ? getAssetUrl(data.image) : defaultGallery4;
+  const [popupImage, setPopupImage] = useState(null);
+  const image = isModal
+    ? (popupImage === null ? null : getAssetUrl(popupImage) || defaultGallery4)
+    : (data?.image ? getAssetUrl(data.image) : defaultGallery4);
+
+  useEffect(() => {
+    if (!isModal) return;
+    const controller = new AbortController();
+    apiClient.get('/cms/section/global_general_settings', { signal: controller.signal, timeout: 10000 })
+      .then(response => {
+        if (controller.signal.aborted) return;
+        const content = response.data?.data?.content || response.data?.content;
+        setPopupImage(typeof content?.popupImage === 'string' ? content.popupImage.trim() : '');
+      })
+      .catch(() => {
+        // Keep the existing image when settings are unavailable.
+        if (!controller.signal.aborted) setPopupImage('');
+      });
+    return () => controller.abort();
+  }, [isModal]);
 
   const [formData, setFormData] = useState({
     name: '',
@@ -213,7 +232,7 @@ const GetInTouch = ({ data, isModal = false, onClose }) => {
 
         {/* Right Image */}
         <div className="w-full md:w-1/2 relative hidden md:block">
-          <img src={image} alt="Contact" className="w-full h-full object-cover" />
+          {image && <img src={image} alt="Contact" className="w-full h-full object-cover" onError={isModal && popupImage ? () => setPopupImage('') : undefined} />}
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
           <div className="absolute bottom-10 left-10 right-10 text-white text-left font-kanit">
             <h3 className="text-2xl font-light tracking-wide mb-2">LET'S BUILD SOMETHING <span className="font-medium">GREAT.</span></h3>

@@ -1,12 +1,13 @@
 import { useRef } from 'react';
 import { useInView, useReducedMotion } from 'motion/react';
 
-export default function usePhilosophyMotion(scrollRoot) {
+export default function usePhilosophyMotion(scrollRoot, amount = 0.95) {
   const panelRef = useRef(null);
-  // Half-screen transition stops must not trigger the next scene's entrance.
-  const inView = useInView(panelRef, { root: scrollRoot, amount: 0.95, once: true });
+  // Incoming scenes can reveal during the page transition instead of arriving blank.
+  const inView = useInView(panelRef, { root: scrollRoot, amount, once: true });
   const reducedMotion = useReducedMotion();
-  const immediate = reducedMotion || (typeof document !== 'undefined' && document.body.classList.contains('puck-mode'));
+  const immediate = reducedMotion || typeof IntersectionObserver === 'undefined'
+    || (typeof document !== 'undefined' && document.body.classList.contains('puck-mode'));
   const reveal = (from, delay = 0) => ({
     initial: immediate ? false : from,
     animate: immediate || inView ? { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 } : from,
