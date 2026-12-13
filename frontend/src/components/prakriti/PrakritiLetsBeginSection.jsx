@@ -21,7 +21,7 @@ const PrakritiLetsBeginSection = ({ data }) => {
   const imageOverlaySrc = data?.imageOverlay ? getAssetUrl(data.imageOverlay) : gallery2;
 
   return (
-    <section className="w-full bg-white text-[#1f2937] py-16 sm:py-24 md:py-28 px-6 sm:px-10 lg:px-16 overflow-hidden select-none font-kanit border-t border-zinc-100">
+    <section className="w-full bg-white text-[#1f2937] pt-16 pb-4 sm:pt-24 sm:pb-6 md:pt-28 md:pb-8 px-6 sm:px-10 lg:px-16 overflow-hidden select-none font-kanit border-t border-zinc-100">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-12 items-center">
           

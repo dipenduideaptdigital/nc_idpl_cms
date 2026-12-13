@@ -8,7 +8,7 @@ import treeVideo from '../../assets/nc_mandala/philosophy-tree.webm';
 import { resolveAssetUrl } from '../../utils/assetResolver';
 import brush1 from '../../assets/nc_logo/brush1.png';
 const MandalaPanel2 = ({ data, scrollRoot }) => {
-  const { panelRef, text, artwork } = usePhilosophyMotion(scrollRoot);
+  const { panelRef, text, artwork } = usePhilosophyMotion(scrollRoot, 0.35);
   const videoRef = useRef(null);
   const videoInView = useInView(videoRef, { root: scrollRoot, amount: 0.15 });
 
@@ -33,7 +33,7 @@ const MandalaPanel2 = ({ data, scrollRoot }) => {
       <div className="w-full max-w-5xl mx-auto flex flex-col md:flex-row items-center md:items-start justify-between gap-3 lg:gap-5 pl-12 sm:pl-24 lg:pl-32 pr-4 sm:pr-8">
         
         {/* Left Visual Composition: Top-Left Mandala Pattern + Diagonally Spanning Green Blob + Bottom-Right Plant Branch */}
-        <m.div {...artwork()} className="relative flex-shrink-0 w-[260px] sm:w-[320px] lg:w-[380px] h-[280px] sm:h-[340px]">
+        <m.div {...artwork(0.12)} className="relative flex-shrink-0 w-[260px] sm:w-[320px] lg:w-[380px] h-[280px] sm:h-[340px]">
           
           {/* Diagonally Spanning Soft Green Watercolor Blob Background */}
           <img src={brush1} alt="Brush1" className="w-full h-auto object-contain filter drop-shadow-sm rotate-[12deg]"/>
@@ -68,12 +68,12 @@ const MandalaPanel2 = ({ data, scrollRoot }) => {
         <div className="max-w-xs sm:max-w-sm lg:max-w-md space-y-5 pt-2 md:pt-16 ml-2 sm:ml-4">
           
           {/* Title: 2-Line "elements of balance" (Dynamic lowercase bold dark font) */}
-          <m.h2 {...text(0.12)} className="text-3xl sm:text-3xl lg:text-[40px] font-extrabold text-zinc-900 tracking-tight lowercase font-kanit leading-[0.95] max-w-[260px] sm:max-w-[320px]">
+          <m.h2 {...text(0, 'left')} className="text-3xl sm:text-3xl lg:text-[40px] font-extrabold text-zinc-900 tracking-tight lowercase font-kanit leading-[0.95] max-w-[260px] sm:max-w-[320px]">
             <div>{data?.titleLine1 || "elements of"}</div>
             <div>{data?.titleLine2 || "balance"}</div>
           </m.h2>
 
-          <m.div {...text(0.3)} className="space-y-6 pt-2">
+          <m.div {...text(0.28)} className="space-y-6 pt-2">
             {/* Paragraph 1 (Dynamic Rich Text from TipTap) */}
             <div 
               className="text-xs sm:text-sm text-[#6A6A6A] font-normal leading-relaxed text-left max-w-xs sm:max-w-sm tiptap-content [&>p]:mb-0"

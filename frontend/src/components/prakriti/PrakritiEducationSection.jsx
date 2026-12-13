@@ -169,6 +169,14 @@ const PrakritiEducationSection = ({ data }) => {
         className="relative w-full min-h-[100svh] bg-white pt-28 pb-10 px-6 sm:px-12 lg:px-20 xl:px-24 flex items-center font-kanit"
       >
         <div className="w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+          <p
+            className="relative -top-4 sm:-top-6 md:col-span-3 mb-6 sm:mb-8 lg:mb-10 text-balance text-center font-serif text-[28px] sm:text-[38px] lg:text-[50px] italic font-black leading-[1.2] tracking-normal text-[#222222]"
+            style={{ fontFamily: "'Larken-MediumItalic', 'Larken-LightItalic', 'Cormorant Garamond', 'Instrument Serif', serif", fontWeight: 900, fontStyle: 'italic' }}
+          >
+            From the field to the workshop table to the community circle,{' '}
+            <br className="hidden xl:block" />
+            Prakriti Lab keeps learning close to nature.
+          </p>
           {cardsToRender.map((card, index) => {
             const imgSrc = card.image ? getAssetUrl(card.image) : defaultCards[index]?.image || '';
             const targetSlug = card.activityKey || ACTIVITY_KEYS[index] || 'field-trips';

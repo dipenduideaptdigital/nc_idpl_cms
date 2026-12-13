@@ -6,7 +6,8 @@ import useHomepageBlogs from '../../hooks/useHomepageBlogs';
 import { resolveAssetUrl } from '../../utils/assetResolver';
 import defaultThumbnail from '../../assets/blog/sample1.png';
 
-const stepClasses = ['lg:mt-45', 'lg:mt-30', 'lg:mt-15', 'lg:mt-0'];
+// Each desktop card rises by exactly 60px; smaller screens use level rows.
+const stepClasses = ['lg:mt-[180px]', 'lg:mt-[120px]', 'lg:mt-[60px]', 'lg:mt-0'];
 
 const OurBlogsSection = ({ data }) => {
   const { posts, loading, error } = useHomepageBlogs();
@@ -36,7 +37,7 @@ const OurBlogsSection = ({ data }) => {
         {/* Header Block */}
         <Reveal direction="right" subtle clip={false} amount={0.3} duration={1.25} triggerRef={isDesktop ? sectionTriggerRef : undefined} className="max-w-[400px]">
           {/* Tag */}
-          <span className="font-kanit text-[18px] sm:text-[20px] font-medium text-[#7BA641] tracking-wide block lowercase mb-2">
+          <span className="font-kanit text-[20px] sm:text-[30px] font-medium text-[#7BA641] tracking-wide block lowercase mb-4 sm:mb-5">
             {tagline}
           </span>
 
@@ -83,10 +84,12 @@ const OurBlogsSection = ({ data }) => {
         )}
         <div aria-busy={loading} className="mt-6 lg:-mt-24 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-start">
           {loading && stepClasses.map((step, index) => (
-            <div key={index} aria-hidden="true" className={`p-3 bg-zinc-50 ${step}`}>
-              <div className="h-[150px] sm:h-[180px] bg-zinc-100 motion-safe:animate-pulse" />
-              <div className="h-6 mt-4 mx-4 bg-zinc-100" />
-              <div className="h-20 mt-3 mx-4 bg-zinc-100" />
+            <div key={index} aria-hidden="true" className={`p-3 -mx-3 ${step}`}>
+              <div className="border border-zinc-100/90 bg-white p-5 sm:p-3">
+                <div className="mb-4 h-[150px] sm:h-[180px] bg-zinc-100 motion-safe:animate-pulse" />
+                <div className="h-[84px] sm:h-[90px] mb-2.5 mx-4 bg-zinc-100" />
+                <div className="h-24 mx-4 bg-zinc-100" />
+              </div>
             </div>
           ))}
           {posts.map((card, index) => {
@@ -104,8 +107,8 @@ const OurBlogsSection = ({ data }) => {
                 delay={isDesktop ? index * 0.25 : 0}
                 className={`p-3 -mx-3 ${stepClasses[index] || 'lg:mt-0'}`}
               >
-                <Link to={`/blog/${card.slug}`} className="bg-white p-5 sm:p-3 lg:min-h-[336px] border border-zinc-100/90 shadow-[0_8px_30px_rgba(0,0,0,0.08)] flex flex-col focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6CA844] motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-2">
-                  <div className="w-full h-[150px] sm:h-[180px] lg:h-[180px] overflow-hidden mb-4 bg-zinc-100">
+                <Link to={`/blog/${card.slug}`} className="bg-white p-5 sm:p-3 border border-zinc-100/90 shadow-[0_8px_30px_rgba(0,0,0,0.08)] flex flex-col focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6CA844] motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-2">
+                  <div className="w-full h-[150px] sm:h-[180px] shrink-0 overflow-hidden mb-4 bg-zinc-100">
                     <img
                       src={cardImg}
                       alt={card.title}
@@ -115,11 +118,11 @@ const OurBlogsSection = ({ data }) => {
                     />
                   </div>
 
-                  <h3 className="font-reem-fun font-bold text-lg sm:text-xl text-zinc-900 mb-2.5 px-4">
+                  <h3 title={card.title} className="font-reem font-bold text-lg sm:text-xl text-zinc-900 mb-2.5 px-4 leading-[28px] sm:leading-[30px] h-[84px] sm:h-[90px] shrink-0 line-clamp-3 break-words">
                     {card.title}
                   </h3>
 
-                  <p className="font-kanit font-light text-sm sm:text-base text-zinc-900 leading-relaxed px-4">
+                  <p className="font-kanit font-light text-sm sm:text-base text-zinc-900 leading-6 px-4 h-24 shrink-0 line-clamp-4 break-words">
                     {card.excerpt || ''}
                   </p>
                 </Link>

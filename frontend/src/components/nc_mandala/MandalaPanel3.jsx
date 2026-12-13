@@ -10,7 +10,7 @@ import { resolveAssetUrl } from '../../utils/assetResolver';
 import bush3 from '../../assets/nc_logo/bush3.png';
 
 const MandalaPanel3 = ({ data, scrollRoot }) => {
-  const { panelRef, text, artwork, fish } = usePhilosophyMotion(scrollRoot);
+  const { panelRef, text, artwork, fish } = usePhilosophyMotion(scrollRoot, 0.35);
   const videoRef = useRef(null);
   const videoInView = useInView(videoRef, { root: scrollRoot, amount: 0.15 });
 
@@ -64,7 +64,7 @@ const MandalaPanel3 = ({ data, scrollRoot }) => {
       <div className="w-full max-w-5xl mr-auto flex flex-col md:flex-row items-center md:items-start justify-start md:justify-start gap-5 lg:gap-8 pl-0 sm:pl-4 lg:pl-8 pr-4 sm:pr-8">
         
         {/* Left Visual Composition: Green Blob + Split Dark Mandala Artwork */}
-        <m.div {...artwork()} className="relative flex-shrink-0 w-[260px] sm:w-[320px] md:w-[360px] lg:w-[400px] aspect-square flex items-center justify-center">
+        <m.div {...artwork(0.12)} className="relative flex-shrink-0 w-[260px] sm:w-[320px] md:w-[360px] lg:w-[400px] aspect-square flex items-center justify-center">
           
           {/* Light Green Watercolor Splash Background */}
           {/* <div className="absolute inset-0 z-0 bg-[#E5EED7]/75 rounded-full blur-2xl scale-105 pointer-events-none" /> */}
@@ -87,7 +87,7 @@ const MandalaPanel3 = ({ data, scrollRoot }) => {
         <div className="relative z-10 max-w-xs sm:max-w-sm lg:max-w-md space-y-4 pt-2 md:pt-4">
           
           {/* Title: "elements of balance" (lowercase bold dark text) */}
-          <m.h2 {...text(0.12)} className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-zinc-900 tracking-tight lowercase font-kanit">
+          <m.h2 {...text(0, 'left')} className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-zinc-900 tracking-tight lowercase font-kanit">
             {title}
           </m.h2>
 

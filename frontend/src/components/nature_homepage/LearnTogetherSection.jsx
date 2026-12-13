@@ -17,7 +17,7 @@ const LearnTogetherSection = ({ data }) => {
   if (data?.isVisible === false) return null;
 
   return (
-    <section className="relative w-full bg-white py-16 sm:py-20 lg:py-24 px-6 sm:px-12 lg:px-24 overflow-hidden select-none">
+    <section className="relative w-full bg-white pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24 px-6 sm:px-12 lg:px-24 overflow-hidden select-none">
       {/* Background Graphic */}
       <div className="absolute right-[-40px] bottom-[50px] pointer-events-none z-0 opacity-100 transform -scale-x-100">
         <img src={brush2Img} alt="" className="w-[200px] lg:w-[400px] h-auto object-contain" />
@@ -25,7 +25,7 @@ const LearnTogetherSection = ({ data }) => {
 
       <div className="relative z-10 max-w-7xl mx-auto flex flex-col items-start space-y-6">
         {/* Tagline */}
-        <span className="font-kanit text-lg sm:text-xl lg:text-[20px] font-medium text-[#6CAB44] tracking-wide lowercase">
+        <span className="font-kanit text-[20px] sm:text-[30px] font-medium text-[#6CAB44] tracking-wide lowercase">
           {tagline}
         </span>
 

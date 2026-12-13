@@ -48,6 +48,7 @@ export const globalGeneralSettingsSchema = z.object({
     supportEmail: z.string().email().optional().or(z.literal('')),
     faviconImage: z.string().optional().nullable(),
     adminLoginLogo: z.string().optional().nullable(),
+    popupImage: z.string().optional().nullable(),
     errorPageImage: z.string().optional().nullable(),
     errorPageTitle: z.string().max(150).optional(),
     errorPageDescription: z.string().max(500).optional(),

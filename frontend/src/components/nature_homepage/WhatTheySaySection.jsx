@@ -70,7 +70,7 @@ const WhatTheySaySection = ({ data }) => {
         <img src={brushBg} alt="" className="w-full h-auto object-contain object-left-top" />
       </div>
 
-      <div className="relative z-10 mx-auto grid max-w-[1200px] min-w-0 grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+      <div className="relative z-10 mx-auto grid max-w-[1200px] min-w-0 grid-cols-1 items-start gap-x-8 gap-y-4 lg:grid-cols-12 lg:gap-12">
         
         {/* Left Column */}
         <Reveal
@@ -81,7 +81,7 @@ const WhatTheySaySection = ({ data }) => {
           contentClassName="flex min-w-0 flex-col items-start pt-0 lg:pt-4"
         >
           <Reveal direction="right" amount={0.25} duration={1.4} className="w-full">
-          <span className="font-kanit text-[18px] sm:text-[20px] font-medium text-[#6CA844] tracking-wide block lowercase mb-3">
+          <span className="font-kanit text-[20px] sm:text-[30px] font-medium text-[#6CA844] tracking-wide block lowercase mb-3">
             {tagline}
           </span>
 
@@ -95,7 +95,7 @@ const WhatTheySaySection = ({ data }) => {
           </div>
 
           <h2 
-            className="mb-4 max-w-md break-words font-kanit text-[26px] font-medium leading-[1.2] text-zinc-900 min-[360px]:text-[28px] sm:text-4xl lg:mb-12 lg:max-w-lg lg:text-[40px]"
+            className="mb-4 max-w-md break-words font-kanit text-[26px] font-medium leading-[1.2] text-zinc-900 min-[360px]:text-[28px] sm:text-4xl lg:mb-8 lg:max-w-lg lg:text-[40px]"
             dangerouslySetInnerHTML={{ __html: headline }}
           />
 
@@ -143,7 +143,7 @@ const WhatTheySaySection = ({ data }) => {
           amount={0.25}
           delay={0.15}
           duration={0.9}
-          className="mt-4 w-full min-w-0 max-w-[600px] lg:col-span-6 lg:mt-60"
+          className="w-full min-w-0 max-w-[600px] lg:col-span-6 lg:mt-52"
           contentClassName="flex w-full flex-col items-center lg:items-start"
         >
           <div className="relative mx-auto mt-0 ml-0 w-full overflow-hidden rounded-xs shadow-2xl lg:mx-0">

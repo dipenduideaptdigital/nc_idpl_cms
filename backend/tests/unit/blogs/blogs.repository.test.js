@@ -251,8 +251,11 @@ describe("Blogs Repository", () => {
         isFeatured: false,
         categories: { some: { slug: "tech" } },
         OR: [
-          { title: { contains: "keyword", mode: "insensitive" } },
-          { excerpt: { contains: "keyword", mode: "insensitive" } }
+          { title: { contains: "keyword" } },
+          { excerpt: { contains: "keyword" } },
+          { slug: { contains: "keyword" } },
+          { categories: { some: { name: { contains: "keyword" } } } },
+          { tags: { some: { name: { contains: "keyword" } } } }
         ]
       });
 
@@ -402,8 +405,11 @@ describe("Blogs Repository", () => {
       });
 
       // Count usage
-      prisma.blogTag.findUnique.mockResolvedValueOnce({ _count: { blogs: 10 } });
+      prisma.blog.count.mockResolvedValueOnce(10);
       expect(await repo.countTagUsage("tag-1")).toBe(10);
+      expect(prisma.blog.count).toHaveBeenCalledWith({
+        where: { deletedAt: null, tags: { some: { id: "tag-1" } } }
+      });
 
       // Find all
       await repo.findAllCategories();

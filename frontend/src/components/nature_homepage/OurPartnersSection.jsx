@@ -41,7 +41,7 @@ const OurPartnersSection = ({ data }) => {
   if (data?.isVisible === false) return null;
 
   return (
-    <section className="relative w-full min-w-0 overflow-hidden bg-white px-4 py-12 select-none min-[360px]:px-5 sm:px-8 sm:py-16 lg:px-20 lg:py-20">
+    <section className="relative w-full min-w-0 overflow-hidden bg-white px-4 pt-12 pb-4 select-none min-[360px]:px-5 sm:px-8 sm:pt-16 sm:pb-6 lg:px-20 lg:pt-20 lg:pb-8">
       <div className="absolute bottom-[12%] left-[-5%] w-[250px] sm:w-[300px] lg:w-[500px] pointer-events-none z-0 opacity-100 transform -scale-y-100">
         <img src={brushBg} alt="" loading="lazy" decoding="async" className="w-full h-auto object-contain" />
       </div>

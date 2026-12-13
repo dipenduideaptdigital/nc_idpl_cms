@@ -1,6 +1,5 @@
 import { AnimatePresence, LazyMotion, domAnimation } from 'motion/react';
 import * as m from 'motion/react-m';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 import DOMPurify from 'dompurify';
 import CarouselSlide from '../../animations/CarouselSlide';
 import useTimedCarousel from '../../animations/useTimedCarousel';
@@ -13,7 +12,7 @@ const imageVariants = {
 };
 
 export default function PrakritiTestimonialCarousel({ testimonials, getAssetUrl }) {
-  const { frameRef, index, direction, reduceMotion, select, previous, next, frameEvents } = useTimedCarousel(testimonials.length);
+  const { frameRef, index, direction, reduceMotion, select, previous, next, frameEvents } = useTimedCarousel(testimonials.length, 3000);
   const current = testimonials[index];
 
   if (!current) return null;
@@ -94,17 +93,17 @@ export default function PrakritiTestimonialCarousel({ testimonials, getAssetUrl 
                 type="button"
                 onClick={previous}
                 aria-label="Previous testimonial"
-                className="w-11 h-11 sm:w-12 sm:h-12 border border-zinc-300 bg-transparent text-[#555555] flex items-center justify-center hover:border-[#7BA641] hover:bg-[#7BA641] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7BA641] transition-colors cursor-pointer"
+                className="w-10 h-10 rounded-full bg-white text-zinc-800 border border-zinc-200 shadow-md flex items-center justify-center hover:bg-[#7BA641] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7BA641] transition-colors cursor-pointer text-lg font-bold"
               >
-                <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+                <span aria-hidden="true">&larr;</span>
               </button>
               <button
                 type="button"
                 onClick={next}
                 aria-label="Next testimonial"
-                className="w-11 h-11 sm:w-12 sm:h-12 border border-zinc-300 bg-transparent text-[#555555] flex items-center justify-center hover:border-[#7BA641] hover:bg-[#7BA641] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7BA641] transition-colors cursor-pointer"
+                className="w-10 h-10 rounded-full bg-white text-zinc-800 border border-zinc-200 shadow-md flex items-center justify-center hover:bg-[#7BA641] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7BA641] transition-colors cursor-pointer text-lg font-bold"
               >
-                <ChevronRight className="w-5 h-5" aria-hidden="true" />
+                <span aria-hidden="true">&rarr;</span>
               </button>
             </div>
             <div className="flex flex-col items-end gap-1 font-serif text-sm font-semibold tracking-widest">

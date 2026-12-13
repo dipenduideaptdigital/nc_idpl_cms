@@ -4,6 +4,8 @@ import { createWheelStepper } from './scrollCarouselWheel';
 
 export default function useScrollCarousel(count, enabled = true) {
   const panelRef = useRef(null);
+  const contentRef = useRef(null);
+  const interactionRef = useRef(null);
   const inactiveRef = useRef(null);
   const indexRef = useRef(0);
   const wheelRef = useRef(null);
@@ -14,7 +16,11 @@ export default function useScrollCarousel(count, enabled = true) {
   const reduceMotion = useReducedMotion();
   const index = Math.min(selectedIndex, Math.max(0, count - 1));
   const canObserve = typeof IntersectionObserver !== 'undefined';
-  const inView = useInView(canObserve ? panelRef : inactiveRef, { amount: 0.5 });
+  // Match the main-content view: the small heading and tabs may be above the
+  // viewport while the text and dark card occupy most of the screen.
+  const inView = useInView(canObserve ? contentRef : inactiveRef, {
+    amount: 0.85,
+  });
 
   const select = useCallback((next) => {
     const bounded = Math.max(0, Math.min(next, count - 1));
@@ -31,39 +37,44 @@ export default function useScrollCarousel(count, enabled = true) {
   }, []);
 
   useEffect(() => {
-    const panel = panelRef.current;
-    if (!enabled || !panel) return;
+    const interactionArea = interactionRef.current;
+    if (!enabled || !interactionArea) return;
     const wheel = createWheelStepper();
     wheelRef.current = wheel;
     const onWheel = (event) => {
-      // Only the hovered card owns wheel input; everywhere else keeps normal page scrolling.
-      if (!hovered || (canObserve && !inView)) return;
+      // Let the page reach the main-content view before changing the cards.
+      if (!hovered || !inView) {
+        wheel.reset();
+        return;
+      }
       if (!event.cancelable || event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
       const result = wheel.step(event, indexRef.current, count, performance.now(), window.innerHeight);
       if (result.preventScroll) event.preventDefault();
       if (result.index !== indexRef.current) select(result.index);
     };
-    // React's delegated wheel listener is passive; only this panel needs cancellation.
-    panel.addEventListener('wheel', onWheel, { passive: false });
+    // Scope cancellation to this section so the rest of the page scrolls normally.
+    interactionArea.addEventListener('wheel', onWheel, { passive: false });
     return () => {
-      panel.removeEventListener('wheel', onWheel);
+      interactionArea.removeEventListener('wheel', onWheel);
       wheelRef.current = null;
     };
-  }, [count, enabled, select, canObserve, inView, hovered]);
+  }, [count, enabled, select, inView, hovered]);
 
   useEffect(() => {
-    // Autoplay is deliberately active only while the pointer is within the card.
-    if (!enabled || count < 2 || !pageVisible || (canObserve && !inView)
+    // Use the same visibility threshold for hover autoplay and wheel input.
+    if (!enabled || count < 2 || !pageVisible || !inView
       || !hovered || focused || reduceMotion) return;
     const timer = window.setTimeout(() => select((index + 1) % count), 6000);
     return () => window.clearTimeout(timer);
-  }, [enabled, count, pageVisible, canObserve, inView, hovered, focused, reduceMotion, index, select]);
+  }, [enabled, count, pageVisible, inView, hovered, focused, reduceMotion, index, select]);
 
   return {
     panelRef,
+    contentRef,
+    interactionRef,
     index,
     select,
-    panelEvents: {
+    interactionEvents: {
       onPointerEnter: (event) => { if (event.pointerType === 'mouse') setHovered(true); },
       onPointerLeave: () => {
         setHovered(false);
@@ -75,7 +86,7 @@ export default function useScrollCarousel(count, enabled = true) {
         if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
       },
       onKeyDown: (event) => {
-        if (event.altKey || event.ctrlKey || event.metaKey
+        if (!enabled || !inView || event.altKey || event.ctrlKey || event.metaKey
           || event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
         const directions = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
         if (!(event.key in directions)) return;
