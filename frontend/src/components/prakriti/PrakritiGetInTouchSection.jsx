@@ -4,8 +4,8 @@ import trunk from '../../assets/nc_home/trunk.png';
 const getAssetUrl = (path) => {
   if (!path) return '';
   if (path.startsWith('http') || path.startsWith('data:')) return path;
-  const baseUrl = import.meta.env.VITE_API_URL 
-    ? import.meta.env.VITE_API_URL.replace('/api/v1', '') 
+  const baseUrl = import.meta.env.VITE_API_URL
+    ? import.meta.env.VITE_API_URL.replace('/api/v1', '')
     : 'http://localhost:5000';
   return `${baseUrl}${path}`;
 };
@@ -49,7 +49,7 @@ const PrakritiGetInTouchSection = ({ data }) => {
   return (
     <section className="relative w-full bg-[#FAFAF7] text-zinc-900 py-16 sm:py-24 md:py-28 lg:py-36 px-6 sm:px-12 lg:px-20 xl:px-24 overflow-hidden select-none font-kanit">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-16 items-center">
-        
+
         {/* Left Column: Image with Assistance Floating Pill */}
         <div className="md:col-span-5 relative flex justify-center md:justify-start">
           <div className="relative w-full max-w-[460px] aspect-[3/4] sm:aspect-[4/5] rounded-lg overflow-hidden shadow-2xl border border-zinc-200/80 bg-zinc-100">
@@ -58,7 +58,7 @@ const PrakritiGetInTouchSection = ({ data }) => {
               alt="Naturecube Terrarium & Aquascape"
               className="w-full h-full object-cover object-center"
             />
-            
+
             {/* Floating Assistance Badge */}
             <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-[340px] bg-[#FAF8F6] p-4 sm:p-4.5 rounded-2xl shadow-xl flex items-center gap-3.5 border border-white/60">
               <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#E6ECE0] flex items-center justify-center flex-shrink-0 text-[#7CA64E]">
@@ -84,7 +84,7 @@ const PrakritiGetInTouchSection = ({ data }) => {
             <h2 className="font-kanit font-bold text-4xl sm:text-5xl lg:text-[50px] text-[#2D1E18] tracking-tight leading-tight">
               {heading}
             </h2>
-            <div 
+            <div
               className="font-reem-fun text-sm sm:text-base text-[#6A6A6A] leading-relaxed max-w-xl tiptap-content"
               dangerouslySetInnerHTML={{ __html: subtext }}
             />
@@ -149,10 +149,15 @@ const PrakritiGetInTouchSection = ({ data }) => {
                     onChange={handleChange}
                     className="w-full bg-white border border-zinc-200 rounded-lg p-3.5 text-sm text-zinc-800 focus:outline-none focus:border-[#7BA641] focus:ring-1 focus:ring-[#7BA641] transition-all appearance-none cursor-pointer pr-10 font-sans"
                   >
-                    <option value="Pricing">Pricing</option>
+                    {/* <option value="Pricing">Pricing</option>
                     <option value="Design Consultation">Design Consultation</option>
                     <option value="Workshop Inquiry">Workshop Inquiry</option>
-                    <option value="Custom Aquascape">Custom Aquascape</option>
+                    <option value="Custom Aquascape">Custom Aquascape</option> */}
+                    <option value="Terrarium Workshop">Terrarium Workshop</option>
+                    <option value="Aquarium Workshop">Aquarium Workshop</option>
+                    <option value="Field Trips">Field Trips</option>
+                    <option value="Community Interaction">Community Interaction</option>
+                    <option value="Gardening">Gardening</option>
                   </select>
                   <div className="absolute inset-y-0 right-0 flex items-center pr-3.5 pointer-events-none text-zinc-500">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

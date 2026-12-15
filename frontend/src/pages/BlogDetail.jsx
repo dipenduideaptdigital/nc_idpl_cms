@@ -5,7 +5,7 @@ import useScrollAnimation from '../hooks/useScrollAnimation';
 import BlogDetailHero from '../components/blog/BlogDetailHero';
 import BlogBlockParser from '../components/blog/BlogBlockParser';
 import BlogSidebar from '../components/blog/BlogSidebar';
-import BlogReviews from '../components/blog/BlogReviews';
+// import BlogReviews from '../components/blog/BlogReviews';
 import GetStartedCtaSection from '../components/nature_homepage/GetStartedCtaSection';
 import apiClient from '../api/client';
 import SEOHead from '../components/shared/SEOHead';
@@ -34,7 +34,7 @@ const BlogDetail = () => {
 
       } catch (error) {
         console.error("Error fetching blog post:", error);
-        
+
         if (error.response?.status === 301 && error.response?.data?.data?.redirect) {
           navigate(error.response.data.data.newUrl, { replace: true });
           return;
@@ -76,7 +76,7 @@ const BlogDetail = () => {
           {/* Left Column: Article Body */}
           <div className="lg:col-span-8">
             <article className="bg-transparent">
-              
+
               {/* Header Badges */}
               <div className="flex flex-wrap items-center gap-4 mb-6 opal-move-right">
                 {blog.categories?.map(cat => (
@@ -100,7 +100,7 @@ const BlogDetail = () => {
               </div>
 
               {/* Dynamic Previous / Next Navigation */}
-             <div className="flex flex-col md:flex-row justify-between items-start border-y-2 border-zinc-200 pt-8 pb-8 mt-16 mb-8 gap-8">
+              <div className="flex flex-col md:flex-row justify-between items-start border-y-2 border-zinc-200 pt-8 pb-8 mt-16 mb-8 gap-8">
                 {navigationSiblings?.prev ? (
                   <Link to={`/blog/${navigationSiblings.prev.slug}`} className="group w-full md:w-1/2 flex flex-col items-start">
                     <div className="flex items-center gap-2 text-zinc-400 font-bold text-[13px] tracking-widest uppercase mb-3 group-hover:text-[#6CA844] transition-colors">
@@ -125,19 +125,19 @@ const BlogDetail = () => {
               </div>
 
               {/* Customer Reviews Section */}
-              <BlogReviews />
+              {/* <BlogReviews /> */}
             </article>
           </div>
 
           {/* Right Column: Shared Relational Sidebar */}
           <div className="lg:col-span-4">
             <BlogSidebar animateText
-              sidebarData={sidebar} 
+              sidebarData={sidebar}
               onSearchSubmit={(term) => navigate(`/blog?search=${term}`)}
               onCategorySelect={(slug) => navigate(`/blog?categorySlug=${slug}`)}
               onTagSelect={(slug) => navigate(`/blog?tagSlug=${slug}`)}
             />
-            </div>
+          </div>
         </div>
       </div>
       <GetStartedCtaSection data={ctaData} />

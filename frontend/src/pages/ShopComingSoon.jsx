@@ -29,7 +29,7 @@ export default function ShopComingSoon() {
           </p>
           <h1 id="shop-heading" className="m-0 font-kanit text-[clamp(38px,4vw,64px)] font-medium leading-[1.12] tracking-[-0.025em] text-[#06232B]">
             Good things
-            <span className="block font-normal text-[#6CA844]">take root.</span>
+            <span className="block font-normal text-[#6CA844]">Grow Slowly.</span>
           </h1>
           <p className="mt-5 max-w-[340px] text-base font-light leading-relaxed text-[#657168] max-[900px]:mx-auto">
             Our online store is on its way. Bring a little more nature into your space, soon.

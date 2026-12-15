@@ -160,7 +160,7 @@ const BlockMapper = memo(({ block, index, lightBackground = false }) => {
         <div key={index} className={`py-12 md:py-24 overflow-hidden w-full ${lightBackground ? 'bg-white text-[#363636]' : 'bg-[#070e06] text-white'}`}>
           <div className="max-w-4xl mx-auto px-4 sm:px-6 w-full">
             <div 
-              className={`prose sm:prose-lg max-w-none w-full mx-auto prose-headings:font-semibold prose-a:text-[#7BA641] hover:prose-a:text-[#6b9337] prose-img:rounded-xl prose-img:w-full break-words overflow-x-auto hide-scrollbar ${lightBackground ? 'text-[#363636] prose-headings:text-[#06232B]' : 'prose-invert'}`}
+              className={`prose sm:prose-lg max-w-none w-full mx-auto prose-headings:font-semibold prose-a:text-[#7BA641] hover:prose-a:text-[#6b9337] prose-img:rounded-xl prose-img:w-full break-words overflow-x-auto hide-scrollbar ${lightBackground ? 'text-[#363636] prose-headings:text-[#06232B] prose-headings:font-kanit' : 'prose-invert'}`}
               dangerouslySetInnerHTML={{ __html: data?.content || '' }}
             />
           </div>
