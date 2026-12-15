@@ -18,7 +18,7 @@ const LegalPageBanner = ({ title, image }) => {
     <div className="absolute inset-0 bg-black/40" />
     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30" />
     <div className="relative z-10 mx-auto w-full max-w-[1200px] text-center">
-      <h1 id="legal-page-title" className="font-larken-medium text-3xl font-normal tracking-wide drop-shadow-md xs:text-4xl sm:text-5xl md:text-6xl">
+      <h1 id="legal-page-title" className="font-kanit text-3xl font-normal tracking-wide drop-shadow-md xs:text-4xl sm:text-5xl md:text-6xl">
         {title || 'Legal Information'}
       </h1>
     </div>

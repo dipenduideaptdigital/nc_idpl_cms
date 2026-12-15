@@ -8,17 +8,17 @@ const getAssetUrl = (path) => {
   if (typeof path === 'object' && path.url) return getAssetUrl(path.url);
   const pathStr = String(path);
   if (
-    pathStr.startsWith('http') || 
-    pathStr.startsWith('data:') || 
-    pathStr.startsWith('blob:') || 
-    pathStr.startsWith('/src/') || 
+    pathStr.startsWith('http') ||
+    pathStr.startsWith('data:') ||
+    pathStr.startsWith('blob:') ||
+    pathStr.startsWith('/src/') ||
     pathStr.startsWith('/assets/') ||
     pathStr.startsWith('/@fs/')
   ) {
     return pathStr;
   }
-  const baseUrl = import.meta.env.VITE_API_URL 
-    ? import.meta.env.VITE_API_URL.replace('/api/v1', '') 
+  const baseUrl = import.meta.env.VITE_API_URL
+    ? import.meta.env.VITE_API_URL.replace('/api/v1', '')
     : 'http://localhost:5000';
   return `${baseUrl}${pathStr.startsWith('/') ? pathStr : `/${pathStr}`}`;
 };
@@ -30,7 +30,7 @@ const RipplesNatureAquariumSection = ({ data }) => {
   return (
     <section className="w-full bg-white select-none font-kanit pt-10 md:pt-16 pb-24 md:pb-32 lg:pb-16 px-4 sm:px-8 md:px-12 lg:px-20">
       <div className="max-w-6xl mx-auto space-y-14 sm:space-y-20 md:space-y-28">
-        
+
         {/* Section 1: What is Nature Aquarium? */}
         <div className="min-h-[85vh] lg:min-h-screen flex flex-col justify-center space-y-8 sm:space-y-12 lg:space-y-16 pt-8 pb-16">
           <h2 className="text-center font-larken italic font-bold text-3xl sm:text-4xl md:text-5xl lg:text-[68px] text-[#6CA844] tracking-wide flex-shrink-0">
@@ -51,13 +51,13 @@ const RipplesNatureAquariumSection = ({ data }) => {
                 <h3 className="font-kanit text-xl sm:text-2xl md:text-3xl lg:text-[28px] font-bold leading-tight">
                   {data?.card1Title || 'It is a long established fact\nthat a reader will be\ndistracted.'}
                 </h3>
-                
+
                 <p className="font-kanit text-sm sm:text-base lg:text-[15px] font-light text-zinc-200 leading-relaxed whitespace-pre-wrap max-w-[360px]">
                   {data?.card1Description || 'Founded in 2014 with a vision of promoting ethical fish keeping, Ripples brings over 40 years of expertise to hobbyists in Kolkata and India.'}
                 </p>
 
                 <div className="pt-2 lg:pt-3">
-                  <button 
+                  {/* <button
                     onClick={() => {
                       const event = new CustomEvent('open-consultation-modal');
                       window.dispatchEvent(event);
@@ -70,7 +70,7 @@ const RipplesNatureAquariumSection = ({ data }) => {
                     <span className="font-kanit text-sm md:text-[15px] font-medium tracking-wide lowercase text-zinc-100 group-hover/btn:text-[#7BA641] transition-colors">
                       explore
                     </span>
-                  </button>
+                  </button> */}
                 </div>
               </div>
             </div>
@@ -95,11 +95,6 @@ const RipplesNatureAquariumSection = ({ data }) => {
               className="w-full h-auto max-h-[500px] lg:max-h-[85vh] object-cover object-center block group-hover:scale-105 transition-transform duration-700"
             />
 
-            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-6 sm:p-8 md:p-10 flex justify-center text-center z-10">
-              <p className="font-kanit text-sm sm:text-base md:text-xl font-semibold text-white drop-shadow-md tracking-wide max-w-7xl mx-auto px-4">
-                {data?.card2Caption || 'It is a long established fact that a reader will be distracted.'}
-              </p>
-            </div>
           </div>
         </div>
 

@@ -21,7 +21,7 @@ export default function ServiceCard({ service, index }) {
           {service.title}
         </h3>
         <div
-          className="font-outfit text-base sm:text-lg lg:text-[clamp(16px,1.5vw,20px)] font-normal leading-[1.3] text-left [&>p]:m-0"
+          className="font-outfit text-base sm:text-lg lg:text-[clamp(16px,1.5vw,20px)] font-normal leading-[1.3] text-right [&>p]:m-0"
           dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(service.description) }}
         />
       </div>
