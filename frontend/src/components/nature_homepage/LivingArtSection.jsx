@@ -285,7 +285,7 @@ const LivingArtSection = ({ data }) => {
 
       {/* Bottom Section: Footer Quote */}
       <div
-        className="mt-12 sm:mt-16 lg:mt-40 text-center max-w-6xl mx-auto px-4 space-y-4"
+        className="mt-8 sm:mt-10 lg:mt-16 xl:mt-20 2xl:mt-24 text-center max-w-6xl mx-auto px-4 space-y-4"
       >
         <span className="font-kanit text-[20px] sm:text-[30px] font-medium text-[#6CAB44] tracking-wide block lowercase">
           {footerTagline}

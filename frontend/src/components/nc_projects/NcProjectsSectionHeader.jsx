@@ -29,22 +29,24 @@ const NcProjectsSectionHeader = ({
         )}
 
         <div className="pt-4 sm:pt-8 max-w-3xl mx-auto">
-          <div className="border-y border-[#C5DCAC] py-2.5 sm:py-4 flex flex-wrap items-center justify-center gap-2 sm:gap-6 md:gap-8 font-kanit">
+          <div role="group" aria-label="Project categories" className="flex flex-wrap items-center justify-center gap-2 border-y border-[#C5DCAC] py-3 font-kanit md:gap-8 md:py-4">
             {categories.map((cat, index) => {
               const isActive = (selectedCategory || '').toUpperCase() === cat.toUpperCase();
               return (
                 <React.Fragment key={cat}>
                   <button
+                    type="button"
+                    aria-pressed={isActive}
                     onClick={() => onSelectCategory && onSelectCategory(cat)}
-                    className={`text-[11px] sm:text-sm md:text-base uppercase tracking-widest transition-colors duration-200 cursor-pointer ${isActive
-                      ? 'text-[#6CA844] font-medium'
+                    className={`min-h-10 min-w-0 basis-[calc((100%-1rem)/3)] rounded-sm border border-[#dce5d3] px-1 text-[11px] uppercase tracking-wide transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6CA844] sm:text-sm md:min-h-0 md:basis-auto md:rounded-none md:border-0 md:px-0 md:text-base md:tracking-widest ${isActive
+                      ? 'bg-[#eef5e8] text-[#456c31] font-medium md:bg-transparent md:text-[#6CA844]'
                       : 'text-zinc-900 font-light hover:text-[#6CA844]'
                       }`}
                   >
                     {cat}
                   </button>
                   {index < categories.length - 1 && (
-                    <span className="text-[#C5DCAC] font-normal select-none text-xs sm:text-base">|</span>
+                    <span aria-hidden="true" className="hidden text-[#C5DCAC] font-normal select-none text-base md:inline">|</span>
                   )}
                 </React.Fragment>
               );

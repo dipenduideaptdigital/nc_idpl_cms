@@ -160,7 +160,7 @@ const ServiceDetailsBlock = ({
             </div>
 
             {/* original sidebar image */}
-            <div className="hidden sm:block relative w-full md:w-1/2 lg:w-full h-[320px] md:h-auto lg:h-[450px] xl:h-[600px] rounded-[24px] overflow-hidden group mt-10">
+            <div className="hidden sm:block relative w-full md:w-1/2 lg:w-full h-[320px] md:h-auto lg:h-[450px] xl:h-[600px] rounded-[24px] overflow-hidden group lg:mt-10">
               <img
                 src={resolveAssetUrl(sidebarImage, '/default-sidebar.png')}
                 alt="Sidebar Image"
@@ -172,7 +172,7 @@ const ServiceDetailsBlock = ({
           {/* Right Content */}
           <div className="w-full lg:w-[68%] flex flex-col">
             {/* Main Image */}
-<div className="hidden md:block w-[660px] h-[500px] rounded-[20px] overflow-hidden mb-8 lg:mb-10 ml-10">    
+<div className="hidden md:block w-full max-w-[660px] h-[360px] lg:h-[440px] xl:h-[500px] rounded-[20px] overflow-hidden mb-8 lg:mb-10 xl:ml-10">    
             <img
                 src={resolveAssetUrl(mainImage, '/default-main.png')}
                 alt="Service Main"

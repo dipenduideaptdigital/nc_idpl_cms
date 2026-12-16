@@ -100,7 +100,7 @@ const GetInTouch = ({ data, isModal = false, onClose }) => {
 
   return (
     <section className={isModal ? 'bg-white p-0 relative' : 'py-20 bg-[#F4F7F2]'}>
-      <div className={`${isModal ? 'w-full' : 'container mx-auto px-8 max-w-6xl'} flex flex-col md:flex-row bg-white rounded-2xl shadow-xl overflow-hidden relative`}>
+      <div className={`${isModal ? 'w-full' : 'w-[calc(100%-2rem)] sm:w-[calc(100%-4rem)] mx-auto max-w-6xl'} flex flex-col md:flex-row bg-white rounded-2xl shadow-xl overflow-hidden relative`}>
         
         {/* Close Button for Modal */}
         {isModal && onClose && (
@@ -114,7 +114,7 @@ const GetInTouch = ({ data, isModal = false, onClose }) => {
         )}
 
         {/* Left Form */}
-        <div className={`w-full md:w-1/2 ${isModal ? 'p-8 md:p-10' : 'p-10 md:p-14'}`}>
+        <div className={`w-full md:w-1/2 ${isModal ? 'p-6 sm:p-8 md:p-8 lg:p-10' : 'p-6 sm:p-10 md:p-8 lg:p-14'}`}>
           <h2 className="text-3xl font-bold text-zinc-900 mb-2 font-kanit tracking-wide">
             {data?.title || 'GET IN TOUCH'}
           </h2>
@@ -137,7 +137,7 @@ const GetInTouch = ({ data, isModal = false, onClose }) => {
               </div>
             )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-x-5 gap-y-5">
               
               {/* Name */}
               <div className="flex flex-col gap-1.5">

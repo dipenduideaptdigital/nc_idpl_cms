@@ -4,7 +4,7 @@ import quoteIcon from '../../assets/nc_logo/quote.png';
 
 const GulmoQuoteSection = ({ data }) => {
   return (
-    <section className="w-full relative min-h-[500px] sm:min-h-[550px] md:min-h-[620px] lg:min-h-[680px] flex items-center justify-end overflow-hidden font-kanit select-none">
+    <section className="w-full relative min-h-[420px] sm:min-h-[460px] md:min-h-[620px] lg:min-h-[680px] flex items-center justify-end overflow-hidden font-kanit select-none">
       {/* Background Image */}
       <img
         src={data?.bgImage || tableJar}
@@ -16,7 +16,7 @@ const GulmoQuoteSection = ({ data }) => {
       <div className="absolute inset-0 bg-black/20 lg:bg-transparent pointer-events-none" />
 
       {/* Content Container */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 mr-5 flex justify-center lg:justify-end py-12 md:py-20">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 lg:mr-5 xl:mr-auto flex justify-center lg:justify-end py-8 md:py-20">
         {/* Quote Card */}
         <div className="w-full max-w-lg lg:max-w-[470px] bg-[#06232B]/80 backdrop-blur-md p-8 sm:p-10 md:p-12 lg:p-18 shadow-2xl ">
           {/* Quote Icon */}

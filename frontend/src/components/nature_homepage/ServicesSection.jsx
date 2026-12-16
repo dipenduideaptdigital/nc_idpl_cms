@@ -2,6 +2,7 @@ import DOMPurify from 'dompurify';
 import Reveal from '../../animations/Reveal';
 import ScrollCardStack from '../../animations/ScrollCardStack';
 import ServiceCard from './ServiceCard';
+import MobileProcessStack from './MobileProcessStack';
 import brush2Img from '../../assets/nc_logo/bush3.png';
 import defaultConsultationImg from '../../assets/nc_home/consultation.png';
 import card1Img from '../../assets/nc_home/card1.png';
@@ -80,6 +81,8 @@ const ServicesSection = ({ data }) => {
   }
 
   if (data?.isVisible === false) return null;
+  const services = servicesToRender.map(service => ({ ...service, image: getAssetUrl(service.image) }));
+
   return (
     <section className="relative w-full bg-white pt-12 pb-6 sm:pt-16 sm:pb-8 lg:pt-20 lg:pb-10 px-4 sm:px-8 lg:px-12 select-none">
       {/* Original full-size splash, clipped at the page edge without clipping the sticky stack. */}
@@ -105,11 +108,16 @@ const ServicesSection = ({ data }) => {
       </div>
 
       <div className="w-full max-w-[1280px] mx-auto">
-        <ScrollCardStack maxCardHeight={560} pinAlignment="center">
-          {servicesToRender.map((service, index) => (
-            <ServiceCard key={index} service={{ ...service, image: getAssetUrl(service.image) }} index={index} />
-          ))}
-        </ScrollCardStack>
+        <div className="lg:hidden">
+          <MobileProcessStack services={services} />
+        </div>
+        <div className="hidden lg:block">
+          <ScrollCardStack maxCardHeight={560} pinAlignment="center">
+            {services.map((service, index) => (
+              <ServiceCard key={index} service={service} index={index} />
+            ))}
+          </ScrollCardStack>
+        </div>
       </div>
     </section>
   );

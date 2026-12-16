@@ -25,7 +25,7 @@ const AboutAwardsPanel = ({ data }) => {
     ];
 
   return (
-    <div className="w-[82vw] min-w-[82vw] h-full bg-white text-zinc-900 flex-shrink-0 relative flex flex-col justify-between pt-20 sm:pt-24 pb-12 sm:pb-16 px-6 sm:px-10 lg:px-14 z-10 select-none font-kanit overflow-hidden">
+    <div className="w-auto min-w-[100vw] md:w-[90vw] md:min-w-[90vw] lg:w-[86vw] lg:min-w-[86vw] xl:w-[82vw] xl:min-w-[82vw] h-full bg-white text-zinc-900 flex-shrink-0 relative flex flex-col justify-center md:justify-between pt-[124px] pb-[82px] px-5 sm:px-8 sm:pt-[134px] md:pt-24 md:pb-16 md:px-10 lg:px-14 z-10 select-none font-kanit overflow-hidden">
 
       {/* Top Right Single Bush Background Decor Image */}
       {/* <div className="absolute -top-16 -right-16 w-[340px] sm:w-[440px] lg:w-[500px] pointer-events-none opacity-40 z-0">
@@ -37,24 +37,24 @@ const AboutAwardsPanel = ({ data }) => {
       </div> */}
 
       {/* Main Content Area */}
-      <div className="relative z-10 max-w-6xl w-full my-auto flex flex-col space-y-8 sm:space-y-10 font-kanit ml-10">
+      <div className="relative z-10 max-w-6xl w-full my-auto flex flex-col space-y-4 sm:space-y-6 md:space-y-10 font-kanit ml-0 md:ml-4 lg:ml-6 xl:ml-10">
 
         {/* Header Title & Subtext */}
-        <div className="max-w-2xl space-y-3 font-kanit font-normal">
-          <h2 className="font-kanit font-normal text-[#1E293B] text-2xl sm:text-3xl lg:text-4xl tracking-tight leading-[1.15] uppercase">
+        <div className="max-w-[86vw] md:max-w-2xl space-y-1.5 md:space-y-3 font-kanit font-normal">
+          <h2 className="font-kanit font-normal text-[#1E293B] text-xl sm:text-3xl lg:text-4xl tracking-tight leading-[1.15] uppercase">
             <div>{headingLine1}</div>
             <div>{headingLine2}</div>
           </h2>
           <div
-            className="font-kanit font-normal text-[#6A6A6A] text-xs sm:text-sm lg:text-base leading-relaxed pt-1 max-w-xl [&>p]:mb-0"
+            className="font-kanit font-normal text-[#6A6A6A] text-[12px] leading-[1.45] sm:text-sm lg:text-base sm:leading-relaxed pt-0.5 md:pt-1 max-w-xl [&>p]:mb-0 [overflow-wrap:anywhere]"
             dangerouslySetInnerHTML={{ __html: subtext }}
           />
         </div>
 
-        {/* Awards Cards Row */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 w-full pt-2 font-kanit font-normal mt-10">
+        {/* Awards Cards Row - Horizontal strip on mobile, 3-column grid on desktop */}
+        <div className="flex flex-row md:grid md:grid-cols-3 gap-4 lg:gap-8 w-full pt-1 md:pt-2 font-kanit font-normal mt-1 md:mt-10">
           {awardsList.map((item) => (
-            <div key={item.id} className="flex flex-col space-y-3 group">
+            <div key={item.id} className="w-[62vw] max-w-[235px] sm:w-[250px] md:w-auto md:max-w-none flex-shrink-0 flex flex-col space-y-2 md:space-y-3 group">
               {/* Image Box */}
               <div className="w-full aspect-[4/3] sm:aspect-[3/2] bg-zinc-200 overflow-hidden shadow-sm border border-zinc-100 rounded-sm relative">
                 <img
@@ -65,7 +65,7 @@ const AboutAwardsPanel = ({ data }) => {
               </div>
 
               {/* Title & Subtitle */}
-              <div className="space-y-0.5 pt-1 font-kanit font-normal">
+              <div className="space-y-0.5 pt-0.5 md:pt-1 font-kanit font-normal">
                 <h3 className="font-kanit font-semibold text-xs sm:text-sm tracking-wider uppercase text-zinc-900 leading-tight">
                   {item.title}
                 </h3>
@@ -80,7 +80,7 @@ const AboutAwardsPanel = ({ data }) => {
       </div>
 
       {/* Bottom Spacer */}
-      <div className="h-4" />
+      <div className="hidden md:block h-4" />
 
     </div>
   );

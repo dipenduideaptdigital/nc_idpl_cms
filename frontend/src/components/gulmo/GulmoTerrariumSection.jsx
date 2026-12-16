@@ -1,4 +1,5 @@
-import React from 'react';
+import { useEffect, useRef, useState } from 'react';
+import useTimedCarousel from '../../animations/useTimedCarousel';
 import jar1 from '../../assets/nc_home/jar1.png';
 import jar2 from '../../assets/nc_home/jar2.png';
 import jar3 from '../../assets/nc_home/jar3.png';
@@ -11,13 +12,28 @@ import terraIcon from '../../assets/nc_logo/terra.png';
 import paluIcon from '../../assets/nc_logo/palu.png';
 import indoorIcon from '../../assets/nc_logo/indoor.png';
 
+const jarSlideCount = 4;
+
 const GulmoTerrariumSection = ({ data }) => {
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia("(width < 768px)").matches);
+  const { frameRef, frameEvents, index, previous, next, reduceMotion } = useTimedCarousel(isMobile ? jarSlideCount : 0, 3000);
+
+  const touchStart = useRef(null);
+
+  useEffect(() => {
+    const media = window.matchMedia("(width < 768px)");
+    const update = () => setIsMobile(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
   return (
-    <section className="w-full bg-white select-none font-kanit py-10 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 lg:px-20 overflow-hidden">
-      <div className="max-w-6xl mx-auto space-y-10 sm:space-y-14 md:space-y-20">
+    <section className="w-full bg-white select-none font-kanit py-7 sm:py-9 md:py-24 px-4 sm:px-6 md:px-12 lg:px-20 overflow-hidden">
+      <div className="max-w-6xl mx-auto space-y-7 md:space-y-20">
         
         {/* Top Part: Large Featured Jar & 3 Category Items */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 lg:gap-16 items-center mt-12 md:mt-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 lg:gap-16 items-center mt-4 md:mt-10">
           
           {/* Left Column: Glass Cylinder Jar with Leaf Background Accents */}
           <div className="md:col-span-6 relative flex justify-center md:justify-start">
@@ -40,7 +56,7 @@ const GulmoTerrariumSection = ({ data }) => {
             </div>
 
             {/* Main Featured DOOA Jar */}
-            <div className="relative z-10 w-[200px] sm:w-[260px] md:w-[300px] lg:w-[340px] mt-4 sm:mt-12 md:mt-16 lg:mt-20 mb-2">
+            <div className="relative z-10 w-[200px] sm:w-[260px] md:w-[300px] lg:w-[340px] mt-4 md:mt-16 lg:mt-20 mb-2">
               <img
                 src={data?.mainJarImage || jar1}
                 alt="DOOA Glass Terrarium"
@@ -114,91 +130,119 @@ const GulmoTerrariumSection = ({ data }) => {
 
         </div>
 
-        {/* Bottom Part: 4 Terrarium / Plant Jars (Stacked Cards on Small Screens, Clean 4-Col Grid on Medium & Desktop) */}
-        <div className="pt-6 md:pt-10">
-          <div className="flex flex-col sm:grid sm:grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 lg:gap-12 items-center md:items-end justify-items-center max-w-sm sm:max-w-xl md:max-w-5xl mx-auto">
+        {/* Mobile carousel and four-column desktop grid. */}
+        <div
+          ref={frameRef}
+          {...frameEvents}
+          role="region"
+          aria-label="Terrarium collection"
+          tabIndex={isMobile ? 0 : undefined}
+          onTouchStart={(event) => {
+            const touch = event.touches[0];
+            touchStart.current = isMobile && event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
+          }}
+          onTouchEnd={(event) => {
+            const start = touchStart.current;
+            const touch = event.changedTouches[0];
+            touchStart.current = null;
+            if (!start || !touch) return;
+            const dx = touch.clientX - start.x;
+            const dy = touch.clientY - start.y;
+            if (Math.abs(dx) < 45 || Math.abs(dx) <= Math.abs(dy)) return;
+            if (dx < 0) next();
+            else previous();
+          }}
+          onTouchCancel={() => { touchStart.current = null; }}
+          className="mx-auto max-w-sm touch-pan-y pt-3 sm:max-w-xl md:max-w-5xl md:touch-auto md:pt-10"
+        >
+          <div className="overflow-hidden md:overflow-visible">
+            <div
+              className="flex translate-x-[var(--jar-track-offset)] items-stretch motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-in-out md:grid md:translate-x-0 md:grid-cols-4 md:items-end md:justify-items-center md:gap-8 lg:gap-12"
+              style={{ "--jar-track-offset": (index * -100) + "%", transitionDuration: reduceMotion ? "0ms" : undefined }}
+            >
 
             
-            {/* Jar 1 / Card 1 */}
-            <div className="w-full flex flex-col items-center justify-between text-center bg-white/90 backdrop-blur-sm rounded-2xl p-5 border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-md transition-all duration-300 md:bg-transparent md:backdrop-blur-none md:rounded-none md:p-0 md:border-none md:shadow-none md:hover:shadow-none md:justify-center group">
-              <div className="w-full h-52 sm:h-60 md:h-64 flex items-center justify-center p-2 md:p-0 group-hover:scale-105 transition-transform duration-500">
-                <img
-                  src={data?.bottomJar1 || jar2}
-                  alt="Slim Glass Terrarium"
-                  className="max-h-full max-w-full md:h-64 md:w-auto object-contain drop-shadow-md"
-                />
+              {/* Jar 1 / Card 1 */}
+              <div aria-hidden={isMobile && index !== 0 ? true : undefined} className="w-full min-w-0 shrink-0 basis-full flex flex-col items-center justify-between text-center bg-white/90 backdrop-blur-sm rounded-2xl p-5 border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-md transition-all duration-300 md:bg-transparent md:backdrop-blur-none md:rounded-none md:p-0 md:border-none md:shadow-none md:hover:shadow-none md:justify-center group">
+                <div className="w-full h-52 sm:h-60 md:h-64 flex items-center justify-center p-2 md:p-0 group-hover:scale-105 transition-transform duration-500">
+                  <img
+                    src={data?.bottomJar1 || jar2}
+                    alt="Slim Glass Terrarium"
+                    className="max-h-full max-w-full md:h-64 md:w-auto object-contain drop-shadow-md"
+                  />
+                </div>
+                {/* Card Label visible only on smaller screens (< md) */}
+                <div className="md:hidden mt-3 pt-2.5 border-t border-gray-100/80 w-full space-y-0.5">
+                  <h4 className="font-kanit text-sm sm:text-base font-bold text-[#1f2937] tracking-tight">
+                    {data?.bottomJar1Title || 'Glass Terrarium'}
+                  </h4>
+                  <p className="font-kanit text-xs text-[#6b7280] font-light">
+                    {data?.bottomJar1Sub || 'Slim Design'}
+                  </p>
+                </div>
               </div>
-              {/* Card Label visible only on smaller screens (< md) */}
-              <div className="md:hidden mt-3 pt-2.5 border-t border-gray-100/80 w-full space-y-0.5">
-                <h4 className="font-kanit text-sm sm:text-base font-bold text-[#1f2937] tracking-tight">
-                  {data?.bottomJar1Title || 'Glass Terrarium'}
-                </h4>
-                <p className="font-kanit text-xs text-[#6b7280] font-light">
-                  {data?.bottomJar1Sub || 'Slim Design'}
-                </p>
-              </div>
-            </div>
 
-            {/* Jar 2 / Card 2 */}
-            <div className="w-full flex flex-col items-center justify-between text-center bg-white/90 backdrop-blur-sm rounded-2xl p-5 border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-md transition-all duration-300 md:bg-transparent md:backdrop-blur-none md:rounded-none md:p-0 md:border-none md:shadow-none md:hover:shadow-none md:justify-center group">
-              <div className="w-full h-52 sm:h-60 md:h-68 flex items-center justify-center p-2 md:p-0 group-hover:scale-105 transition-transform duration-500">
-                <img
-                  src={data?.bottomJar2 || jar3}
-                  alt="Teardrop Glass Terrarium"
-                  className="max-h-full max-w-full md:h-68 md:w-auto object-contain drop-shadow-md"
-                />
+              {/* Jar 2 / Card 2 */}
+              <div aria-hidden={isMobile && index !== 1 ? true : undefined} className="w-full min-w-0 shrink-0 basis-full flex flex-col items-center justify-between text-center bg-white/90 backdrop-blur-sm rounded-2xl p-5 border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-md transition-all duration-300 md:bg-transparent md:backdrop-blur-none md:rounded-none md:p-0 md:border-none md:shadow-none md:hover:shadow-none md:justify-center group">
+                <div className="w-full h-52 sm:h-60 md:h-68 flex items-center justify-center p-2 md:p-0 group-hover:scale-105 transition-transform duration-500">
+                  <img
+                    src={data?.bottomJar2 || jar3}
+                    alt="Teardrop Glass Terrarium"
+                    className="max-h-full max-w-full md:h-68 md:w-auto object-contain drop-shadow-md"
+                  />
+                </div>
+                {/* Card Label visible only on smaller screens (< md) */}
+                <div className="md:hidden mt-3 pt-2.5 border-t border-gray-100/80 w-full space-y-0.5">
+                  <h4 className="font-kanit text-sm sm:text-base font-bold text-[#1f2937] tracking-tight">
+                    {data?.bottomJar2Title || 'Paludarium Jar'}
+                  </h4>
+                  <p className="font-kanit text-xs text-[#6b7280] font-light">
+                    {data?.bottomJar2Sub || 'Indoor Ecosystem'}
+                  </p>
+                </div>
               </div>
-              {/* Card Label visible only on smaller screens (< md) */}
-              <div className="md:hidden mt-3 pt-2.5 border-t border-gray-100/80 w-full space-y-0.5">
-                <h4 className="font-kanit text-sm sm:text-base font-bold text-[#1f2937] tracking-tight">
-                  {data?.bottomJar2Title || 'Paludarium Jar'}
-                </h4>
-                <p className="font-kanit text-xs text-[#6b7280] font-light">
-                  {data?.bottomJar2Sub || 'Indoor Ecosystem'}
-                </p>
-              </div>
-            </div>
 
-            {/* Jar 3 / Card 3 */}
-            <div className="w-full flex flex-col items-center justify-between text-center bg-white/90 backdrop-blur-sm rounded-2xl p-5 border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-md transition-all duration-300 md:bg-transparent md:backdrop-blur-none md:rounded-none md:p-0 md:border-none md:shadow-none md:hover:shadow-none md:justify-center group">
-              <div className="w-full h-52 sm:h-60 md:h-52 flex items-center justify-center p-2 md:p-0 group-hover:scale-105 transition-transform duration-500">
-                <img
-                  src={data?.bottomJar3 || jar4}
-                  alt="Jewel Orchid Plant Dish"
-                  className="max-h-full max-w-full md:h-52 md:w-auto object-contain drop-shadow-md"
-                />
+              {/* Jar 3 / Card 3 */}
+              <div aria-hidden={isMobile && index !== 2 ? true : undefined} className="w-full min-w-0 shrink-0 basis-full flex flex-col items-center justify-between text-center bg-white/90 backdrop-blur-sm rounded-2xl p-5 border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-md transition-all duration-300 md:bg-transparent md:backdrop-blur-none md:rounded-none md:p-0 md:border-none md:shadow-none md:hover:shadow-none md:justify-center group">
+                <div className="w-full h-52 sm:h-60 md:h-52 flex items-center justify-center p-2 md:p-0 group-hover:scale-105 transition-transform duration-500">
+                  <img
+                    src={data?.bottomJar3 || jar4}
+                    alt="Jewel Orchid Plant Dish"
+                    className="max-h-full max-w-full md:h-52 md:w-auto object-contain drop-shadow-md"
+                  />
+                </div>
+                {/* Card Label visible only on smaller screens (< md) */}
+                <div className="md:hidden mt-3 pt-2.5 border-t border-gray-100/80 w-full space-y-0.5">
+                  <h4 className="font-kanit text-sm sm:text-base font-bold text-[#1f2937] tracking-tight">
+                    {data?.bottomJar3Title || 'Jewel Orchid'}
+                  </h4>
+                  <p className="font-kanit text-xs text-[#6b7280] font-light">
+                    {data?.bottomJar3Sub || 'Botanical Vessel'}
+                  </p>
+                </div>
               </div>
-              {/* Card Label visible only on smaller screens (< md) */}
-              <div className="md:hidden mt-3 pt-2.5 border-t border-gray-100/80 w-full space-y-0.5">
-                <h4 className="font-kanit text-sm sm:text-base font-bold text-[#1f2937] tracking-tight">
-                  {data?.bottomJar3Title || 'Jewel Orchid'}
-                </h4>
-                <p className="font-kanit text-xs text-[#6b7280] font-light">
-                  {data?.bottomJar3Sub || 'Botanical Vessel'}
-                </p>
-              </div>
-            </div>
 
-            {/* Jar 4 / Card 4 */}
-            <div className="w-full flex flex-col items-center justify-between text-center bg-white/90 backdrop-blur-sm rounded-2xl p-5 border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-md transition-all duration-300 md:bg-transparent md:backdrop-blur-none md:rounded-none md:p-0 md:border-none md:shadow-none md:hover:shadow-none md:justify-center group">
-              <div className="w-full h-52 sm:h-60 md:h-64 flex items-center justify-center p-2 md:p-0 group-hover:scale-105 transition-transform duration-500">
-                <img
-                  src={data?.bottomJar4 || jar5}
-                  alt="Tall Wall Glass Terrarium"
-                  className="max-h-full max-w-full md:h-64 md:w-auto object-contain drop-shadow-md"
-                />
+              {/* Jar 4 / Card 4 */}
+              <div aria-hidden={isMobile && index !== 3 ? true : undefined} className="w-full min-w-0 shrink-0 basis-full flex flex-col items-center justify-between text-center bg-white/90 backdrop-blur-sm rounded-2xl p-5 border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-md transition-all duration-300 md:bg-transparent md:backdrop-blur-none md:rounded-none md:p-0 md:border-none md:shadow-none md:hover:shadow-none md:justify-center group">
+                <div className="w-full h-52 sm:h-60 md:h-64 flex items-center justify-center p-2 md:p-0 group-hover:scale-105 transition-transform duration-500">
+                  <img
+                    src={data?.bottomJar4 || jar5}
+                    alt="Tall Wall Glass Terrarium"
+                    className="max-h-full max-w-full md:h-64 md:w-auto object-contain drop-shadow-md"
+                  />
+                </div>
+                {/* Card Label visible only on smaller screens (< md) */}
+                <div className="md:hidden mt-3 pt-2.5 border-t border-gray-100/80 w-full space-y-0.5">
+                  <h4 className="font-kanit text-sm sm:text-base font-bold text-[#1f2937] tracking-tight">
+                    {data?.bottomJar4Title || 'Aqua Terrarium'}
+                  </h4>
+                  <p className="font-kanit text-xs text-[#6b7280] font-light">
+                    {data?.bottomJar4Sub || 'Nature Showcase'}
+                  </p>
+                </div>
               </div>
-              {/* Card Label visible only on smaller screens (< md) */}
-              <div className="md:hidden mt-3 pt-2.5 border-t border-gray-100/80 w-full space-y-0.5">
-                <h4 className="font-kanit text-sm sm:text-base font-bold text-[#1f2937] tracking-tight">
-                  {data?.bottomJar4Title || 'Aqua Terrarium'}
-                </h4>
-                <p className="font-kanit text-xs text-[#6b7280] font-light">
-                  {data?.bottomJar4Sub || 'Nature Showcase'}
-                </p>
-              </div>
-            </div>
 
+            </div>
           </div>
         </div>
       </div>

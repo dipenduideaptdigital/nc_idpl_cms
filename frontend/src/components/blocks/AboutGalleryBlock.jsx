@@ -89,25 +89,25 @@ const AboutGalleryBlock = ({ backgroundImage, badgeText, title, description, gal
       </div>
 
       {/* Content Container */}
-      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 md:px-10 lg:px-12 ml-10 mt-3">
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 md:px-10 lg:px-12 mt-3">
         <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12 w-full">
 
           {/* LEFT COLUMN: TEXT */}
           <div className="w-full lg:w-[32%] flex flex-col justify-center items-center lg:items-start text-center lg:text-left shrink-0">
             {/* Badge */}
-            <div className="inline-flex items-center ml-5 gap-2 border border-white/40 rounded-full px-4 py-1.5 mb-6 w-fit bg-white/10 backdrop-blur-sm">
+            <div className="inline-flex items-center lg:ml-5 gap-2 border border-white/40 rounded-full px-4 py-1.5 mb-6 w-fit bg-white/10 backdrop-blur-sm">
               <span className="w-2 h-2 rounded-full bg-orange-500 shrink-0"></span>
               <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-white font-['Helvetica',sans-serif]">
                 {badgeText || 'OUR GALLERY'}
               </span>
             </div>
 
-            <h2 className="text-4xl sm:text-5xl md:text-6xl ml-5 lg:text-[68px] font-black text-white font-['Outfit',sans-serif]  leading-[1.1] tracking-tight mb-5">
+            <h2 className="text-4xl sm:text-5xl md:text-6xl lg:ml-5 lg:text-[68px] font-black text-white font-['Outfit',sans-serif]  leading-[1.1] tracking-tight mb-5">
               {renderTitle(title || 'Interior\nDesign')}
             </h2>
 
             <div 
-              className="text-[14px] lg:text-[15px] text-white/90 leading-relaxed max-w-[340px]  ml-5 font-normal font-['Outfit',sans-serif] prose prose-sm prose-invert max-w-none prose-p:my-1"
+              className="text-[14px] lg:text-[15px] text-white/90 leading-relaxed max-w-[340px] lg:ml-5 font-normal font-['Outfit',sans-serif] prose prose-sm prose-invert max-w-none prose-p:my-1"
               dangerouslySetInnerHTML={{ 
                 __html: description || '<p>Lorem ipsum dolor sit amet consectetur. Magna nunc porttitor convallis faucibus laoreet.</p>' 
               }}
@@ -115,7 +115,7 @@ const AboutGalleryBlock = ({ backgroundImage, badgeText, title, description, gal
           </div>
 
           {/* RIGHT COLUMN: SLIDER WITH EXACTLY 4 CARDS VISIBLE */}
-          <div className="w-full lg:w-auto max-w-[774px] overflow-hidden mt-8 ml-8 lg:mt-0">
+          <div className="w-full lg:flex-1 lg:min-w-0 max-w-[774px] overflow-hidden mt-8 lg:ml-4 xl:ml-8 lg:mt-0">
             <div 
               className="flex gap-[18px]"
               style={{ 

@@ -167,7 +167,7 @@ const ServiceDetails = () => {
 
           {/* Right Content (Static Fallback Details) */}
           <div className="w-full lg:w-[68%] flex flex-col">
-<div className="hidden md:block w-[660px] h-[500px] rounded-[20px] overflow-hidden mb-8 lg:mb-10 ml-10">    
+<div className="hidden md:block w-full max-w-[660px] h-[360px] lg:h-[440px] xl:h-[500px] rounded-[20px] overflow-hidden mb-8 lg:mb-10 xl:ml-10">    
             </div>
 
             <div className="pr-0 lg:pr-8">

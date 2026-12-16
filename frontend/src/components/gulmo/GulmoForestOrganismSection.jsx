@@ -198,7 +198,8 @@ const GulmoForestOrganismSection = ({ data }) => {
     },
   ];
 
-  const [activeId, setActiveId] = useState('glass');
+  const [activeId, setActiveId] = useState(() => window.matchMedia("(min-width: 768px)").matches ? "glass" : null);
+  const detailId = useId();
   const [isNightMode, setIsNightMode] = useState(false);
   const [cardPosition, setCardPosition] = useState(null);
   const [bottomSpace, setBottomSpace] = useState(0);
@@ -219,6 +220,7 @@ const GulmoForestOrganismSection = ({ data }) => {
     const card = cardRef.current;
     if (!activeId || !diagram || !card) {
       setCardPosition(null);
+      setBottomSpace(0);
       return;
     }
 
@@ -230,13 +232,30 @@ const GulmoForestOrganismSection = ({ data }) => {
         return;
       }
       const bounds = diagram.getBoundingClientRect();
+      const sectionBounds = containerRef.current.getBoundingClientRect();
+      const mobileLabel = diagram.querySelector("[data-mobile-diagram-label=" + activeId + "]");
+      if (mobileLabel?.getClientRects().length) {
+        card.style.maxHeight = "";
+        const anchor = mobileLabel.getBoundingClientRect();
+        const width = card.offsetWidth;
+        const minLeft = sectionBounds.left + 12;
+        const maxLeft = sectionBounds.right - width - 12;
+        const preferredLeft = cardSide === "left" ? anchor.left : anchor.right - width;
+        const left = Math.max(minLeft, Math.min(maxLeft, preferredLeft)) - bounds.left;
+        const above = activeId === "plants" || activeId === "soil";
+        const preferredTop = (above ? anchor.top - card.offsetHeight - 6 : anchor.bottom + 6) - bounds.top;
+        const top = Math.max(0, preferredTop);
+        setCardPosition((previous) => previous?.left === left && previous?.top === top ? previous : { left, top });
+        setBottomSpace(Math.max(0, top + card.offsetHeight - bounds.height + 8));
+        return;
+      }
+
       const label = diagram.querySelector(`[data-diagram-label="${activeId}"]`);
       if (!label?.getClientRects().length) {
         setCardPosition(null);
         return;
       }
       const labelBounds = label.getBoundingClientRect();
-      const sectionBounds = containerRef.current.getBoundingClientRect();
       const labels = Array.from(diagram.querySelectorAll('[data-diagram-label]'));
       const nextLabel = labels
         .filter((element) => element.parentElement === label.parentElement)
@@ -276,7 +295,7 @@ const GulmoForestOrganismSection = ({ data }) => {
     const observer = new ResizeObserver(placeCard);
     observer.observe(diagram);
     observer.observe(card);
-    diagram.querySelectorAll('[data-diagram-label], img').forEach((element) => observer.observe(element));
+    diagram.querySelectorAll('[data-diagram-label], [data-mobile-diagram-label], img').forEach((element) => observer.observe(element));
     window.addEventListener('resize', placeCard);
     return () => {
       observer.disconnect();
@@ -305,13 +324,13 @@ const GulmoForestOrganismSection = ({ data }) => {
       ref={containerRef}
       onClick={() => setActiveId(null)}
       data-night-mode={isNightMode || undefined}
-      className={`w-full pt-8 sm:pt-10 md:pt-12 pb-4 sm:pb-6 px-4 sm:px-8 overflow-hidden select-none font-kanit cursor-default transition-colors duration-700 ${
+      className={`w-full pt-6 md:pt-12 pb-4 md:pb-6 px-4 sm:px-8 overflow-hidden select-none font-kanit cursor-default transition-colors duration-700 ${
         isNightMode ? 'bg-[#071419] text-[#edf4e7]' : 'bg-[#fdfdfc] text-[#374151]'
       }`}
     >
       <div className="max-w-6xl mx-auto">
         {/* The control is beside the title only where the layout has room for it. */}
-        <div className="relative mb-10 md:mb-16 lg:mb-24">
+        <div className="relative mb-10 md:mb-10 lg:mb-24">
           <h2
             style={{ fontFamily: "'Caveat', 'Architects Daughter', 'Patrick Hand', cursive" }}
             className="font-caveat text-4xl sm:text-5xl md:text-6xl lg:text-5xl text-[#7BA641] font-normal tracking-wide text-center"
@@ -319,7 +338,7 @@ const GulmoForestOrganismSection = ({ data }) => {
             {data?.mainTitle || 'The Forest Is A Peculiar Organism'}
           </h2>
 
-          <div className="mt-4 flex justify-center lg:absolute lg:right-1 lg:top-[-18px] lg:mt-0">
+          <div className="absolute -right-2 top-full z-30 mt-3 flex justify-end md:relative md:right-auto md:top-auto md:mt-4 lg:absolute lg:right-1 lg:top-[-18px] lg:mt-0">
             <PullChain night={isNightMode} onToggle={() => setIsNightMode((current) => !current)} />
           </div>
         </div>
@@ -329,7 +348,7 @@ const GulmoForestOrganismSection = ({ data }) => {
           ref={diagramRef}
           style={{ '--diagram-bottom-space': `${bottomSpace}px` }}
           onClick={() => setActiveId(null)}
-          className="relative w-full max-w-4xl mx-auto min-h-[550px] sm:min-h-[620px] md:min-h-[700px] md:mb-[var(--diagram-bottom-space)] flex items-center justify-center"
+          className="relative w-full max-w-4xl mx-auto min-h-[520px] sm:min-h-[580px] md:min-h-[700px] mb-[var(--diagram-bottom-space)] flex items-center justify-center pt-12 sm:pt-16 md:pt-0"
         >
           
           {/* Background Brush Splash */}
@@ -337,12 +356,12 @@ const GulmoForestOrganismSection = ({ data }) => {
             <img
               src={data?.brushImage || brush2}
               alt="Organic Green Brush Splash"
-              className={`w-[340px] sm:w-[480px] md:w-[580px] lg:w-[500px] h-auto object-contain transform translate-y-6 md:translate-y-10 transition-opacity duration-700 ${isNightMode ? 'opacity-20' : 'opacity-85'}`}
+              className={`w-[340px] sm:w-[480px] md:w-[440px] lg:w-[500px] h-auto object-contain transform translate-y-6 md:translate-y-10 transition-opacity duration-700 ${isNightMode ? 'opacity-20' : 'opacity-85'}`}
             />
           </div>
 
           {/* Central Glass Jar Assembly and component layers */}
-          <div className="relative z-10 mt-5 w-[180px] sm:w-[240px] md:w-[290px] lg:w-[240px] pointer-events-none">
+          <div className="relative z-10 mt-5 w-[180px] sm:w-[240px] md:w-[220px] lg:w-[240px] max-sm:-translate-x-4 pointer-events-none">
             <img
               src={data?.jarImage || designJar}
               alt="Exploded Terrarium Design Jar"
@@ -423,6 +442,7 @@ const GulmoForestOrganismSection = ({ data }) => {
                 }}
                 aria-label={feature.title}
                 aria-expanded={isActive}
+                aria-controls={isActive ? detailId : undefined}
                 data-diagram-dot={feature.id}
                 style={{ top: feature.dotPos.top, left: feature.dotPos.left }}
                 className="absolute z-40 pointer-events-auto transform -translate-x-1/2 -translate-y-1/2 group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6CA844]"
@@ -437,14 +457,25 @@ const GulmoForestOrganismSection = ({ data }) => {
                     }`}
                   />
                 </div>
+                <span
+                  data-mobile-diagram-label={feature.id}
+                  className={`absolute top-1/2 flex min-h-10 w-[clamp(52px,18vw,100px)] -translate-y-1/2 flex-col justify-center rounded-sm px-1 py-1 text-[9px] font-semibold uppercase leading-tight sm:text-[11px] md:hidden ${
+                    feature.side === "left" ? "right-full mr-1 text-right" : "left-full ml-1 text-left"
+                  } ${isActive ? "bg-[#4a712e] text-white" : isNightMode ? "bg-[#071419]/90 text-[#edf4e7]" : "bg-white/90 text-[#284325]"}`}
+                >
+                  <span>{feature.label}</span>
+                  {feature.subLabel && <span>{feature.subLabel}</span>}
+                </span>
               </button>
             );
           })}
           </div>
 
-          {/* Active Tooltip Info Card (Desktop & Tablet) */}
+          {/* Detail card anchored to the visible feature label. */}
           {activeFeature && (
             <div
+              id={detailId}
+              data-night={isNightMode}
               ref={cardRef}
               key={activeFeature.id}
               onClick={(e) => e.stopPropagation()}
@@ -453,12 +484,12 @@ const GulmoForestOrganismSection = ({ data }) => {
                 left: cardPosition?.left ?? 0,
                 visibility: cardPosition ? 'visible' : 'hidden',
               }}
-              className={`hidden md:flex absolute z-30 h-auto max-h-60 w-60 flex-col justify-start overflow-y-auto break-words rounded-none border p-3 backdrop-blur-[12px] ${cardSurfaceClass}`}
+              className={`absolute z-50 flex h-auto w-[min(240px,calc(100vw-24px))] flex-col justify-start md:overflow-y-auto break-words rounded-none border p-3 backdrop-blur-[12px] max-md:bg-[#f6faf1] max-md:data-[night=true]:bg-[#152b30] md:z-30 md:max-h-60 md:w-60 ${cardSurfaceClass}`}
             >
-              <h4 className={`shrink-0 font-kanit text-base leading-6 font-light uppercase mb-2 ${cardTextColor}`}>
+              <h4 className={`shrink-0 font-kanit text-lg leading-tight font-medium uppercase mb-2 md:text-base md:leading-6 md:font-light ${cardTextColor}`}>
                 {activeFeature.title}
               </h4>
-              <p className={`shrink-0 font-kanit text-sm leading-[22px] font-light ${cardTextColor}`}>
+              <p className={`shrink-0 font-kanit text-base leading-6 font-normal md:text-sm md:leading-[22px] md:font-light ${cardTextColor}`}>
                 {activeFeature.description}
               </p>
             </div>
@@ -466,7 +497,7 @@ const GulmoForestOrganismSection = ({ data }) => {
 
           {/* Desktop Left Labels */}
           {/* Compact cards let the labels sit closer to their product parts. */}
-          <div className="hidden md:flex flex-col items-start gap-48 absolute left-2 lg:left-8 xl:left-22 top-1/2 -translate-y-[390px] z-20 pointer-events-auto">
+          <div className="hidden md:flex flex-col items-start gap-28 lg:gap-40 xl:gap-48 absolute left-0 lg:left-2 xl:left-22 top-1/2 -translate-y-[220px] lg:-translate-y-[340px] xl:-translate-y-[390px] z-20 pointer-events-auto">
             {features
               .filter((f) => f.side === 'left')
               .sort((a, b) => ['tool', 'glass', 'plants'].indexOf(a.id) - ['tool', 'glass', 'plants'].indexOf(b.id))
@@ -481,11 +512,11 @@ const GulmoForestOrganismSection = ({ data }) => {
                       setActiveId(isActive ? null : item.id);
                     }}
                     className={`text-left group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6CA844] transition-colors duration-300 hover:opacity-90 ${
-                      item.id === 'tool' ? '-translate-x-8' : ''
+                      item.id === 'tool' ? 'xl:-translate-x-8' : ''
                     }`}
                   >
                     <span
-                      className={`block font-kanit font-medium text-xl sm:text-2xl lg:text-[34px] xl:text-[33px] leading-tight lg:leading-[45px] tracking-normal uppercase transition-colors ${
+                      className={`block font-kanit font-medium text-lg lg:text-2xl xl:text-[33px] leading-tight xl:leading-[45px] tracking-normal uppercase transition-colors ${
                         isActive ? 'text-[#7BA641]' : inactiveLabelColor
                       }`}
                     >
@@ -493,7 +524,7 @@ const GulmoForestOrganismSection = ({ data }) => {
                     </span>
                     {item.subLabel && (
                       <span
-                        className={`block font-kanit font-medium text-xl sm:text-2xl lg:text-[30px] xl:text-[35px] leading-tight lg:leading-[45px] tracking-normal uppercase transition-colors ${
+                        className={`block font-kanit font-medium text-lg lg:text-2xl xl:text-[35px] leading-tight xl:leading-[45px] tracking-normal uppercase transition-colors ${
                           isActive ? 'text-[#7BA641]' : inactiveLabelColor
                         }`}
                       >
@@ -506,7 +537,7 @@ const GulmoForestOrganismSection = ({ data }) => {
           </div>
 
           {/* Desktop Right Labels */}
-          <div className="hidden md:flex flex-col justify-between absolute right-8 lg:right-8 xl:right-2 top-1/2 -translate-y-1/2 -translate-x-2 lg:-translate-x-8 h-[460px] z-20 pointer-events-auto">
+          <div className="hidden md:flex flex-col justify-between absolute right-0 lg:right-2 xl:right-2 top-1/2 -translate-y-1/2 xl:-translate-x-8 h-[360px] lg:h-[420px] xl:h-[460px] z-20 pointer-events-auto">
             {features
               .filter((f) => f.side === 'right')
               .sort((a, b) => ['lighting', 'soil'].indexOf(a.id) - ['lighting', 'soil'].indexOf(b.id))
@@ -523,7 +554,7 @@ const GulmoForestOrganismSection = ({ data }) => {
                     className="text-left -translate-y-8 group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6CA844] transition-colors duration-300 hover:opacity-90"
                   >
                     <span
-                      className={`block font-kanit font-medium text-xl sm:text-2xl lg:text-[30px] xl:text-[33px] leading-tight lg:leading-[45px] tracking-normal uppercase transition-colors ${
+                      className={`block font-kanit font-medium text-lg lg:text-2xl xl:text-[33px] leading-tight xl:leading-[45px] tracking-normal uppercase transition-colors ${
                         isActive ? 'text-[#7BA641]' : inactiveLabelColor
                       }`}
                     >
@@ -531,7 +562,7 @@ const GulmoForestOrganismSection = ({ data }) => {
                     </span>
                     {item.subLabel && (
                       <span
-                        className={`block font-kanit font-medium text-xl sm:text-2xl lg:text-[34px] xl:text-[32px] leading-tight lg:leading-[45px] tracking-normal uppercase transition-colors ${
+                        className={`block font-kanit font-medium text-lg lg:text-2xl xl:text-[32px] leading-tight xl:leading-[45px] tracking-normal uppercase transition-colors ${
                           isActive ? 'text-[#7BA641]' : inactiveLabelColor
                         }`}
                       >
@@ -545,11 +576,11 @@ const GulmoForestOrganismSection = ({ data }) => {
 
         </div>
 
-        {/* Mobile Info Card */}
-        {activeFeature && (
+        {/* Fallback if a desktop label cannot be measured. */}
+        {activeFeature && !cardPosition && (
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`mt-8 space-y-6 z-30 relative ${cardPosition ? 'block md:hidden' : 'block'}`}
+            className="relative z-30 mt-8 hidden md:block"
           >
             <div className={`flex h-auto max-h-60 w-60 mx-auto flex-col justify-start overflow-y-auto break-words rounded-none border p-3 backdrop-blur-[12px] ${cardSurfaceClass}`}>
               <h4 className={`shrink-0 font-kanit text-base leading-6 font-light uppercase mb-2 ${cardTextColor}`}>
@@ -562,30 +593,6 @@ const GulmoForestOrganismSection = ({ data }) => {
           </div>
         )}
 
-        {/* Mobile Quick Feature Buttons */}
-        <div className="block md:hidden mt-4">
-          <div className="grid grid-cols-2 gap-2.5 max-w-md mx-auto">
-            {features.map((item) => {
-              const isActive = item.id === activeId;
-              return (
-                <button
-                  key={`mobile-${item.id}`}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setActiveId(isActive ? null : item.id);
-                  }}
-                  className={`p-3 text-center rounded-md font-kanit font-medium text-xs sm:text-sm uppercase tracking-normal transition-all duration-300 cursor-pointer ${
-                    isActive
-                      ? 'bg-[#7BA641] text-white shadow-md'
-                      : 'bg-gray-100 text-[#363636] hover:bg-gray-200'
-                  }`}
-                >
-                  {item.label} {item.subLabel ? ` / ${item.subLabel}` : ''}
-                </button>
-              );
-            })}
-          </div>
-        </div>
 
       </div>
     </section>

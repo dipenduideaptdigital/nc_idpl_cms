@@ -89,21 +89,21 @@ const LivingMandalasSection = ({ data }) => {
       <div className="max-w-7xl 2xl:max-w-[1536px] mx-auto relative z-10 min-h-[460px] lg:min-h-[500px] flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-4">
 
         {/* Left Block (Top-left on Desktop) */}
-        <div className="w-full lg:w-[30%] xl:w-[28%] text-center lg:text-left z-20 space-y-4 order-1 lg:order-1 self-center lg:self-start lg:pt-3">
-          <span className="font-kanit text-xl sm:text-2xl lg:text-[20px] font-medium text-[#6CA844] tracking-normal block pl-2 sm:pl-4 lg:pl-6">
+        <div className="w-full lg:w-[27%] xl:w-[28%] text-center lg:text-left z-20 space-y-4 order-1 lg:order-1 self-center lg:self-start lg:pt-3">
+          <span className="font-kanit text-xl sm:text-2xl lg:text-[20px] font-medium text-[#6CA844] tracking-normal block lg:pl-2 xl:pl-6">
             {tagline}
           </span>
-          <h2 className="font-reem text-2xl xs:text-3xl sm:text-4xl lg:text-[42px] font-bold text-black tracking-wide uppercase leading-tight whitespace-nowrap pl-6 sm:pl-10 lg:pl-12">
+          <h2 className="font-reem text-2xl xs:text-3xl sm:text-4xl lg:text-[32px] xl:text-[42px] font-bold text-black tracking-wide uppercase leading-tight lg:whitespace-nowrap lg:pl-4 xl:pl-12">
             {mainTitle}
           </h2>
         </div>
 
-        <p className="order-4 lg:order-none lg:absolute lg:left-6 xl:left-10 lg:bottom-3 xl:bottom-5 z-20 max-w-[300px] whitespace-pre-line text-center lg:text-left font-kanit text-[18px] lg:text-[20px] font-medium tracking-[0.035em] leading-[1.4] text-[#06232B]">
+        <p className="order-2 lg:order-none lg:absolute lg:left-6 xl:left-10 lg:bottom-3 xl:bottom-5 z-20 max-w-[300px] whitespace-pre-line text-center lg:text-left font-kanit text-[16px] xl:text-[20px] font-medium tracking-[0.035em] leading-[1.4] text-[#06232B]">
           {bottomQuote}
         </p>
 
         {/* Central Mandala Artwork */}
-        <div ref={artworkRef} className="relative w-[280px] xs:w-[340px] sm:w-[420px] md:w-[460px] lg:w-[480px] xl:w-[520px] 2xl:w-[540px] aspect-square flex-shrink-0 flex items-center justify-center z-10 order-2 lg:order-2 my-4 lg:my-0 mx-auto lg:scale-105 lg:-translate-x-6 lg:translate-y-14 xl:translate-y-16">
+        <div ref={artworkRef} className="relative max-w-full w-[280px] xs:w-[340px] sm:w-[420px] md:w-[460px] lg:w-[360px] xl:w-[500px] 2xl:w-[540px] aspect-square flex-shrink-0 flex items-center justify-center z-10 order-3 lg:order-2 my-4 lg:my-0 mx-auto xl:scale-105 lg:translate-x-0 xl:-translate-x-6 lg:translate-y-8 xl:translate-y-16">
           <video
             ref={videoRef}
             src={shouldLoadVideo ? mandalaVideo : undefined}
@@ -120,7 +120,7 @@ const LivingMandalasSection = ({ data }) => {
           />
         </div>
         {/* Right Block (Top-right & Bottom-right on Desktop) */}
-        <div className="w-full lg:w-[32%] xl:w-[30%] text-center lg:text-left z-20 flex flex-col justify-between order-3 lg:order-3 self-center lg:self-stretch py-2 lg:py-5 space-y-8 lg:space-y-0 lg:-translate-x-5 xl:-translate-x-8">
+        <div className="w-full lg:w-[30%] text-center lg:text-left z-20 flex flex-col justify-between order-4 lg:order-3 self-center lg:self-stretch py-2 lg:py-5 space-y-8 lg:space-y-0 lg:translate-x-0 xl:-translate-x-8">
 
           {/* Top Right Quote */}
           <div className="space-y-0 max-w-sm mx-auto lg:mx-0">

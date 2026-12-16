@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useLayoutEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { blogsApi } from '../api/blogs';
-import useScrollAnimation from '../hooks/useScrollAnimation';
+import Reveal from '../animations/Reveal';
 import BlogDetailHero from '../components/blog/BlogDetailHero';
 import BlogBlockParser from '../components/blog/BlogBlockParser';
 import BlogSidebar from '../components/blog/BlogSidebar';
@@ -18,21 +18,27 @@ const BlogDetail = () => {
   const [ctaData, setCtaData] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  useScrollAnimation();
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [slug]);
 
   useEffect(() => {
+    let cancelled = false;
+
     const fetchPostDetails = async () => {
       setLoading(true);
       try {
-        const response = await blogsApi.getPublicBlogBySlug(slug);
-        setData(response.data);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-
         apiClient.get('/cms/section/nc_homepage_cta')
-          .then(res => setCtaData(res.data?.data?.content))
+          .then(res => {
+            if (!cancelled) setCtaData(res.data?.data?.content);
+          })
           .catch(console.error);
 
+        const response = await blogsApi.getPublicBlogBySlug(slug);
+        if (cancelled) return;
+        setData(response.data);
       } catch (error) {
+        if (cancelled) return;
         console.error("Error fetching blog post:", error);
 
         if (error.response?.status === 301 && error.response?.data?.data?.redirect) {
@@ -44,11 +50,14 @@ const BlogDetail = () => {
           navigate('/404', { replace: true });
         }
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
     fetchPostDetails();
+    return () => {
+      cancelled = true;
+    };
   }, [slug, navigate]);
 
   if (loading) {
@@ -78,7 +87,7 @@ const BlogDetail = () => {
             <article className="bg-transparent">
 
               {/* Header Badges */}
-              <div className="flex flex-wrap items-center gap-4 mb-6 opal-move-right">
+              <Reveal direction="right" duration={0.4} amount="some" className="mb-6" contentClassName="flex flex-wrap items-center gap-4">
                 {blog.categories?.map(cat => (
                   <span key={cat.id} className="px-4 py-1.5 bg-[#6CA844] text-white text-xs font-bold rounded-full uppercase tracking-widest">
                     {cat.name}
@@ -88,11 +97,13 @@ const BlogDetail = () => {
                   {new Date(blog.publishedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
                 </span>
                 <span className="text-zinc-400 text-sm font-medium">• {blog.readingTime} min read</span>
-              </div>
+              </Reveal>
 
-              <h1 className="font-kanit text-[36px] md:text-[50px] font-medium text-zinc-900 leading-[1.1] tracking-tight mb-8 opal-move-right">
-                {blog.title}
-              </h1>
+              <Reveal direction="right" duration={0.4} amount="some" className="mb-8">
+                <h1 className="font-kanit text-[36px] md:text-[50px] font-medium text-zinc-900 leading-[1.1] tracking-tight">
+                  {blog.title}
+                </h1>
+              </Reveal>
 
               {/* Layout Renderer (JSON to HTML) */}
               <div className="blog-content-wrapper">

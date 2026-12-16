@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useSearchParams, useNavigate } from 'react-router-dom';
+import React, { useState, useEffect, useRef } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
 import { blogsApi } from '../../api/blogs';
 import { resolveAssetUrl } from '../../utils/assetResolver';
@@ -8,12 +8,15 @@ import defaultThumbnail from '../../assets/blog/sample1.png';
 
 const BlogContent = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const navigate = useNavigate();
+  const resultsRef = useRef(null);
 
   const [posts, setPosts] = useState([]);
   const [meta, setMeta] = useState(null);
   const [sidebarData, setSidebarData] = useState({ categories: [], popularTags: [], recentPosts: [] });
   const [loading, setLoading] = useState(true);
+  const [hasLoaded, setHasLoaded] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
 
   const currentPage = parseInt(searchParams.get('page')) || 1;
   const currentCategory = searchParams.get('categorySlug') || '';
@@ -21,47 +24,52 @@ const BlogContent = () => {
   const currentSearch = searchParams.get('search') || '';
 
   useEffect(() => {
-    const fetchBlogsAndSidebar = async () => {
-      setLoading(true);
-      try {
-        const [blogsRes, categoriesRes, tagsRes] = await Promise.all([
-          blogsApi.getPublicBlogs({
-            page: currentPage,
-            limit: 3,
-            categorySlug: currentCategory,
-            tagSlug: currentTag,
-            search: currentSearch
-          }),
-          blogsApi.getPublicCategories(),
-          blogsApi.getPublicTags()
-        ]);
+    const controller = new AbortController();
+    Promise.allSettled([
+      blogsApi.getPublicCategories(),
+      blogsApi.getPublicTags(),
+      blogsApi.getPublicBlogs({ limit: 5 }, { signal: controller.signal }),
+    ]).then(([categories, tags, recent]) => {
+      if (controller.signal.aborted) return;
+      setSidebarData({
+        categories: categories.status === "fulfilled" ? categories.value.data || [] : [],
+        popularTags: tags.status === "fulfilled" ? tags.value.data || [] : [],
+        recentPosts: recent.status === "fulfilled" ? recent.value.data || [] : [],
+      });
+    });
+    return () => controller.abort();
+  }, []);
 
-        setPosts(blogsRes.data || []);
-        setMeta(blogsRes.meta);
-
-        // Sidebar er data set kora
-        setSidebarData({
-          categories: categoriesRes.data || [],
-          popularTags: tagsRes.data || [],
-          recentPosts: blogsRes.data?.slice(0, 5) || []
-        });
-
-      } catch (error) {
-        console.error(
-          "Failed to load blog lists:",
-          error.response?.data || error
-        );
-
+  useEffect(() => {
+    const controller = new AbortController();
+    setLoading(true);
+    setLoadFailed(false);
+    blogsApi.getPublicBlogs({
+      page: currentPage,
+      limit: 3,
+      categorySlug: currentCategory,
+      tagSlug: currentTag,
+      search: currentSearch,
+    }, { signal: controller.signal })
+      .then((response) => {
+        if (controller.signal.aborted) return;
+        setPosts(response.data || []);
+        setMeta(response.meta);
+      })
+      .catch((error) => {
+        if (controller.signal.aborted) return;
+        console.error("Failed to load blog results:", error);
         setPosts([]);
         setMeta(null);
-
-      } finally {
+        setLoadFailed(true);
+      })
+      .finally(() => {
+        if (controller.signal.aborted) return;
         setLoading(false);
-      }
-    };
-
-    fetchBlogsAndSidebar();
-  }, [currentPage, currentCategory, currentTag, currentSearch]);
+        setHasLoaded(true);
+      });
+    return () => controller.abort();
+  }, [currentPage, currentCategory, currentTag, currentSearch, retryCount]);
 
   const updateFilters = (key, value) => {
     const newParams = new URLSearchParams(searchParams);
@@ -83,21 +91,21 @@ const BlogContent = () => {
 
     // Reset pagination whenever a filter changes
     if (key !== 'page') {
-      newParams.set('page', '1');
+      newParams.delete('page');
     }
 
-    setSearchParams(newParams);
-
-    window.scrollTo({
-      top: 400,
-      behavior: 'smooth'
-    });
+    if (newParams.toString() === searchParams.toString()) {
+      if (loadFailed) setRetryCount(count => count + 1);
+      return;
+    }
+    setSearchParams(newParams, { preventScrollReset: true });
+    if (key === "page") resultsRef.current?.scrollIntoView({ block: "start" });
   };
 
   return (
-    <div className="container mx-auto px-4 md:px-8 max-w-7xl mt-10 sm:mt-16 mb-24 min-h-[600px] font-kanit">
+    <div className="container mx-auto px-4 md:px-8 max-w-7xl mt-6 md:mt-16 mb-10 md:mb-24 md:min-h-[600px] font-kanit">
 
-      <div className="block lg:hidden mb-12 pb-10 border-b border-zinc-200">
+      <div className="mb-5 min-w-0 border-b border-zinc-200 pb-4 md:mb-12 md:pb-10 lg:hidden">
         <BlogSidebar
           sidebarData={sidebarData}
           activeCategorySlug={currentCategory}
@@ -107,11 +115,14 @@ const BlogContent = () => {
         />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12">
 
         {/* Left Column: Blog Posts Engine */}
-        <div className="lg:col-span-8 space-y-16">
-          {loading ? (
+        <div ref={resultsRef} aria-busy={loading} className="scroll-mt-28 lg:col-span-8 space-y-9 md:space-y-16">
+          <p role="status" className="sr-only">
+            {loading ? "Updating articles" : !loadFailed && (posts.length ? posts.length + " articles shown" : "No articles found")}
+          </p>
+          {loading && !hasLoaded ? (
             // Zero Layout Shift (CLS) Skeleton Loaders
             [...Array(3)].map((_, i) => (
               <div key={i} className="animate-pulse">
@@ -130,7 +141,7 @@ const BlogContent = () => {
               <article key={post.id} className="group animate-in fade-in slide-in-from-bottom-4 duration-700">
                 <Link
                     to={`/blog/${post.slug}`}
-                    className="block rounded-none overflow-hidden mb-6 bg-zinc-100 shadow-sm"
+                    className="block rounded-none overflow-hidden mb-4 md:mb-6 bg-zinc-100 shadow-sm"
                   >
                     <img
                       src={resolveAssetUrl(post.featuredImage?.url, defaultThumbnail)}
@@ -140,7 +151,7 @@ const BlogContent = () => {
                     />
                   </Link>
 
-                <div className="flex items-center gap-4 mb-4">
+                <div className="flex items-center gap-4 mb-2.5 md:mb-4">
                   <div className="flex flex-wrap gap-2">
                     {post.categories?.map((cat) => (
                       <span key={cat.id} className="px-4 py-1.5 bg-[#6CA844] text-white text-[10px] sm:text-xs font-semibold rounded-full uppercase tracking-wider">
@@ -154,12 +165,12 @@ const BlogContent = () => {
                 </div>
 
                 <Link to={`/blog/${post.slug}`} className="block">
-                  <h2 className="font-kanit text-3xl sm:text-[43px] font-medium leading-[1.1] text-zinc-900 mb-4 cursor-pointer line-clamp-2">
+                  <h2 className="font-kanit text-3xl sm:text-[43px] font-medium leading-[1.1] text-zinc-900 mb-2.5 md:mb-4 cursor-pointer line-clamp-2">
                     {post.title}
                   </h2>
                 </Link>
 
-                <p className="font-kanit font-normal text-zinc-500 mb-6 leading-relaxed line-clamp-3 text-lg">
+                <p className="font-kanit font-normal text-zinc-500 mb-4 md:mb-6 leading-relaxed line-clamp-3 text-lg">
                   {post.excerpt || "Read the full article to explore deep insights and expert opinions on modern architectural and interior design concepts."}
                 </p>
 
@@ -170,21 +181,24 @@ const BlogContent = () => {
             ))
           ) : (
             // No Results Fallback UI
-            <div className="text-center py-20 bg-white rounded-3xl border border-zinc-100 shadow-sm">
-              <h3 className="text-2xl font-bold text-zinc-900 mb-2">No Articles Found</h3>
-              <p className="text-zinc-500 mb-6">We couldn't find any posts matching your current filters.</p>
+            <div className="text-center py-10 md:py-20 bg-white rounded-3xl border border-zinc-100 shadow-sm">
+              <h3 className="text-2xl font-bold text-zinc-900 mb-2">{loadFailed ? "Articles could not be loaded" : "No Articles Found"}</h3>
+              <p className="text-zinc-500 mb-6">{loadFailed ? "Try searching again or clear your filters." : "No posts match your current filters."}</p>
               <button
-                onClick={() => navigate('/blog')}
+                onClick={() => {
+                  if (loadFailed) setRetryCount(count => count + 1);
+                  else setSearchParams({}, { preventScrollReset: true });
+                }}
                 className="px-6 py-2.5 bg-zinc-900 text-white rounded-full font-bold hover:bg-zinc-800 transition-colors"
               >
-                Clear all filters
+                {loadFailed ? "Retry" : "Clear all filters"}
               </button>
             </div>
           )}
 
           {/* Pagination Engine */}
           {meta && meta.totalPages > 1 && (
-            <div className="flex justify-center items-center gap-4 sm:gap-8 mt-12 sm:mt-16 pt-4 w-full mx-auto font-kanit  sm:ml-60">
+            <div className="flex justify-center items-center gap-3 md:gap-8 mt-6 md:mt-16 pt-2 md:pt-4 w-full mx-auto font-kanit">
               {/* Previous Page Arrow */}
               {currentPage > 1 && (
                 <button 

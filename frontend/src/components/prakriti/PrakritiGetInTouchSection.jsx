@@ -47,8 +47,8 @@ const PrakritiGetInTouchSection = ({ data }) => {
   const imageSrc = data?.image ? getAssetUrl(data.image) : trunk;
 
   return (
-    <section className="relative w-full bg-[#FAFAF7] text-zinc-900 py-16 sm:py-24 md:py-28 lg:py-36 px-6 sm:px-12 lg:px-20 xl:px-24 overflow-hidden select-none font-kanit">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-16 items-center">
+    <section className="relative w-full bg-[#FAFAF7] text-zinc-900 py-10 sm:py-12 md:py-14 lg:py-16 px-6 sm:px-12 lg:px-20 xl:px-24 overflow-hidden select-none font-kanit">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-10 lg:gap-16 items-center">
 
         {/* Left Column: Image with Assistance Floating Pill */}
         <div className="md:col-span-5 relative flex justify-center md:justify-start">

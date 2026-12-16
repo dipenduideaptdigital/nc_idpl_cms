@@ -29,7 +29,7 @@ const OurBlogsSection = ({ data }) => {
   const headline = data?.headline || "It is a long established fact that a reader will be distracted.";
   if (data?.isVisible === false) return null;
   return (
-    <section className="relative w-full bg-white py-8 sm:py-12 lg:py-10 px-6 sm:px-12 lg:px-20 overflow-hidden select-none">
+    <section className="relative w-full bg-white py-8 sm:py-12 lg:py-10 px-6 sm:px-12 lg:px-10 xl:px-20 overflow-hidden select-none">
       {/* Cap the stationary trigger on short screens so 50% is always reachable. */}
       <div ref={sectionTriggerRef} aria-hidden="true" className="absolute inset-0 max-h-[150svh] pointer-events-none" />
       <div className="max-w-[1440px] mx-auto">
@@ -82,7 +82,7 @@ const OurBlogsSection = ({ data }) => {
             <Link to="/blog" className="text-[#6CA844] underline underline-offset-4">Visit our blog</Link>
           </p>
         )}
-        <div aria-busy={loading} className="mt-6 lg:-mt-24 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-start">
+        <div aria-busy={loading} className="mt-6 lg:mt-4 xl:-mt-24 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-start">
           {loading && stepClasses.map((step, index) => (
             <div key={index} aria-hidden="true" className={`p-3 -mx-3 ${step}`}>
               <div className="border border-zinc-100/90 bg-white p-5 sm:p-3">
@@ -118,11 +118,11 @@ const OurBlogsSection = ({ data }) => {
                     />
                   </div>
 
-                  <h3 title={card.title} className="font-reem font-bold text-lg sm:text-xl text-zinc-900 mb-2.5 px-4 leading-[28px] sm:leading-[30px] h-[84px] sm:h-[90px] shrink-0 line-clamp-3 break-words">
+                  <h3 title={card.title} className="font-reem font-bold text-lg sm:text-xl text-zinc-900 mb-2.5 px-2 xl:px-4 leading-[28px] sm:leading-[30px] h-[84px] sm:h-[90px] shrink-0 line-clamp-3 break-words">
                     {card.title}
                   </h3>
 
-                  <p className="font-kanit font-light text-sm sm:text-base text-zinc-900 leading-6 px-4 h-24 shrink-0 line-clamp-4 break-words">
+                  <p className="font-kanit font-light text-sm sm:text-base text-zinc-900 leading-6 px-2 xl:px-4 h-24 shrink-0 line-clamp-4 break-words">
                     {card.excerpt || ''}
                   </p>
                 </Link>
