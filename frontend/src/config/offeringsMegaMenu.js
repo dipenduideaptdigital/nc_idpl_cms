@@ -17,7 +17,12 @@ export const DEFAULT_MEGA_MENU = {
     logo: '',
     href: ''
   },
-  prakriti: { title: 'Prakriti LAB', image: '', href: '', description: 'Elevate your indoor spaces with lush, green gardens tailored to thrive in various home environments.' },
+  prakriti: {
+  title: 'Prakriti LAB',
+  image: '',
+  logo: '',
+  href: '',
+  description: 'Elevate your indoor spaces with lush, green gardens tailored to thrive in various home environments.' },
 };
 
 export function mergeMegaMenu(content) {

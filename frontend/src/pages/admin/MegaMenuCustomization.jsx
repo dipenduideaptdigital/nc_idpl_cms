@@ -373,15 +373,6 @@ const MegaMenuCustomization = () => {
 
                       {/* Card Content */}
                       <div className="min-w-0 space-y-3">
-                        {key === 'prakriti' ? (
-                        <Field
-                          label="Title"
-                          value={data[key].title}
-                          onChange={(value) =>
-                            handleCardChange(key, 'title', value)
-                          }
-                        />
-                      ) : (
                         <div className="space-y-1.5">
                           <label className={labelClass}>
                             Logo
@@ -396,7 +387,6 @@ const MegaMenuCustomization = () => {
                             />
                           </div>
                         </div>
-                      )}
 
                         <Field
                           label="Destination Path"

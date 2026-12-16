@@ -11,7 +11,13 @@ function FallbackImage({ image, fallback, className }) {
     onError={event => { if (event.currentTarget.getAttribute('src') !== fallback) event.currentTarget.src = fallback; }} />;
 }
 
-function MenuCardLogo({ logo, label }) {
+function MenuCardLogo({
+  logo,
+  label,
+  className = "block w-full max-w-[150px] h-[72px] object-contain object-center",
+  fallbackClassName = "text-lg",
+  fallbackTag: FallbackTag = "span",
+}) {
   const [imageFailed, setImageFailed] = useState(false);
 
   useEffect(() => {
@@ -19,14 +25,18 @@ function MenuCardLogo({ logo, label }) {
   }, [logo]);
 
   if (!logo || imageFailed) {
-    return <span className="text-lg">{label}</span>;
+    return (
+      <FallbackTag className={fallbackClassName}>
+        {label}
+      </FallbackTag>
+    );
   }
 
   return (
     <img
       src={resolveAssetUrl(logo)}
       alt={`${label} logo`}
-      className="block w-full max-w-[150px] h-[72px] object-contain object-center"
+      className={className}
       onError={() => setImageFailed(true)}
       draggable={false}
     />
@@ -113,7 +123,18 @@ export default function OfferingsMegaMenuPanel({ links, content, isLoading = fal
             <FallbackImage image={menu.prakriti.image} fallback={prakritiCardImage} className="size-full object-cover object-center brightness-[.58]" />
           </div>
           <div className="flex flex-col items-start">
-            <Link to={safePath(menu.prakriti.href, links.prakriti)} onClick={onClose} className="text-[clamp(25px,2vw,34px)] font-semibold leading-[1.25] text-inherit no-underline transition-colors duration-[250ms] hover:text-[#a4cf86] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#6ca844] motion-reduce:transition-none">{menu.prakriti.title}</Link>
+            <Link
+              to={safePath(menu.prakriti.href, links.prakriti)}
+              onClick={onClose}
+              className="block w-full text-[clamp(25px,2vw,34px)] font-semibold leading-[1.25] text-inherit no-underline transition-colors duration-[250ms] hover:text-[#a4cf86] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#6ca844] motion-reduce:transition-none"
+            >
+              <MenuCardLogo
+                logo={menu.prakriti.logo}
+                label={menu.prakriti.title}
+                className="block w-full max-w-[220px] h-[76px] object-contain object-left"
+                fallbackClassName="font-semibold leading-[1.25]"
+              />
+            </Link>
             {/* <Link to={links.workshop} onClick={onClose} className="mt-[3px] text-[19px] font-light text-inherit no-underline transition-colors duration-[250ms] hover:text-[#a4cf86] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#6ca844] motion-reduce:transition-none">Workshop</Link> */}
           </div>
           <p className="m-0 text-[clamp(18px,1.45vw,24px)] font-light leading-[1.4] tracking-[0.025em] text-[#d1dcdd]">{menu.prakriti.description}</p>
