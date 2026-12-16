@@ -17,10 +17,10 @@ const AboutTeamMembersPanel = ({ data }) => {
   const leader3Bio = data?.leader3Bio || "Colonel Basudev Mitra served 23 years with the Gurkha Rifles before retiring in 2008, followed by 12 years with the Aditya Birla Group in mine security and corporate liaison. He now heads the finance team at Naturecube while pursuing his passion for bonsai gardening and road travel.";
 
   return (
-    <div className="w-auto flex-shrink-0 h-full bg-white text-zinc-900 relative flex flex-col justify-center pt-20 sm:pt-24 pb-12 sm:pb-16 px-0 z-10 select-none font-kanit overflow-hidden">
+    <div className="w-auto flex-shrink-0 h-full bg-white text-zinc-900 relative flex flex-col justify-center pt-[124px] pb-[82px] sm:pt-[134px] md:pt-20 md:pb-10 xl:pt-24 xl:pb-16 px-4 sm:px-6 md:px-0 z-10 select-none font-kanit overflow-hidden">
 
       {/* Top-Right Decorative Leaf */}
-      <div className="absolute top-[-150px] right-[-100px] pointer-events-none opacity-100 z-0">
+      <div className="absolute top-[-150px] right-[-100px] pointer-events-none opacity-35 md:opacity-100 z-0">
         <img
           src={topLeaf}
           alt="Leaf Decoration"
@@ -28,58 +28,58 @@ const AboutTeamMembersPanel = ({ data }) => {
         />
       </div>
 
-      {/* Main Content Container starting at mt-28 to match card grid */}
-      <div className="relative z-10 flex flex-row items-center my-auto font-kanit mt-28 pl-4 sm:pl-6 lg:pl-2 pr-12 lg:pr-16 gap-8 lg:gap-12">
+      {/* Main Content Container starting at mt-28 on desktop to match card grid */}
+      <div className="relative z-10 flex flex-row items-center my-auto font-kanit mt-0 md:mt-6 xl:mt-16 2xl:mt-28 pl-2 sm:pl-4 md:pl-6 lg:pl-2 pr-6 md:pr-12 lg:pr-16 gap-6 md:gap-8 lg:gap-12">
 
-        {/* Left Section: 3 Core Team Leaders Stacked Vertically with Large Square Photos */}
-        <div className="w-[420px] sm:w-[520px] lg:w-[600px] flex-shrink-0 space-y-2 sm:space-y-3">
+        {/* Left Section: 3 Core Team Leaders (Horizontal cards on mobile, stacked rows on desktop) */}
+        <div className="w-auto md:w-[460px] lg:w-[500px] xl:w-[580px] 2xl:w-[600px] flex-shrink-0 flex flex-row md:flex-col gap-5 md:gap-0 md:space-y-3">
 
           {/* Member 1: Col. Basudev Mitra */}
-          <div className="flex flex-row items-start space-x-4 sm:space-x-6">
+          <div className="w-[66vw] max-w-[245px] md:w-auto md:max-w-none flex-shrink-0 flex flex-col md:flex-row items-start gap-2.5 md:gap-0 md:space-x-6">
             <img
               src={data?.image1 ? resolveAssetUrl(data.image1) : team2Img}
               alt="Col. Basudev Mitra"
-              className="w-24 sm:w-32 lg:w-44 h-24 sm:h-32 lg:h-44 aspect-square object-cover flex-shrink-0 shadow-sm border border-zinc-100"
+              className="w-20 h-20 sm:w-24 sm:h-24 md:w-24 md:h-24 lg:w-28 lg:h-28 xl:w-36 xl:h-36 2xl:w-44 2xl:h-44 aspect-square object-cover flex-shrink-0 shadow-sm border border-zinc-100"
             />
-            <div className="min-w-0 max-w-[390px] -translate-y-3">
-              <h3 className="font-kanit font-semibold text-base sm:text-lg lg:text-xl text-[#7BA641] tracking-wide uppercase mb-1 sm:mb-2">
+            <div className="min-w-0 md:max-w-[390px] md:-translate-y-1 xl:-translate-y-3">
+              <h3 className="font-kanit font-semibold text-sm sm:text-base md:text-lg lg:text-xl text-[#7BA641] tracking-wide uppercase mb-1 sm:mb-2">
                 {leader1Name}
               </h3>
-              <p className="text-zinc-600 text-xs sm:text-[13px] leading-relaxed font-normal whitespace-pre-wrap">
+              <p className="text-zinc-600 text-[11px] sm:text-xs md:text-[13px] leading-snug md:leading-relaxed font-normal whitespace-pre-wrap [overflow-wrap:anywhere]">
                 {leader1Bio}
               </p>
             </div>
           </div>
 
           {/* Member 2: Partha Chakraborty */}
-          <div className="flex flex-row items-start space-x-4 sm:space-x-6">
+          <div className="w-[66vw] max-w-[245px] md:w-auto md:max-w-none flex-shrink-0 flex flex-col md:flex-row items-start gap-2.5 md:gap-0 md:space-x-6">
             <img
               src={data?.image2 ? resolveAssetUrl(data.image2) : team3Img}
               alt="Partha Chakraborty"
-              className="w-24 sm:w-32 lg:w-44 h-24 sm:h-32 lg:h-44 aspect-square object-cover flex-shrink-0 shadow-sm border border-zinc-100"
+              className="w-20 h-20 sm:w-24 sm:h-24 md:w-24 md:h-24 lg:w-28 lg:h-28 xl:w-36 xl:h-36 2xl:w-44 2xl:h-44 aspect-square object-cover flex-shrink-0 shadow-sm border border-zinc-100"
             />
-            <div className="min-w-0 max-w-[390px] -translate-y-3">
-              <h3 className="font-kanit font-semibold text-base sm:text-lg lg:text-xl text-[#7BA641] tracking-wide uppercase mb-1 sm:mb-2">
+            <div className="min-w-0 md:max-w-[390px] md:-translate-y-1 xl:-translate-y-3">
+              <h3 className="font-kanit font-semibold text-sm sm:text-base md:text-lg lg:text-xl text-[#7BA641] tracking-wide uppercase mb-1 sm:mb-2">
                 {leader2Name}
               </h3>
-              <p className="text-zinc-600 text-xs sm:text-[13px] leading-relaxed font-normal whitespace-pre-wrap">
+              <p className="text-zinc-600 text-[11px] sm:text-xs md:text-[13px] leading-snug md:leading-relaxed font-normal whitespace-pre-wrap [overflow-wrap:anywhere]">
                 {leader2Bio}
               </p>
             </div>
           </div>
 
           {/* Member 3: Sanjoy Dutta */}
-          <div className="flex flex-row items-start space-x-4 sm:space-x-6">
+          <div className="w-[66vw] max-w-[245px] md:w-auto md:max-w-none flex-shrink-0 flex flex-col md:flex-row items-start gap-2.5 md:gap-0 md:space-x-6">
             <img
               src={data?.image3 ? resolveAssetUrl(data.image3) : team4Img}
               alt="Sanjoy Dutta"
-              className="w-24 sm:w-32 lg:w-44 h-24 sm:h-32 lg:h-44 aspect-square object-cover flex-shrink-0 shadow-sm border border-zinc-100"
+              className="w-20 h-20 sm:w-24 sm:h-24 md:w-24 md:h-24 lg:w-28 lg:h-28 xl:w-36 xl:h-36 2xl:w-44 2xl:h-44 aspect-square object-cover flex-shrink-0 shadow-sm border border-zinc-100"
             />
-            <div className="min-w-0 max-w-[390px] -translate-y-3">
-              <h3 className="font-kanit font-semibold text-base sm:text-lg lg:text-xl text-[#7BA641] tracking-wide uppercase mb-1 sm:mb-2">
+            <div className="min-w-0 md:max-w-[390px] md:-translate-y-1 xl:-translate-y-3">
+              <h3 className="font-kanit font-semibold text-sm sm:text-base md:text-lg lg:text-xl text-[#7BA641] tracking-wide uppercase mb-1 sm:mb-2">
                 {leader3Name}
               </h3>
-              <p className="text-zinc-600 text-xs sm:text-[13px] leading-relaxed font-normal whitespace-pre-wrap">
+              <p className="text-zinc-600 text-[11px] sm:text-xs md:text-[13px] leading-snug md:leading-relaxed font-normal whitespace-pre-wrap [overflow-wrap:anywhere]">
                 {leader3Bio}
               </p>
             </div>
@@ -87,12 +87,12 @@ const AboutTeamMembersPanel = ({ data }) => {
 
         </div>
 
-        {/* Right Section: Wide Cut-Out Team Group Photo (Increased Height & Scale) */}
-        <div className="w-[580px] sm:w-[800px] lg:w-[980px] flex-shrink-0 relative flex items-end justify-start h-full pb-0 -ml-24 overflow-visible mr-60">
+        {/* Right Section: Wide Cut-Out Team Group Photo */}
+        <div className="w-[82vw] max-w-[360px] sm:w-[480px] sm:max-w-none md:w-[480px] lg:w-[600px] xl:w-[820px] 2xl:w-[980px] flex-shrink-0 relative flex items-end justify-start h-full pb-0 ml-0 md:-ml-8 lg:-ml-12 xl:-ml-24 overflow-visible mr-6 md:mr-24 lg:mr-36 xl:mr-60">
           <img
             src={data?.groupImage ? resolveAssetUrl(data.groupImage) : team5Img}
             alt="NatureCube Team Group"
-            className="w-full h-auto max-h-[100vh] object-contain object-bottom drop-shadow-xl scale-115 sm:scale-125 lg:scale-138 origin-bottom-left"
+            className="w-full h-auto max-h-[54dvh] md:max-h-[100vh] object-contain object-bottom drop-shadow-xl scale-100 md:scale-105 lg:scale-110 xl:scale-125 2xl:scale-138 md:origin-bottom-left"
           />
         </div>
 

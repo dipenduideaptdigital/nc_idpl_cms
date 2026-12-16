@@ -20,17 +20,17 @@ export default function PrakritiUpcomingEventsSection({ data = {} }) {
   const customText = data.subtext && !data.subtext.includes('It is a long') ? data.subtext : '';
 
   return (
-    <section data-prakriti-step="workshops" data-nav-theme="light" className="relative overflow-hidden bg-white px-6 py-20 sm:px-12 lg:px-20 lg:py-28 font-kanit">
+    <section data-prakriti-step="workshops" data-nav-theme="light" className="relative overflow-hidden bg-white px-6 py-10 sm:px-12 sm:py-14 md:py-16 lg:px-20 lg:py-20 font-kanit">
       <img src={splash} alt="" aria-hidden="true" className="pointer-events-none absolute -left-24 top-4 w-[500px] max-w-none sm:w-[620px] opacity-90" />
       <div className="relative mx-auto max-w-7xl">
         <Reveal direction="right" amount={0.2} duration={1.4}>
           <h2 className="text-3xl sm:text-4xl font-semibold uppercase text-[#09242b]">{heading}</h2>
         </Reveal>
-        <div className="mt-12 grid items-stretch gap-0 md:grid-cols-2 md:px-8">
+        <div className="mt-8 md:mt-14 lg:mt-16 grid items-stretch gap-0 md:grid-cols-2 md:px-8 pb-0 md:pb-8">
           <div className="relative aspect-square md:-translate-y-6">
             <img src={resolveImage(event.image)} alt={eventTitle} className="h-full w-full object-cover" />
           </div>
-          <div className="relative min-h-[340px] md:min-h-0 md:aspect-square md:translate-y-6 bg-[#06252c] text-white p-6 lg:p-12 flex flex-col justify-center">
+          <div className="relative md:aspect-square md:translate-y-6 bg-[#06252c] text-white p-6 lg:p-12 flex flex-col justify-center">
             <Reveal direction="left" amount={0.2} duration={1.4}>
             <h3 className="text-xl sm:text-2xl lg:text-3xl font-medium uppercase leading-tight max-w-xs">{eventTitle}</h3>
             <div className="mt-5 lg:mt-8 space-y-4 text-sm md:text-xs lg:text-base leading-snug text-white/75">

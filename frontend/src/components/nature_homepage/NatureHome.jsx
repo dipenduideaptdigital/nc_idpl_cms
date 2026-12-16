@@ -104,7 +104,7 @@ const NatureHome = () => {
       <OurBlogsSection data={blogsData} />
       <WhatTheySaySection data={whatTheySayData} />
       <GetStartedCtaSection data={ctaData} />
-      <NatureFooter />
+      <NatureFooter stackMobileLinks />
 
       <WhatsAppButton />
       {/* <ScrollToTop /> */}

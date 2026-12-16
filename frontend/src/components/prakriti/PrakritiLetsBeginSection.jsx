@@ -21,9 +21,9 @@ const PrakritiLetsBeginSection = ({ data }) => {
   const imageOverlaySrc = data?.imageOverlay ? getAssetUrl(data.imageOverlay) : gallery2;
 
   return (
-    <section className="w-full bg-white text-[#1f2937] pt-16 pb-4 sm:pt-24 sm:pb-6 md:pt-28 md:pb-8 px-6 sm:px-10 lg:px-16 overflow-hidden select-none font-kanit border-t border-zinc-100">
+    <section className="w-full bg-white text-[#1f2937] pt-10 pb-6 sm:pt-12 sm:pb-8 md:pt-16 md:pb-8 px-6 sm:px-10 lg:px-16 overflow-hidden select-none font-kanit border-t border-zinc-100">
       <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-10 lg:gap-12 items-center">
           
           {/* Left Column: Heading, Intro & Store CTA */}
           <div className="md:col-span-6 space-y-6 sm:space-y-8">
@@ -54,11 +54,11 @@ const PrakritiLetsBeginSection = ({ data }) => {
           </div>
 
           {/* Right Column: 2 Overlapping Gallery Image Frames */}
-          <div className="md:col-span-6 relative w-full max-w-[360px] xs:max-w-[420px] sm:max-w-[500px] md:max-w-none mx-auto md:ml-0 pt-4 md:pt-0">
-            <div className="relative flex justify-start md:justify-end pb-12 sm:pb-24 md:pb-28 pr-4 sm:pr-8 md:pr-10">
+          <div className="md:col-span-6 relative w-full max-w-[360px] xs:max-w-[420px] sm:max-w-[500px] md:max-w-none mx-auto md:ml-0">
+            <div className="relative flex justify-start md:justify-end pb-8 sm:pb-12 md:pb-16 pr-4 sm:pr-8 md:pr-10">
               
               {/* Primary Main Image Frame */}
-              <div className="w-[66%] sm:w-[300px] md:w-[320px] lg:w-[380px] h-[230px] xs:h-[280px] sm:h-[370px] md:h-[390px] lg:h-[450px] rounded-sm overflow-hidden shadow-xl bg-zinc-100 transition-transform duration-500 hover:scale-[1.01]">
+              <div className="w-[66%] sm:w-[300px] md:w-[270px] lg:w-[340px] xl:w-[380px] h-[230px] xs:h-[280px] sm:h-[370px] md:h-[330px] lg:h-[405px] xl:h-[450px] rounded-sm overflow-hidden shadow-xl bg-zinc-100 transition-transform duration-500 hover:scale-[1.01]">
                 <img
                   src={imageMainSrc}
                   alt="Prakriti Lab Showcase 1"

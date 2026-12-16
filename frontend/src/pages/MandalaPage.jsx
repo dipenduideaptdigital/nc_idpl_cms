@@ -30,14 +30,14 @@ const MandalaPage = () => {
 
   if (loading) {
     return (
-      <div className="w-full h-screen bg-white flex items-center justify-center">
+      <div className="w-full h-dvh md:h-screen bg-white flex items-center justify-center">
         <div className="w-10 h-10 border-4 border-zinc-200 border-t-[#7BA641] rounded-full animate-spin"></div>
       </div>
     );
   }
 
   return (
-    <div className="w-full h-screen overflow-hidden bg-white text-zinc-900 font-sans antialiased">
+    <div className="w-full h-dvh md:h-screen overflow-hidden bg-white text-zinc-900 font-sans antialiased">
       <MandalaHorizontalScroll data={mandalaData} />
     </div>
   );

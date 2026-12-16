@@ -110,19 +110,19 @@ const PrakritiLabExperienceSection = ({ data }) => {
   ];
 
   return (
-    <section className="relative w-full bg-[#FAFAF7] text-zinc-900 py-16 sm:py-28 lg:py-36 px-4 sm:px-12 lg:px-20 xl:px-24 overflow-hidden select-none font-kanit">
+    <section className="relative w-full bg-[#FAFAF7] text-zinc-900 py-10 sm:py-12 md:py-14 lg:py-16 px-4 sm:px-12 lg:px-20 xl:px-24 overflow-hidden select-none font-kanit">
       <div className="max-w-7xl mx-auto">
         
         {/* Section Heading */}
-        <h2 className="font-kanit font-bold text-2xl sm:text-3xl lg:text-[34px] xl:text-[36px] text-[#1E293B] tracking-wider text-center uppercase mb-8 sm:mb-16">
+        <h2 className="font-kanit font-bold text-2xl sm:text-3xl lg:text-[34px] xl:text-[36px] text-[#1E293B] tracking-wider text-center uppercase mb-8 md:mb-16 lg:mb-20">
           {title}
         </h2>
 
         {/* Top Carousel Section */}
-        <div className="relative mb-16 sm:mb-28 md:mb-36">
+        <div className="relative mb-10 md:mb-16 lg:mb-20">
           
           {/* Smaller Screens Carousel (< md): Seamless infinite circular horizontal sliding track */}
-          <div className="md:hidden relative w-full flex flex-col items-center justify-center min-h-[240px] sm:min-h-[300px]">
+          <div className="md:hidden relative w-full flex flex-col items-center justify-center">
             <div className="w-full max-w-[340px] xs:max-w-[380px] aspect-[4/3] mx-auto rounded-xs overflow-hidden shadow-lg bg-white p-1 border border-zinc-200/60">
               <div 
                 className={`flex w-full h-full ${isTransitioning ? 'transition-transform duration-700 ease-in-out' : ''}`}
@@ -170,7 +170,7 @@ const PrakritiLabExperienceSection = ({ data }) => {
           </div>
 
           {/* Carousel Navigation Controls (Arrow Buttons & Indicator Dots) */}
-          <div className="flex items-center justify-center gap-4 pt-8 sm:pt-12">
+          <div className="flex items-center justify-center gap-4 pt-5 md:pt-14 lg:pt-20">
             <button
               onClick={handlePrevCarousel}
               aria-label="Previous Carousel Slide"
@@ -207,7 +207,7 @@ const PrakritiLabExperienceSection = ({ data }) => {
 
 
         <div className="max-w-5xl mx-auto">
-        <h2 className="font-kanit font-bold text-2xl sm:text-3xl lg:text-[34px] xl:text-[36px] text-[#1E293B] leading-tight text-left mb-8 sm:mb-10">
+        <h2 className="font-kanit font-bold text-2xl sm:text-3xl lg:text-[34px] xl:text-[36px] text-[#1E293B] leading-tight text-left mb-5 md:mb-10">
           {testimonialsTitle}
         </h2>
 

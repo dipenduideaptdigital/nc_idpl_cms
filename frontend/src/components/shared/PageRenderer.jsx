@@ -172,7 +172,7 @@ const BlockMapper = memo(({ block, index, lightBackground = false }) => {
   }
 });
 
-const PageRenderer = memo(({ blocks, template, lightBackground = false }) => {
+const PageRenderer = memo(({ blocks, template, lightBackground = false, fillViewport = true }) => {
   if (!blocks || blocks.length === 0) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center bg-[#070e06]">
@@ -203,7 +203,7 @@ const PageRenderer = memo(({ blocks, template, lightBackground = false }) => {
   const hasPrakritiHero = blocks.some((block) => block.type === 'prakritiHero' && block.data?.isVisible !== false);
 
   return (
-    <div className={`animate-in fade-in duration-700 min-h-screen w-full ${wrapperBg}`}>
+    <div className={`animate-in fade-in duration-700 w-full ${fillViewport ? "min-h-screen" : ""} ${wrapperBg}`}>
       {blocks.map((block, index) => {
         const isFirstBlock = index === 0;
         const isHero = ['ripplesHero', 'gulmoHero', 'prakritiHero', 'workshopHero', 'projectsBanner'].includes(block.type);

@@ -164,41 +164,32 @@ html {
   }
 }
 
-html {
-  scrollbar-width: thin;
-  scrollbar-color: #7ba641 #f1f6ea;
-}
-
+/* Dark Mode Scrollbar (light/white mode uses browser default everywhere) */
 html.dark {
+  scrollbar-width: thin;
   scrollbar-color: #3f3f46 transparent;
 }
 
-::-webkit-scrollbar {
+html.dark::-webkit-scrollbar,
+html.dark ::-webkit-scrollbar {
   width: 10px;
   height: 8px;
 }
 
-::-webkit-scrollbar-track {
-  background: #f1f6ea;
+html.dark::-webkit-scrollbar-track,
+.dark ::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-/* Site scrollbar */
-::-webkit-scrollbar-thumb {
-  background: #7ba641;
-  border: 2px solid #f1f6ea;
-  border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #6b9337;
-}
-
-/* Dark Mode Scrollbar Thumb */
+html.dark::-webkit-scrollbar-thumb,
 .dark ::-webkit-scrollbar-thumb {
   background: #3f3f46;
+  border: 2px solid transparent;
+  border-radius: 10px;
   /* zinc-700 */
 }
 
+html.dark::-webkit-scrollbar-thumb:hover,
 .dark ::-webkit-scrollbar-thumb:hover {
   background: #52525b;
   /* zinc-600 */

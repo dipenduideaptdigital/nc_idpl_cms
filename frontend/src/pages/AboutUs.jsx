@@ -30,14 +30,14 @@ const AboutUs = () => {
 
   if (loading) {
     return (
-      <div className="w-full h-screen bg-black flex items-center justify-center">
+      <div className="w-full h-dvh md:h-screen bg-black flex items-center justify-center">
         <div className="w-10 h-10 border-4 border-zinc-700 border-t-[#7BA641] rounded-full animate-spin"></div>
       </div>
     );
   }
 
   return (
-    <div className="w-full h-screen overflow-hidden bg-black text-white font-sans antialiased">
+    <div className="w-full h-dvh md:h-screen overflow-hidden bg-black text-white font-sans antialiased">
       <AboutHorizontalScroll data={aboutData} />
     </div>
   );

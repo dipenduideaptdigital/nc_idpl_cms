@@ -24,7 +24,7 @@ const LearnTogetherSection = ({ data }) => {
         <img src={brush2Img} alt="" className="w-[200px] lg:w-[400px] h-auto object-contain" />
       </div>
 
-      <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-5 md:grid-cols-2 md:gap-6 lg:gap-8">
+      <div className="relative z-10 mx-auto grid max-w-7xl items-center grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-8">
         <div className="flex min-w-0 flex-col items-start space-y-6">
           {/* Tagline */}
           <span className="font-kanit text-[20px] sm:text-[30px] font-medium text-[#6CAB44] tracking-wide lowercase">
@@ -70,7 +70,7 @@ const LearnTogetherSection = ({ data }) => {
           </div>
         </div>
 
-        <div className="flex aspect-[4/3] items-center justify-center overflow-hidden border border-[#dce5d3] bg-[#f6f8f3]">
+        <div className="flex aspect-[4/3] items-center justify-center overflow-hidden border border-[#dce5d3] bg-transparent">
           {rightImage && (
             <img src={rightImage} alt="" loading="lazy" decoding="async" className="h-full w-full object-contain" />
           )}

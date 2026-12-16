@@ -65,7 +65,7 @@ const OurPartnersSection = ({ data }) => {
             clip={false}
             amount={0.3}
             duration={1.25}
-            className="mt-2 mb-6 max-w-lg break-words font-kanit text-[26px] font-medium leading-[1.18] text-[#363636] min-[360px]:text-[28px] sm:mt-4 sm:mb-8 sm:text-4xl lg:text-[40px] lg:leading-[111%] [&_*]:max-w-full [&_*]:break-words"
+            className="mt-2 mb-3 max-w-lg break-words font-kanit text-[26px] font-medium leading-[1.18] text-[#363636] min-[360px]:text-[28px] sm:mt-4 sm:mb-4 sm:text-4xl lg:text-[40px] lg:leading-[111%] [&_*]:max-w-full [&_*]:break-words"
             contentClassName="[&>p]:m-0"
             dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(headline) }}
           />

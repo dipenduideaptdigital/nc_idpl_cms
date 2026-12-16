@@ -12,9 +12,9 @@ const NcProjectOverview = ({ project }) => {
   const specifications = project?.specifications || "Not Specified";
 
   return (
-    <section className="w-full bg-white text-zinc-900 py-16 sm:py-24 px-6 sm:px-12 md:px-16 lg:px-24">
+    <section className="w-full bg-white text-zinc-900 py-16 sm:py-24 px-6 sm:px-12 lg:px-16 xl:px-24">
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 lg:gap-24 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-6 lg:gap-10 xl:gap-24 items-start">
           
           <div className="md:col-span-5 flex flex-col items-start">
             <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-black tracking-wider uppercase mb-12 sm:mb-16 font-reem">

@@ -62,15 +62,15 @@ export default function ImageCarousel({ images }) {
 
   return (
     <div className="overflow-x-auto hide-scrollbar px-4 sm:px-0">
-      <div className="min-w-[650px] lg:min-w-0 pb-4 sm:pb-0 pr-4 sm:pr-0 lg:pr-2">
-        <div ref={frameRef} className={reduceMotion ? 'overflow-x-auto' : 'overflow-hidden'} role="region" aria-label="NatureCube image gallery">
+      <div className="min-w-0 pb-4 sm:pb-0 lg:pr-2">
+        <div ref={frameRef} className={reduceMotion ? 'snap-x snap-mandatory overflow-x-auto' : 'overflow-hidden'} role="region" aria-label="NatureCube image gallery" tabIndex={reduceMotion && images.length > 1 ? 0 : undefined}>
           <LazyMotion features={domAnimation} strict>
             <m.div ref={trackRef} style={{ x }} className="flex gap-3 sm:gap-5 lg:gap-6">
               {[...images, ...(images.length > 1 && !reduceMotion ? Array.from({ length: 3 }, (_, index) => images[index % images.length]) : [])].map((src, index) => (
                 <div
                   key={index}
                   aria-hidden={index >= images.length ? true : undefined}
-                  className="shrink-0 basis-[calc((100%-1.5rem)/3)] sm:basis-[calc((100%-2.5rem)/3)] lg:basis-[calc((100%-3rem)/3)] aspect-square overflow-hidden rounded-xs shadow-lg border border-zinc-200/50"
+                  className="shrink-0 basis-full snap-start lg:basis-[calc((100%-3rem)/3)] aspect-square overflow-hidden rounded-xs shadow-lg border border-zinc-200/50"
                 >
                   <img src={src} alt={index >= images.length ? '' : `Gallery ${index + 1}`} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" className="w-full h-full object-cover" />
                 </div>

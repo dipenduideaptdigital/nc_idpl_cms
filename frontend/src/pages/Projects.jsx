@@ -82,7 +82,7 @@ const Projects = () => {
 
       {/* Hero Section */}
       {topBlocks.length > 0 ? (
-        <PageRenderer blocks={topBlocks} />
+        <PageRenderer blocks={topBlocks} lightBackground fillViewport={false} />
       ) : (
         <>
           <NcProjectsHero />

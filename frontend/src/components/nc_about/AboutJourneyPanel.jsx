@@ -8,7 +8,7 @@ const AboutJourneyPanel = ({ data }) => {
   const paragraph2 = data?.paragraph2 || "WITH A COMMITMENT TO ETHICAL BUSINESS PRACTICES AND KEEPING ENVIRONMENTAL SUSTAINABILITY AT THE CORE, WE PARTNER WITH BEST IN CLASS TECHNOLOGY PROVIDERS TO OFFER THE BEST AQUARIUM, TERRARIUM, NATURE CONNECT PROGRAMS, WORKSHOPS, AND ALSO INNOVATIVE INDOOR GARDENING SOLUTIONS TO OUR CUSTOMERS.";
 
   return (
-    <div className="w-[78vw] min-w-[78vw] h-full bg-[#06232B] text-white flex-shrink-0 relative flex flex-col justify-between pt-20 sm:pt-24 pb-12 sm:pb-16 px-6 sm:px-10 lg:px-14 z-10 select-none font-kanit">
+    <div className="w-[100vw] min-w-[100vw] md:w-[78vw] md:min-w-[78vw] h-full bg-[#06232B] text-white flex-shrink-0 relative flex flex-col justify-center md:justify-between pt-[124px] pb-[82px] pl-[22vw] pr-5 sm:pl-[20vw] sm:pr-8 sm:pt-[134px] md:pt-24 md:pb-16 md:px-10 lg:px-14 z-10 select-none font-kanit overflow-hidden">
 
       {/* Dark Tropical Leaf Background Texture Overlay */}
       <div
@@ -28,30 +28,30 @@ const AboutJourneyPanel = ({ data }) => {
 
 
 
-      {/* Story Text Container - Squeezed width matching design */}
-      <div className="relative z-20 max-w-xl lg:max-w-[620px] my-auto space-y-5 sm:space-y-6 ml-[18vw] sm:ml-[22vw] lg:ml-[25vw] pr-6 lg:pr-12">
+      {/* Story Text Container - Cleared from tank on mobile & desktop */}
+      <div className="relative z-20 max-w-xl lg:max-w-[620px] my-auto space-y-2.5 sm:space-y-4 md:space-y-6 ml-0 md:ml-[22vw] lg:ml-[25vw] pr-0 md:pr-6 lg:pr-12">
 
         {/* Main Headline */}
-        <h2 className="font-reem-fun text-white font-bold text-xl sm:text-2xl lg:text-3xl tracking-tight leading-snug uppercase">
+        <h2 className="font-reem-fun text-white font-bold text-sm sm:text-xl md:text-2xl lg:text-3xl tracking-tight leading-snug uppercase">
           {heading}
         </h2>
 
         {/* Paragraph 1 */}
         <div
-          className="font-kanit font-normal text-zinc-200 text-xs sm:text-sm lg:text-base leading-relaxed tracking-wide uppercase [&>p]:mb-0"
+          className="font-kanit font-normal text-zinc-200 text-[11px] sm:text-xs md:text-sm lg:text-base leading-[1.4] sm:leading-relaxed tracking-wide uppercase [&>p]:mb-0 [overflow-wrap:anywhere]"
           dangerouslySetInnerHTML={{ __html: paragraph1 }}
         />
 
         {/* Paragraph 2 */}
         <div
-          className="font-kanit font-normal text-zinc-200 text-xs sm:text-sm lg:text-base leading-relaxed tracking-wide uppercase [&>p]:mb-0"
+          className="font-kanit font-normal text-zinc-200 text-[11px] sm:text-xs md:text-sm lg:text-base leading-[1.4] sm:leading-relaxed tracking-wide uppercase [&>p]:mb-0 [overflow-wrap:anywhere]"
           dangerouslySetInnerHTML={{ __html: paragraph2 }}
         />
 
       </div>
 
       {/* Spacer */}
-      <div className="relative z-20 h-4" />
+      <div className="relative z-20 hidden md:block h-4" />
 
     </div>
   );

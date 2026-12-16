@@ -5,7 +5,7 @@ import bush3 from '../../assets/nc_logo/bush3.png';
 
 const GulmoOurProjectsSection = ({ data }) => {
   return (
-    <section className="w-full bg-[#fcfdfa] text-[#1f2937] pt-6 sm:pt-8 pb-16 sm:pb-24 md:pb-28 px-6 sm:px-10 lg:px-16 relative overflow-hidden select-none font-kanit">
+    <section className="w-full bg-[#fcfdfa] text-[#1f2937] pt-6 sm:pt-8 pb-8 sm:pb-10 md:pb-28 px-6 sm:px-10 lg:px-16 relative overflow-hidden select-none font-kanit">
       <div className="max-w-6xl mx-auto relative z-10">
 
         {/* Background Organic Watercolor Splash */}
@@ -18,10 +18,10 @@ const GulmoOurProjectsSection = ({ data }) => {
         </div>
 
         {/* Two-Column Asymmetric Flex Layout */}
-        <div className="flex flex-col md:flex-row gap-8 md:gap-4 items-start relative z-10">
+        <div className="flex flex-col md:flex-row gap-5 md:gap-4 items-start relative z-10">
 
           {/* Left Column: Heading, Text & Bottom Image */}
-          <div className="w-full md:w-1/2 flex flex-col space-y-6 sm:space-y-10 md:space-y-12">
+          <div className="w-full md:w-1/2 flex flex-col space-y-5 md:space-y-12">
 
             {/* Title & Description Header */}
             <div className="space-y-4 sm:space-y-6 max-w-lg">
@@ -34,7 +34,7 @@ const GulmoOurProjectsSection = ({ data }) => {
             </div>
 
             {/* Bottom-Left Image (Lush Plant Wall) */}
-            <div className="pt-3 sm:pt-6 md:pt-10 pr-2 sm:pr-4 md:pr-0">
+            <div className="pt-1 md:pt-10 pr-2 sm:pr-4 md:pr-0">
               <div className="w-full shadow-lg rounded-xs overflow-hidden transition-transform duration-500 hover:scale-[1.01]">
                 <img
                   src={data?.imageLeft || lab2}
@@ -47,7 +47,7 @@ const GulmoOurProjectsSection = ({ data }) => {
           </div>
 
           {/* Right Column: Top Image (Glass Cube Terrarium) */}
-          <div className="w-full md:w-1/2 flex justify-start pt-3 md:pt-5 pl-2 sm:pl-4 md:pl-0">
+          <div className="w-full md:w-1/2 flex justify-start md:pt-5 pl-2 sm:pl-4 md:pl-0">
             <div className="w-full shadow-lg rounded-xs overflow-hidden transition-transform duration-500 hover:scale-[1.01]">
               <img
                 src={data?.imageRight || lab1}

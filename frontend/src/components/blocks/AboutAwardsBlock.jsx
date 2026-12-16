@@ -51,7 +51,7 @@ const AboutAwardsBlock = ({ badgeText, title, mainImage, awards = [] }) => {
 
           {/* Heading */}
           <div className="max-w-4xl">
-            <h2 className="text-3xl sm:text-4xl ml-20 mb-5 md:text-5xl lg:text-[54px] font-bold leading-[1.15] tracking-tight font-['Outfit',sans-serif] text-gray-900">
+            <h2 className="text-3xl sm:text-4xl xl:ml-20 mb-5 md:text-5xl lg:text-[54px] font-bold leading-[1.15] tracking-tight font-['Outfit',sans-serif] text-gray-900">
               {renderTitle(title || 'Design That [Speaks Our]\n[Industry] Awards')}
             </h2>
           </div>

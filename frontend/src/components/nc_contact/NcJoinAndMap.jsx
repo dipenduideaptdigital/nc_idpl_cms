@@ -13,7 +13,7 @@ const NcJoinAndMap = ({ data }) => {
     <div className="w-full font-kanit select-none">
       
       {/* Join Our Team Section */}
-      <section className="relative w-full py-16 sm:py-20 md:py-24 min-h-[340px] xs:min-h-[380px] sm:min-h-[420px] md:min-h-[480px] flex items-center overflow-hidden">
+      <section className="relative w-full py-10 sm:py-14 md:py-24 min-h-[280px] sm:min-h-[340px] md:min-h-[480px] flex items-center overflow-hidden">
         
         {/* Background Image Container with Gradient Overlay */}
         <div 
@@ -33,7 +33,7 @@ const NcJoinAndMap = ({ data }) => {
             </h2>
 
             {/* Description */}
-            <p className="font-kanit font-normal text-xs xs:text-sm sm:text-base md:text-lg text-zinc-100/95 leading-relaxed mb-6 sm:mb-8 max-w-lg">
+            <p className="font-kanit font-normal text-sm sm:text-base md:text-lg text-zinc-100/95 leading-relaxed mb-6 sm:mb-8 max-w-lg">
               We work alongside our clients as one team with a shared ambition to achieve extraordinary results, outperform the competition and redefine industries.
             </p>
 
@@ -52,9 +52,9 @@ const NcJoinAndMap = ({ data }) => {
       </section>
 
       {/* Google Map Section */}
-      <section className="w-full h-[300px] xs:h-[360px] sm:h-[450px] md:h-[520px] relative overflow-hidden bg-zinc-100">
+      <section className="w-full h-[clamp(260px,70vw,420px)] md:h-[520px] relative overflow-hidden bg-zinc-100">
         <div 
-          className="w-full h-full [&>iframe]:w-full [&>iframe]:h-full [&>iframe]:border-0"
+          className="h-full w-full min-w-0 [&_iframe]:block [&_iframe]:h-full! [&_iframe]:w-full! [&_iframe]:border-0"
           dangerouslySetInnerHTML={{ __html: mapEmbedCode }}
         />
       </section>
