@@ -116,6 +116,7 @@ const NcHomeCustomization = () => {
     isVisible: true,
     tagline: 'learn together',
     logoImage: '',
+    rightImage: '',
     mainTitle: 'LIVING',
     italicTitle: 'art',
     subHeadline: 'It is a long established fact that a reader will be distracted.',

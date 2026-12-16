@@ -36,10 +36,11 @@ const PrakritiHero = ({ data }) => {
     ? data.headlineLines 
     : defaultHeadlineLines;
 
+  const heroImage = getAssetUrl(data?.rightImage);
   const brushBg = data?.brushImage ? getAssetUrl(data.brushImage) : brush2Img;
 
   return (
-    <section data-prakriti-step="hero" data-nav-theme="light" className="relative w-full min-h-[100svh] -mt-24 bg-[#FAFAF7] overflow-hidden select-none flex items-center pt-40 pb-10 px-4 sm:px-8 md:px-12 lg:px-20 xl:px-24">
+    <section data-prakriti-step="hero" data-nav-theme="light" className="relative w-full lg:min-h-[85svh] -mt-24 bg-[#FAFAF7] overflow-hidden select-none flex items-center pt-36 pb-6 lg:pb-8 px-4 sm:px-8 md:px-12 lg:px-20 xl:px-24">
       <div className="absolute inset-x-0 top-24 z-20">
         <SiteBreadcrumb transparent />
       </div>
@@ -61,13 +62,9 @@ const PrakritiHero = ({ data }) => {
       </Reveal>
 
       {/* Main Hero Content Container */}
-      <div className="max-w-7xl mx-auto w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        {/* Left Side Ambient Area (Desktop) */}
-        <div className="hidden lg:block lg:col-span-5 xl:col-span-6" />
-
-        {/* Right Side Main Typography Content */}
-        <Reveal direction="left" amount={0.3} duration={1.4} delay={0.15} className="lg:col-span-7 xl:col-span-6 pl-2 sm:pl-4 lg:pl-6">
-          <h1 className="font-kanit font-bold text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-[64px] xl:text-[58px] text-[#363636] leading-[1.08] tracking-tight space-y-1 sm:space-y-1.5 md:space-y-2 lg:ml-20 xl:ml-32">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-5 sm:gap-6 lg:grid-cols-2 lg:gap-8">
+        <Reveal direction="left" amount={0.3} duration={1.4} delay={0.15} className="min-w-0 pl-2 sm:pl-4 lg:pl-6">
+          <h1 className="font-kanit font-bold text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-[64px] xl:text-[58px] text-[#363636] leading-[1.08] tracking-tight space-y-1 sm:space-y-1.5 md:space-y-2">
             {headlineLines.map((lineObj, idx) => (
               <span
                 key={idx}
@@ -78,6 +75,12 @@ const PrakritiHero = ({ data }) => {
             ))}
           </h1>
         </Reveal>
+
+        <div className="flex aspect-square w-full max-w-[600px] items-center justify-center justify-self-center overflow-hidden border border-[#dce5d3] bg-[#f6f8f3] lg:order-first">
+          {heroImage && (
+            <img src={heroImage} alt="" decoding="async" className="h-full w-full object-contain" />
+          )}
+        </div>
       </div>
     </section>
   );

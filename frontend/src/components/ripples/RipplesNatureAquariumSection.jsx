@@ -1,7 +1,7 @@
 import React from 'react';
 import aqua1 from '../../assets/nc_home/aqua1.png';
 import aqua2 from '../../assets/nc_home/aqua2.png';
-import PlusIcon from '../shared/PlusIcon';
+// import PlusIcon from '../shared/PlusIcon';
 
 const getAssetUrl = (path) => {
   if (!path) return '';

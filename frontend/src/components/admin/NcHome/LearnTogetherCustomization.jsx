@@ -51,12 +51,21 @@ const LearnTogetherCustomization = ({ data, setData }) => {
         </div>
       </div>
 
-      <div>
-        <label className={`${labelClass} mb-2`}>Box Logo / Image (Optional)</label>
-        <ImageField
-          value={data.logoImage || ''}
-          onChange={(url) => handleChange('logoImage', url)}
-        />
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div>
+          <label className={`${labelClass} mb-2`}>Section Logo (Optional)</label>
+          <ImageField
+            value={data.logoImage || ''}
+            onChange={(url) => handleChange('logoImage', url)}
+          />
+        </div>
+        <div>
+          <label className={`${labelClass} mb-2`}>Right Side Image (Optional)</label>
+          <ImageField
+            value={data.rightImage || ''}
+            onChange={(url) => handleChange('rightImage', url)}
+          />
+        </div>
       </div>
 
       <div>
