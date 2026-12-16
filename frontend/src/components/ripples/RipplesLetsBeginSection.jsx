@@ -3,7 +3,8 @@ import deepImg from '../../assets/nc_home/deep.png';
 import branchImg from '../../assets/nc_home/branch.png';
 
 const RipplesLetsBeginSection = ({ data }) => {
-  const [activeStep, setActiveStep] = useState(0);
+  // We use index 2 as the default to match the original static version (which had id 3 open by default)
+  const [activeStep, setActiveStep] = useState(2);
 
   // Extract data with safe fallbacks
   const heading = data?.heading || "Let's begin";
@@ -38,7 +39,7 @@ const RipplesLetsBeginSection = ({ data }) => {
             
             {/* Left Column: Heading & Intro Text */}
             <div className="w-full lg:w-[40%] flex-shrink-0 space-y-4 lg:space-y-6 pt-4">
-              <h2 className="font-reem text-5xl sm:text-6xl md:text-[72px] font-medium text-[#363636] tracking-wide leading-none whitespace-nowrap">
+              <h2 className="font-reem text-5xl sm:text-6xl md:text-[64px] xl:text-[72px] font-medium text-[#363636] tracking-wide leading-none xl:whitespace-nowrap">
                 {heading}
               </h2>
               <p className="font-kanit text-base sm:text-lg lg:text-[18px] font-light text-zinc-500 max-w-[340px] leading-relaxed">
@@ -68,7 +69,7 @@ const RipplesLetsBeginSection = ({ data }) => {
                     {/* Active Step Banner Card */}
                     <div 
                       className={`relative w-full overflow-hidden transition-all duration-500 ease-in-out ${
-                        isActive ? 'max-h-[400px] lg:max-h-[40vh] mt-6 mb-2 opacity-100' : 'max-h-0 mt-0 mb-0 opacity-0'
+                        isActive ? 'max-h-[400px] lg:max-h-[380px] mt-6 mb-2 opacity-100' : 'max-h-0 mt-0 mb-0 opacity-0'
                       }`}
                     >
                       <div className="h-[250px] sm:h-[300px] lg:h-[350px] w-full rounded-sm overflow-hidden">

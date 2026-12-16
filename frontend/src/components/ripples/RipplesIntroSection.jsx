@@ -34,8 +34,8 @@ const RipplesIntroSection = ({ data, showQuoteBanner }) => {
   return (
     <section className="w-full bg-white select-none font-kanit pb-0 overflow-hidden">
       {/* Top Intro Section */}
-      <div className="min-h-[80vh] lg:min-h-screen flex flex-col justify-start max-w-7xl mx-auto py-16 lg:py-20 px-5 sm:px-8 md:px-12 lg:px-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 md:gap-16 items-start">
+      <div className={`flex flex-col justify-start max-w-7xl mx-auto py-16 md:min-h-[80vh] lg:min-h-screen lg:py-20 px-5 sm:px-8 md:px-12 lg:px-20 ${shouldShowQuote ? "max-md:pt-10 max-md:pb-8" : isGulmoPage ? "max-md:py-8" : "min-h-[80vh]"}`}>
+        <div className={`grid grid-cols-1 lg:grid-cols-12 md:gap-16 items-start ${isGulmoPage ? "gap-5" : "gap-8 sm:gap-10"}`}>
           
           {/* Main Title (Left Column) */}
           <div className="lg:col-span-6 pr-0">
@@ -81,29 +81,29 @@ const RipplesIntroSection = ({ data, showQuoteBanner }) => {
 
       {/* Bottom Navy Banner: Prominent Overlapping Image & Spacious Quote */}
       {shouldShowQuote && (
-        <div className="w-full bg-[#0e222b] mt-12 sm:mt-16 md:mt-24 mb-16 md:mb-24 h-[108.25] sm:h-[152.25] md:h-[204px] lg:h-[260px]">
+        <div className="w-full bg-[#0e222b] mt-6 sm:mt-8 md:mt-24 mb-6 py-8 sm:py-10 md:mb-24 md:py-0 md:min-h-[204px] lg:min-h-[260px]">
           <div className="max-w-7xl mx-auto px-4 sm:px-8 md:px-12 lg:px-20 relative">
-            <div className="flex gap-6 sm:gap-10 md:gap-12 items-center">
+            <div className="grid grid-cols-12 items-center gap-6 sm:gap-10 md:flex md:gap-12">
               
-              {/* Person Image (Left Side - Symmetrical Overlap across ALL screens) */}
-              {/* <div className="col-span-5 sm:col-span-5 md:col-span-6 relative z-10 flex justify-start -my-10 xs:-my-12 sm:-my-18 md:-my-28 lg:-my-32"> */}
-                <div className="absolute w-full max-w-[200px] xs:max-w-[250px] sm:max-w-[340px] md:max-w-[440px] lg:max-w-[480px] overflow-hidden shadow-[0_15px_35px_rgba(0,0,0,0.4)] rounded-xs border border-white/15">
+              {/* Portrait with the original in-flow mobile positioning. */}
+              <div className="relative z-10 col-span-5 -my-10 min-w-0 xs:-my-12 sm:-my-18 md:contents">
+                <div className="w-full max-w-[200px] xs:max-w-[250px] sm:max-w-[340px] md:absolute md:left-12 md:top-1/2 md:-translate-y-1/2 md:max-w-[300px] lg:left-20 lg:max-w-[400px] xl:max-w-[480px] overflow-hidden shadow-[0_15px_35px_rgba(0,0,0,0.4)] rounded-xs border border-white/15">
                   <img
                     src={personImageSrc}
                     alt={data?.authorName || "Takashi Amano"}
                     className="w-full h-auto object-cover block"
                   />
                 </div>
-              {/* </div> */}
+              </div>
 
               {/* Quote & Author Signature (Right Side - Elegant Typography) */}
-              <div className="col-span-7 sm:col-span-7 md:col-span-6 space-y-2 xs:space-y-3 sm:space-y-4 py-2 sm:py-6 md:py-10 pl-[36rem] text-left text-white h-[108.25] sm:h-[152.25] md:h-[204px] lg:h-[260px] w-[1000px]">
+              <div className="col-span-7 min-w-0 space-y-2 py-2 pl-1 text-left text-white xs:space-y-3 sm:space-y-4 sm:py-6 sm:pl-4 md:w-full md:min-h-[204px] md:py-10 md:pl-[336px] lg:min-h-[260px] lg:pl-[440px] xl:pl-[36rem] flex flex-col justify-center">
                 <blockquote 
-                  className="font-kanit text-sm xs:text-base sm:text-2xl md:text-3xl lg:text-[34px] font-light leading-tighter tracking-wide whitespace-pre-line [&>p]:m-0"
+                  className="font-kanit text-sm xs:text-base sm:text-2xl md:text-2xl lg:text-[30px] xl:text-[34px] font-normal leading-snug sm:leading-tight md:font-light tracking-wide whitespace-pre-line [&>p]:m-0"
                   dangerouslySetInnerHTML={{ __html: data?.quote || '“To know Mother Nature is to love her smallest creations.”' }}
                 />
                 <div 
-                  className="font-kanit text-xs xs:text-sm sm:text-xl md:text-2xl font-normal italic tracking-wide text-[#8CB84D] sm:text-zinc-200 whitespace-pre-line pt-1 [&>p]:m-0"
+                  className="font-kanit text-xs xs:text-sm sm:text-xl md:text-xl lg:text-2xl font-normal italic tracking-wide text-[#8CB84D] sm:text-zinc-200 whitespace-pre-line pt-1 [&>p]:m-0"
                   dangerouslySetInnerHTML={{ __html: data?.authorName || '–Takashi Amano' }}
                 />
               </div>

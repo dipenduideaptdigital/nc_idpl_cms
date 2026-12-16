@@ -144,9 +144,9 @@ const PrakritiEducationSection = ({ data }) => {
       <section
         data-prakriti-step="welcome"
         data-nav-theme="light"
-        className="relative w-full min-h-[100svh] bg-[#FAFAF7] text-zinc-900 pt-28 pb-10 px-6 sm:px-12 lg:px-20 xl:px-24 flex items-center font-kanit"
+        className="relative w-full bg-[#FAFAF7] text-zinc-900 py-8 sm:py-10 md:py-14 lg:py-16 px-6 sm:px-12 lg:px-20 xl:px-24 flex items-center font-kanit"
       >
-        <div className="w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 lg:gap-16 xl:gap-24 items-start">
+        <div className="w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-12 lg:gap-16 xl:gap-24 items-start">
           <Reveal amount={0.3} duration={1.2} className="md:col-span-6">
             <h2 className="font-kanit font-medium text-3xl sm:text-4xl lg:text-[40px] xl:text-[30px] text-[#6A6A6A] leading-[1.18] tracking-tight max-w-xl">
               {headlineText}
@@ -166,11 +166,11 @@ const PrakritiEducationSection = ({ data }) => {
         data-prakriti-step="activities"
         data-nav-theme="light"
         aria-label="Prakriti Lab activities"
-        className="relative w-full min-h-[100svh] bg-white pt-28 pb-10 px-6 sm:px-12 lg:px-20 xl:px-24 flex items-center font-kanit"
+        className="relative w-full bg-white py-10 sm:py-12 md:py-14 lg:py-16 px-6 sm:px-12 lg:px-20 xl:px-24 flex items-center font-kanit"
       >
         <div className="w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
           <p
-            className="relative -top-4 sm:-top-6 md:col-span-3 mb-6 sm:mb-8 lg:mb-10 text-balance text-center font-serif text-[28px] sm:text-[38px] lg:text-[50px] italic font-black leading-[1.2] tracking-normal text-[#222222]"
+            className="md:col-span-3 mb-4 md:mb-6 lg:mb-8 text-balance text-center font-serif text-[28px] sm:text-[38px] lg:text-[50px] italic font-black leading-[1.2] tracking-normal text-[#222222]"
             style={{ fontFamily: "'Larken-MediumItalic', 'Larken-LightItalic', 'Cormorant Garamond', 'Instrument Serif', serif", fontWeight: 900, fontStyle: 'italic' }}
           >
             From the field to the workshop table to the community circle,{' '}

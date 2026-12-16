@@ -7,22 +7,24 @@ import defaultThumbnailPlaceholder from '../../assets/blog/sample1.png';
 
 export const SearchWidget = ({ onSearchSubmit, localSearchInputTerm, setLocalSearchInputString }) => (
   <div>
-    <h3 className="font-kanit text-[28px] md:text-[36px] lg:text-[43px] font-medium leading-none text-zinc-900 mb-6">Search</h3>
+    <h3 className="font-kanit text-[28px] md:text-[36px] lg:text-[43px] font-medium leading-none text-zinc-900 mb-3 md:mb-6">Search</h3>
     <form 
       onSubmit={(e) => {
         e.preventDefault();
         if (onSearchSubmit) onSearchSubmit(localSearchInputTerm.trim());
       }} 
-      className="relative"
+      role="search"
+      className="relative w-full min-w-0"
     >
       <input 
-        type="text" 
+        type="search"
+        aria-label="Search articles"
         placeholder="Search...." 
         value={localSearchInputTerm}
         onChange={(e) => setLocalSearchInputString(e.target.value)}
         className="w-full border border-zinc-200 rounded-full py-3.5 px-6 pr-12 focus:outline-none focus:border-[#6CA844] focus:ring-1 focus:ring-[#6CA844] transition-all text-base font-extralight text-zinc-600 placeholder-zinc-400 font-kanit"
       />
-      <button type="submit" className="absolute right-5 top-1/2 -translate-y-1/2 text-zinc-600 hover:text-[#6CA844] transition-colors">
+      <button type="submit" aria-label="Submit search" className="absolute right-1 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-zinc-600 transition-colors hover:text-[#6CA844] md:right-2">
         <Search className="w-5 h-5" />
       </button>
     </form>
@@ -33,22 +35,25 @@ export const CategoriesWidget = ({ categories, activeCategorySlug, onCategorySel
   if (!categories || categories.length === 0) return null;
   return (
     <div>
-      <h3 className="font-kanit text-[28px] md:text-[36px] lg:text-[43px] font-medium leading-none text-zinc-900 mb-6">Categories</h3>
+      <h3 className="font-kanit text-[28px] md:text-[36px] lg:text-[43px] font-medium leading-none text-zinc-900 mb-3 md:mb-6">Categories</h3>
       <ul className="flex flex-col border-t border-zinc-200">
         {categories.map((category) => {
           const isSelectedNode = activeCategorySlug === category.slug;
           return (
-            <li 
-              key={category.id} 
-              onClick={() => onCategorySelect && onCategorySelect(category.slug)}
-              className={`font-kanit text-[18px] md:text-[22px] font-medium capitalize border-b border-zinc-200 py-4 flex justify-between items-center transition-colors cursor-pointer ${
-                isSelectedNode ? 'text-[#6CA844]' : 'text-zinc-600 hover:text-[#6CA844]'
-              }`}
-            >
-              <span>{category.name}</span>
-              <span className="text-xs font-bold bg-zinc-100 text-zinc-500 px-2.5 py-1 rounded-full border border-zinc-200/60 font-kanit">
-                {category._count?.blogs || 0}
-              </span>
+            <li key={category.id} className="border-b border-zinc-200">
+              <button
+                type="button"
+                aria-pressed={isSelectedNode}
+                onClick={() => onCategorySelect?.(category.slug)}
+                className={`flex min-h-11 w-full items-center justify-between gap-3 py-2 text-left font-kanit text-base font-medium capitalize transition-colors focus-visible:outline-2 focus-visible:outline-[#6CA844] md:py-4 md:text-[22px] ${
+                  isSelectedNode ? "text-[#6CA844]" : "text-zinc-600 hover:text-[#6CA844]"
+                }`}
+              >
+                <span className="min-w-0 break-words">{category.name}</span>
+                <span className="shrink-0 rounded-full border border-zinc-200/60 bg-zinc-100 px-2.5 py-1 font-kanit text-xs font-bold tabular-nums text-zinc-500">
+                  {category._count?.blogs || 0}
+                </span>
+              </button>
             </li>
           );
         })}
@@ -76,7 +81,7 @@ const BlogSidebar = ({ sidebarData, onSearchSubmit, activeCategorySlug, onCatego
 
   if (isMobileTop) {
     return (
-      <div className="grid grid-cols-2 gap-4 sm:gap-8 md:gap-12 items-start font-kanit">
+      <div className="grid min-w-0 grid-cols-1 items-start gap-4 font-kanit md:grid-cols-2 md:gap-12">
         <SearchWidget 
           onSearchSubmit={onSearchSubmit} 
           localSearchInputTerm={localSearchInputTerm} 
@@ -92,9 +97,9 @@ const BlogSidebar = ({ sidebarData, onSearchSubmit, activeCategorySlug, onCatego
   }
 
   return (
-    <div className="space-y-12 font-kanit">
+    <div className="space-y-8 font-kanit md:space-y-12">
       {/* Desktop Search & Categories */}
-      <Reveal enabled={animateText} direction="left" className="hidden lg:block" contentClassName="space-y-12">
+      <Reveal enabled={animateText} direction="left" duration={0.4} amount="some" className="hidden lg:block" contentClassName="space-y-12">
         <SearchWidget 
           onSearchSubmit={onSearchSubmit} 
           localSearchInputTerm={localSearchInputTerm} 
@@ -110,7 +115,7 @@ const BlogSidebar = ({ sidebarData, onSearchSubmit, activeCategorySlug, onCatego
       {/* Dynamic Recent Posts Timeline Feeds */}
       {structuralRecentPostsList.length > 0 && (
         <div className="space-y-6 pt-4">
-          <Reveal enabled={animateText} direction="left"><h3 className="font-kanit text-[28px] font-medium leading-none text-zinc-900 mb-6">Recent Posts</h3></Reveal>
+          <Reveal enabled={animateText} direction="left" duration={0.4} amount="some"><h3 className="font-kanit text-[28px] font-medium leading-none text-zinc-900 mb-3 md:mb-6">Recent Posts</h3></Reveal>
           {structuralRecentPostsList.map((post) => {
             const computedThumbImgLink = resolveAssetUrl(post.featuredImage?.thumbnailUrl || post.featuredImage?.url, defaultThumbnailPlaceholder);
             const categoryName = post.categories?.[0]?.name;
@@ -132,7 +137,7 @@ const BlogSidebar = ({ sidebarData, onSearchSubmit, activeCategorySlug, onCatego
                     }}
                   />
                 </div>
-                <Reveal enabled={animateText} direction="left" className="flex-1 min-w-0" contentClassName="flex flex-col justify-center">
+                <Reveal enabled={animateText} direction="left" duration={0.4} amount="some" className="flex-1 min-w-0" contentClassName="flex flex-col justify-center">
                   <h4 className="font-kanit font-medium text-zinc-900 text-base sm:text-lg mb-3 leading-snug line-clamp-2 text-left">
                     {post.title}
                   </h4>
@@ -155,7 +160,7 @@ const BlogSidebar = ({ sidebarData, onSearchSubmit, activeCategorySlug, onCatego
 
       {/* Dynamic Taxonomies Tags Matrix Cloud */}
       {structuralPopularTagsList.length > 0 && (
-        <Reveal enabled={animateText} direction="left">
+        <Reveal enabled={animateText} direction="left" duration={0.4} amount="some">
           <h3 className="font-kanit text-[32px] md:text-[43px] font-medium leading-none text-zinc-900 mb-6 mt-6">Popular Tags</h3>
           <div className="flex flex-wrap justify-center gap-2.5">
             {structuralPopularTagsList.map((tag) => (

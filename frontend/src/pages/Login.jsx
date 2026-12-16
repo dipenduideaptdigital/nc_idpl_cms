@@ -120,7 +120,7 @@ dispatch(
 
   return (
     <div 
-      className="min-h-screen w-full flex items-center justify-center relative overflow-hidden font-sans bg-zinc-950 px-4 py-8"
+      className="h-dvh w-full flex items-center justify-center relative overflow-hidden font-sans bg-zinc-950 px-4 py-4"
       style={{
         backgroundImage: `linear-gradient(to bottom, rgba(9, 9, 11, 0.75), rgba(9, 9, 11, 0.9)), url(${heroback})`,
         backgroundSize: 'cover',
@@ -130,17 +130,17 @@ dispatch(
     >
       {/* Background Glowing Orbs - restored to visible ambient glow */}
       <div 
-        className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-[120px] pointer-events-none transition-all duration-1000"
+        className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-[120px] pointer-events-none transition-opacity duration-1000"
         style={{ backgroundColor: activeColor, opacity: 0.14 }}
       />
       <div 
-        className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full blur-[120px] pointer-events-none transition-all duration-1000"
+        className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full blur-[120px] pointer-events-none transition-opacity duration-1000"
         style={{ backgroundColor: activeColor, opacity: 0.09 }}
       />
 
       {/* Main Glassmorphism Card */}
       <div 
-        className="relative w-full max-w-md backdrop-blur-2xl bg-zinc-950/70 border rounded-[2rem] p-8 text-white transition-all duration-500 shadow-2xl flex flex-col items-center"
+        className="relative w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto hide-scrollbar backdrop-blur-2xl bg-zinc-950/70 border rounded-[2rem] p-6 sm:p-7 text-white shadow-2xl flex flex-col items-center"
         style={{
           borderColor: 'rgba(123, 166, 65, 0.15)',
           boxShadow: `0 0 60px ${shadowColor}, 0 0 100px rgba(0,0,0,0.4), inset 0 0 20px rgba(255, 255, 255, 0.02)`,
@@ -148,35 +148,35 @@ dispatch(
       >
         
         {/* Logo Section - Blended, Premium (no white box, matches dark glass card) */}
-        <div className="flex flex-col items-center mb-8 cursor-pointer select-none">
+        <div className="flex flex-col items-center mb-5 cursor-pointer select-none">
           <Link to="/" className="flex items-center justify-center hover:opacity-90 transition-opacity">
             <img 
               src={logo} 
               alt="NatureCube Logo" 
-              className="h-12 md:h-14 w-auto object-contain drop-shadow-[0_0_15px_rgba(123,166,65,0.35)]"
+              className="h-11 md:h-12 w-auto object-contain drop-shadow-[0_0_15px_rgba(123,166,65,0.35)]"
             />
           </Link>
         </div>
 
-        <h2 className="text-2xl font-bold tracking-wide text-zinc-100 mb-6 text-center">
+        <h2 className="text-2xl font-bold tracking-wide text-zinc-100 mb-4 text-center">
           {isAdminMode ? 'Admin Portal Sign In' : 'Welcome Back'}
         </h2>
 
         {error && (
-          <div className="w-full flex items-start gap-3 bg-red-950/45 border border-red-500/30 text-red-200 text-sm p-4 rounded-2xl mb-6 animate-shake animate-duration-300">
-            <AlertCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+          <div className="w-full flex items-start gap-3 bg-red-950/45 border border-red-500/30 text-red-200 text-sm px-3.5 py-2.5 rounded-xl mb-4 animate-shake animate-duration-300">
+            <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
             <span>{error}</span>
           </div>
         )}
 
         {success && (
-          <div className="w-full flex items-start gap-3 bg-emerald-950/45 border border-emerald-500/30 text-emerald-200 text-sm p-4 rounded-2xl mb-6">
-            <CheckCircle className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+          <div className="w-full flex items-start gap-3 bg-emerald-950/45 border border-emerald-500/30 text-emerald-200 text-sm px-3.5 py-2.5 rounded-xl mb-4">
+            <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
             <span>{success}</span>
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="w-full space-y-5">
+        <form onSubmit={handleSubmit} className="w-full space-y-4">
           <div className="space-y-2">
             <label className="text-xs font-semibold text-zinc-400 tracking-wider uppercase block">
               Email Address
@@ -249,7 +249,7 @@ dispatch(
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-4 px-6 rounded-2xl font-semibold text-sm tracking-wide transition-all duration-300 flex items-center justify-center gap-2 group active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none cursor-pointer mt-6"
+            className="w-full py-3.5 px-6 rounded-2xl font-semibold text-sm tracking-wide transition-colors duration-300 flex items-center justify-center gap-2 group active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none cursor-pointer mt-4"
             style={{
               backgroundColor: activeColor,
               color: 'white',
@@ -267,7 +267,7 @@ dispatch(
           </button>
         </form>
 
-        <div className="mt-6 text-sm text-zinc-400">
+        <div className="mt-5 text-sm text-zinc-400">
           New to NatureCube?{' '}
           <Link to="/register" className="text-[#7BA641] hover:text-[#6b9337] font-medium transition-colors">
             Sign Up
@@ -275,7 +275,7 @@ dispatch(
         </div>
 
         {/*  Google reCAPTCHA Compliance Text */}
-        <div className="mt-8 pt-6 border-t border-white/10 w-full text-center space-y-3">
+        <div className="mt-5 pt-4 border-t border-white/10 w-full text-center space-y-2">
           <p className="text-[10px] text-zinc-500 leading-relaxed max-w-[280px] mx-auto">
             This site is protected by reCAPTCHA and the Google{' '}
             <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer" className="text-[#7BA641] hover:underline transition-colors">Privacy Policy</a> and{' '}

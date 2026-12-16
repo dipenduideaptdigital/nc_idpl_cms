@@ -46,7 +46,7 @@ const RipplesHero = ({ data }) => {
 
       {/* Hero Content Overlay (if data props exist) */}
       {(title || tagline || description) && (
-        <div className="relative z-20 max-w-7xl mx-auto h-full px-6 sm:px-8 md:px-12 lg:px-20 flex flex-col justify-end pb-12 sm:pb-20 md:pb-28">
+        <div className="relative z-20 max-w-7xl mx-auto h-full px-6 sm:px-8 md:px-12 lg:px-20 flex flex-col justify-end pb-8 sm:pb-14 md:pb-28">
           <div className="max-w-2xl space-y-3 sm:space-y-4">
             {tagline && (
               <span className="font-kanit text-xs sm:text-sm md:text-base font-semibold text-[#7BA641] uppercase tracking-[0.2em] block">

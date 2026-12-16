@@ -235,7 +235,7 @@ const NatureNavbar = ({ forceDark = false, solidBackground = false }) => {
           {navbarWordmark}
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-6 xl:space-x-8 font-kanit">
+          <nav className="hidden lg:flex items-center space-x-5 xl:space-x-8 font-kanit">
             {finalMenu.map((link) => {
               // A. Fallback Mega Menu
               if (link.isMega) {
@@ -359,7 +359,7 @@ const NatureNavbar = ({ forceDark = false, solidBackground = false }) => {
         {navbarWordmark}
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center space-x-8 xl:space-x-10 font-kanit">
+        <nav className="hidden lg:flex items-center space-x-5 xl:space-x-10 font-kanit">
           {finalMenu.map((link) => {
             // A. Fallback Mega Menu
             if (link.isMega) {

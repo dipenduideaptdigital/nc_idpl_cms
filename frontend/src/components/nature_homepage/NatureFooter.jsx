@@ -10,7 +10,7 @@ const resolveFooterUrl = (link) => {
   return link.url;
 };
 
-const NatureFooter = () => {
+const NatureFooter = ({ stackMobileLinks = false }) => {
   const [footerData, setFooterData] = useState(null);
 
   useEffect(() => {
@@ -116,7 +116,7 @@ const NatureFooter = () => {
 
           <div className="lg:col-span-8 flex flex-col space-y-8 sm:space-y-10">
             {/* Nav Links Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 sm:gap-12 items-start">
+            <div className={`grid gap-8 sm:gap-12 items-start ${stackMobileLinks ? "grid-cols-1 lg:grid-cols-3" : "grid-cols-2 sm:grid-cols-3"}`}>
 
               {/* Column 1 */}
               <div className="flex flex-col space-y-3.5 sm:space-y-4">

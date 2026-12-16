@@ -17,7 +17,7 @@ export default function ServiceCard({ service, index }) {
         <div className="font-outfit text-4xl sm:text-5xl lg:text-[clamp(36px,3vw,48px)] leading-none font-normal text-right mb-10 lg:mb-12">
           {service.number || `0${index + 1}`}
         </div>
-        <h3 className="font-outfit text-xl sm:text-2xl lg:text-[clamp(18px,1.9vw,32px)] lg:w-[125%] lg:-ml-[25%] lg:whitespace-nowrap font-semibold leading-tight text-right uppercase mb-5 lg:mb-6">
+        <h3 className="font-outfit text-xl sm:text-2xl lg:text-[clamp(16px,1.75vw,32px)] lg:w-[125%] lg:-ml-[25%] xl:whitespace-nowrap font-semibold leading-tight text-right uppercase mb-5 lg:mb-6">
           {service.title}
         </h3>
         <div

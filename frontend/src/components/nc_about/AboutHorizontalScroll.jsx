@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useRef, useEffect, useState, useMemo } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import NatureNavbar from '../nature_homepage/NatureNavbar';
 import PanelNavigation from '../shared/PanelNavigation';
@@ -24,15 +24,13 @@ const AboutHorizontalScroll = ({ data }) => {
   const [isNavigationVisible, setIsNavigationVisible] = useState(true);
   const navigationTimerRef = useRef(null);
 
-  const flatData = data || {};
+  const flatData = useMemo(() => data || {}, [data]);
 
   const revealNavigation = () => {
     setIsNavigationVisible(true);
     window.clearTimeout(navigationTimerRef.current);
     navigationTimerRef.current = window.setTimeout(() => setIsNavigationVisible(false), 1600);
   };
-
-
 
   const structuredData = {
     panoramicImage: flatData.panoramic_image,
@@ -130,13 +128,14 @@ const AboutHorizontalScroll = ({ data }) => {
   const scrollToPanel = (index) => {
     revealNavigation();
     const panels = getPanels();
-    if (!panels[index]) return;
-    const targetChild = panels[index];
+    const clamped = Math.max(0, Math.min(panels.length - 1, index));
+    if (!panels[clamped]) return;
+    const targetChild = panels[clamped];
     containerRef.current.scrollTo({
       left: targetChild.offsetLeft,
       behavior: 'smooth'
     });
-    setActivePanel(index);
+    setActivePanel(clamped);
   };
 
   const handleScroll = () => {
@@ -188,23 +187,26 @@ const AboutHorizontalScroll = ({ data }) => {
   const totalPanels = panelCount || 10;
 
   return (
-    <div className="relative w-full h-screen overflow-hidden select-none bg-black text-white font-kanit">
+    <div className="relative w-full h-dvh md:h-screen overflow-hidden select-none bg-black text-white font-kanit">
 
       {/* Persistent Navigation Bar across all panels */}
       <NatureNavbar solidBackground />
 
       {/* Matches the Philosophy page: a transparent breadcrumb overlay at the top-right. */}
-      <div className="absolute left-0 right-0 top-[88px] z-40 sm:top-[96px]">
-        <SiteBreadcrumb transparent align="right" />
+      <div className="pointer-events-none absolute left-0 right-0 top-[84px] z-40 sm:top-[92px]">
+        <div className="pointer-events-auto">
+          <SiteBreadcrumb transparent align="right" />
+        </div>
       </div>
 
-      {/* Horizontal Scroll Track */}
+      {/* Horizontal Scroll Track (horizontal-only on all viewports) */}
       <div
         ref={containerRef}
+        data-lenis-prevent
         onScroll={handleScroll}
         onPointerMove={revealNavigation}
         onPointerDown={revealNavigation}
-        className="w-full h-full flex flex-row overflow-x-auto overflow-y-hidden scrollbar-none relative"
+        className="w-full h-full flex flex-row overflow-x-auto overflow-y-hidden hide-scrollbar touch-pan-x relative"
         style={{ scrollBehavior: 'smooth' }}
       >
         {flatData.hero_isVisible !== false && <AboutHeroPanel data={structuredData.heroPanel} />}
@@ -228,9 +230,9 @@ const AboutHorizontalScroll = ({ data }) => {
           </>
         )}
 
-        {/* PANORAMIC OVERLAY IMAGE - Shown only if Hero is visible */}
+        {/* PANORAMIC OVERLAY IMAGE - Seam-crossing between Hero and Journey */}
         {flatData.hero_isVisible !== false && (
-          <div className="absolute top-[32%] sm:top-[28%] lg:top-[28%] left-[95vw] -translate-x-[56%] z-20 pointer-events-none w-[90vw] sm:w-[70vw] md:w-[58vw] lg:w-[48vw] xl:w-[44vw]">
+          <div className="absolute bottom-[82px] left-[96vw] -translate-x-1/2 z-[15] md:bottom-auto md:top-[28%] md:left-[95vw] md:-translate-x-[56%] md:z-20 pointer-events-none w-[48vw] max-w-[200px] sm:w-[44vw] sm:max-w-[260px] md:w-[58vw] md:max-w-none lg:w-[48vw] xl:w-[44vw]">
             <img
               src={structuredData.panoramicImage ? resolveAssetUrl(structuredData.panoramicImage) : tankImg}
               alt="Naturecube Aquarium Tank"
@@ -239,9 +241,9 @@ const AboutHorizontalScroll = ({ data }) => {
           </div>
         )}
 
-        {/* BRUSH DECOR OVERLAY - Positioned seamlessly between Awards and History panels */}
+        {/* BRUSH DECOR OVERLAY - Desktop seam decor between Awards and History */}
         {flatData.awards_isVisible !== false && (
-          <div className="absolute -top-16 left-[265vw] -translate-x-1/2 z-20 pointer-events-none w-[420px] sm:w-[520px] lg:w-[420px] opacity-40">
+          <div className="hidden md:block absolute -top-16 left-[265vw] -translate-x-1/2 z-20 pointer-events-none md:w-[520px] lg:w-[420px] opacity-40">
             <img
               src={brushImg}
               alt="Background Decor"
@@ -251,56 +253,79 @@ const AboutHorizontalScroll = ({ data }) => {
         )}
       </div>
 
-      {/* Left Scroll Navigation Arrow */}
+      {/* Desktop Left/Right Scroll Navigation Arrows */}
       {activePanel > 0 && (
         <button
           onClick={() => scrollToPanel(activePanel - 1)}
-          className="absolute left-6 top-1/2 -translate-y-1/2 z-40 bg-zinc-900/70 hover:bg-zinc-600 text-white p-3 rounded-full backdrop-blur-md border border-white/20 transition-all shadow-xl cursor-pointer"
+          className="hidden md:flex absolute left-6 top-1/2 -translate-y-1/2 z-40 bg-zinc-900/70 hover:bg-zinc-600 text-white p-3 rounded-full backdrop-blur-md border border-white/20 transition-all shadow-xl cursor-pointer"
           aria-label="Previous Panel"
         >
           <ChevronLeft className="w-6 h-6" />
         </button>
       )}
 
-      {/* Right Scroll Navigation Arrow */}
       {activePanel < totalPanels - 1 && (
         <button
           onClick={() => scrollToPanel(activePanel + 1)}
-          className="absolute right-6 top-1/2 -translate-y-1/2 z-40 bg-zinc-900/70 hover:bg-zinc-600 text-white p-3 rounded-full backdrop-blur-md border border-white/20 transition-all shadow-xl cursor-pointer"
+          className="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 z-40 bg-zinc-900/70 hover:bg-zinc-600 text-white p-3 rounded-full backdrop-blur-md border border-white/20 transition-all shadow-xl cursor-pointer"
           aria-label="Next Panel"
         >
           <ChevronRight className="w-6 h-6" />
         </button>
       )}
 
-      {/*
-      Previous numbered navigation retained for reference.
-      <div className="fixed bottom-6 right-24 sm:right-28 z-[60] flex items-center space-x-2 bg-zinc-900/80 backdrop-blur-md px-3.5 py-2 rounded-full border border-white/20 shadow-2xl">
-        {Array.from({ length: totalPanels }).map((_, idx) => (
+      {/* Mobile Compact Bottom-Left Navigation Bar (clear of WhatsApp FAB on bottom-right) */}
+      {totalPanels > 1 && (
+        <div className="fixed bottom-6 left-4 z-40 flex md:hidden items-center gap-1 max-w-[calc(100vw-112px)] rounded-full border border-[#224229]/12 bg-[#f2f7f1f0] px-1.5 py-1 shadow-[0_2px_10px_rgb(6_35_43_/_10%)] backdrop-blur-[8px]">
           <button
-            key={idx}
-            onClick={(e) => {
-              e.stopPropagation();
-              scrollToPanel(idx);
-            }}
-            className={`flex items-center justify-center h-6 rounded-full transition-all duration-300 cursor-pointer ${activePanel === idx
-              ? 'bg-[#7BA641] text-white w-8 font-bold text-[11px] shadow-sm'
-              : 'bg-white/30 hover:bg-white/80 text-white/80 w-6 text-[11px] font-semibold'
-              }`}
-            aria-label={`Go to panel ${idx + 1}`}
+            type="button"
+            onClick={() => scrollToPanel(activePanel - 1)}
+            disabled={activePanel <= 0}
+            aria-label="Previous Panel"
+            className="flex size-8 shrink-0 items-center justify-center rounded-full text-[#224229] transition-opacity disabled:opacity-30 active:bg-black/5"
           >
-            {idx + 1}
+            <ChevronLeft className="w-4 h-4" />
           </button>
-        ))}
-      </div>
-      */}
+          <div className="flex items-center overflow-x-auto hide-scrollbar px-0.5 max-w-[130px]" role="tablist" aria-label="Who We Are sections">
+            {Array.from({ length: totalPanels }, (_, index) => (
+              <button
+                key={index}
+                type="button"
+                aria-label={`Go to section ${index + 1} of ${totalPanels}`}
+                aria-current={activePanel === index ? 'step' : undefined}
+                onClick={() => scrollToPanel(index)}
+                className="flex size-5 shrink-0 items-center justify-center rounded-full"
+              >
+                <span
+                  className={`size-1.5 rounded-full transition-all duration-200 ${
+                    activePanel === index
+                      ? 'scale-[1.35] bg-[#6ca844] shadow-[0_0_0_3px_rgb(108_168_68_/_16%)]'
+                      : 'bg-[#a7b7a2]'
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => scrollToPanel(activePanel + 1)}
+            disabled={activePanel >= totalPanels - 1}
+            aria-label="Next Panel"
+            className="flex size-8 shrink-0 items-center justify-center rounded-full text-[#224229] transition-opacity disabled:opacity-30 active:bg-black/5"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+
       <PanelNavigation
         count={totalPanels}
         activeIndex={activePanel}
         onSelect={scrollToPanel}
         visible={isNavigationVisible}
         onInteract={revealNavigation}
-        className="bottom-6 right-24 sm:right-28"
+        className="hidden md:block bottom-6 right-24 sm:right-28"
       />
     </div>
   );

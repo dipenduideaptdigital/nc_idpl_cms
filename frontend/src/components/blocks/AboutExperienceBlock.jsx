@@ -58,14 +58,14 @@ const AboutExperienceBlock = ({
               </span>
             </div>
 
-            <h2 className="text-[26px] xs:text-[30px] sm:text-[36px] md:text-[42px] lg:text-[48px] font-bold leading-[1.1] tracking-[-0.03em] text-[#111827] whitespace-normal lg:whitespace-nowrap">
+            <h2 className="text-[26px] xs:text-[30px] sm:text-[36px] md:text-[42px] lg:text-[40px] xl:text-[48px] font-bold leading-[1.1] tracking-[-0.03em] text-[#111827] whitespace-normal xl:whitespace-nowrap">
               {renderTitle(title || 'We Shape [Interior Designs,]\n[Crafting Timeless] And Inspiring\nSpaces')}
             </h2>
 
             {/* DESKTOP ROW */}
             <div className="hidden lg:flex flex-row items-stretch gap-6 lg:gap-10 mt-10 lg:mt-16">
               <div className="flex flex-col justify-start py-2 lg:py-4 gap-4">
-                <div className="text-[120px] sm:text-[160px] lg:text-[260px] font-black leading-[0.75] tracking-[-0.06em] text-[#111827] -ml-2 lg:-ml-3 scale-y-125 origin-center">
+                <div className="text-[120px] sm:text-[160px] lg:text-[190px] xl:text-[260px] font-black leading-[0.75] tracking-[-0.06em] text-[#111827] -ml-2 lg:-ml-3 scale-y-125 origin-center">
                   {yearsOfExperience || '26'}
                 </div>
                 <div className="text-right pt-15">
@@ -75,7 +75,7 @@ const AboutExperienceBlock = ({
                 </div>
               </div>
               
-              <div className="w-[160px] sm:w-[220px] lg:w-[360px] h-[240px] sm:h-[300px] lg:h-[460px] rounded-[28px] overflow-hidden shrink-0 mt-auto">
+              <div className="w-[160px] sm:w-[220px] lg:w-[270px] xl:w-[360px] h-[240px] sm:h-[300px] lg:h-[360px] xl:h-[460px] rounded-[28px] overflow-hidden shrink-0 mt-auto">
                 <img 
                   src={resolvedImg1} 
                   alt="Experience Main" 

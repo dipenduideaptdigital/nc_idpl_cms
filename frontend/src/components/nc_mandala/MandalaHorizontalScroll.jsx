@@ -24,6 +24,10 @@ const MandalaHorizontalScroll = ({ data }) => {
 
   const flatData = data || {};
 
+  const arrowVisibility = isNavigationVisible
+    ? "opacity-100"
+    : "pointer-events-none opacity-0 focus-visible:pointer-events-auto focus-visible:opacity-100";
+
   const revealNavigation = () => {
     setIsNavigationVisible(true);
     window.clearTimeout(navigationTimerRef.current);
@@ -69,10 +73,36 @@ const MandalaHorizontalScroll = ({ data }) => {
     }
   };
 
+  const navigateToPanel = (index) => {
+    const el = containerRef.current;
+    if (!el) return;
+    const clamped = Math.max(0, Math.min(totalPanels - 1, index));
+    revealNavigation();
+    if (window.matchMedia('(max-width: 767px)').matches) {
+      const panels = el.querySelectorAll('[data-philosophy-panel]');
+      const target = panels[clamped];
+      if (target) {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el.scrollTo({ left: target.offsetLeft, behavior: reduced ? 'instant' : 'smooth' });
+      }
+      return;
+    }
+    scrollToPanel(clamped);
+  };
+
+  const stepPanel = (direction) => {
+    revealNavigation();
+    if (window.matchMedia('(max-width: 767px)').matches) {
+      navigateToPanel(activeStop + direction);
+      return;
+    }
+    step(direction);
+  };
+
   const handleScroll = () => {
     revealNavigation();
     const el = containerRef.current;
-    if (!el) return;
+    if (!el || !el.clientWidth) return;
     const index = Math.round(el.scrollLeft / el.clientWidth);
     setActiveStop(index);
     if (index >= 0 && index < totalPanels && index !== activePanel) {
@@ -118,19 +148,22 @@ const MandalaHorizontalScroll = ({ data }) => {
 
   return (
     <LazyMotion features={domAnimation} strict>
-    <div className="relative w-full h-screen overflow-hidden select-none bg-white text-zinc-900 font-kanit">
+    <div className="relative w-full h-dvh md:h-screen overflow-hidden select-none bg-white text-zinc-900 font-kanit">
       
       {/* Top Header Navbar */}
       <NatureNavbar solidBackground />
 
       {/* Overlay the breadcrumb beneath the fixed header so the panel layout keeps its original height. */}
-      <div className="absolute left-0 right-0 top-[88px] z-40 sm:top-[96px]">
-        <SiteBreadcrumb transparent align="right" />
+      <div className="pointer-events-none absolute left-0 right-0 top-[84px] z-40 sm:top-[92px]">
+        <div className="pointer-events-auto">
+          <SiteBreadcrumb transparent align="right" />
+        </div>
       </div>
 
-      {/* Horizontal Scroll Track Container */}
+      {/* Horizontal Scroll Track Container (horizontal-only on all viewports) */}
       <div
         ref={containerRef}
+        data-lenis-prevent
         onScroll={handleScroll}
         onPointerMove={revealNavigation}
         onPointerDown={revealNavigation}
@@ -142,11 +175,10 @@ const MandalaHorizontalScroll = ({ data }) => {
           if (event.target !== event.currentTarget) return;
           if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
             event.preventDefault();
-            revealNavigation();
-            step(event.key === 'ArrowRight' ? 1 : -1);
+            stepPanel(event.key === 'ArrowRight' ? 1 : -1);
           }
         }}
-        className="w-full h-full flex flex-row overflow-x-auto overflow-y-hidden scrollbar-none relative"
+        className="w-full h-full flex flex-row overflow-x-auto overflow-y-hidden hide-scrollbar touch-pan-x snap-x snap-mandatory md:snap-none relative"
         style={{ scrollBehavior: 'auto' }}
       >
 
@@ -154,7 +186,7 @@ const MandalaHorizontalScroll = ({ data }) => {
         {flatData.p2_isVisible !== false && <MandalaPanel2 data={structuredData.panel2} scrollRoot={containerRef} />}
         {flatData.p3_isVisible !== false && <MandalaPanel3 data={structuredData.panel3} scrollRoot={containerRef} />}
         {flatData.p1_isVisible !== false && (
-          <div className="absolute bottom-0 left-[100vw] -translate-x-[45%] z-20 pointer-events-none w-[220px] sm:w-[320px] md:w-[420px] lg:w-[500px] xl:w-[560px] max-h-[80vh]">
+          <div className="absolute bottom-0 left-[100vw] -translate-x-[45%] z-[5] md:z-20 pointer-events-none w-[150px] sm:w-[210px] md:w-[420px] lg:w-[500px] xl:w-[560px] max-h-[40vh] md:max-h-[80vh] opacity-75 md:opacity-100">
             <img
               src={structuredData.panoramicImage ? resolveAssetUrl(structuredData.panoramicImage) : grassImg}
               alt="Tall Grass Plants Artwork"
@@ -164,57 +196,83 @@ const MandalaHorizontalScroll = ({ data }) => {
         )}
       </div>
 
-      {/* Left Scroll Navigation Arrow */}
+      {/* Desktop Left/Right Scroll Navigation Arrows */}
       {activeStop > 0 && (
         <button
-          onClick={() => { revealNavigation(); step(-1); }}
-          className="absolute left-6 top-1/2 -translate-y-1/2 z-40 bg-zinc-900/70 hover:bg-zinc-800 text-white p-3 rounded-full backdrop-blur-md border border-white/20 transition-all shadow-xl cursor-pointer"
+          onClick={() => stepPanel(-1)}
+          onFocus={revealNavigation}
+          onPointerEnter={revealNavigation}
+          className={`hidden md:flex absolute z-40 left-6 top-1/2 -translate-y-1/2 bg-zinc-900/70 hover:bg-zinc-800 text-white p-3 rounded-full backdrop-blur-md border border-white/20 shadow-xl cursor-pointer transition-[opacity,background-color] duration-500 ease-out motion-reduce:transition-none ${arrowVisibility}`}
           aria-label="Previous Panel"
         >
           <ChevronLeft className="w-6 h-6" />
         </button>
       )}
 
-      {/* Right Scroll Navigation Arrow */}
       {activeStop < totalPanels - 1 && (
         <button
-          onClick={() => { revealNavigation(); step(1); }}
-          className="absolute right-6 top-1/2 -translate-y-1/2 z-40 bg-zinc-900/70 hover:bg-zinc-800 text-white p-3 rounded-full backdrop-blur-md border border-white/20 transition-all shadow-xl cursor-pointer"
+          onClick={() => stepPanel(1)}
+          onFocus={revealNavigation}
+          onPointerEnter={revealNavigation}
+          className={`hidden md:flex absolute z-40 right-6 top-1/2 -translate-y-1/2 bg-zinc-900/70 hover:bg-zinc-800 text-white p-3 rounded-full backdrop-blur-md border border-white/20 shadow-xl cursor-pointer transition-[opacity,background-color] duration-500 ease-out motion-reduce:transition-none ${arrowVisibility}`}
           aria-label="Next Panel"
         >
           <ChevronRight className="w-6 h-6" />
         </button>
       )}
 
-      {/*
-      Previous numbered navigation retained for reference.
-      <div className="fixed bottom-6 right-8 sm:right-12 z-[60] flex items-center space-x-2 bg-zinc-900/80 backdrop-blur-md px-3.5 py-2 rounded-full border border-white/20 shadow-2xl">
-        {Array.from({ length: totalPanels }).map((_, idx) => (
+      {/* Mobile Compact Bottom-Left Navigation Bar (kept clear of WhatsApp FAB on bottom-right) */}
+      {totalPanels > 1 && (
+        <div className="fixed bottom-6 left-4 z-40 flex md:hidden items-center gap-1 rounded-full border border-[#224229]/12 bg-[#f2f7f1f0] px-1.5 py-1 shadow-[0_2px_10px_rgb(6_35_43_/_10%)] backdrop-blur-[8px]">
           <button
-            key={idx}
-            onClick={(e) => {
-              e.stopPropagation();
-              scrollToPanel(idx);
-            }}
-            className={`flex items-center justify-center h-6 rounded-full transition-all duration-300 cursor-pointer ${
-              activePanel === idx
-                ? 'bg-[#7BA641] text-white w-8 font-bold text-[11px] shadow-sm'
-                : 'bg-white/30 hover:bg-white/80 text-white/80 w-6 text-[11px] font-semibold'
-            }`}
-            aria-label={`Go to panel ${idx + 1}`}
+            type="button"
+            onClick={() => stepPanel(-1)}
+            disabled={activeStop <= 0}
+            aria-label="Previous Panel"
+            className="flex size-8 items-center justify-center rounded-full text-[#224229] transition-opacity disabled:opacity-30 active:bg-black/5"
           >
-            {idx + 1}
+            <ChevronLeft className="w-4 h-4" />
           </button>
-        ))}
-      </div>
-      */}
+          <div className="flex items-center px-0.5" role="tablist" aria-label="Philosophy sections">
+            {Array.from({ length: totalPanels }, (_, index) => (
+              <button
+                key={index}
+                type="button"
+                aria-label={`Go to section ${index + 1} of ${totalPanels}`}
+                aria-current={activePanel === index ? 'step' : undefined}
+                onClick={() => navigateToPanel(index)}
+                className="flex size-6 items-center justify-center rounded-full"
+              >
+                <span
+                  className={`size-1.5 rounded-full transition-all duration-200 ${
+                    activePanel === index
+                      ? 'scale-[1.35] bg-[#6ca844] shadow-[0_0_0_3px_rgb(108_168_68_/_16%)]'
+                      : 'bg-[#a7b7a2]'
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => stepPanel(1)}
+            disabled={activeStop >= totalPanels - 1}
+            aria-label="Next Panel"
+            className="flex size-8 items-center justify-center rounded-full text-[#224229] transition-opacity disabled:opacity-30 active:bg-black/5"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+
       <PanelNavigation
         count={totalPanels}
         activeIndex={activePanel}
         onSelect={scrollToPanel}
         visible={isNavigationVisible}
         onInteract={revealNavigation}
-        className="bottom-6 right-24 sm:right-28"
+        className="hidden md:block bottom-6 right-24 sm:right-28"
       />
 
     </div>

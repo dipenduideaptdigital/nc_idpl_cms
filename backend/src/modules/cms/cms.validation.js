@@ -161,6 +161,7 @@ export const ncLearnTogetherSchema = z.object({
     isVisible: z.boolean().optional(),
     tagline: z.string().max(100).optional(),
     logoImage: z.string().optional(),
+    rightImage: z.string().optional(),
     mainTitle: z.string().max(100).optional(),
     italicTitle: z.string().max(50).optional(),
     subHeadline: z.string().max(500).optional(),
