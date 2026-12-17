@@ -43,7 +43,7 @@ const PrakritiHero = ({ data }) => {
   const brushBg = data?.brushImage ? getAssetUrl(data.brushImage) : brush2Img;
 
   return (
-    <section data-prakriti-step="hero" data-nav-theme="light" className="relative w-full lg:min-h-[72svh] -mt-24 bg-[#FAFAF7] overflow-hidden select-none flex items-center pt-32 sm:pt-36 pb-6 md:pb-8 lg:pb-10 px-4 sm:px-8 md:px-12 lg:px-20 xl:px-24">
+    <section data-prakriti-step="hero" data-nav-theme="light" className="relative w-full md:min-h-[100svh] -mt-24 bg-[#FAFAF7] overflow-hidden select-none flex items-center pt-40 pb-3 md:pb-8 lg:pb-10 px-4 sm:px-8 md:px-12 lg:px-20 xl:px-24">
       <div className="absolute inset-x-0 top-24 z-20">
         <SiteBreadcrumb transparent />
       </div>
@@ -65,7 +65,7 @@ const PrakritiHero = ({ data }) => {
       </Reveal>
 
       {/* Main Hero Content Container */}
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-4 md:gap-6 lg:grid-cols-2 lg:gap-8">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-4 md:gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-8">
         <Reveal direction="left" amount={0.3} duration={1.4} delay={0.15} className="min-w-0 pl-2 sm:pl-4 lg:pl-6">
           <h1 className="font-kanit font-bold text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-[64px] xl:text-[58px] text-[#363636] leading-[1.08] tracking-tight space-y-1 sm:space-y-1.5 md:space-y-2">
             {headlineLines.map(({ line }, idx) => {
@@ -85,9 +85,9 @@ const PrakritiHero = ({ data }) => {
           </h1>
         </Reveal>
 
-        <div className="flex aspect-square w-full max-w-[600px] items-center justify-center justify-self-center overflow-hidden border border-[#dce5d3] bg-[#f6f8f3] lg:order-first">
+        <div className="w-full min-w-0 bg-transparent lg:order-first">
           {heroImage && (
-            <img src={heroImage} alt="" decoding="async" className="h-full w-full object-contain" />
+            <img src={heroImage} alt="" decoding="async" className="block h-auto max-h-[max(120px,calc(100svh-22rem))] w-full object-contain sm:max-h-[max(120px,calc(100svh-26rem))] md:max-h-[max(120px,calc(100svh-36rem))] lg:max-h-[max(140px,calc(100svh-12.5rem))]" />
           )}
         </div>
       </div>

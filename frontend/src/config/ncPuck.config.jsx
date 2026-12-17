@@ -635,7 +635,7 @@ export const ncPuckConfig = {
           defaultItemProps: { line: "New text line" }
         },
         brushImage: { type: "custom", render: ({ value, onChange }) => <ImageField value={value} onChange={onChange} /> },
-        rightImage: { type: "custom", label: "Hero Image (600 x 600 px)", render: ({ value, onChange }) => <ImageField value={value} onChange={onChange} /> }
+        rightImage: { type: "custom", label: "Hero Image", render: ({ value, onChange }) => <ImageField value={value} onChange={onChange} /> }
       },
       defaultProps: {
         isVisible: true,

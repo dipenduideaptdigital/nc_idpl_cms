@@ -18,14 +18,14 @@ const LearnTogetherSection = ({ data }) => {
   if (data?.isVisible === false) return null;
 
   return (
-    <section className="relative w-full bg-white pt-6 pb-8 sm:pt-8 sm:pb-10 lg:pt-10 lg:pb-12 px-6 sm:px-12 lg:px-24 overflow-hidden select-none">
+    <section className="relative w-full bg-white pt-6 pb-3 sm:pt-8 md:pb-10 lg:pt-10 lg:pb-12 px-6 sm:px-12 lg:px-24 overflow-hidden select-none">
       {/* Background Graphic */}
       <div className="absolute right-[-40px] bottom-[50px] pointer-events-none z-0 opacity-100 transform -scale-x-100">
         <img src={brush2Img} alt="" className="w-[200px] lg:w-[400px] h-auto object-contain" />
       </div>
 
-      <div className="relative z-10 mx-auto grid max-w-7xl items-center grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-8">
-        <div className="flex min-w-0 flex-col items-start space-y-6">
+      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-y-4 md:gap-y-6 lg:grid-cols-[minmax(0,36%)_minmax(0,1fr)] lg:gap-x-2">
+        <div className="flex min-w-0 flex-col items-start space-y-6 lg:col-start-1 lg:row-start-1">
           {/* Tagline */}
           <span className="font-kanit text-[20px] sm:text-[30px] font-medium text-[#6CAB44] tracking-wide lowercase">
             {tagline}
@@ -42,6 +42,9 @@ const LearnTogetherSection = ({ data }) => {
             </div>
           )}
 
+        </div>
+
+        <div className="min-w-0 space-y-6 lg:col-start-1 lg:row-start-2">
           {/* Titles */}
           <h2 className="font-reem text-5xl sm:text-6xl lg:text-[64px] font-normal tracking-wide text-[#0f2329] leading-none uppercase pt-2">
             {mainTitle} <span className="font-larken font-bold italic text-[#6CAB44] lowercase ml-1">{italicTitle}</span>
@@ -57,22 +60,23 @@ const LearnTogetherSection = ({ data }) => {
             {paragraph}
           </p>
 
-          {/* Button */}
-          <div className="pt-4 w-full max-w-md flex justify-end">
-            <Link to={buttonLink} className="group inline-flex items-center gap-3.5 text-[#505A5C] hover:text-[#48682E] transition-colors cursor-pointer">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#DFDFDF] group-hover:bg-[#4A712E] text-[#6CA844] group-hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm group-hover:shadow-[0_2px_12px_rgba(72,104,46,0.35)] group-active:scale-95">
-                <PlusIcon className="w-5 h-5 transition-transform duration-300 group-hover:rotate-90" />
-              </div>
-              <span className="font-kanit text-[15px] sm:text-[16px] font-medium tracking-normal lowercase text-[#505A5C] group-hover:text-[#48682E] transition-colors">
-                {buttonText}
-              </span>
-            </Link>
-          </div>
         </div>
 
-        <div className="flex aspect-[4/3] items-center justify-center overflow-hidden border border-[#dce5d3] bg-transparent">
+        {/* Button */}
+        <div className="flex w-full max-w-md justify-end pt-4 lg:col-start-1 lg:row-start-3">
+          <Link to={buttonLink} className="group inline-flex items-center gap-3.5 text-[#505A5C] hover:text-[#48682E] transition-colors cursor-pointer">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#DFDFDF] group-hover:bg-[#4A712E] text-[#6CA844] group-hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm group-hover:shadow-[0_2px_12px_rgba(72,104,46,0.35)] group-active:scale-95">
+              <PlusIcon className="w-5 h-5 transition-transform duration-300 group-hover:rotate-90" />
+            </div>
+            <span className="font-kanit text-[15px] sm:text-[16px] font-medium tracking-normal lowercase text-[#505A5C] group-hover:text-[#48682E] transition-colors">
+              {buttonText}
+            </span>
+          </Link>
+        </div>
+
+        <div className="relative flex min-w-0 md:aspect-square items-center justify-center overflow-hidden bg-transparent max-md:-mx-4 sm:max-md:-mx-8 lg:col-start-2 lg:row-start-2 lg:aspect-auto lg:self-stretch lg:-translate-x-[15px]">
           {rightImage && (
-            <img src={rightImage} alt="" loading="lazy" decoding="async" className="h-full w-full object-contain" />
+            <img src={rightImage} alt="" loading="lazy" decoding="async" className="block h-auto w-full object-contain md:h-full lg:absolute lg:inset-0 lg:object-left" />
           )}
         </div>
       </div>
