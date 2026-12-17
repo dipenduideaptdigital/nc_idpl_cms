@@ -19,7 +19,6 @@ const AboutTeamMembersPanel = ({ data }) => {
   return (
     <div className="w-auto flex-shrink-0 h-full bg-white text-zinc-900 relative flex flex-col justify-center pt-[124px] pb-[82px] sm:pt-[134px] md:pt-20 md:pb-10 xl:pt-24 xl:pb-16 px-4 sm:px-6 md:px-0 z-10 select-none font-kanit overflow-hidden">
 
-      {/* Top-Right Decorative Leaf */}
       <div className="absolute top-[-150px] right-[-100px] pointer-events-none opacity-35 md:opacity-100 z-0">
         <img
           src={topLeaf}
@@ -28,10 +27,8 @@ const AboutTeamMembersPanel = ({ data }) => {
         />
       </div>
 
-      {/* Main Content Container starting at mt-28 on desktop to match card grid */}
       <div className="relative z-10 flex flex-row items-center my-auto font-kanit mt-0 md:mt-6 xl:mt-16 2xl:mt-28 pl-2 sm:pl-4 md:pl-6 lg:pl-2 pr-6 md:pr-12 lg:pr-16 gap-6 md:gap-8 lg:gap-12">
 
-        {/* Left Section: 3 Core Team Leaders (Horizontal cards on mobile, stacked rows on desktop) */}
         <div className="w-auto md:w-[460px] lg:w-[500px] xl:w-[580px] 2xl:w-[600px] flex-shrink-0 flex flex-row md:flex-col gap-5 md:gap-0 md:space-y-3">
 
           {/* Member 1: Col. Basudev Mitra */}
@@ -51,7 +48,6 @@ const AboutTeamMembersPanel = ({ data }) => {
             </div>
           </div>
 
-          {/* Member 2: Partha Chakraborty */}
           <div className="w-[66vw] max-w-[245px] md:w-auto md:max-w-none flex-shrink-0 flex flex-col md:flex-row items-start gap-2.5 md:gap-0 md:space-x-6">
             <img
               src={data?.image2 ? resolveAssetUrl(data.image2) : team3Img}
@@ -68,7 +64,6 @@ const AboutTeamMembersPanel = ({ data }) => {
             </div>
           </div>
 
-          {/* Member 3: Sanjoy Dutta */}
           <div className="w-[66vw] max-w-[245px] md:w-auto md:max-w-none flex-shrink-0 flex flex-col md:flex-row items-start gap-2.5 md:gap-0 md:space-x-6">
             <img
               src={data?.image3 ? resolveAssetUrl(data.image3) : team4Img}
@@ -87,7 +82,6 @@ const AboutTeamMembersPanel = ({ data }) => {
 
         </div>
 
-        {/* Right Section: Wide Cut-Out Team Group Photo */}
         <div className="w-[82vw] max-w-[360px] sm:w-[480px] sm:max-w-none md:w-[480px] lg:w-[600px] xl:w-[820px] 2xl:w-[980px] flex-shrink-0 relative flex items-end justify-start h-full pb-0 ml-0 md:-ml-8 lg:-ml-12 xl:-ml-24 overflow-visible mr-6 md:mr-24 lg:mr-36 xl:mr-60">
           <img
             src={data?.groupImage ? resolveAssetUrl(data.groupImage) : team5Img}

@@ -4,7 +4,7 @@ import branchImg from '../../assets/nc_home/branch.png';
 
 const RipplesLetsBeginSection = ({ data }) => {
   // We use index 2 as the default to match the original static version (which had id 3 open by default)
-  const [activeStep, setActiveStep] = useState(2);
+  const [activeStep, setActiveStep] = useState(0);
 
   // Extract data with safe fallbacks
   const heading = data?.heading || "Let's begin";

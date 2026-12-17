@@ -56,15 +56,16 @@ const PrakritiLabExperienceSection = ({ data }) => {
   const [isTransitioning, setIsTransitioning] = useState(true);
 
   const title = data?.title || "PRAKRITI LAB EXPERIENCE";
+  const description =
+    data?.description ??
+    "It is a long established fact that a reader will be distracted.";
   const testimonialsTitle = data?.testimonialsTitle?.trim() || "Testimonials";
   const carouselImages = (data?.galleryImages && data.galleryImages.length > 0) ? data.galleryImages : defaultGalleryImages;
   const testimonials = (data?.testimonials && data.testimonials.length > 0) ? data.testimonials : defaultTestimonials;
 
   const totalImages = carouselImages.length;
-  // Extended array with cloned first image at the end for endless forward circular sliding
   const extendedMobileImages = [...carouselImages, carouselImages[0]];
 
-  // Auto-play carousel timer: moves forward every 4 seconds (4000ms)
   React.useEffect(() => {
     const timer = setInterval(() => {
       setIsTransitioning(true);
@@ -73,7 +74,6 @@ const PrakritiLabExperienceSection = ({ data }) => {
     return () => clearInterval(timer);
   }, [totalImages]);
 
-  // Infinite circular snap-back trick: when reaching the cloned slide, reset offset silently after 700ms transition
   React.useEffect(() => {
     if (carouselOffset === totalImages) {
       const resetTimer = setTimeout(() => {
@@ -113,10 +113,18 @@ const PrakritiLabExperienceSection = ({ data }) => {
     <section className="relative w-full bg-[#FAFAF7] text-zinc-900 py-10 sm:py-12 md:py-14 lg:py-16 px-4 sm:px-12 lg:px-20 xl:px-24 overflow-hidden select-none font-kanit">
       <div className="max-w-7xl mx-auto">
         
-        {/* Section Heading */}
-        <h2 className="font-kanit font-bold text-2xl sm:text-3xl lg:text-[34px] xl:text-[36px] text-[#1E293B] tracking-wider text-center uppercase mb-8 md:mb-16 lg:mb-20">
-          {title}
-        </h2>
+        {/* Section Heading & Description */}
+        <div className="text-left mb-8 sm:mb-16">
+          <h2 className="font-kanit font-bold text-2xl sm:text-3xl lg:text-[34px] xl:text-[36px] text-[#1E293B] tracking-wider uppercase leading-tight">
+            {title}
+          </h2>
+
+          {description?.trim() && (
+            <p className="font-outfit font-normal text-sm sm:text-base lg:text-lg text-zinc-600 leading-relaxed max-w-[420px] mt-4 sm:mt-5 whitespace-pre-line">
+              {description}
+            </p>
+          )}
+        </div>
 
         {/* Top Carousel Section */}
         <div className="relative mb-10 md:mb-16 lg:mb-20">

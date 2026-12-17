@@ -568,7 +568,7 @@ export default function ActivityEditor() {
 
                 <div className="pt-4 border-t border-zinc-200 dark:border-blue-500/20">
                   <div className="flex justify-between items-center mb-3">
-                    <span className={labelClass}>Partner Logos (Max 4)</span>
+                    <span className={labelClass}>Icons & Text (Max 4)</span>
                     {(formData.introduction.logos || []).length < 4 && (
                       <button
                         type="button"
@@ -580,7 +580,7 @@ export default function ActivityEditor() {
                         }
                         className="text-[13px] font-medium text-zinc-700 dark:text-zinc-200 flex items-center gap-1 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-blue-500/25 px-2.5 h-8 rounded-md hover:bg-zinc-50 dark:hover:bg-zinc-700 cursor-pointer"
                       >
-                        <Plus className="w-3.5 h-3.5" /> Add Logo
+                        <Plus className="w-3.5 h-3.5" /> Add Icon
                       </button>
                     )}
                   </div>
@@ -602,7 +602,7 @@ export default function ActivityEditor() {
                         </button>
                         <input
                           type="text"
-                          placeholder="Fallback Label"
+                          placeholder="Icon Label / Text"
                           value={logo.label || ''}
                           onChange={(e) => {
                             const next = [...formData.introduction.logos];

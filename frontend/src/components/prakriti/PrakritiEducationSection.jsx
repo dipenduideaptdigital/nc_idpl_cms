@@ -144,7 +144,7 @@ const PrakritiEducationSection = ({ data }) => {
       <section
         data-prakriti-step="welcome"
         data-nav-theme="light"
-        className="relative w-full bg-[#FAFAF7] text-zinc-900 py-8 sm:py-10 md:py-14 lg:py-16 px-6 sm:px-12 lg:px-20 xl:px-24 flex items-center font-kanit"
+        className="relative w-full bg-[#FAFAF7] text-zinc-900 pt-4 pb-8 sm:pt-5 sm:pb-10 md:py-14 lg:pb-16 lg:pt-28 px-6 sm:px-12 lg:px-20 xl:px-24 flex items-center font-kanit"
       >
         <div className="w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-12 lg:gap-16 xl:gap-24 items-start">
           <Reveal amount={0.3} duration={1.2} className="md:col-span-6">

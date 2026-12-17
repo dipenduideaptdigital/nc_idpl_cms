@@ -17,6 +17,25 @@ const MandalaPanel1 = ({ data, scrollRoot }) => {
           {data?.title || 'LIVING MANDALAS'}
         </m.h1>
         
+        {/* Mobile Navigation Hint */}
+        <div className="lg:hidden flex items-center gap-2 pt-1 pb-1 text-[11px] sm:text-xs font-medium text-zinc-500">
+          <span>Tap arrows to explore</span>
+
+          <svg
+            className="w-5 h-4 text-[#7BA641] shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 12h17" />
+            <path d="m15 7 5 5-5 5" />
+          </svg>
+        </div>
+
         {/* Subtitle block indented to the right under LIVING MANDALAS */}
         <m.div {...text(0.15, 'left')} className="pl-5 sm:pl-10 md:pl-24 lg:pl-32 font-kanit text-sm sm:text-lg md:text-xl lg:text-2xl font-bold text-[#4B6B2E] tracking-tight leading-snug space-y-0.5 pt-0.5">
           <div>{data?.subLine1 || "A quest to"}</div>
@@ -84,7 +103,7 @@ const MandalaPanel1 = ({ data, scrollRoot }) => {
         </div>
 
         {/* Center-Right Drag Navigation Prompt */}
-        <div className="flex items-center gap-3 text-xs sm:text-sm font-medium text-zinc-400 tracking-wider pr-16 sm:pr-32 lg:pr-56">
+        <div className="hidden lg:flex items-center gap-3 text-xs sm:text-sm font-medium text-zinc-400 tracking-wider pr-16 sm:pr-32 lg:pr-56">
           <span>Click on the arrow to navigate</span>
           <div className="flex items-center text-zinc-400">
             <span className="w-10 sm:w-14 h-[1.5px] bg-zinc-400 inline-block" />

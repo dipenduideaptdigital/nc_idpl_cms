@@ -31,24 +31,38 @@ export default function ActivityIntroduction({ title, data }) {
             {description}
           </p>
         </div>
-        <div className="grid grid-cols-2 gap-3" aria-label="Partner logo placeholders">
+        
+        <div
+          className="grid grid-cols-2 gap-3"
+          aria-label="Activity highlights"
+        >
           {slots.map((logoObj, index) => {
-            const imgUrl = logoObj?.image ? resolveAssetUrl(logoObj.image) : '';
+            const imgUrl = logoObj?.image
+              ? resolveAssetUrl(logoObj.image)
+              : '';
+
+            const label = logoObj?.label?.trim() || '';
+
             return (
               <div
                 key={index}
-                className={`flex aspect-square items-center rounded-sm bg-[#477230] text-[24px] lg:text-[28px] leading-none font-semibold text-white overflow-hidden ${
-                  imgUrl ? 'justify-center p-4' : 'pl-[19%]'
-                }`}
+                className="flex aspect-square min-w-0 flex-col items-center justify-center gap-3 sm:gap-5 lg:gap-6 rounded-sm bg-[#477230] px-3 py-4 sm:p-6 text-center text-white"
               >
-                {imgUrl ? (
+                {imgUrl && (
                   <img
                     src={imgUrl}
-                    alt={logoObj?.alt || logoObj?.label || `Logo ${index + 1}`}
-                    className="max-h-full max-w-full object-contain"
+                    alt={label ? '' : logoObj?.alt || `Icon ${index + 1}`}
+                    className="block w-[65%] max-w-[120px] h-[56px] sm:h-[80px] lg:h-[110px] shrink-0 object-contain object-center"
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                    }}
                   />
-                ) : (
-                  logoObj?.label || 'LOGO'
+                )}
+
+                {(label || !imgUrl) && (
+                  <span className="block w-full font-outfit font-semibold text-[14px] sm:text-[18px] lg:text-[24px] leading-[1.25] whitespace-pre-line break-words">
+                    {label || 'LOGO'}
+                  </span>
                 )}
               </div>
             );
