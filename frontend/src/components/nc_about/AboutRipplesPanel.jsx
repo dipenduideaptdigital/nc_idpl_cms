@@ -15,7 +15,6 @@ const AboutRipplesPanel = ({ data }) => {
     <div className="w-auto flex-shrink-0 h-full bg-white text-zinc-900 relative flex flex-col justify-center pt-[124px] pb-[82px] sm:pt-[134px] md:pt-20 md:pb-10 xl:pt-24 xl:pb-16 px-0 z-10 select-none font-kanit overflow-hidden">
       <div className="relative z-10 flex flex-row items-center my-auto font-kanit mt-0 md:mt-6 xl:mt-16 2xl:mt-28">
 
-        {/* Card Column 6: 2015 Text (top) & Ripples Logo (bottom) */}
         <div className="w-[245px] sm:w-[290px] md:w-[290px] lg:w-[320px] xl:w-[380px] 2xl:w-[400px] flex-shrink-0 flex flex-col space-y-0 font-kanit">
           <div className="bg-[#0c181c] text-white p-4 sm:p-6 md:p-8 h-[min(28dvh,185px)] md:h-auto md:aspect-[1.5/1] flex flex-col justify-center space-y-1 md:space-y-2 overflow-hidden">
             <span className="font-kanit font-semibold text-2xl sm:text-3xl md:text-4xl tracking-tight leading-none text-white">
@@ -38,7 +37,6 @@ const AboutRipplesPanel = ({ data }) => {
           </div>
         </div>
 
-        {/* Card Column 7: ADA Aqua Journal Image (top) & 2016 Text (bottom) */}
         <div className="w-[245px] sm:w-[290px] md:w-[290px] lg:w-[320px] xl:w-[380px] 2xl:w-[400px] flex-shrink-0 flex flex-col space-y-0 font-kanit">
           <div className="bg-zinc-900 h-[min(28dvh,185px)] md:h-auto md:aspect-[1.5/1] overflow-hidden relative">
             <img

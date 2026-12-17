@@ -9,7 +9,10 @@ const labels = {
   faqs: 'FAQs',
   gulmo: 'Gulmo',
   mandala: 'Philosophy',
-  'prakriti-lab': 'Prakriti LAB',
+  'prakriti-lab': 'Prakriti Lab',
+  'field-trips': 'Field Trips',
+  'community-interaction': 'Community Interactions',
+  'nature-workshops': 'Nature Workshops',
   projects: 'Projects',
   ripples: 'Ripples',
   services: 'Services',
@@ -30,7 +33,16 @@ const SiteBreadcrumb = ({ transparent = false, align = 'left' }) => {
   const currentLabel = displayName(currentSegment);
   const crumbs = [{ label: 'Home', to: '/' }];
 
-  if (offeringPages.has(currentSegment)) {
+  if (
+    segments[0] === 'prakriti-lab' &&
+    segments[1] === 'activities' &&
+    segments.length === 3
+  ) {
+    crumbs.push({
+      label: 'Prakriti Lab',
+      to: '/prakriti-lab',
+    });
+  } else if (offeringPages.has(currentSegment)) {
     crumbs.push({ label: 'Offerings', to: '/#offerings' });
   } else if (segments[0] === 'projects' && segments.length > 1) {
     crumbs.push({ label: 'Projects', to: '/projects' });

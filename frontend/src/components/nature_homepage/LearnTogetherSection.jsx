@@ -31,7 +31,6 @@ const LearnTogetherSection = ({ data }) => {
             {tagline}
           </span>
 
-          {/* CMS-managed logo: intentionally rendered without a surrounding card. */}
           {logoImage && (
             <div className="-ml-6 mb-2 flex w-[270px] max-w-full items-center sm:-ml-8 sm:w-[330px] lg:-ml-10 lg:w-[380px]">
               <img

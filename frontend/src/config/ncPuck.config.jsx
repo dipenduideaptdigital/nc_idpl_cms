@@ -741,6 +741,12 @@ export const ncPuckConfig = {
       fields: {
         isVisible: { type: "custom", render: ({ value, onChange }) => <VisibilityToggle value={value} onChange={onChange} /> },
         title: { type: "text" },
+
+        description: {
+          type: "textarea",
+          label: "Experience Description"
+        },
+
         testimonialsTitle: {
           type: "text",
           label: "Testimonials Heading"
@@ -773,6 +779,7 @@ export const ncPuckConfig = {
       defaultProps: {
         isVisible: true,
         title: "PRAKRITI LAB EXPERIENCE",
+        description: "It is a long established fact that a reader will be distracted.",
         testimonialsTitle: "Testimonials",
         galleryImages: [],
         testimonials: []

@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-// Subhaakritee Counter Animation Component
 const AnimatedCounter = ({ text }) => {
   const [count, setCount] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
