@@ -144,6 +144,8 @@ function App() {
               <Route path="blogs/taxonomies" element={<TaxonomyManager />} />
               <Route path="media" element={<MediaLibrary />} />
               <Route path="forms" element={<FormList />} />
+              <Route path="forms/lead-routing" element={<ContactRoutingSettings />} />
+              <Route path="settings/contact-routing" element={<Navigate to="/admin/forms/lead-routing" replace />} />
               <Route path="forms/create" element={<FormBuilder />} />
               <Route path="forms/edit/:id" element={<FormBuilder />} />
               <Route path="forms/entries" element={<FormEntriesDashboard />} />
@@ -164,7 +166,7 @@ function App() {
                 <Route path="cms" element={<CmsSettings />} />
                 <Route path="whatsapp" element={<WhatsAppSettings />} />
                 <Route path="system" element={<SystemStateSettings />} />
-                <Route path="contact-routing" element={<ContactRoutingSettings />} />
+
               </Route>
             </Route>
 

@@ -2,6 +2,8 @@ import { StatusCodes } from "http-status-codes";
 import { AppError } from "../../shared/errors/AppError.js";
 import { generateSlug } from "../../shared/utils/slugify.js";
 import { prisma } from "../../config/db.js";
+import { logger } from "../../config/logger.js";
+import { notifyFormAdmins } from "../../shared/services/notification.service.js";
 import { FieldRegistry } from "./fields/registry.js";
 import { z } from "zod";
 import isEqual from "lodash/isEqual.js"; 
@@ -174,6 +176,11 @@ export const submitPublicForm = async (slug, payload, ipAddress, fingerprint, us
       fingerprint,
       userAgent
     }
+  });
+
+  void notifyFormAdmins(form, submission).catch(error => {
+    logger.error({ submissionId: submission.id, code: error?.code },
+      "Form notification processing failed");
   });
 
   return {

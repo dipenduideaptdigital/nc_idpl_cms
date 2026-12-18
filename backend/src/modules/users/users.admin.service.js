@@ -298,10 +298,10 @@ export const inviteAdminUser = async ({ name, email, systemRoleSlug, functionalR
   
   await sendEmail({
     to: normalizedEmail,
-    subject: "Invitation to Subhaakritee Admin Portal",
+    subject: "Invitation to NatureCube Admin Portal",
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 20px; border: 1px solid #eee; border-radius: 8px;">
-        <h2 style="color: #2563eb;">Welcome to Subhaakritee!</h2>
+        <h2 style="color: #2563eb;">Welcome to NatureCube!</h2>
         <p>Hi ${name}, you have been invited to join as a Staff Member.</p>
         <p>Your access permissions have already been configured by the admin. Please click the button below to set up your secure password and activate your account:</p>
         <div style="text-align: center; margin: 30px 0;">
@@ -312,7 +312,21 @@ export const inviteAdminUser = async ({ name, email, systemRoleSlug, functionalR
         <p style="font-size: 12px; color: #888;">This secure link is valid for 48 hours.</p>
       </div>
     `
-  }).catch(err => logger.error({ message: "Invite email failed", error: err.message }));
+  }).catch((err) => {
+    logger.error({
+      message: "Invite email failed",
+      invitationId: invitation.id,
+      code: err.code,
+      responseCode: err.responseCode,
+      command: err.command,
+      error: err.message
+    });
+
+    throw new AppError(
+      "Invitation created, but email sending failed or could not be confirmed. Check Pending Invites before retrying.",
+      StatusCodes.BAD_GATEWAY
+    );
+  });
 
   return invitation;
 };

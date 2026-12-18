@@ -2,7 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { Send, Save, Loader2, CheckCircle2, AlertCircle, Plus, X } from 'lucide-react';
 import apiClient from '../../../api/client';
 
+import { usePermission } from '../../../hooks/usePermission';
+
 const ContactRoutingSettings = () => {
+  const { hasPermission } = usePermission();
+  const allowed = hasPermission('settings.manage');
+  const [loadFailed, setLoadFailed] = useState(false);
   const [formData, setFormData] = useState({
     successMessage: 'Thank you! Your message has been sent successfully.',
     redirectUrl: '',
@@ -13,7 +18,7 @@ const ContactRoutingSettings = () => {
   const [isSaving, setIsSaving] = useState(false);
   const [message, setMessage] = useState(null);
 
-  useEffect(() => { fetchSettings(); }, []);
+  useEffect(() => { if (allowed) fetchSettings(); }, [allowed]);
 
   const fetchSettings = async () => {
     setIsLoading(true);
@@ -23,7 +28,7 @@ const ContactRoutingSettings = () => {
         setFormData(prev => ({ ...prev, ...res.data.data.content }));
       }
     } catch (error) {
-      console.error('Failed to load routing settings', error);
+      setLoadFailed(true);
     } finally {
       setIsLoading(false);
     }
@@ -31,6 +36,11 @@ const ContactRoutingSettings = () => {
 
   const handleSave = async (e) => {
     e.preventDefault();
+    if (!allowed || loadFailed || isLoading || isSaving) return;
+    if (emailInput.trim()) {
+      setMessage({ type: 'error', text: 'Click Add before saving.' });
+      return;
+    }
     setIsSaving(true);
     setMessage(null);
     try {
@@ -44,21 +54,30 @@ const ContactRoutingSettings = () => {
   };
 
   const addEmail = () => {
-    if (emailInput && emailInput.includes('@') && !formData.notifyEmails.includes(emailInput)) {
-      setFormData(prev => ({ ...prev, notifyEmails: [...prev.notifyEmails, emailInput] }));
-      setEmailInput('');
+    const email = emailInput.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setMessage({ type: 'error', text: 'Enter a valid email.' });
+      return;
     }
+    setFormData(prev => ({ ...prev, notifyEmails: [...new Set(
+      [...prev.notifyEmails, email].map(v => v.trim().toLowerCase())
+    )] }));
+    setEmailInput('');
+    setMessage(null);
   };
   const removeEmail = (email) => {
     setFormData(prev => ({ ...prev, notifyEmails: prev.notifyEmails.filter(e => e !== email) }));
   };
 
+  if (!allowed) return <p role="alert">Settings permission required.</p>;
+  if (loadFailed) return <p role="alert">Could not load recipients. Reload before editing.</p>;
+
   return (
     <form onSubmit={handleSave} className="space-y-6 pb-10">
       <div className="flex items-center justify-between bg-white dark:bg-zinc-900 p-6 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800">
         <div>
-          <h1 className="text-xl font-bold flex items-center gap-2 text-zinc-900 dark:text-zinc-50"><Send className="w-5 h-5 text-blue-600 dark:text-blue-500" /> Lead Routing & Actions</h1>
-          <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1">Configure where leads go and what users see after submission.</p>
+          <h1 className="text-xl font-bold flex items-center gap-2 text-zinc-900 dark:text-zinc-50"><Send className="w-5 h-5 text-blue-600 dark:text-blue-500" /> Lead Routing</h1>
+          <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1">Recipients receive a separate email for each new submission from every dynamic form.</p>
         </div>
         <button type="submit" disabled={isSaving || isLoading} className="flex items-center gap-2 px-6 py-2.5 bg-zinc-900 dark:bg-blue-600 text-white rounded-xl font-semibold hover:bg-zinc-800 dark:hover:bg-blue-700 transition-colors disabled:opacity-70">
           {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />} Save
@@ -86,7 +105,7 @@ const ContactRoutingSettings = () => {
             <button type="button" onClick={addEmail} className="px-4 py-2 bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 rounded-xl font-semibold hover:bg-blue-100 dark:hover:bg-blue-500/20 transition-colors flex items-center gap-1"><Plus className="w-4 h-4" /> Add</button>
           </div>
           <div className="flex flex-wrap gap-2">
-            {formData.notifyEmails.length === 0 && <span className="text-xs text-zinc-400 dark:text-zinc-500 italic">Will use system default inbox if empty.</span>}
+            {formData.notifyEmails.length === 0 && <span className="text-xs text-zinc-400 dark:text-zinc-500 italic">Email notifications are off until you add a recipient and save.</span>}
             {formData.notifyEmails.map(email => (
               <div key={email} className="inline-flex items-center gap-2 px-3 py-1.5 bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 rounded-lg text-sm border border-zinc-200 dark:border-zinc-700">
                 {email} <button type="button" onClick={() => removeEmail(email)} className="text-zinc-400 dark:text-zinc-500 hover:text-red-500 dark:hover:text-red-400"><X className="w-4 h-4" /></button>
@@ -95,15 +114,7 @@ const ContactRoutingSettings = () => {
           </div>
         </div>
 
-        <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800">
-          <label className="block text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase mb-2">Success Message</label>
-          <textarea rows="2" value={formData.successMessage} onChange={e => setFormData(p => ({...p, successMessage: e.target.value}))} className="w-full px-4 py-2.5 border border-zinc-200 dark:border-zinc-700 rounded-xl bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 text-sm focus:border-zinc-900 dark:focus:border-blue-500 focus:ring-1 focus:ring-zinc-900 dark:focus:ring-blue-500/40 outline-none resize-y transition-colors" placeholder="Message shown after successful submission"></textarea>
-        </div>
 
-        <div>
-          <label className="block text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase mb-2">Success Redirect URL (Optional)</label>
-          <input type="text" value={formData.redirectUrl} onChange={e => setFormData(p => ({...p, redirectUrl: e.target.value}))} placeholder="e.g. /thank-you" className="w-full px-4 py-2.5 border border-zinc-200 dark:border-zinc-700 rounded-xl bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 text-sm focus:border-zinc-900 dark:focus:border-blue-500 focus:ring-1 focus:ring-zinc-900 dark:focus:ring-blue-500/40 outline-none transition-colors" />
-        </div>
       </div>
     </div>
    )}

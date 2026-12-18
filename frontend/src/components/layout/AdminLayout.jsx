@@ -190,11 +190,12 @@ const { hasPermission } = usePermission();
     { 
       name: 'Dynamic Forms', 
       icon: FilePlus, 
-      permission: 'form.view',
+      permission: hasPermission('form.view') ? 'form.view' : 'settings.manage',
       children: [
         { name: 'All Forms', path: '/admin/forms', permission: 'form.view' },
         { name: 'Create Form', path: '/admin/forms/create', permission: 'form.create' },
         { name: 'Form Entries', path: '/admin/forms/entries', permission: 'form.submission.view' },
+        { name: 'Lead Routing', path: '/admin/forms/lead-routing', permission: 'settings.manage' },
         { name: 'Contact Page Config', path: '/admin/contact-customization', permission: 'page.edit' }
       ]
     },
