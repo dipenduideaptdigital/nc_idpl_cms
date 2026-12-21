@@ -8,7 +8,7 @@ import * as pagesService from "./pages.service.js";
 
 
 export const createPageController = asyncHandler(async (req, res) => {
-  const page = await pagesService.createNewPage(req.body, req.user.id);
+  const page = await pagesService.createNewPage(req.body, req.user.id, req.user);
   sendResponse({ res, statusCode: StatusCodes.CREATED, message: "Page created successfully", data: page });
 });
 
@@ -29,7 +29,7 @@ export const getAdminPageByIdController = asyncHandler(async (req, res) => {
 });
 
 export const updatePageController = asyncHandler(async (req, res) => {
-  const page = await pagesService.updateExistingPage(req.params.id, req.body, req.user.id);
+  const page = await pagesService.updateExistingPage(req.params.id, req.body, req.user.id, req.user);
   sendResponse({ res, statusCode: StatusCodes.OK, message: "Page updated successfully", data: page });
 });
 
@@ -55,7 +55,7 @@ export const getSingleRevisionSnapshotController = asyncHandler(async (req, res)
 });
 
 export const restoreRevisionSnapshotController = asyncHandler(async (req, res) => {
-  const restoredVersion = await pagesService.restorePageToRevision(req.params.id, req.params.revisionId, req.user.id);
+  const restoredVersion = await pagesService.restorePageToRevision(req.params.id, req.params.revisionId, req.user.id, req.user);
   sendResponse({ res, statusCode: StatusCodes.OK, message: "System data transaction rollback process completed successfully. Target version state running live.", data: restoredVersion });
 });
 

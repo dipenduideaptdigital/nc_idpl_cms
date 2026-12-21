@@ -113,7 +113,6 @@ const PrakritiLabExperienceSection = ({ data }) => {
     <section className="relative w-full bg-[#FAFAF7] text-zinc-900 py-10 sm:py-12 md:py-14 lg:py-16 px-4 sm:px-12 lg:px-20 xl:px-24 overflow-hidden select-none font-kanit">
       <div className="max-w-7xl mx-auto">
         
-        {/* Section Heading & Description */}
         <div className="text-left mb-8 sm:mb-16">
           <h2 className="font-kanit font-bold text-2xl sm:text-3xl lg:text-[34px] xl:text-[36px] text-[#1E293B] tracking-wider uppercase leading-tight">
             {title}
@@ -129,7 +128,6 @@ const PrakritiLabExperienceSection = ({ data }) => {
         {/* Top Carousel Section */}
         <div className="relative mb-10 md:mb-16 lg:mb-20">
           
-          {/* Smaller Screens Carousel (< md): Seamless infinite circular horizontal sliding track */}
           <div className="md:hidden relative w-full flex flex-col items-center justify-center">
             <div className="w-full max-w-[340px] xs:max-w-[380px] aspect-[4/3] mx-auto rounded-xs overflow-hidden shadow-lg bg-white p-1 border border-zinc-200/60">
               <div 
@@ -151,7 +149,6 @@ const PrakritiLabExperienceSection = ({ data }) => {
 
 
 
-          {/* Desktop Carousel (md+): Exact original 3-card staggered layout with ultra-smooth circular image crossfade */}
           <div className="hidden md:grid md:grid-cols-3 gap-6 sm:gap-8 items-start min-h-[300px] sm:min-h-[360px]">
             {[0, 1, 2].map((slotIdx) => (
               <div
@@ -177,7 +174,6 @@ const PrakritiLabExperienceSection = ({ data }) => {
             ))}
           </div>
 
-          {/* Carousel Navigation Controls (Arrow Buttons & Indicator Dots) */}
           <div className="flex items-center justify-center gap-4 pt-5 md:pt-14 lg:pt-20">
             <button
               onClick={handlePrevCarousel}

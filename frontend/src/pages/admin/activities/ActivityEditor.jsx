@@ -4,6 +4,7 @@ import { Save, Layout, Type, ArrowLeft, Loader2, CheckCircle, AlertCircle, Plus,
 import { Puck } from '@measured/puck';
 import '@measured/puck/puck.css';
 import { pagesApi } from '../../../api/pages';
+import { usePermission } from '../../../hooks/usePermission';
 import { ncPuckConfig } from '../../../config/ncPuck.config';
 import ImageField from '../../../components/admin/ImageField';
 
@@ -85,6 +86,7 @@ const getInitialData = (key) => {
 };
 
 export default function ActivityEditor() {
+  const { hasPermission } = usePermission();
   const { activityKey = 'field-trips' } = useParams();
   const navigate = useNavigate();
 
@@ -392,7 +394,7 @@ export default function ActivityEditor() {
           <button
             type="button"
             onClick={() => saveToServer(formData)}
-            disabled={saving}
+            disabled={saving || (!pageId && !hasPermission('page.create'))}
             className="px-4 h-9 bg-blue-600 text-white rounded-md text-[13px] font-medium flex items-center gap-2 hover:bg-blue-700 transition-colors disabled:opacity-70 cursor-pointer"
           >
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}

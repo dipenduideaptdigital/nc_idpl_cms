@@ -5,6 +5,7 @@ import { serializePage } from "../../shared/utils/serializePage.js";
 import { findMediaById } from "../blogs/blogs.repository.js"; 
 import isEqual from "lodash/isEqual.js";
 import * as repo from "./pages.repository.js";
+import { assertPublishAccess } from "../../shared/utils/publishAccess.js";
 
 const MAX_HIERARCHY_DEPTH = 20;
 
@@ -108,7 +109,8 @@ const buildFullSnapshot = (page) => ({
   ogImageId: page.ogImageId,
 });
 
-export const createNewPage = async (payload, authorId) => {
+export const createNewPage = async (payload, authorId, actor) => {
+  assertPublishAccess(actor, "page.publish", payload);
   await validateFeaturedImageAssetMimeType(payload.featuredImageId);
   
   if (payload.parentId) {
@@ -351,7 +353,7 @@ export const getSinglePageRevision = async (pageId, revisionId) => {
   return revision;
 };
 
-export const restorePageToRevision = async (pageId, revisionId, actorId) => {
+export const restorePageToRevision = async (pageId, revisionId, actorId, actor) => {
   const existingPage = await repo.findPageById(pageId);
   if (!existingPage) throw new AppError("Living system data engine targeted contextual reference missing", StatusCodes.NOT_FOUND);
 
@@ -359,6 +361,7 @@ export const restorePageToRevision = async (pageId, revisionId, actorId) => {
   if (!historicRevision) throw new AppError("Requested processing change checkpoint parameters validation failed", StatusCodes.NOT_FOUND);
 
   const snapshotToRestore = historicRevision.snapshot;
+  assertPublishAccess(actor, "page.publish", existingPage, snapshotToRestore);
 
   if (snapshotToRestore.fullPath !== existingPage.fullPath) {
     const isPathTaken = await repo.checkFullPathExists(snapshotToRestore.fullPath, pageId);

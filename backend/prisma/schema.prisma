@@ -389,6 +389,8 @@ model Blog {
   previewTokens   BlogPreviewToken[]
   viewLogs        BlogViewLog[]
   slugHistories   BlogSlugHistory[]
+  allowFeedback   Boolean            @default(true)
+  feedback        BlogFeedback[]
 
   @@index([status])
   @@index([slug])
@@ -397,6 +399,21 @@ model Blog {
   @@index([deletedAt])
   @@index([includeInSitemap])
   @@map("blogs")
+}
+
+model BlogFeedback {
+  id        String   @id @default(cuid())
+  blogId    String
+  blog      Blog     @relation(fields: [blogId], references: [id], onDelete: Cascade)
+  guestName String   @db.VarChar(80)
+  comment   String   @db.Text
+  rating    Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([blogId, createdAt, id])
+  @@index([blogId, rating])
+  @@map("blog_feedback")
 }
 
 model BlogCategory {

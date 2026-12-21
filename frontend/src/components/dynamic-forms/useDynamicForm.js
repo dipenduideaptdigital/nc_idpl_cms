@@ -9,7 +9,6 @@ export const useDynamicForm = (slug) => {
   const [fieldErrors, setFieldErrors] = useState({});
   const [status, setStatus] = useState({ state: 'loading', message: null });
 
-  // Fetch Form & Handle Race Conditions
   useEffect(() => {
     if (!slug) return;
     let isMounted = true;
@@ -23,8 +22,6 @@ export const useDynamicForm = (slug) => {
         const formSchema = res.data.schema;
         setSchema(formSchema);
         setSettings(res.data.settings);
-        
-        // Initialize dynamic default values using the Registry
         const initialData = {};
         formSchema.fields.forEach(f => {
           const registryEntry = FieldRegistry[f.type];
@@ -43,7 +40,6 @@ export const useDynamicForm = (slug) => {
     return () => { isMounted = false; };
   }, [slug]);
 
-  // Update Field Values
   const handleFieldChange = (key, value) => {
     setFormData(prev => ({ ...prev, [key]: value }));
     if (fieldErrors[key]) {
@@ -51,7 +47,6 @@ export const useDynamicForm = (slug) => {
     }
   };
 
-  // Submit Handler & Zod Error Parsing
   const submitForm = async () => {
     setStatus({ state: 'submitting', message: null });
     setFieldErrors({});
@@ -62,7 +57,6 @@ export const useDynamicForm = (slug) => {
       const successMsg = settings?.successAction?.message || "Thank you! Your submission has been received.";
       setStatus({ state: 'success', message: successMsg });
       
-      // Reset form to default values
       const resetData = {};
       schema.fields.forEach(f => {
         const entry = FieldRegistry[f.type];
@@ -70,7 +64,6 @@ export const useDynamicForm = (slug) => {
       });
       setFormData(resetData);
 
-      // Handle redirect if configured
       if (settings?.successAction?.type === 'redirect' && settings?.successAction?.redirectUrl) {
         window.location.href = settings.successAction.redirectUrl;
       } else {

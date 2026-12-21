@@ -72,7 +72,6 @@ const AboutGalleryBlock = ({ backgroundImage, badgeText, title, description, gal
     }
   }, [isTransitioning]);
 
-  // Card width 180px + Gap 18px = 198px per card step
   const cardStep = 198;
   const translateXValue = `translateX(-${currentIndex * cardStep}px)`;
 
@@ -92,9 +91,8 @@ const AboutGalleryBlock = ({ backgroundImage, badgeText, title, description, gal
       <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 md:px-10 lg:px-12 mt-3">
         <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12 w-full">
 
-          {/* LEFT COLUMN: TEXT */}
           <div className="w-full lg:w-[32%] flex flex-col justify-center items-center lg:items-start text-center lg:text-left shrink-0">
-            {/* Badge */}
+          
             <div className="inline-flex items-center lg:ml-5 gap-2 border border-white/40 rounded-full px-4 py-1.5 mb-6 w-fit bg-white/10 backdrop-blur-sm">
               <span className="w-2 h-2 rounded-full bg-orange-500 shrink-0"></span>
               <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-white font-['Helvetica',sans-serif]">
@@ -114,7 +112,6 @@ const AboutGalleryBlock = ({ backgroundImage, badgeText, title, description, gal
             />
           </div>
 
-          {/* RIGHT COLUMN: SLIDER WITH EXACTLY 4 CARDS VISIBLE */}
           <div className="w-full lg:flex-1 lg:min-w-0 max-w-[774px] overflow-hidden mt-8 lg:ml-4 xl:ml-8 lg:mt-0">
             <div 
               className="flex gap-[18px]"
@@ -145,7 +142,6 @@ const AboutGalleryBlock = ({ backgroundImage, badgeText, title, description, gal
 
         </div>
 
-        {/* CENTERED BUTTONS BELOW THE COLUMNS */}
         <div className="flex items-center justify-center gap-4 mt-12 lg:mt-14 z-20">
           <button
             onClick={handlePrev}

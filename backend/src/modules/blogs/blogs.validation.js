@@ -48,6 +48,7 @@ export const createBlogSchema = z.object({
   content: blogContentSchema,
   status: z.enum(["DRAFT", "PUBLISHED", "SCHEDULED"]).default("DRAFT").optional(),
   isFeatured: z.boolean().default(false).optional(),
+  allowFeedback: z.boolean().optional(),
   categoryIds: z.array(z.string().cuid()).default([]).optional(),
   tagIds: z.array(z.string().cuid()).default([]).optional(),
   featuredImageId: z.string().cuid().optional().nullable(),
@@ -109,6 +110,17 @@ export const createTaxonomySchema = z.object({
 
 export const blogParamSchema = z.object({ id: z.string().cuid() });
 export const blogSlugParamSchema = z.object({ slug: z.string().min(1) });
+export const blogFeedbackQuerySchema = z.object({
+  limit: z.coerce.number().int().min(1).max(20).default(6),
+  cursor: z.string().cuid().optional(),
+});
+
+export const createBlogFeedbackSchema = z.object({
+  guestName: z.string().trim().min(1, "Your name is required.").max(80),
+  comment: z.string().trim().min(1, "Please write a comment.").max(2000),
+  rating: z.number().int().min(1).max(5).nullable().optional(),
+}).strict();
+
 export const blogPreviewTokenParamSchema = z.object({
   token: z.string()
     .length(64, "Token signature length evaluation failed system security constraints boundary checks.")

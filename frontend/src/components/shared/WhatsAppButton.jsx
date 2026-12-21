@@ -54,13 +54,10 @@ const WhatsAppButton = () => {
     let timeoutId;
 
     const triggerPulse = () => {
-      // Only pulse if the chat widget is closed
       if (!isOpen) {
         setShowPulse(true);
-        // Turn off after 1 second (matching the animate-ping duration)
         timeoutId = setTimeout(() => {
           setShowPulse(false);
-          // Wait 3 seconds before pulsing again
           timeoutId = setTimeout(triggerPulse, 3000);
         }, 1000);
       } else {
@@ -68,13 +65,11 @@ const WhatsAppButton = () => {
       }
     };
 
-    // Initial delay of 3 seconds before the first pulse
     timeoutId = setTimeout(triggerPulse, 3000);
 
     return () => clearTimeout(timeoutId);
   }, [isOpen]);
 
-  // Handle welcome bubble timing (4 seconds after load)
   useEffect(() => {
     const dismissed = sessionStorage.getItem('wa_welcome_dismissed');
     const openedBefore = sessionStorage.getItem('wa_chatbot_opened');
@@ -110,14 +105,11 @@ const WhatsAppButton = () => {
 
   return (
     <div className="fixed bottom-6 right-6 z-[9999] flex flex-col items-end">
-      {/* Interactive Chatbot Dialog */}
       <WhatsAppChatbot isOpen={isOpen} onClose={handleClose} configuredPhoneNumber={phoneNumber} configuredDefaultMessage={defaultMessage} />
 
       <div className="flex items-center group relative mt-2">
-        {/* Welcome Popup Bubble (nudges user to chat) */}
         {showWelcomeBubble && !isOpen && (
           <div className="absolute right-16 bottom-1 hidden sm:flex items-center gap-2 bg-white text-zinc-800 text-xs font-semibold py-2 px-3.5 rounded-xl shadow-lg border border-zinc-200/60 whitespace-nowrap animate-fade-in-right z-[9999]">
-            {/* Little pointer arrow */}
             <div className="absolute top-1/2 -translate-y-1/2 -right-1.5 w-3 h-3 rotate-45 bg-white border-r border-t border-zinc-200/60"></div>
             <span>💬 Chat with us for design services!</span>
             <button
@@ -137,14 +129,12 @@ const WhatsAppButton = () => {
           </div>
         )}
 
-        {/* Regular Tooltip text (only when welcome bubble is hidden) */}
         {!showWelcomeBubble && !isOpen && (
           <span className="mr-3 px-3 py-1.5 bg-zinc-900 text-white text-xs font-medium rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none whitespace-nowrap shadow-md translate-x-2 group-hover:translate-x-0">
             Chat with us
           </span>
         )}
 
-        {/* Main Floating Action Button */}
         <button
           onClick={handleToggle}
           aria-label={isOpen ? "Close Chatbot" : "Open WhatsApp Chatbot"}
@@ -152,21 +142,17 @@ const WhatsAppButton = () => {
             isOpen ? 'bg-zinc-800 hover:bg-zinc-900 text-white' : 'bg-[#25D366] hover:bg-[#20ba5a] text-white'
           }`}
         >
-          {/* Pulse effect (only active when closed and pulsing is triggered) */}
           {showPulse && !isOpen && (
             <span className="absolute inset-0 rounded-full bg-[#25D366] opacity-40 animate-ping pointer-events-none"></span>
           )}
 
-          {/* Animated Icon Rotation */}
           <div className={`transition-transform duration-300 flex items-center justify-center ${isOpen ? 'rotate-90' : 'rotate-0'}`}>
             {isOpen ? (
-              // Close X Icon
               <svg viewBox="0 0 24 24" className="w-6 h-6 fill-none stroke-current stroke-2" xmlns="http://www.w3.org/2000/svg">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
                 <line x1="6" y1="6" x2="18" y2="18"></line>
               </svg>
             ) : (
-              // WhatsApp Brand Icon
               <svg
                 viewBox="0 0 24 24"
                 className="w-7 h-7 fill-current z-10"

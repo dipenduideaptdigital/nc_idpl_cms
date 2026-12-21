@@ -98,7 +98,7 @@ export default function PrakritiTestimonialCarousel({ testimonials, getAssetUrl 
       </div>
 
       <div className="lg:col-span-6 lg:self-stretch relative flex flex-col justify-between lg:justify-center space-y-6 pt-4 lg:pt-0 lg:py-4">
-        {/* Overlapping grid cells reserve the tallest entry so text and controls stay in place. */}
+        
         <div className="relative lg:pr-14">
           <div className="absolute -top-16 -left-12 sm:-top-20 sm:-left-16 lg:-top-14 lg:-left-20 w-[320px] sm:w-[400px] lg:w-[240px] aspect-square pointer-events-none z-0">
             <img src={bush3} alt="" className="w-full h-full object-contain object-left-top opacity-50 lg:opacity-45 filter brightness-105" />
@@ -128,7 +128,6 @@ export default function PrakritiTestimonialCarousel({ testimonials, getAssetUrl 
           {testimonials.length > 1 && renderArrowControls('hidden lg:flex justify-start gap-3 mt-6 relative z-10')}
         </div>
 
-        {/* Desktop-only vertical index pagination on bottom-right matching Figma */}
         {testimonials.length > 1 && (
           <div className="hidden lg:flex flex-col items-end gap-1 lg:absolute lg:right-0 lg:bottom-2 z-20 font-serif tracking-widest">
             {testimonials.map((_, itemIndex) => (

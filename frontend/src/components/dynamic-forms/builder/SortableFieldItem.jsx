@@ -23,7 +23,6 @@ const SortableFieldItem = ({ field, isActive, onSelect, onRemove, onDuplicate })
     >
       <div className={`absolute top-2 right-2 flex items-center gap-1 transition-opacity ${isActive ? 'opacity-100' : 'opacity-0 group-hover/canvas:hover:opacity-100'}`}>
         
-        {/* DUPLICATE BUTTON */}
         <button 
           onClick={(e) => { e.stopPropagation(); onDuplicate(field.id); }} 
           className="p-1.5 text-zinc-500 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30 rounded-md transition-colors"

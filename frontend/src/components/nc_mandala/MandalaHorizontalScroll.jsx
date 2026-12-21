@@ -17,10 +17,6 @@ const MandalaHorizontalScroll = ({ data }) => {
   const [activeStop, setActiveStop] = useState(0);
   const [isNavigationVisible, setIsNavigationVisible] = useState(true);
   const navigationTimerRef = useRef(null);
-  // Previous mouse-drag state retained for reference:
-  // const isMouseDownRef = useRef(false);
-  // const startXRef = useRef(0);
-  // const scrollLeftRef = useRef(0);
 
   const flatData = data || {};
 
@@ -34,7 +30,6 @@ const MandalaHorizontalScroll = ({ data }) => {
     navigationTimerRef.current = window.setTimeout(() => setIsNavigationVisible(false), 1600);
   };
 
-  // Dynamically calculate total visible panels based on admin toggles
   const totalPanels = [
     flatData.p1_isVisible !== false ? 1 : 0,
     flatData.p2_isVisible !== false ? 1 : 0,
@@ -150,17 +145,14 @@ const MandalaHorizontalScroll = ({ data }) => {
     <LazyMotion features={domAnimation} strict>
     <div className="relative w-full h-dvh md:h-screen overflow-hidden select-none bg-white text-zinc-900 font-kanit">
       
-      {/* Top Header Navbar */}
       <NatureNavbar solidBackground />
 
-      {/* Overlay the breadcrumb beneath the fixed header so the panel layout keeps its original height. */}
       <div className="pointer-events-none absolute left-0 right-0 top-[84px] z-40 sm:top-[92px]">
         <div className="pointer-events-auto">
           <SiteBreadcrumb transparent align="right" />
         </div>
       </div>
 
-      {/* Horizontal Scroll Track Container (horizontal-only on all viewports) */}
       <div
         ref={containerRef}
         data-lenis-prevent
@@ -196,7 +188,6 @@ const MandalaHorizontalScroll = ({ data }) => {
         )}
       </div>
 
-      {/* Desktop Left/Right Scroll Navigation Arrows */}
       {activeStop > 0 && (
         <button
           onClick={() => stepPanel(-1)}
@@ -221,7 +212,6 @@ const MandalaHorizontalScroll = ({ data }) => {
         </button>
       )}
 
-      {/* Mobile Compact Bottom-Left Navigation Bar (kept clear of WhatsApp FAB on bottom-right) */}
       {totalPanels > 1 && (
         <div className="fixed bottom-6 left-4 z-40 flex md:hidden items-center gap-1 rounded-full border border-[#224229]/12 bg-[#f2f7f1f0] px-1.5 py-1 shadow-[0_2px_10px_rgb(6_35_43_/_10%)] backdrop-blur-[8px]">
           <button

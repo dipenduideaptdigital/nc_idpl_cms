@@ -75,7 +75,6 @@ const MandalaHeader = ({ data }) => {
           )}
         </Link>
 
-        {/* Desktop Navigation Links */}
         <nav className="hidden lg:flex items-center space-x-6 xl:space-x-10 font-kanit">
           {navLinks.map((link) => {
             if (link.isMega) {
@@ -101,7 +100,6 @@ const MandalaHeader = ({ data }) => {
                     <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-[#6CA844] transition-all duration-300 group-hover:w-full" />
                   </button>
 
-                  {/* Full-width mega menu is mounted at the header edge below. */}
                 </div>
               );
             }
@@ -147,7 +145,6 @@ const MandalaHeader = ({ data }) => {
           </a>
         </div>
 
-        {/* Mobile Hamburger Button */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           className="lg:hidden text-[#000000] p-2 focus:outline-none"

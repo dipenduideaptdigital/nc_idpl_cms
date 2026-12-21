@@ -7,7 +7,6 @@ import { AlertTriangle } from 'lucide-react';
 export const TemplateRenderer = ({ page }) => {
   const registryEntry = templateRegistry[page.templateKey];
 
-  //Check if Template Exists in Registry
   if (!registryEntry) {
     return (
       <div className="min-h-[50vh] flex flex-col items-center justify-center bg-red-50 text-center px-4 m-4 rounded-3xl border border-red-200">
@@ -20,12 +19,9 @@ export const TemplateRenderer = ({ page }) => {
     );
   }
 
-  // Future expansion: Version Checking Logic goes here
-  // if (page.templateVersion !== registryEntry.config.version) { handle migration }
 
   const TemplateComponent = registryEntry.component;
 
-  // 3. Render with Error Boundary and Suspense
   return (
     <ErrorBoundary>
       <Suspense fallback={

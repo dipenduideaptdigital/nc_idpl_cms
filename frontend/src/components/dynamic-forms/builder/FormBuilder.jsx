@@ -27,7 +27,6 @@ const FormBuilder = () => {
 
   const [activeFieldId, setActiveFieldId] = useState(null);
 
-  // FETCH DATA FOR EDIT MODE
   useEffect(() => {
     if (id) {
       const fetchForm = async () => {

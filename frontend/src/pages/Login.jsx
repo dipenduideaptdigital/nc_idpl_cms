@@ -128,7 +128,6 @@ dispatch(
         backgroundRepeat: 'no-repeat',
       }}
     >
-      {/* Background Glowing Orbs - restored to visible ambient glow */}
       <div 
         className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-[120px] pointer-events-none transition-opacity duration-1000"
         style={{ backgroundColor: activeColor, opacity: 0.14 }}
@@ -138,7 +137,6 @@ dispatch(
         style={{ backgroundColor: activeColor, opacity: 0.09 }}
       />
 
-      {/* Main Glassmorphism Card */}
       <div 
         className="relative w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto hide-scrollbar backdrop-blur-2xl bg-zinc-950/70 border rounded-[2rem] p-6 sm:p-7 text-white shadow-2xl flex flex-col items-center"
         style={{
@@ -147,7 +145,6 @@ dispatch(
         }}
       >
         
-        {/* Logo Section - Blended, Premium (no white box, matches dark glass card) */}
         <div className="flex flex-col items-center mb-5 cursor-pointer select-none">
           <Link to="/" className="flex items-center justify-center hover:opacity-90 transition-opacity">
             <img 
@@ -273,8 +270,6 @@ dispatch(
             Sign Up
           </Link>
         </div>
-
-        {/*  Google reCAPTCHA Compliance Text */}
         <div className="mt-5 pt-4 border-t border-white/10 w-full text-center space-y-2">
           <p className="text-[10px] text-zinc-500 leading-relaxed max-w-[280px] mx-auto">
             This site is protected by reCAPTCHA and the Google{' '}

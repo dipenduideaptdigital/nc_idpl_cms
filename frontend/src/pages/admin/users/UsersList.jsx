@@ -19,6 +19,7 @@ const UsersList = () => {
   const currentUser = useSelector(
   (state) => state.auth.user
 );
+  const isCurrentSuperAdmin = (typeof currentUser?.systemRole === 'string' ? currentUser.systemRole : currentUser?.systemRole?.slug) === 'SUPER_ADMIN';
   // Data States
   const [users, setUsers] = useState([]);
   const [functionalRoles, setFunctionalRoles] = useState([]);
@@ -343,7 +344,7 @@ const UsersList = () => {
                         <div className="flex items-center justify-end gap-1.5 group-hover:opacity-100 transition-opacity">
                           
                           {/* Cancel Invite Button (Only for Pending) */}
-                          {activeTab === 'pending' && (
+                          {activeTab === 'pending' && (!isSuperAdmin || isCurrentSuperAdmin) && (
                             <Can permission="user.delete">
                               <button onClick={() => handleCancelInvite(u.email)} className="p-2 text-red-600 dark:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 hover:text-red-700 dark:hover:text-red-400 rounded-lg transition-colors cursor-pointer" title="Cancel Invite">
                                 <Trash2 className="w-4 h-4" />
@@ -361,7 +362,7 @@ const UsersList = () => {
                           )}
 
                           {/* Edit Roles (Manage Access) */}
-                          {!isSelf && (!isSuperAdmin || currentUser.systemRole === 'SUPER_ADMIN') && activeTab !== 'pending' && (
+                          {!isSelf && (!isSuperAdmin || isCurrentSuperAdmin) && activeTab !== 'pending' && (
                             <Can permission="user.edit">
                               <button onClick={() => openEditRolesModal(u)} className="p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:text-blue-700 dark:hover:text-blue-300 rounded-lg transition-colors cursor-pointer" title="Manage Access">
                                 <Shield className="w-4 h-4" />
@@ -480,7 +481,7 @@ const UsersList = () => {
                     )}
                   </div>
 
-                  {currentUser.id !== detailsModalUser.id && (
+                  {currentUser.id !== detailsModalUser.id && (isCurrentSuperAdmin || detailsModalUser.systemRole?.slug !== 'SUPER_ADMIN') && (
                     <div>
                       <h3 className="text-xs font-bold uppercase tracking-wider text-red-500 dark:text-red-400 mb-3 flex items-center gap-2 border-b border-red-100 dark:border-red-500/20 pb-2">
                         <Shield className="w-4 h-4" /> Security Controls
@@ -555,7 +556,7 @@ const UsersList = () => {
                    className="block w-full px-4 py-2.5 border border-zinc-200 dark:border-zinc-700 rounded-xl bg-white dark:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-zinc-950/10 dark:focus:ring-zinc-100/10 focus:border-zinc-950 dark:focus:border-zinc-100 transition-colors text-sm font-semibold text-zinc-800 dark:text-zinc-100"
                  >
                    <option value="ADMIN">ADMIN (Standard)</option>
-                   <option value="SUPER_ADMIN">SUPER ADMIN (Full Access)</option>
+                   {isCurrentSuperAdmin && <option value="SUPER_ADMIN">SUPER ADMIN (Full Access)</option>}
                  </select>
                </div>
 
@@ -624,13 +625,13 @@ const UsersList = () => {
 
               <div>
                 <label className="block text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2">System Role</label>
-                <select 
+                <select disabled={!isCurrentSuperAdmin}
                   value={editRoleData.systemRoleSlug} 
                   onChange={e => setEditRoleData(p => ({ ...p, systemRoleSlug: e.target.value }))} 
                   className="block w-full px-4 py-2.5 border border-zinc-200 dark:border-zinc-700 rounded-xl bg-white dark:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-zinc-950/10 dark:focus:ring-zinc-100/10 focus:border-zinc-950 dark:focus:border-zinc-100 transition-colors text-sm font-semibold text-zinc-800 dark:text-zinc-100"
                 >
                   <option value="ADMIN">ADMIN (Standard)</option>
-                  <option value="SUPER_ADMIN">SUPER ADMIN (Full Access)</option>
+                  {isCurrentSuperAdmin && <option value="SUPER_ADMIN">SUPER ADMIN (Full Access)</option>}
                 </select>
               </div>
 

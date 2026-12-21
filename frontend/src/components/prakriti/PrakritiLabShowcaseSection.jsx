@@ -50,7 +50,6 @@ const PrakritiLabShowcaseSection = ({ data }) => {
   return (
     <section className="relative w-full bg-[#FAFBF8] py-24 px-6 md:px-12 lg:px-20 overflow-hidden select-none">
       
-      {/* Decorative Top Right Splash */}
       <div className="absolute -top-16 -right-16 w-[400px] h-[300px] pointer-events-none opacity-40">
         <img src={brush1Img} alt="" className="w-full h-full object-contain filter contrast-125" />
       </div>
@@ -94,7 +93,6 @@ const PrakritiLabShowcaseSection = ({ data }) => {
                   {item.title}
                 </h3>
                 
-                {/* Item Description HTML Safe */}
                 <div 
                   className="text-zinc-500 text-xs leading-relaxed font-light tiptap-content"
                   dangerouslySetInnerHTML={{ __html: item.desc }}

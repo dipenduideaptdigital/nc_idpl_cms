@@ -17,28 +17,20 @@ const GulmoPage = () => {
 
   return (
     <div className="w-full min-h-screen bg-[#070e06] text-white font-sans antialiased">
-      {/* Hero Section */}
       <GulmoHero />
 
-      {/* Intro Section (Takashi Amano quote banner hidden on Gulmo page) */}
       <RipplesIntroSection showQuoteBanner={false} />
 
-      {/* Terrariums, Paludariums & Indoor Gardens Showcase */}
       <GulmoTerrariumSection />
 
-      {/* Gautama Buddha Quote Section with Table Jar Background */}
       <GulmoQuoteSection />
 
-      {/* The Forest Is A Peculiar Organism Diagram Section */}
       <GulmoForestOrganismSection />
 
-      {/* Our Projects Section with lab1, lab2 & bush3 */}
       <GulmoOurProjectsSection />
 
-      {/* Let's Begin Store Section with Gallery Images */}
       <GulmoLetsBeginSection />
 
-      {/* Get Started CTA Section */}
       <GetStartedCtaSection />
     </div>
   );

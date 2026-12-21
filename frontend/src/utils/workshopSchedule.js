@@ -1,4 +1,3 @@
-// Calendar dates use India time so visitors see the same workshop status.
 export function workshopToday(now = new Date()) {
   const parts = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit',
@@ -34,7 +33,6 @@ export function workshopPlacement(item, today = workshopToday()) {
   if (isWorkshopDate(item.startDate) && !workshopDateError(item)) {
     return (item.endDate || item.startDate) < today ? 'archive' : 'upcoming';
   }
-  // Never guess dates from old free-text labels; retain their admin placement.
   return item.placement === 'archive' ? 'archive' : 'upcoming';
 }
 

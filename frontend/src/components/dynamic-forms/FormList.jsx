@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { adminDynamicFormsApi } from '../../api/adminDynamicForms';
+import { Can } from '../shared/Can';
 import { FilePlus, Edit3, Trash2, LayoutList, Loader2, AlertCircle } from 'lucide-react';
 
 const FormList = () => {
@@ -36,9 +37,11 @@ const FormList = () => {
           <p className="text-zinc-500 dark:text-zinc-400 text-sm">Create and manage your dynamic forms.</p>
         </div>
         
+        <Can permission="form.create">
         <Link to="/admin/forms/create" className="px-5 py-2.5 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 rounded-xl font-medium hover:bg-blue-600 transition-colors flex items-center gap-2">
           <FilePlus className="w-4 h-4" /> Create Form
         </Link>
+        </Can>
       </div>
 
       {error && <div className="p-4 bg-red-50 text-red-600 rounded-xl flex items-center gap-2"><AlertCircle className="w-5 h-5"/>{error}</div>}
@@ -73,12 +76,16 @@ const FormList = () => {
                 </td>
                 <td className="px-6 py-4 text-right">
                   <div className="flex items-center justify-end gap-2">
+                    <Can permission="form.edit">
                     <Link to={`/admin/forms/edit/${form.id}`} className="p-2 text-zinc-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" title="Edit Form">
                       <Edit3 className="w-4 h-4" />
                     </Link>
+                    </Can>
+                    <Can permission="form.delete">
                     <button className="p-2 text-zinc-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors" title="Delete (Coming Soon)">
                       <Trash2 className="w-4 h-4" />
                     </button>
+                    </Can>
                   </div>
                 </td>
               </tr>

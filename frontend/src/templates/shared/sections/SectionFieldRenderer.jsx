@@ -20,7 +20,6 @@ export const SectionFieldRenderer = ({ section, contentValue, designValue, onCha
           {section.label}
         </h3>
         
-        {/* TABS */}
         <div className="flex bg-zinc-100 dark:bg-zinc-900 p-1 rounded-lg">
           <button 
             type="button"

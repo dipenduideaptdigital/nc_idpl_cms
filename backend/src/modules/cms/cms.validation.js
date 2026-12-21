@@ -92,6 +92,27 @@ export const ncMandalasSchema = z.object({
   })
 });
 
+const getLivingArtButtonLink = (value) => {
+  if (typeof value !== 'string') return '';
+  const link = value.trim();
+  if (!link || link.length > 2048 || /[\s\\]/.test(link)) {
+    return '';
+  }
+  if (link.startsWith('/') && !link.startsWith('//')) {
+    return link;
+  }
+  if (!/^https?:\/\//i.test(link)) return '';
+  try {
+    const url = new URL(link);
+
+    return ['http:', 'https:'].includes(url.protocol) && url.hostname
+      ? link
+      : '';
+  } catch {
+    return '';
+  }
+};
+
 export const ncLivingArtSchema = z.object({
   content: z.object({
     isVisible: z.boolean().optional(),
@@ -108,6 +129,10 @@ export const ncLivingArtSchema = z.object({
         desc1: z.string().max(500).optional(),
         desc2: z.string().max(500).optional(),
         image: z.string().optional(),
+        buttonLink: z.string().trim().max(2048).refine(
+          (value) => value === '' || Boolean(getLivingArtButtonLink(value)),
+          { message: 'Enter a valid internal path or HTTP/HTTPS URL.' }
+        ).optional(),
       })
     ).optional(),
     footerTagline: z.string().max(100).optional(),

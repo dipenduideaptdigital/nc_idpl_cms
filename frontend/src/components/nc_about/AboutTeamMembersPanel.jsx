@@ -31,7 +31,6 @@ const AboutTeamMembersPanel = ({ data }) => {
 
         <div className="w-auto md:w-[460px] lg:w-[500px] xl:w-[580px] 2xl:w-[600px] flex-shrink-0 flex flex-row md:flex-col gap-5 md:gap-0 md:space-y-3">
 
-          {/* Member 1: Col. Basudev Mitra */}
           <div className="w-[66vw] max-w-[245px] md:w-auto md:max-w-none flex-shrink-0 flex flex-col md:flex-row items-start gap-2.5 md:gap-0 md:space-x-6">
             <img
               src={data?.image1 ? resolveAssetUrl(data.image1) : team2Img}

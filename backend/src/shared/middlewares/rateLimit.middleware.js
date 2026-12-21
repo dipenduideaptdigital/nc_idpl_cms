@@ -52,6 +52,13 @@ export const refreshTokenRateLimiter = createRateLimiter({
   message: "Too many token refresh requests.",
 });
 
+// Guest blog feedback (independent of authentication and account limits)
+export const blogFeedbackRateLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  message: "Too many comments submitted. Please wait a few minutes before trying again.",
+});
+
 // operations limiter
 export const sensitiveOperationRateLimiter = createRateLimiter({
   windowMs: 15 * 60 * 1000,

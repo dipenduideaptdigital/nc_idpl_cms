@@ -45,7 +45,6 @@ import NcProjectsHero from '../components/nc_projects/NcProjectsHero';
 import { dynamicFormsApi } from '../api/dynamicForms';
 import DynamicFormRenderer from '../components/dynamic-forms/DynamicFormRenderer';
 
-// --- DYNAMIC FORM SELECTOR COMPONENT FOR PUCK ---
 const FormSelectorField = ({ value, onChange }) => {
   const [forms, setForms] = useState([]);
   const [loading, setLoading] = useState(true);

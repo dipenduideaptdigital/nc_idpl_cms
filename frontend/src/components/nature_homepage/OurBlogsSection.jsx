@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import Reveal from '../../animations/Reveal';
 import useHomepageBlogs from '../../hooks/useHomepageBlogs';
 import { resolveAssetUrl } from '../../utils/assetResolver';
-import defaultThumbnail from '../../assets/blog/sample1.png';
+import defaultThumbnail from '../../assets/nc_about/tank2.png';
 
 // Each desktop card rises by exactly 60px; smaller screens use level rows.
 const stepClasses = ['lg:mt-[180px]', 'lg:mt-[120px]', 'lg:mt-[60px]', 'lg:mt-0'];

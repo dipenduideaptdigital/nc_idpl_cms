@@ -53,7 +53,6 @@ const Projects = () => {
     fetchAllData();
   }, []);
 
-  // Category Filtering Logic
   useEffect(() => {
     if (selectedCategory === 'ALL') {
       setFilteredProjects(projects);
@@ -96,13 +95,10 @@ const Projects = () => {
         onSelectCategory={setSelectedCategory}
       />
 
-      {/* Project Showcase Gallery Grid */}
       <NcProjectsGrid projects={filteredProjects} />
 
-      {/* Get Started CTA Section */}
       <GetStartedCtaSection />
 
-      {/* Nature Footer */}
       <NatureFooter />
     </div>
   );

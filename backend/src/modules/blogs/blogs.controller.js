@@ -80,6 +80,32 @@ export const getPublicSingleBlogDetailsController = asyncHandler(async (req, res
   }
 });
 
+export const getPublicBlogFeedbackController = asyncHandler(async (req, res) => {
+  res.set("Cache-Control", "no-store");
+
+  const result = await blogService.getPublicBlogFeedback(req.params.slug, req.query);
+
+  sendResponse({
+    res,
+    statusCode: StatusCodes.OK,
+    data: result.data,
+    meta: result.meta,
+  });
+});
+
+export const submitPublicBlogFeedbackController = asyncHandler(async (req, res) => {
+  res.set("Cache-Control", "no-store");
+
+  const result = await blogService.submitPublicBlogFeedback(req.params.slug, req.body);
+
+  sendResponse({
+    res,
+    statusCode: StatusCodes.CREATED,
+    message: "Your comment has been published.",
+    data: result,
+  });
+});
+
 export const resolvePublicBlogPreviewController = asyncHandler(async (req, res) => {
   const rawToken = req.body.token;
   const blogNodeData = await blogService.resolvePreviewToken(rawToken);

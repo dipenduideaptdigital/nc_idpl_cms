@@ -199,7 +199,6 @@ const AboutHorizontalScroll = ({ data }) => {
         </div>
       </div>
 
-      {/* Horizontal Scroll Track (horizontal-only on all viewports) */}
       <div
         ref={containerRef}
         data-lenis-prevent
@@ -230,7 +229,6 @@ const AboutHorizontalScroll = ({ data }) => {
           </>
         )}
 
-        {/* PANORAMIC OVERLAY IMAGE - Seam-crossing between Hero and Journey */}
         {flatData.hero_isVisible !== false && (
           <div className="absolute bottom-[82px] left-[96vw] -translate-x-1/2 z-[15] md:bottom-auto md:top-[28%] md:left-[95vw] md:-translate-x-[56%] md:z-20 pointer-events-none w-[48vw] max-w-[200px] sm:w-[44vw] sm:max-w-[260px] md:w-[58vw] md:max-w-none lg:w-[48vw] xl:w-[44vw]">
             <img
@@ -241,7 +239,6 @@ const AboutHorizontalScroll = ({ data }) => {
           </div>
         )}
 
-        {/* BRUSH DECOR OVERLAY - Desktop seam decor between Awards and History */}
         {flatData.awards_isVisible !== false && (
           <div className="hidden md:block absolute -top-16 left-[265vw] -translate-x-1/2 z-20 pointer-events-none md:w-[520px] lg:w-[420px] opacity-40">
             <img
@@ -253,7 +250,6 @@ const AboutHorizontalScroll = ({ data }) => {
         )}
       </div>
 
-      {/* Desktop Left/Right Scroll Navigation Arrows */}
       {activePanel > 0 && (
         <button
           onClick={() => scrollToPanel(activePanel - 1)}
@@ -274,7 +270,6 @@ const AboutHorizontalScroll = ({ data }) => {
         </button>
       )}
 
-      {/* Mobile Compact Bottom-Left Navigation Bar (clear of WhatsApp FAB on bottom-right) */}
       {totalPanels > 1 && (
         <div className="fixed bottom-6 left-4 z-40 flex md:hidden items-center gap-1 max-w-[calc(100vw-112px)] rounded-full border border-[#224229]/12 bg-[#f2f7f1f0] px-1.5 py-1 shadow-[0_2px_10px_rgb(6_35_43_/_10%)] backdrop-blur-[8px]">
           <button

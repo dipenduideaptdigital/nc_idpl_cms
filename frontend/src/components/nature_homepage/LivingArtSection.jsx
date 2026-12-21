@@ -32,12 +32,10 @@ const getVideoEmbedUrl = (value) => {
 
     let videoId = '';
 
-    // YouTube short URL
     if (hostname === 'youtu.be') {
       videoId = segments[0] || '';
     }
 
-    // YouTube watch, embed, shorts and live URLs
     else if (
       [
         'youtube.com',
@@ -56,7 +54,6 @@ const getVideoEmbedUrl = (value) => {
       }
     }
 
-    // Valid YouTube video ID
     if (/^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
       return `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
     }
@@ -107,10 +104,34 @@ const defaultTabData = [
   { id: '04', title: 'Biotopes', desc1: 'Geographically accurate nature replications mimicking wild riverbeds, rainforest floors, and tropical banks.', desc2: 'Authentic biodiversity habitats engineered for optimal biological balance and breathtaking visual realism.', image: card3Img },
 ];
 
+const getLivingArtButtonLink = (value) => {
+  if (typeof value !== 'string') return '';
+
+  const link = value.trim();
+
+  if (!link || link.length > 2048 || /[\s\\]/.test(link)) {
+    return '';
+  }
+
+  if (link.startsWith('/') && !link.startsWith('//')) {
+    return link;
+  }
+
+  if (!/^https?:\/\//i.test(link)) return '';
+
+  try {
+    const url = new URL(link);
+
+    return ['http:', 'https:'].includes(url.protocol) && url.hostname
+      ? link
+      : '';
+  } catch {
+    return '';
+  }
+};
+
 const LivingArtSection = ({ data }) => {
   const [isPlaying, setIsPlaying] = useState(false);
-
-  // Dynamic Data Bindings with Fallbacks
   const tagline = data?.tagline || "what we do";
   const mainTitle = data?.mainTitle || "LIVING";
   const italicTitle = data?.italicTitle || "art";
@@ -126,6 +147,10 @@ const LivingArtSection = ({ data }) => {
   const carousel = useScrollCarousel(tabsToRender.length, data?.isVisible !== false && !isPlaying);
   const currentTab = tabsToRender[carousel.index];
 
+  const buttonLink = getLivingArtButtonLink(
+    currentTab?.buttonLink
+  );
+
   if (data?.isVisible === false) return null;
 
   return (
@@ -135,10 +160,8 @@ const LivingArtSection = ({ data }) => {
       className="relative w-full bg-white pt-12 sm:pt-16 lg:pt-20 pb-0 overflow-hidden select-none"
     >
 
-      {/* Main Content Grid: Left Info & Right Large Dark Card */}
       <div ref={carousel.contentRef} className="flex flex-col lg:flex-row items-stretch relative">
 
-        {/* Left Column */}
         <div className="w-full lg:w-[42%] xl:w-[40%] flex-shrink-0 flex flex-col justify-between px-4 sm:px-8 lg:pl-12 xl:pl-20 2xl:pl-28 lg:pr-8">
           <div>
             <span className="font-kanit text-[20px] sm:text-[30px] font-medium text-[#6CAB44] tracking-wide block mb-8 lowercase">
@@ -182,13 +205,11 @@ const LivingArtSection = ({ data }) => {
           </div>
         </div>
 
-        {/* Right Column: Dark Card - extends to right edge */}
         <div
           className="w-full lg:flex-1 relative mt-4 lg:mt-0 flex flex-col min-w-0"
         >
           <PanelEntrance triggerRef={carousel.panelRef}>
 
-            {/* Top Right Floating Tabs attached to dark card */}
             <div className="flex items-center justify-end gap-2 sm:gap-2 mb-0.5 relative z-20 pr-8 sm:pr-12 lg:pr-16">
               {[...tabsToRender].reverse().map((tab, index) => (
                 <CarouselOption
@@ -203,7 +224,6 @@ const LivingArtSection = ({ data }) => {
               ))}
             </div>
 
-            {/* Main Dark Card Container - no right rounding, bleeds to edge */}
             <div
               ref={carousel.panelRef}
               role="region"
@@ -212,7 +232,6 @@ const LivingArtSection = ({ data }) => {
               className="relative bg-[#0e2129] rounded-tl-xs rounded-tr-none p-6 pt-4 sm:p-10 sm:pt-6 lg:p-6 lg:pt-4 xl:p-10 xl:pt-6 2xl:p-14 2xl:pt-8 text-white shadow-2xl overflow-visible min-h-[420px] sm:min-h-[460px] lg:min-h-[600px] flex flex-col justify-between flex-1 lg:grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-center lg:gap-x-6 lg:gap-y-3 xl:gap-x-8"
             >
 
-              {/* Give the original-size title a full row above the text and artwork. */}
               <Reveal direction="left" triggerRef={carousel.panelRef} amount={0.3} duration={1.4} className="relative z-30 min-w-0 mb-3 lg:mb-0 lg:col-span-2" contentClassName="grid">
                 {tabsToRender.map((tab, index) => (
                   <CarouselSlide key={tab.id} active={carousel.index === index}>
@@ -224,7 +243,7 @@ const LivingArtSection = ({ data }) => {
               </Reveal>
 
               <Reveal direction="left" triggerRef={carousel.panelRef} amount={0.3} duration={1.4} className="min-w-0 max-w-xs sm:max-w-sm lg:max-w-none lg:self-start relative z-30" contentClassName="space-y-6 lg:space-y-5 [&_*]:break-words">
-                {/* Overlapping grid cells reserve the tallest slide's height. */}
+                
                 <div className="grid">
                   {tabsToRender.map((tab, index) => (
                     <CarouselSlide key={tab.id} active={carousel.index === index}>
@@ -243,20 +262,30 @@ const LivingArtSection = ({ data }) => {
                 </div>
 
                 <div className="pt-4">
-                  <button className="group inline-flex items-center gap-3.5 text-[#DFDFDF] hover:text-[#48682E] transition-colors cursor-pointer">
-                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#DFDFDF]/10 group-hover:bg-[#4A712E] text-[#6CA844] group-hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm group-hover:shadow-[0_2px_12px_rgba(72,104,46,0.35)] group-active:scale-95">
+                  <a
+                    href={buttonLink || undefined}
+                    role={buttonLink ? undefined : 'link'}
+                    aria-disabled={!buttonLink}
+                    className={`inline-flex items-center gap-3.5 text-[#DFDFDF] transition-colors ${
+                      buttonLink
+                        ? 'group hover:text-[#48682E] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6CA844]'
+                        : 'cursor-not-allowed opacity-60'
+                    }`}
+                  >
+                    <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#DFDFDF]/10 group-hover:bg-[#4A712E] text-[#6CA844] group-hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm group-hover:shadow-[0_2px_12px_rgba(72,104,46,0.35)] group-active:scale-95">
                       <PlusIcon className="w-5 h-5 transition-transform duration-300 group-hover:rotate-90" />
-                    </div>
+                    </span>
+
                     <span className="font-kanit text-[14.5px] sm:text-[15.5px] font-medium tracking-normal lowercase text-[#DFDFDF] group-hover:text-[#48682E] transition-colors">
                       explore the art
                     </span>
-                  </button>
+                  </a>
                 </div>
               </Reveal>
 
               {/* Terrarium / Paludarium Box Image */}
               <div className="relative isolate self-end mt-6 lg:mt-0 lg:-mb-6 xl:-mb-10 2xl:-mb-14 z-20 w-full min-w-0 max-w-[380px] sm:max-w-[440px] md:w-[360px] lg:w-[calc(100%+1.5rem)] xl:w-[calc(100%+2.5rem)] 2xl:w-[calc(100%+3.5rem)] lg:max-w-none aspect-square lg:aspect-auto lg:h-[460px] xl:h-[500px] 2xl:h-[520px] pointer-events-none">
-                {/* Keep the brush anchored behind the artwork, extending to its left. */}
+                
                 <div
                   aria-hidden="true"
                   className="absolute bottom-0 left-[-8%] lg:left-[-22%] w-[115%] lg:w-[125%] h-[90%] z-0 bg-[#6CA844] opacity-40 transform scale-y-[-1] rotate-180"
@@ -283,7 +312,7 @@ const LivingArtSection = ({ data }) => {
         </div>
       </div>
 
-      {/* Bottom Section: Footer Quote */}
+      {/* Footer Quote */}
       <div
         className="mt-8 sm:mt-10 lg:mt-16 xl:mt-20 2xl:mt-24 text-center max-w-6xl mx-auto px-4 space-y-4"
       >
@@ -299,7 +328,7 @@ const LivingArtSection = ({ data }) => {
         />
       </div>
 
-      {/* Video Modal Placeholder */}
+      {/* Video Modal  */}
       {isPlaying && (
         <div
           className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"

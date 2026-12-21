@@ -11,8 +11,10 @@ import {
   cancelInviteController 
 } from "./users.admin.controller.js";
 import { authenticate } from "../../shared/middlewares/authenticate.middleware.js";
+import { authorizeSystemRoles } from "../../shared/middlewares/authorize.middleware.js";
 import { requirePermission } from "../../shared/middlewares/permission.middleware.js";
 import { validate } from "../../shared/middlewares/validate.middleware.js";
+import { requireManageableUser, requireDelegableFunctionalRoles } from "../../shared/middlewares/delegation.middleware.js";
 import { 
   updateUserStatusSchema, 
   updateSystemRoleSchema, 
@@ -26,7 +28,7 @@ import {
 const router = Router();
 
 // Base 
-router.use(authenticate);
+router.use(authenticate, authorizeSystemRoles("SUPER_ADMIN", "ADMIN"));
 
 //Get All Users (Admin/Staff List)
 router.get(
@@ -40,6 +42,7 @@ router.post(
   "/invite",
   requirePermission("user.create"),
   validate(inviteAdminSchema, "body"),
+  requireDelegableFunctionalRoles,
   inviteAdminController
 );
 
@@ -48,6 +51,7 @@ router.patch(
   requirePermission("user.suspend"), 
   validate(userIdParamSchema, "params"),
   validate(updateUserStatusSchema, "body"),
+  requireManageableUser,
   updateUserStatusController
 );
 
@@ -56,6 +60,7 @@ router.patch(
   requirePermission("user.edit"), 
   validate(userIdParamSchema, "params"),
   validate(updateSystemRoleSchema, "body"),
+  authorizeSystemRoles("SUPER_ADMIN"),
   updateUserRoleController
 );
 
@@ -71,6 +76,8 @@ router.post(
   requirePermission("user.edit"), 
   validate(userIdParamSchema, "params"),
   validate(assignFunctionalRolesSchema, "body"),
+  requireManageableUser,
+  requireDelegableFunctionalRoles,
   assignUserFunctionalRolesController
 );
 
@@ -88,6 +95,7 @@ router.post(
   "/:id/revoke-sessions",
   requirePermission("user.suspend"),
   validate(userIdParamSchema, "params"),
+  requireManageableUser,
   revokeSessionsController
 );
 
@@ -95,6 +103,7 @@ router.delete(
   "/invite/cancel",
   requirePermission("user.delete"),
   validate(cancelInvitationSchema, "body"),
+  requireManageableUser,
   cancelInviteController
 );
 

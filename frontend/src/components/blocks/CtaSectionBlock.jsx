@@ -34,7 +34,7 @@ const CtaSectionBlock = ({ badgeText, title, buttonText }) => {
       <div className="container mx-auto px-5 sm:px-6 md:px-8 max-w-7xl font-['Helvetica',sans-serif]">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-start font-['Helvetica',sans-serif]">
           
-          {/* Left Column: Badge */}
+          {/* Badge */}
           <Reveal direction="right" className="md:col-span-3 md:pr-4">
             <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border border-gray-300 mt-2">
               <span className="w-2 h-2 rounded-full bg-[#f97316] shrink-0"></span>
@@ -44,7 +44,7 @@ const CtaSectionBlock = ({ badgeText, title, buttonText }) => {
             </div>
           </Reveal>
           
-          {/* Right Column: Headline & Button */}
+          {/* Headline & Button */}
           <Reveal direction="left" className="md:col-span-9" contentClassName="flex flex-col items-start">
             <h2 className="font-['Helvetica',sans-serif] text-[32px] sm:text-[40px] md:text-[52px] lg:text-[68px] font-bold text-zinc-900 leading-[1.15] lg:leading-[1.1] tracking-tight mb-8 sm:mb-10 lg:mb-12">
               {renderTitle(title)}

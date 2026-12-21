@@ -2,7 +2,7 @@ import { StatusCodes } from "http-status-codes";
 import { verifyAccessToken } from "../utils/jwt.js";
 import { extractBearerToken } from "../utils/extractToken.js";
 import { AppError } from "../errors/AppError.js";
-import { findUserById } from "../../modules/auth/auth.repository.js";
+import { findUserById, getUserPermissions } from "../../modules/auth/auth.repository.js";
 
 export const authenticate = async (req, res, next) => {
   try {
@@ -33,7 +33,8 @@ export const authenticate = async (req, res, next) => {
       throw new AppError("Account is not active", StatusCodes.FORBIDDEN);
     }
 
-    const permissions = Array.isArray(decoded.permissions) ? decoded.permissions : [];
+    // JWT authenticates identity; database determines current authorization.
+    const permissions = await getUserPermissions(user.id);
 
     req.user = {
       ...user,

@@ -7,6 +7,7 @@ import { dynamicCmsValidator } from "../../shared/middlewares/dynamicValidate.mi
 const router = Router();
 
 import { requirePermission } from "../../shared/middlewares/permission.middleware.js";
+import { requireCmsSectionPermission } from "./cms.permissions.js";
 
 const privateRouting = [
   authenticate,
@@ -37,6 +38,7 @@ router.use(authenticate, authorizeSystemRoles("SUPER_ADMIN", "ADMIN"));
 
 router.put(
   "/section/:sectionKey", 
+  requireCmsSectionPermission,
   dynamicCmsValidator, 
   updateDynamicSectionController
 );

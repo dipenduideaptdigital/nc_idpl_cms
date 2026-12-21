@@ -63,9 +63,8 @@ const ServiceDetails = () => {
       <div className="container mx-auto max-w-[1400px] px-5 sm:px-6 md:px-8 lg:px-10">
         <div className="flex flex-col lg:flex-row gap-10 sm:gap-12 lg:gap-16">
 
-          {/* Left Sidebar */}
           <div className="w-full lg:w-[32%] flex flex-col md:flex-row lg:flex-col gap-6 md:gap-6 lg:space-y-10 lg:gap-0 shrink-0">
-            {/* Mobile-only Dropdown */}
+           
             <div className="sm:hidden -mx-5 px-5 relative mb-4" ref={dropdownRef}>
               <h3 className="flex items-center gap-2 text-[15px] font-bold text-gray-900 mb-3">
                 <span className="w-1.5 h-4 rounded-full bg-[#3B82F6]"></span>
@@ -113,7 +112,6 @@ const ServiceDetails = () => {
               )}
             </div>
 
-            {/* Mobile-only Need Design Help Image */}
             <div className="sm:hidden relative w-full h-[190px] rounded-2xl overflow-hidden mb-6">
               <img
                 src={service2}
@@ -126,7 +124,6 @@ const ServiceDetails = () => {
               </span>
             </div>
 
-            {/* Desktop-only card list */}
             <div className="hidden sm:block w-full md:w-1/2 lg:w-full bg-white rounded-[24px] pt-8 pb-8 sm:pt-10 sm:pb-10 lg:pt-15 lg:pb-15 shadow-sm border border-gray-100/50">
               <h3 className="text-2xl sm:text-3xl lg:text-[32px] font-bold text-gray-900 mb-6 sm:mb-8 text-center px-4">
                 Other Services
@@ -159,13 +156,11 @@ const ServiceDetails = () => {
               </div>
             </div>
 
-            {/* Desktop-only Need Design Help Image */}
             <div className="hidden sm:block relative w-full md:w-1/2 lg:w-full h-[260px] sm:h-[320px] md:h-auto lg:h-[450px] xl:h-[600px] rounded-[24px] overflow-hidden group">
               <img src={service2} alt="Need Design Help" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
             </div>
           </div>
 
-          {/* Right Content (Static Fallback Details) */}
           <div className="w-full lg:w-[68%] flex flex-col">
 <div className="hidden md:block w-full max-w-[660px] h-[360px] lg:h-[440px] xl:h-[500px] rounded-[20px] overflow-hidden mb-8 lg:mb-10 xl:ml-10">    
             </div>

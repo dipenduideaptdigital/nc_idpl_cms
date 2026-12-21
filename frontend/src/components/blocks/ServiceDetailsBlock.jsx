@@ -66,7 +66,6 @@ const ServiceDetailsBlock = ({
           {/* Left Sidebar */}
           <div className="w-full lg:w-[32%] flex flex-col md:flex-row lg:flex-col gap-6 md:gap-6 lg:space-y-10 lg:gap-0 shrink-0">
 
-            {/* Mobile-only Dropdown */}
             <div className="sm:hidden -mx-5 px-5 relative mb-4" ref={dropdownRef}>
               <h3 className="flex items-center gap-2 text-[15px] font-bold text-gray-900 mb-3">
                 <span className="w-1.5 h-4 rounded-full bg-[#3B82F6]"></span>
@@ -159,7 +158,6 @@ const ServiceDetailsBlock = ({
               </span>
             </div>
 
-            {/* original sidebar image */}
             <div className="hidden sm:block relative w-full md:w-1/2 lg:w-full h-[320px] md:h-auto lg:h-[450px] xl:h-[600px] rounded-[24px] overflow-hidden group lg:mt-10">
               <img
                 src={resolveAssetUrl(sidebarImage, '/default-sidebar.png')}

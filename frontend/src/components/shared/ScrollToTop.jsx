@@ -31,12 +31,11 @@ const ScrollToTop = () => {
       }`}
     >
       <div className="relative group flex items-center">
-        {/* Tooltip on Hover */}
+       
         <span className="mr-3 px-3 py-1.5 bg-zinc-900 text-white text-xs font-kanit tracking-wider uppercase rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none whitespace-nowrap shadow-md translate-x-2 group-hover:translate-x-0 border border-zinc-700">
           Move to top
         </span>
 
-        {/* Move to Top Floating Button */}
         <button
           onClick={scrollToTop}
           aria-label="Move to top"

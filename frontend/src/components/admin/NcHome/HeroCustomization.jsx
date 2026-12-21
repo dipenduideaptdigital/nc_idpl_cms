@@ -59,7 +59,7 @@ const HeroCustomization = ({ data, onChange }) => {
         </div>
       </div>
 
-      {/* ---------------- Features Bar Section ---------------- */}
+      {/* Features Bar Section  */}
       <div className="pt-8 mt-8 border-t border-zinc-200 dark:border-zinc-800">
         <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100 mb-4">Bottom Features Bar</h3>
         <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-6">Customize the 4 highlight blocks that appear at the bottom of the hero section.</p>
@@ -69,7 +69,6 @@ const HeroCustomization = ({ data, onChange }) => {
             <div key={index} className="p-5 border border-zinc-200 dark:border-zinc-800 rounded-xl bg-zinc-50/50 dark:bg-zinc-800/50 space-y-4">
               <h4 className="font-semibold text-sm text-zinc-700 dark:text-zinc-300 border-b border-zinc-200 dark:border-zinc-700 pb-2">Feature Block {index + 1}</h4>
               
-              {/* 🛡️ Replaced raw input with ImageField */}
               <div className="mb-4">
                 <label className="block text-xs font-bold text-zinc-500 uppercase mb-2">Feature Icon</label>
                 <ImageField 

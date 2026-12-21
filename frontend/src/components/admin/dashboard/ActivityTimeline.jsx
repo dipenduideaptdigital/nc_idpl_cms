@@ -1,7 +1,6 @@
 import React from 'react';
 import { Activity, Layout, Inbox, BookOpen } from 'lucide-react';
 
-// Format Helper
 const getTimeAgo = (dateString) => {
   const date = new Date(dateString);
   const now = new Date();

@@ -5,12 +5,18 @@ import * as service from "./systemState.service.js";
 
 export const getSystemStateController = asyncHandler(async (req, res) => {
   const config = await service.getSystemStateConfig();
+  const isSuperAdmin = req.user.systemRole?.slug === "SUPER_ADMIN";
+  const responseData = isSuperAdmin ? config : {
+    state: config.state,
+    enabledBy: config.enabledBy,
+    enabledAt: config.enabledAt,
+  };
   
   sendResponse({
     res,
     statusCode: StatusCodes.OK,
     message: "System state configuration retrieved successfully.",
-    data: config
+    data: responseData
   });
 });
 

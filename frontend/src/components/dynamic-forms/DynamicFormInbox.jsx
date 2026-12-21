@@ -5,6 +5,7 @@ import {
   Mail, Clock, Trash2, X, MessageSquare, User, Calendar, Loader2, ArrowRight, ArrowLeft
 } from 'lucide-react';
 import { Can } from '../../components/shared/Can';
+import { usePermission } from '../../hooks/usePermission';
 
 const TABS = [
   { id: 'NEW', label: 'New' },
@@ -28,6 +29,7 @@ const getPrimaryIdentifiers = (payload) => {
 
 const DynamicFormInbox = () => {
   const { id: formId } = useParams();
+  const { hasPermission } = usePermission();
   const [activeTab, setActiveTab] = useState('NEW');
   const [submissions, setSubmissions] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -63,6 +65,7 @@ const DynamicFormInbox = () => {
   };
 
   const handleStatusChange = async (newStatus) => {
+    if (!hasPermission('form.edit')) return;
     try {
       setUpdating(true);
       await adminDynamicFormsApi.updateSubmissionStatus(selectedLead.id, newStatus);
@@ -76,6 +79,7 @@ const DynamicFormInbox = () => {
   };
 
   const handleDelete = async (subId) => {
+    if (!hasPermission('form.delete')) return;
     if(!window.confirm("Permanently delete this entry?")) return;
     try {
       await adminDynamicFormsApi.deleteSubmission(subId);
@@ -88,6 +92,7 @@ const DynamicFormInbox = () => {
 
   const handleAddNote = async (e) => {
     e.preventDefault();
+    if (!hasPermission('form.edit')) return;
     if(!noteText) return;
     try {
       setUpdating(true);
@@ -121,7 +126,6 @@ const DynamicFormInbox = () => {
 
       <div className="flex flex-1 overflow-hidden">
         
-        {/* Left Sidebar List */}
         <div className="w-full md:w-[320px] flex-shrink-0 border-r border-zinc-200 dark:border-zinc-800 flex flex-col bg-white dark:bg-zinc-950">
           <div className="p-2 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/30">
             <div className="flex p-0.5 bg-zinc-200/50 dark:bg-zinc-800/80 rounded-md">
@@ -182,7 +186,7 @@ const DynamicFormInbox = () => {
                   <select
                     value={selectedLead.status}
                     onChange={(e) => handleStatusChange(e.target.value)}
-                    disabled={updating}
+                    disabled={updating || !hasPermission('form.edit')}
                     className="pl-2 pr-6 py-1 text-xs font-medium bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-md outline-none focus:ring-1 focus:ring-zinc-400 transition-colors cursor-pointer disabled:opacity-60"
                   >
                     <option value="NEW">New</option>
@@ -202,7 +206,6 @@ const DynamicFormInbox = () => {
                   {new Date(selectedLead.createdAt).toLocaleString(undefined, { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                 </div>
 
-                {/* DYNAMIC JSON RENDERER */}
                 <div className="mb-8 space-y-4">
                   {selectedLead.form?.schema?.fields?.map((field) => {
                     const value = selectedLead.payload[field.key];

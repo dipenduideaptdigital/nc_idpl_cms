@@ -51,7 +51,6 @@ const MenuBar = ({ editor }) => {
   return (
     <div className="flex flex-wrap items-center gap-1.5 p-2 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-800/50 rounded-t-xl transition-colors duration-300">
       
-      {/* 1. History & Clear Formatting */}
       <div className="flex items-center gap-0.5">
         <button type="button" onClick={() => editor.chain().focus().undo().run()} disabled={!editor.can().chain().focus().undo().run()} className={buttonClass(false)} title="Undo"><Undo className="w-4 h-4" /></button>
         <button type="button" onClick={() => editor.chain().focus().redo().run()} disabled={!editor.can().chain().focus().redo().run()} className={buttonClass(false)} title="Redo"><Redo className="w-4 h-4" /></button>

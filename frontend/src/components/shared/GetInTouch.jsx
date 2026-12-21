@@ -28,7 +28,6 @@ const GetInTouch = ({ data, isModal = false, onClose }) => {
         setPopupImage(typeof content?.popupImage === 'string' ? content.popupImage.trim() : '');
       })
       .catch(() => {
-        // Keep the existing image when settings are unavailable.
         if (!controller.signal.aborted) setPopupImage('');
       });
     return () => controller.abort();
@@ -102,7 +101,6 @@ const GetInTouch = ({ data, isModal = false, onClose }) => {
     <section className={isModal ? 'bg-white p-0 relative' : 'py-20 bg-[#F4F7F2]'}>
       <div className={`${isModal ? 'w-full' : 'w-[calc(100%-2rem)] sm:w-[calc(100%-4rem)] mx-auto max-w-6xl'} flex flex-col md:flex-row bg-white rounded-2xl shadow-xl overflow-hidden relative`}>
         
-        {/* Close Button for Modal */}
         {isModal && onClose && (
           <button 
             type="button"
@@ -113,7 +111,6 @@ const GetInTouch = ({ data, isModal = false, onClose }) => {
           </button>
         )}
 
-        {/* Left Form */}
         <div className={`w-full md:w-1/2 ${isModal ? 'p-6 sm:p-8 md:p-8 lg:p-10' : 'p-6 sm:p-10 md:p-8 lg:p-14'}`}>
           <h2 className="text-3xl font-bold text-zinc-900 mb-2 font-kanit tracking-wide">
             {data?.title || 'GET IN TOUCH'}
@@ -123,7 +120,6 @@ const GetInTouch = ({ data, isModal = false, onClose }) => {
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-5">
-            {/* Status Messages */}
             {status.success && (
               <div className="bg-emerald-50 text-emerald-700 p-4 rounded-xl flex items-center gap-3 text-sm font-medium">
                 <CheckCircle className="w-5 h-5 text-emerald-500 shrink-0" />
@@ -139,7 +135,6 @@ const GetInTouch = ({ data, isModal = false, onClose }) => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-x-5 gap-y-5">
               
-              {/* Name */}
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs font-semibold text-zinc-700 uppercase tracking-wide">Name*</label>
                 <input 
@@ -154,7 +149,6 @@ const GetInTouch = ({ data, isModal = false, onClose }) => {
                 />
               </div>
 
-              {/* Email */}
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs font-semibold text-zinc-700 uppercase tracking-wide">Email*</label>
                 <input 
@@ -169,7 +163,6 @@ const GetInTouch = ({ data, isModal = false, onClose }) => {
                 />
               </div>
 
-              {/* Phone No */}
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs font-semibold text-zinc-700 uppercase tracking-wide">Phone No.*</label>
                 <div className="flex border border-zinc-200 rounded-md overflow-hidden bg-zinc-50/50 focus-within:ring-2 focus-within:ring-[#7BA641]/50 transition-all">
@@ -189,7 +182,6 @@ const GetInTouch = ({ data, isModal = false, onClose }) => {
                 </div>
               </div>
 
-              {/* Website */}
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs font-semibold text-zinc-700 uppercase tracking-wide">Website</label>
                 <input 
@@ -230,7 +222,6 @@ const GetInTouch = ({ data, isModal = false, onClose }) => {
           </form>
         </div>
 
-        {/* Right Image */}
         <div className="w-full md:w-1/2 relative hidden md:block">
           {image && <img src={image} alt="Contact" className="w-full h-full object-cover" onError={isModal && popupImage ? () => setPopupImage('') : undefined} />}
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>

@@ -84,7 +84,6 @@ const Register = () => {
         backgroundRepeat: 'no-repeat',
       }}
     >
-      {/* Background Glowing Orbs */}
       <div 
         className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-[120px] pointer-events-none transition-all duration-1000"
         style={{ backgroundColor: activeColor, opacity: 0.14 }}
@@ -94,7 +93,6 @@ const Register = () => {
         style={{ backgroundColor: activeColor, opacity: 0.09 }}
       />
 
-      {/* Main Glassmorphism Card */}
       <div 
         className="relative w-full max-w-md backdrop-blur-2xl bg-zinc-950/70 border rounded-[2rem] p-8 text-white transition-all duration-500 shadow-2xl flex flex-col items-center"
         style={{
@@ -103,7 +101,6 @@ const Register = () => {
         }}
       >
 
-        {/* Logo Section - matches Login */}
         <div className="flex flex-col items-center mb-8 cursor-pointer select-none">
           <Link to="/" className="flex items-center justify-center hover:opacity-90 transition-opacity">
             <img 
@@ -249,7 +246,6 @@ const Register = () => {
           </Link>
         </div>
 
-        {/* Google reCAPTCHA Compliance Text */}
         <div className="mt-8 pt-6 border-t border-white/10 w-full text-center space-y-3">
           <p className="text-[10px] text-zinc-500 leading-relaxed max-w-[280px] mx-auto">
             This site is protected by reCAPTCHA and the Google{' '}

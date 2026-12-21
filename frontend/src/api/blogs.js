@@ -11,6 +11,21 @@ export const blogsApi = {
     return response.data;
   },
 
+  getBlogFeedback: async (slug, params = {}, { signal } = {}) => {
+    const response = await apiClient.get('/blogs/' + encodeURIComponent(slug) + '/feedback', {
+      params,
+      signal,
+    });
+    return response.data;
+  },
+
+  submitBlogFeedback: async (slug, payload, { signal } = {}) => {
+    const response = await apiClient.post('/blogs/' + encodeURIComponent(slug) + '/feedback', payload, {
+      signal,
+    });
+    return response.data;
+  },
+
   getPublicCategories: async () => {
     const response = await apiClient.get('/blogs/categories');
     return response.data;

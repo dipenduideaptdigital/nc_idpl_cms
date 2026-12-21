@@ -85,6 +85,7 @@ export const refreshTokenController = asyncHandler(async (req, res) => {
     message: "Access token refreshed",
     data: {
       accessToken: result.accessToken,
+      user: result.user,
     },
   });
 });

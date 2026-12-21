@@ -6,6 +6,7 @@ import { useDynamicHead } from './hooks/useDynamicHead';
 import MainLayout from './components/layout/MainLayout';
 import AdminLayout from './components/layout/AdminLayout';
 import SettingsLayout from './components/layout/SettingsLayout';
+import RequirePermission from './components/shared/RequirePermission';
 import MaintenancePage from './components/shared/MaintenancePage';
 import SmoothScroll from './animations/SmoothScroll';
 
@@ -112,60 +113,62 @@ function App() {
             {/* Admin Routes */}
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<Navigate to="dashboard" replace />} />
-              <Route path="dashboard" element={<Dashboard />} />
+              <Route path="dashboard" element={<RequirePermission superAdminOnly><Dashboard /></RequirePermission>} />
               <Route path="prakriti-activities" element={<Navigate to="/admin/prakriti-activities/field-trips" replace />} />
-              <Route path="prakriti-activities/:activityKey" element={<ActivityEditor />} />
-              <Route path="workshops" element={<WorkshopList />} />
-              <Route path="workshops/create" element={<WorkshopEditor />} />
-              <Route path="workshops/edit/:id" element={<WorkshopEditor />} />
-              <Route path="home-customization" element={<NcHomeCustomization />} />
-              <Route path="mega-menu" element={<MegaMenuCustomization />} />
-              <Route path="knowledge" element={<KnowledgeSettings />} />
-              <Route path="about-customization" element={<AboutCustomization />} />
-              <Route path="mandala-customization" element={<MandalaCustomization />} />
-              <Route path="contact-customization" element={<ContactPageCustomization />} />
-              <Route path="pages" element={<PageList />} />
-              <Route path="pages/create" element={<PageEditor />} />
-              <Route path="pages/edit/:id" element={<PageEditor />} />
-              <Route path="site-pages" element={<PageList />} />
-              <Route path="site-pages/create" element={<PageEditor />} />
-              <Route path="site-pages/edit/:id" element={<PageEditor />} />
-              <Route path="services" element={<PageList />} />
-              <Route path="services/create" element={<PageEditor />} />
-              <Route path="services/edit/:id" element={<PageEditor />} />
+              <Route path="prakriti-activities/:activityKey" element={<RequirePermission allOf={['page.view', 'page.edit', 'page.publish']}><ActivityEditor /></RequirePermission>} />
+              <Route path="workshops" element={<RequirePermission permission="page.view"><WorkshopList /></RequirePermission>} />
+              <Route path="workshops/create" element={<RequirePermission permission="page.create"><WorkshopEditor /></RequirePermission>} />
+              <Route path="workshops/edit/:id" element={<RequirePermission allOf={['page.view', 'page.edit']}><WorkshopEditor /></RequirePermission>} />
+              <Route path="home-customization" element={<RequirePermission permission="page.edit"><NcHomeCustomization /></RequirePermission>} />
+              <Route path="mega-menu" element={<RequirePermission permission="page.edit"><MegaMenuCustomization /></RequirePermission>} />
+              <Route path="knowledge" element={<RequirePermission permission="page.edit"><KnowledgeSettings /></RequirePermission>} />
+              <Route path="about-customization" element={<RequirePermission permission="page.edit"><AboutCustomization /></RequirePermission>} />
+              <Route path="mandala-customization" element={<RequirePermission permission="page.edit"><MandalaCustomization /></RequirePermission>} />
+              <Route path="contact-customization" element={<RequirePermission permission="page.edit"><ContactPageCustomization /></RequirePermission>} />
+              <Route path="pages" element={<RequirePermission permission="page.view"><PageList /></RequirePermission>} />
+              <Route path="pages/create" element={<RequirePermission permission="page.create"><PageEditor /></RequirePermission>} />
+              <Route path="pages/edit/:id" element={<RequirePermission allOf={['page.view', 'page.edit']}><PageEditor /></RequirePermission>} />
+              <Route path="site-pages" element={<RequirePermission permission="page.view"><PageList /></RequirePermission>} />
+              <Route path="site-pages/create" element={<RequirePermission permission="page.create"><PageEditor /></RequirePermission>} />
+              <Route path="site-pages/edit/:id" element={<RequirePermission allOf={['page.view', 'page.edit']}><PageEditor /></RequirePermission>} />
+              <Route path="services" element={<RequirePermission permission="page.view"><PageList /></RequirePermission>} />
+              <Route path="services/create" element={<RequirePermission permission="page.create"><PageEditor /></RequirePermission>} />
+              <Route path="services/edit/:id" element={<RequirePermission allOf={['page.view', 'page.edit']}><PageEditor /></RequirePermission>} />
 
-              <Route path="projects" element={<ProjectList />} />
-              <Route path="faqs" element={<FaqManager />} />
-              <Route path="projects/create" element={<ProjectEditor />} />
-              <Route path="projects/edit/:id" element={<ProjectEditor />} />
-              <Route path="blogs" element={<BlogList />} />
-              <Route path="blogs/create" element={<BlogEditor />} />
-              <Route path="blogs/edit/:id" element={<BlogEditor />} />
-              <Route path="blogs/taxonomies" element={<TaxonomyManager />} />
-              <Route path="media" element={<MediaLibrary />} />
-              <Route path="forms" element={<FormList />} />
-              <Route path="forms/lead-routing" element={<ContactRoutingSettings />} />
+              <Route path="projects" element={<RequirePermission permission="project.view"><ProjectList /></RequirePermission>} />
+              <Route path="faqs" element={<RequirePermission permission="faq.view"><FaqManager /></RequirePermission>} />
+              <Route path="projects/create" element={<RequirePermission permission="project.create"><ProjectEditor /></RequirePermission>} />
+              <Route path="projects/edit/:id" element={<RequirePermission allOf={['project.view', 'project.edit']}><ProjectEditor /></RequirePermission>} />
+              <Route path="blogs" element={<RequirePermission permission="blog.view"><BlogList /></RequirePermission>} />
+              <Route path="blogs/create" element={<RequirePermission permission="blog.create"><BlogEditor /></RequirePermission>} />
+              <Route path="blogs/edit/:id" element={<RequirePermission permission="blog.view" anyOf={['blog.edit', 'blog.create']}><BlogEditor /></RequirePermission>} />
+              <Route path="blogs/taxonomies" element={<RequirePermission permission="taxonomy.view"><TaxonomyManager /></RequirePermission>} />
+              <Route path="media" element={<RequirePermission permission="media.view"><MediaLibrary /></RequirePermission>} />
+              <Route path="forms" element={<RequirePermission permission="form.view"><FormList /></RequirePermission>} />
+              <Route path="forms/lead-routing" element={<RequirePermission permission="settings.manage"><ContactRoutingSettings /></RequirePermission>} />
               <Route path="settings/contact-routing" element={<Navigate to="/admin/forms/lead-routing" replace />} />
-              <Route path="forms/create" element={<FormBuilder />} />
-              <Route path="forms/edit/:id" element={<FormBuilder />} />
-              <Route path="forms/entries" element={<FormEntriesDashboard />} />
+              <Route path="forms/create" element={<RequirePermission permission="form.create"><FormBuilder /></RequirePermission>} />
+              <Route path="forms/edit/:id" element={<RequirePermission allOf={['form.view', 'form.edit']}><FormBuilder /></RequirePermission>} />
+              <Route path="forms/entries" element={<RequirePermission permission="form.submission.view"><FormEntriesDashboard /></RequirePermission>} />
               <Route path="forms/:id/submissions" element={
-                <React.Suspense fallback={<GlobalSuspenseFallback />}>
-                  <DynamicFormInbox />
-                </React.Suspense>
+                <RequirePermission permission="form.submission.view">
+                  <React.Suspense fallback={<GlobalSuspenseFallback />}>
+                    <DynamicFormInbox />
+                  </React.Suspense>
+                </RequirePermission>
               } />
 
               <Route path="settings" element={<SettingsLayout />}>
-                <Route path="general" element={<GeneralSettings />} />
-                <Route path="menu-builder" element={<HeaderMenuBuilder />} />
-                <Route path="footer" element={<FooterSettings />} />
-                <Route path="users" element={<UsersList />} />
-                <Route path="roles" element={<RolesList />} />
-                <Route path="roles/create" element={<RoleEditor />} />
-                <Route path="roles/edit/:id" element={<RoleEditor />} />
-                <Route path="cms" element={<CmsSettings />} />
-                <Route path="whatsapp" element={<WhatsAppSettings />} />
-                <Route path="system" element={<SystemStateSettings />} />
+                <Route path="general" element={<RequirePermission permission="settings.manage"><GeneralSettings /></RequirePermission>} />
+                <Route path="menu-builder" element={<RequirePermission permission="settings.manage"><HeaderMenuBuilder /></RequirePermission>} />
+                <Route path="footer" element={<RequirePermission permission="settings.manage"><FooterSettings /></RequirePermission>} />
+                <Route path="users" element={<RequirePermission permission="user.view"><UsersList /></RequirePermission>} />
+                <Route path="roles" element={<RequirePermission permission="role.view"><RolesList /></RequirePermission>} />
+                <Route path="roles/create" element={<RequirePermission allOf={['role.view', 'role.create']}><RoleEditor /></RequirePermission>} />
+                <Route path="roles/edit/:id" element={<RequirePermission allOf={['role.view', 'role.edit']}><RoleEditor /></RequirePermission>} />
+                <Route path="cms" element={<RequirePermission permission="settings.manage"><CmsSettings /></RequirePermission>} />
+                <Route path="whatsapp" element={<RequirePermission permission="settings.manage"><WhatsAppSettings /></RequirePermission>} />
+                <Route path="system" element={<RequirePermission superAdminOnly><SystemStateSettings /></RequirePermission>} />
 
               </Route>
             </Route>

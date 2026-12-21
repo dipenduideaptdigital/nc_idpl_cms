@@ -1,13 +1,14 @@
 import { Router } from "express";
 import { validate } from "../../shared/middlewares/validate.middleware.js";
 import { authenticate } from "../../shared/middlewares/authenticate.middleware.js";
+import { authorizeSystemRoles } from "../../shared/middlewares/authorize.middleware.js";
 import { requirePermission } from "../../shared/middlewares/permission.middleware.js"; 
 import * as validation from "./projects.validation.js";
 import * as controller from "./projects.controller.js";
 
 const router = Router();
 
-router.use(authenticate);
+router.use(authenticate, authorizeSystemRoles("SUPER_ADMIN", "ADMIN"));
 
 router.post("/", requirePermission("project.create"), validate(validation.createProjectSchema, "body"), controller.createProjectController);
 router.get("/", requirePermission("project.view"), validate(validation.projectQuerySchema, "query"), controller.getAdminProjectsController);

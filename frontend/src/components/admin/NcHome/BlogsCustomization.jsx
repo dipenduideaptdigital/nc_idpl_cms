@@ -11,7 +11,6 @@ const BlogsCustomization = ({ data, setData }) => {
   return (
     <div className="space-y-8">
       
-      {/* Top Level Text Fields */}
       <div className="bg-white dark:bg-zinc-900 rounded-2xl shadow-sm border border-zinc-200 dark:border-zinc-800 overflow-hidden transition-colors duration-300">
         <div className="px-6 py-4 border-b border-zinc-100 dark:border-zinc-800 flex items-center gap-3 bg-zinc-50/50 dark:bg-zinc-800/50 transition-colors duration-300">
           <Type className="w-5 h-5 text-zinc-700 dark:text-zinc-300" />
@@ -70,7 +69,6 @@ const BlogsCustomization = ({ data, setData }) => {
         </div>
       </div>
 
-      {/* Cards Section */}
       <div className="bg-white dark:bg-zinc-900 rounded-2xl shadow-sm border border-zinc-200 dark:border-zinc-800 overflow-hidden transition-colors duration-300">
         <div className="px-6 py-4 border-b border-zinc-100 dark:border-zinc-800 flex items-center gap-3 bg-zinc-50/50 dark:bg-zinc-800/50 transition-colors duration-300">
           <LayoutGrid className="w-5 h-5 text-zinc-700 dark:text-zinc-300" />

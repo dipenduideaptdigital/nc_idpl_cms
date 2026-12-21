@@ -87,7 +87,14 @@ const NcHomeCustomization = () => {
     paragraph: 'It is a long established fact that a reader will be distracted.',
     videoUrl: 'https://www.youtube.com/embed/...',
     tabs: [
-      { id: '01', title: 'Paludariums', desc1: 'Desc 1...', desc2: 'Desc 2...', image: '' }
+      {
+        id: '01',
+        title: 'Paludariums',
+        desc1: 'Desc 1...',
+        desc2: 'Desc 2...',
+        image: '',
+        buttonLink: ''
+      }
     ],
     footerTagline: 'what we do',
     footerQuote: 'Nature showed it to us twice - once in the<br/>Ripples on water and once in the flowers of the Gulmohar'

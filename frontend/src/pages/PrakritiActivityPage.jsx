@@ -76,7 +76,6 @@ export default function PrakritiActivityPage() {
           }
         }
 
-        // Extract mapped Workshop Pages for this specific Activity Page
         const allWorkshopPages =
           workshopsRes.status === 'fulfilled' && Array.isArray(workshopsRes.value)
             ? workshopsRes.value
@@ -87,7 +86,6 @@ export default function PrakritiActivityPage() {
           return targetActivity === normalizedSlug;
         });
 
-        // Date classification also runs in the tabs when the calendar day changes.
         baseActivity.workshops = matchedWorkshops.map(workshopPageToCard);
         baseActivity.workshopsError = workshopsRes.status === 'rejected';
 

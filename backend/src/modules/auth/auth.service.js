@@ -6,6 +6,7 @@ import { AppError } from "../../shared/errors/AppError.js";
 import {
   findUserByEmail,
   findUserById,
+  getUserPermissions,
   revokeRefreshToken,
   revokeAllUserTokens,
   findValidRefreshToken,
@@ -25,27 +26,6 @@ import { AUTH_BASIC_USER_INCLUDE } from "./auth.constants.js";
 import { verifyRecaptchaToken } from "../../shared/services/recaptcha.service.js";
 
 const REFRESH_TOKEN_EXPIRES_IN_MS = 7 * 24 * 60 * 60 * 1000;
-
-const getUserPermissions = async (userId) => {
-  const userRoles = await prisma.userFunctionalRole.findMany({
-    where: { userId },
-    include: {
-      functionalRole: {
-        include: {
-          permissions: {
-            include: { permission: true }
-          }
-        }
-      }
-    }
-  });
-
-  return Array.from(new Set(
-    userRoles.flatMap(ufr => 
-      ufr.functionalRole.permissions.map(p => p.permission.slug)
-    )
-  ));
-};
 
 const login = async ({ email, password, recaptchaToken, clientIp, allowedRoles = [] }) => {
   
@@ -208,7 +188,10 @@ export const refreshAccessToken = async (refreshToken) => {
     permissions: userPermissionsArray 
   });
 
-  return { accessToken };
+  return {
+    accessToken,
+    user: { ...sanitizeUser(user), permissions: userPermissionsArray },
+  };
 };
 
 // Logout current device

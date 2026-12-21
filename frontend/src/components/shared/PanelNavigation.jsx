@@ -7,7 +7,6 @@ export default function PanelNavigation({ count, activeIndex, onSelect, classNam
     const rail = railRef.current;
     const activeButton = rail?.children[activeIndex];
     if (!activeButton) return;
-    // Keep the current section visible on narrow screens without scrolling the page.
     rail.scrollTo({
       left: activeButton.offsetLeft - rail.clientWidth / 2 + activeButton.offsetWidth / 2,
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',

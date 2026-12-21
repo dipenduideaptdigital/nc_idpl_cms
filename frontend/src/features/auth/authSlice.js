@@ -19,6 +19,13 @@ const authSlice = createSlice({
       state.isInitializing = false;
     },
 
+    syncRefreshedUser: (state, action) => {
+      const refreshedUser = action.payload;
+      if (state.isAuthenticated && state.user?.id === refreshedUser?.id &&
+          Array.isArray(refreshedUser.permissions)) {
+        state.user = { ...state.user, ...refreshedUser };
+      }
+    },
     logout: (state) => {
       state.user = null;
       state.isAuthenticated = false;
@@ -52,6 +59,6 @@ const authSlice = createSlice({
   },
 });
 
-export const { loginSuccess, logout } = authSlice.actions;
+export const { loginSuccess, syncRefreshedUser, logout } = authSlice.actions;
 
 export default authSlice.reducer;

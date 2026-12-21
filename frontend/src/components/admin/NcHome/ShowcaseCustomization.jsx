@@ -13,7 +13,6 @@ const ShowcaseCustomization = ({ data, setData }) => {
     <div className="space-y-8">
       <h2 className="text-xl font-bold border-b border-zinc-200 dark:border-zinc-800 pb-2 text-zinc-800 dark:text-zinc-100 transition-colors duration-300">Nature Showcase Section</h2>
       
-      {/* ROW 1: NatureCube */}
       <div className="bg-zinc-50 dark:bg-zinc-800/50 p-6 rounded-xl border border-zinc-200 dark:border-zinc-800 space-y-6 transition-colors duration-300">
         <h3 className="font-bold text-md text-zinc-800 dark:text-zinc-100 transition-colors duration-300">Row 1: Main Introduction</h3>
         <div className="grid grid-cols-1 gap-6">
@@ -39,7 +38,6 @@ const ShowcaseCustomization = ({ data, setData }) => {
         <ShowcaseGalleryEditor value={data.galleryImages} onChange={images => handleChange('galleryImages', images)} />
       </div>
 
-      {/* ROW 2: Ripples */}
       <div className="bg-zinc-50 dark:bg-zinc-800/50 p-6 rounded-xl border border-zinc-200 dark:border-zinc-800 space-y-6 transition-colors duration-300">
         <h3 className="font-bold text-md text-zinc-800 dark:text-zinc-100 transition-colors duration-300">Row 2: Ripples Studio</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -78,7 +76,6 @@ const ShowcaseCustomization = ({ data, setData }) => {
         </div>
       </div>
 
-      {/* ROW 3: Gulmohar */}
       <div className="bg-zinc-50 dark:bg-zinc-800/50 p-6 rounded-xl border border-zinc-200 dark:border-zinc-800 space-y-6 transition-colors duration-300">
         <h3 className="font-bold text-md text-zinc-800 dark:text-zinc-100 transition-colors duration-300">Row 3: Gulmohar Concept</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

@@ -20,6 +20,10 @@ export const adminDynamicFormsApi = {
     return response.data;
   },
 
+  getSubmissionForms: async (params = {}) => {
+    const response = await apiClient.get('/admin/dynamic-forms/submission-forms', { params });
+    return response.data;
+  },
   getSubmissions: async (formId, params = {}) => {
     const response = await apiClient.get(`/admin/dynamic-forms/${formId}/submissions`, { params });
     return response.data;

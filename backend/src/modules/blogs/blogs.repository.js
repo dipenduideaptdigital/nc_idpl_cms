@@ -168,6 +168,74 @@ export const findBlogBySlug = async (slug, isPublic = true) => {
   return await prisma.blog.findFirst({ where, include: isPublic ? BLOG_PUBLIC_SELECT_INCLUDE : BLOG_ADMIN_SELECT_INCLUDE });
 };
 
+export const findBlogFeedbackTarget = (slug, db = prisma) =>
+  db.blog.findFirst({
+    where: {
+      slug,
+      ...baseFilterMask,
+      status: "PUBLISHED",
+      publishedAt: { lte: new Date() },
+    },
+    select: { id: true, allowFeedback: true },
+  });
+
+const BLOG_FEEDBACK_SELECT = {
+  id: true,
+  guestName: true,
+  comment: true,
+  rating: true,
+  createdAt: true,
+};
+
+export const findBlogFeedbackCursor = (blogId, id, db = prisma) =>
+  db.blogFeedback.findFirst({
+    where: { id, blogId },
+    select: { id: true, createdAt: true },
+  });
+
+export const findBlogFeedbackPage = (blogId, limit, after, db = prisma) =>
+  db.blogFeedback.findMany({
+    where: {
+      blogId,
+      ...(after ? {
+        OR: [
+          { createdAt: { lt: after.createdAt } },
+          { createdAt: after.createdAt, id: { lt: after.id } },
+        ],
+      } : {}),
+    },
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+    take: limit + 1,
+    select: BLOG_FEEDBACK_SELECT,
+  });
+
+export const getBlogFeedbackSummary = async (blogId, db = prisma) => {
+  const stats = await db.blogFeedback.aggregate({
+    where: { blogId },
+    _count: { _all: true, rating: true },
+    _avg: { rating: true },
+  });
+
+  return {
+    totalComments: stats._count._all,
+    ratingCount: stats._count.rating,
+    averageRating: stats._avg.rating === null
+      ? null
+      : Number(stats._avg.rating.toFixed(1)),
+  };
+};
+
+export const createBlogFeedback = (blogId, payload, db = prisma) =>
+  db.blogFeedback.create({
+    data: {
+      blogId,
+      guestName: payload.guestName,
+      comment: payload.comment,
+      rating: payload.rating ?? null,
+    },
+    select: BLOG_FEEDBACK_SELECT,
+  });
+
 export const deleteBlogAndPreviewTokens = async (id) => {
   return await prisma.$transaction(async (tx) => {
     const record = await tx.blog.findUnique({ where: { id }, select: { slug: true } });

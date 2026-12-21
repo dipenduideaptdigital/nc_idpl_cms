@@ -80,7 +80,6 @@ const PreviewManager = ({ id, entityType = 'page' }) => {
   return (
     <div className="flex flex-col items-end gap-1.5 animate-in fade-in zoom-in-95 duration-300">
       
-      {/* No Active Preview */}
       {!status?.isActive && (
         <button 
           type="button" 
@@ -93,7 +92,6 @@ const PreviewManager = ({ id, entityType = 'page' }) => {
         </button>
       )}
 
-      {/* Preview Active */}
       {status?.isActive && (
         <div className="h-[42px] flex items-center gap-2 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700/80 px-2 rounded-xl shadow-sm transition-colors duration-300">
           
@@ -105,7 +103,6 @@ const PreviewManager = ({ id, entityType = 'page' }) => {
             <span className="text-[11px] font-bold text-zinc-600 dark:text-zinc-300 tracking-wide uppercase">Live</span>
           </div>
 
-          {/* Action Buttons based on URL availability */}
           {status.url ? (
             <>
               <a 
@@ -138,7 +135,6 @@ const PreviewManager = ({ id, entityType = 'page' }) => {
             </button>
           )}
 
-          {/* Always show Revoke */}
           <button 
             type="button" 
             onClick={handleRevoke}
@@ -150,7 +146,6 @@ const PreviewManager = ({ id, entityType = 'page' }) => {
         </div>
       )}
 
-      {/* Expiry Date Below */}
       {status?.isActive && status?.expiresAt && (
         <div className="text-[10px] font-medium text-zinc-500 dark:text-zinc-400 flex items-center gap-1 pr-1 transition-colors duration-300">
           <Clock className="w-3 h-3" /> 

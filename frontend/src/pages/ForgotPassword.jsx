@@ -54,7 +54,6 @@ const ForgotPassword = () => {
         backgroundRepeat: 'no-repeat',
       }}
     >
-      {/* Background Glowing Orbs - matches Login.jsx ambient glow */}
       <div 
         className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-[120px] pointer-events-none transition-all duration-1000"
         style={{ backgroundColor: activeColor, opacity: 0.14 }}
@@ -64,7 +63,6 @@ const ForgotPassword = () => {
         style={{ backgroundColor: activeColor, opacity: 0.09 }}
       />
 
-      {/* Main Glassmorphism Card */}
       <div 
         className="relative w-full max-w-md backdrop-blur-2xl bg-zinc-950/70 border rounded-[2rem] p-8 text-white transition-all duration-500 shadow-2xl flex flex-col items-center"
         style={{
@@ -73,7 +71,6 @@ const ForgotPassword = () => {
         }}
       >
 
-        {/* Logo Section - Blended, Premium (matches Login.jsx) */}
         <div className="flex flex-col items-center mb-8 cursor-pointer select-none">
           <Link to="/" className="flex items-center justify-center hover:opacity-90 transition-opacity">
             <img 

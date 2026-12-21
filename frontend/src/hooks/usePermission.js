@@ -16,6 +16,7 @@ export const usePermission = () => {
     if (systemRoleSlug === 'SUPER_ADMIN') {
       return true;
     }
+    if (systemRoleSlug !== 'ADMIN') return false;
 
     const userPermissions =
       user.permissions || [];

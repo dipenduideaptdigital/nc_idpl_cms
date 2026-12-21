@@ -47,7 +47,6 @@ const PrakritiHero = ({ data }) => {
       <div className="absolute inset-x-0 top-24 z-20">
         <SiteBreadcrumb transparent />
       </div>
-      {/* Background Radial Ambient Glow */}
       <div 
         className="absolute inset-0 pointer-events-none opacity-60"
         style={{
@@ -55,7 +54,6 @@ const PrakritiHero = ({ data }) => {
         }}
       />
       
-      {/* Bottom-Left Watercolor Brush Element */}
       <Reveal direction="fade" amount={0.15} duration={1.5} className="absolute bottom-0 -left-20 sm:-bottom-16 sm:-left-20 md:-bottom-20 md:-left-24 lg:-bottom-4 lg:-left-24 w-[260px] sm:w-[400px] md:w-[520px] lg:w-[400px] aspect-square pointer-events-none z-0">
         <img
           src={brushBg}
@@ -64,7 +62,6 @@ const PrakritiHero = ({ data }) => {
         />
       </Reveal>
 
-      {/* Main Hero Content Container */}
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-4 md:gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-8">
         <Reveal direction="left" amount={0.3} duration={1.4} delay={0.15} className="min-w-0 pl-2 sm:pl-4 lg:pl-6">
           <h1 className="font-kanit font-bold text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-[64px] xl:text-[58px] text-[#363636] leading-[1.08] tracking-tight space-y-1 sm:space-y-1.5 md:space-y-2">

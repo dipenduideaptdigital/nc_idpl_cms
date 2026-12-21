@@ -50,7 +50,6 @@ const PrakritiGetInTouchSection = ({ data }) => {
     <section className="relative w-full bg-[#FAFAF7] text-zinc-900 py-10 sm:py-12 md:py-14 lg:py-16 px-6 sm:px-12 lg:px-20 xl:px-24 overflow-hidden select-none font-kanit">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-10 lg:gap-16 items-center">
 
-        {/* Left Column: Image with Assistance Floating Pill */}
         <div className="md:col-span-5 relative flex justify-center md:justify-start">
           <div className="relative w-full max-w-[460px] aspect-[3/4] sm:aspect-[4/5] rounded-lg overflow-hidden shadow-2xl border border-zinc-200/80 bg-zinc-100">
             <img
@@ -59,7 +58,6 @@ const PrakritiGetInTouchSection = ({ data }) => {
               className="w-full h-full object-cover object-center"
             />
 
-            {/* Floating Assistance Badge */}
             <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-[340px] bg-[#FAF8F6] p-4 sm:p-4.5 rounded-2xl shadow-xl flex items-center gap-3.5 border border-white/60">
               <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#E6ECE0] flex items-center justify-center flex-shrink-0 text-[#7CA64E]">
                 <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.2">
@@ -78,7 +76,6 @@ const PrakritiGetInTouchSection = ({ data }) => {
           </div>
         </div>
 
-        {/* Right Column: Contact Form */}
         <div className="md:col-span-7 flex flex-col justify-center space-y-6 max-w-2xl">
           <div className="space-y-3">
             <h2 className="font-kanit font-bold text-4xl sm:text-5xl lg:text-[50px] text-[#2D1E18] tracking-tight leading-tight">
@@ -97,7 +94,7 @@ const PrakritiGetInTouchSection = ({ data }) => {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5 font-sans pt-2">
-              {/* First Name & Last Name */}
+              
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold text-[#333333] tracking-wide block">First name</label>

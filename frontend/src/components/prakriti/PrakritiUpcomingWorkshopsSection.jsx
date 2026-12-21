@@ -63,7 +63,6 @@ const PrakritiUpcomingWorkshopsSection = (props) => {
   return (
     <section data-prakriti-step="workshops" data-nav-theme="light" className={`relative w-full bg-[#FAFAF7] text-zinc-900 px-4 sm:px-12 lg:px-20 xl:px-24 overflow-hidden select-none font-kanit flex items-center ${props.embedded ? 'py-12 sm:py-16' : 'min-h-[100svh] pt-28 pb-10'}`}>
       
-      {/* Top-Left Paint Splash */}
       <div className="absolute -top-20 -left-20 sm:-top-28 sm:-left-24 md:-top-32 md:-left-28 w-[320px] sm:w-[520px] md:w-[620px] aspect-square pointer-events-none z-0">
         <img
           src={bush3}
@@ -74,7 +73,6 @@ const PrakritiUpcomingWorkshopsSection = (props) => {
 
       <div className="w-full max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
         
-        {/* Left Column */}
         <Reveal amount={0.3} duration={1.2} className="lg:col-span-4 pr-0 lg:pr-4" contentClassName="flex flex-col items-start space-y-6 sm:space-y-10">
           <h2 className="font-kanit font-bold text-3xl sm:text-4xl lg:text-[40px] xl:text-[42px] text-[#1E293B] tracking-tight uppercase leading-tight">
             {heading}
@@ -87,7 +85,6 @@ const PrakritiUpcomingWorkshopsSection = (props) => {
 
         </Reveal>
 
-        {/* Right Column: Dynamic Stacked Cards Loop */}
         <Reveal direction="fade" amount={0.3} duration={1.3} delay={0.1} className="lg:col-span-8 min-w-0" contentClassName="relative w-full flex flex-col items-center sm:items-stretch lg:items-end justify-center py-8 pl-8 sm:pr-[190px]">
           <div className="relative w-full max-w-[500px] lg:max-w-[min(540px,65svh)] aspect-[4/3] sm:aspect-[1.25/1]">
             
@@ -135,7 +132,6 @@ const PrakritiUpcomingWorkshopsSection = (props) => {
               );
             })}
 
-            {/* Desktop Attached Dark Overlay Box */}
             <div className="hidden sm:flex absolute right-[-180px] bottom-8 z-40 bg-[#0C1A22] text-white p-5 w-[210px] rounded-xs shadow-2xl flex-col justify-between border border-zinc-800/80 min-h-[175px]">
               <Reveal direction="left" amount={0.2} duration={1.4} className="mb-4">
                 {currentWorkshopUrl ? (
@@ -151,7 +147,6 @@ const PrakritiUpcomingWorkshopsSection = (props) => {
                 )}
               </Reveal>
               
-              {/* Pagination Counter & Navigation Button */}
               <div className="flex items-center justify-between pt-3 border-t border-zinc-700/60 font-kanit mt-auto">
                 <span className="text-base sm:text-lg font-medium tracking-widest text-zinc-200">
                   {safeIndex + 1}/{workshops.length}
@@ -168,7 +163,6 @@ const PrakritiUpcomingWorkshopsSection = (props) => {
 
           </div>
 
-          {/* Mobile Black Card */}
           <div className="sm:hidden w-full max-w-[400px] mt-6 z-40 bg-[#0C1A22] text-white p-4.5 rounded-xl shadow-xl flex flex-col justify-between border border-zinc-800/80">
             <Reveal direction="left" amount={0.2} duration={1.4} className="mb-3">
               {currentWorkshopUrl ? (

@@ -37,7 +37,7 @@ const LeadChart = () => {
       return `${x},${y}`;
     });
 
-    const linePath = `M${points.join(' L')}`; // For a sharp line graph. Use bezier for curves if needed.
+    const linePath = `M${points.join(' L')}`;
     const fillPath = `${linePath} L${width},${height} L0,${height} Z`;
 
     return { line: linePath, fill: fillPath };

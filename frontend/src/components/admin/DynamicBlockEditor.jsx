@@ -46,18 +46,15 @@ const CollapsibleTiptap = ({ value, onChange }) => {
 const DynamicBlockEditor = ({ block, index, updateBlockData }) => {
   const { type, data } = block;
 
-  // Generic change handler for simple inputs
   const handleChange = (e) => {
     const { name, value } = e.target;
     updateBlockData(index, name, value);
   };
 
-  // Tiptap Handler
   const handleTiptapChange = (name, value) => {
     updateBlockData(index, name, value);
   };
 
-  // Array Item Change Handlers
   const handleArrayItemChange = (arrayField, itemIndex, itemField, value) => {
     const newArray = [...(data[arrayField] || [])];
     newArray[itemIndex] = { ...newArray[itemIndex], [itemField]: value };

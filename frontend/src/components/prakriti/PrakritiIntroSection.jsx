@@ -31,7 +31,6 @@ const PrakritiIntroSection = ({ data }) => {
     <section className="relative w-full bg-[#F4F6F0] py-20 px-6 md:px-12 lg:px-20 overflow-hidden select-none border-t border-zinc-200/60">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
-        {/* Left Column: Brand & Pillar Card */}
         <div className="lg:col-span-5 flex flex-col items-start space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#7BA641]/10 text-[#5B822B] text-xs font-kanit font-semibold tracking-wider uppercase">
             <img src={leaveIcon} alt="Leaf" className="w-4 h-4 object-contain" />
@@ -51,7 +50,6 @@ const PrakritiIntroSection = ({ data }) => {
           </div>
         </div>
 
-        {/* Right Column: Dynamic Feature Cards */}
         <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
           {featuresToRender.map((feature, index) => (
             <div 

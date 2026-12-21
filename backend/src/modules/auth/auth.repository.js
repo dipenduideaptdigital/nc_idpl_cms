@@ -20,6 +20,27 @@ export const findUserById = async (id, include = AUTH_BASIC_USER_INCLUDE) => {
     });
   };
 
+export const getUserPermissions = async (userId) => {
+  const userRoles = await prisma.userFunctionalRole.findMany({
+    where: { userId },
+    include: {
+      functionalRole: {
+        include: {
+          permissions: {
+            include: { permission: true }
+          }
+        }
+      }
+    }
+  });
+
+  return Array.from(new Set(
+    userRoles.flatMap(ufr =>
+      ufr.functionalRole.permissions.map(p => p.permission.slug)
+    )
+  ));
+};
+
 export const revokeRefreshToken = async (tokenHash) => {
   return prisma.refreshToken.updateMany({
     where: {

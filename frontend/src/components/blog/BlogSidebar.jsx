@@ -112,7 +112,6 @@ const BlogSidebar = ({ sidebarData, onSearchSubmit, activeCategorySlug, onCatego
         />
       </Reveal>
 
-      {/* Dynamic Recent Posts Timeline Feeds */}
       {structuralRecentPostsList.length > 0 && (
         <div className="space-y-6 pt-4">
           <Reveal enabled={animateText} direction="left" duration={0.4} amount="some"><h3 className="font-kanit text-[28px] font-medium leading-none text-zinc-900 mb-3 md:mb-6">Recent Posts</h3></Reveal>
@@ -158,7 +157,6 @@ const BlogSidebar = ({ sidebarData, onSearchSubmit, activeCategorySlug, onCatego
         </div>
       )}
 
-      {/* Dynamic Taxonomies Tags Matrix Cloud */}
       {structuralPopularTagsList.length > 0 && (
         <Reveal enabled={animateText} direction="left" duration={0.4} amount="some">
           <h3 className="font-kanit text-[32px] md:text-[43px] font-medium leading-none text-zinc-900 mb-6 mt-6">Popular Tags</h3>

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { adminDynamicFormsApi } from '../../api/adminDynamicForms';
+import { Can } from '../shared/Can';
 import { Inbox, MessageSquare, Loader2, AlertCircle, ArrowRight, Activity } from 'lucide-react';
 
 //  Colors for Cards
@@ -21,7 +22,7 @@ const FormEntriesDashboard = () => {
     const fetchForms = async () => {
       try {
         setLoading(true);
-        const res = await adminDynamicFormsApi.getAdminForms({ limit: 50 });
+        const res = await adminDynamicFormsApi.getSubmissionForms({ limit: 50 });
         setForms(res.data || []);
       } catch (err) {
         setError('Failed to load forms data.');
@@ -74,9 +75,11 @@ const FormEntriesDashboard = () => {
           </div>
           <p className="text-xl font-bold text-zinc-900 dark:text-zinc-100">No Forms Found</p>
           <p className="text-sm text-zinc-500 mt-1 mb-4">You haven't created any dynamic forms yet.</p>
+          <Can permission="form.create">
           <Link to="/admin/forms/create" className="bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 px-5 py-2.5 rounded-xl text-sm font-semibold transition-transform hover:scale-105 inline-block">
             Create Form
           </Link>
+          </Can>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
@@ -90,7 +93,6 @@ const FormEntriesDashboard = () => {
                 to={`/admin/forms/${form.id}/submissions`}
                 className={`relative bg-white dark:bg-zinc-900 border border-zinc-200/60 dark:border-zinc-800 rounded-[20px] p-5 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col justify-between cursor-pointer hover:-translate-y-1 overflow-hidden ${color.border} ${color.shadow}`}
               >
-                {/* Top Row: Icon & Status */}
                 <div className="flex justify-between items-start mb-4">
                   <div className={`w-11 h-11 rounded-2xl flex items-center justify-center ${color.bg} ${color.text} transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3`}>
                     <MessageSquare className="w-5 h-5" />
@@ -104,7 +106,6 @@ const FormEntriesDashboard = () => {
                   </span>
                 </div>
                 
-                {/* Middle Row: Title & Slug */}
                 <div className="mb-6">
                   <h3 className="font-extrabold text-[17px] text-zinc-900 dark:text-zinc-100 mb-1 group-hover:text-zinc-700 dark:group-hover:text-zinc-300 transition-colors line-clamp-1">
                     {form.title}
@@ -116,7 +117,6 @@ const FormEntriesDashboard = () => {
                   </div>
                 </div>
 
-                {/* Bottom Row: Entry Count & Arrow */}
                 <div className="flex items-end justify-between pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
                   <div className="flex items-center gap-2">
                     <Activity className={`w-4 h-4 ${form._count?.submissions > 0 ? color.text : 'text-zinc-300 dark:text-zinc-700'}`} />

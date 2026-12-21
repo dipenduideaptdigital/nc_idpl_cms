@@ -12,10 +12,8 @@ const NcJoinAndMap = ({ data }) => {
   return (
     <div className="w-full font-kanit select-none">
       
-      {/* Join Our Team Section */}
       <section className="relative w-full py-10 sm:py-14 md:py-24 min-h-[280px] sm:min-h-[340px] md:min-h-[480px] flex items-center overflow-hidden">
         
-        {/* Background Image Container with Gradient Overlay */}
         <div 
           className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-700"
           style={{ backgroundImage: `url(${teamImg})` }}
@@ -23,21 +21,17 @@ const NcJoinAndMap = ({ data }) => {
           <div className="absolute inset-0 bg-black/25 sm:bg-black/20" />
         </div>
 
-        {/* Content Container */}
         <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10 w-full text-white">
           <div className="max-w-xl">
             
-            {/* Title */}
             <h2 className="font-reem font-bold text-3xl xs:text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.15] mb-3.5 sm:mb-5 drop-shadow-lg">
               Join Our Team
             </h2>
 
-            {/* Description */}
             <p className="font-kanit font-normal text-sm sm:text-base md:text-lg text-zinc-100/95 leading-relaxed mb-6 sm:mb-8 max-w-lg">
               We work alongside our clients as one team with a shared ambition to achieve extraordinary results, outperform the competition and redefine industries.
             </p>
 
-            {/* Sleek CTA Button */}
             <div>
               <a
                 href="#careers"
@@ -51,7 +45,6 @@ const NcJoinAndMap = ({ data }) => {
         </div>
       </section>
 
-      {/* Google Map Section */}
       <section className="w-full h-[clamp(260px,70vw,420px)] md:h-[520px] relative overflow-hidden bg-zinc-100">
         <div 
           className="h-full w-full min-w-0 [&_iframe]:block [&_iframe]:h-full! [&_iframe]:w-full! [&_iframe]:border-0"
@@ -59,8 +52,6 @@ const NcJoinAndMap = ({ data }) => {
         />
       </section>
 
-      {/* Added bottom spacer div */}
-      {/* <div className="w-full h-20 bg-white mt-20"></div> */}
 
     </div>
   );

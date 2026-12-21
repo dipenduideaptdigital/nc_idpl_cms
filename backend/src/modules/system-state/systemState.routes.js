@@ -7,12 +7,13 @@ import * as controller from "./systemState.controller.js";
 
 const router = Router();
 
-router.use(authenticate, authorizeSystemRoles("SUPER_ADMIN"));
+router.use(authenticate, authorizeSystemRoles("SUPER_ADMIN", "ADMIN"));
 
 router.get("/", controller.getSystemStateController);
 
 router.put(
   "/", 
+  authorizeSystemRoles("SUPER_ADMIN"),
   validate(updateSystemStateSchema, "body"), 
   controller.updateSystemStateController
 );

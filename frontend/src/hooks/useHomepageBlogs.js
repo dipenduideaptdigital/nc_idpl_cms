@@ -16,8 +16,6 @@ export default function useHomepageBlogs() {
       if (controller.signal.aborted) return;
       if (!Array.isArray(response.data)) throw new Error('Invalid blog response');
 
-      // The public API excludes drafts and future publications. Show its latest
-      // four from oldest to newest, so each new publication enters on the right.
       setState({ posts: response.data.slice(0, 4).reverse(), loading: false, error: false });
     }).catch(() => {
       if (!controller.signal.aborted) {

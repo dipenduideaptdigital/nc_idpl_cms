@@ -37,9 +37,8 @@ const AboutAwardsBlock = ({ badgeText, title, mainImage, awards = [] }) => {
     <section className="py-15 lg:py-10 mb-5 bg-white font-['Outfit',sans-serif] overflow-hidden">
       <div className="container mx-auto max-w-[1300px] px-6 lg:px-8">
         
-        {/* Header Grid: Left Badge, Right Title */}
         <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-6 lg:gap-12 mb-12 lg:mb-16 text-left font-['Outfit',sans-serif]">
-          {/* Tagline Badge */}
+        
           <div className="shrink-0">
             <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border border-gray-200 bg-white">
               <span className="w-2 h-2 rounded-full bg-[#f97316]"></span>
@@ -49,7 +48,6 @@ const AboutAwardsBlock = ({ badgeText, title, mainImage, awards = [] }) => {
             </div>
           </div>
 
-          {/* Heading */}
           <div className="max-w-4xl">
             <h2 className="text-3xl sm:text-4xl xl:ml-20 mb-5 md:text-5xl lg:text-[54px] font-bold leading-[1.15] tracking-tight font-['Outfit',sans-serif] text-gray-900">
               {renderTitle(title || 'Design That [Speaks Our]\n[Industry] Awards')}
@@ -57,10 +55,8 @@ const AboutAwardsBlock = ({ badgeText, title, mainImage, awards = [] }) => {
           </div>
         </div>
 
-        {/* Content Layout */}
         <div className="flex flex-col lg:grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-16 items-center">
           
-          {/* Award Image */}
           <div className="w-full max-w-[500px] lg:max-w-[500px] aspect-square rounded-[36px] overflow-hidden shadow-sm bg-zinc-50 mx-auto lg:mx-0">
             <img
               src={resolveAssetUrl(mainImage, '/default-award.png')}
@@ -69,7 +65,6 @@ const AboutAwardsBlock = ({ badgeText, title, mainImage, awards = [] }) => {
             />
           </div>
 
-          {/* Awards Compact List (Figma / Second Frame Design) */}
           <div className="w-full flex flex-col border-t-2 border-[#3B82F6] font-['Helvetica',sans-serif]">
             {awardsList.map((award, index) => {
               const isActive = activeAward === award.year;

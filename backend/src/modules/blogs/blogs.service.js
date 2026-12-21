@@ -4,6 +4,7 @@ import { generateSlug } from "../../shared/utils/slugify.js";
 import crypto from "crypto";
 import { prisma } from "../../config/db.js";
 import * as repo from "./blogs.repository.js";
+import { assertPublishAccess } from "../../shared/utils/publishAccess.js";
 
 const deepFlattenExtractPlaintextTextTokens = (inputObjectPayload) => {
   if (!inputObjectPayload) return "";
@@ -99,6 +100,7 @@ export const updateBlog = async (id, payload, actorId, actorRoleSlug, userPermis
   const existing = await repo.findBlogById(id);
   if (!existing) throw new AppError("Blog record reference unavailable in backend systems.", StatusCodes.NOT_FOUND);
   enforceContentOwnershipBoundary(existing, actorId, actorRoleSlug, userPermissions);
+  assertPublishAccess({ systemRole: actorRoleSlug, permissions: userPermissions }, "blog.publish", existing, payload);
 
   validateScheduleDate(payload.status, payload.publishedAt);
 
@@ -112,7 +114,7 @@ export const updateBlog = async (id, payload, actorId, actorRoleSlug, userPermis
   }
   
   const updateData = {};
-  const allowed = ["title", "excerpt", "content", "status", "isFeatured", "metaTitle", "metaDescription", "metaKeywords", "featuredImageId", "publishedAt", "includeInSitemap", "noIndex", "noFollow", "canonicalUrl", "ogTitle", "ogDescription", "ogImageId"];
+  const allowed = ["title", "excerpt", "content", "status", "isFeatured", "allowFeedback", "metaTitle", "metaDescription", "metaKeywords", "featuredImageId", "publishedAt", "includeInSitemap", "noIndex", "noFollow", "canonicalUrl", "ogTitle", "ogDescription", "ogImageId"];
   allowed.forEach(f => { if (payload[f] !== undefined) updateData[f] = payload[f]; });
 
   const slugExplicitlyChanged = payload.slug !== undefined && payload.slug !== existing.slug;
@@ -194,6 +196,60 @@ export const getBlogBySlug = async (slug, fingerprint) => {
   ]);
 
   return { blog, relatedPosts, navigationSiblings, sidebar };
+};
+
+const requireFeedbackEnabledBlog = async (slug, db) => {
+  const blog = await repo.findBlogFeedbackTarget(slug, db);
+
+  if (!blog) {
+    throw new AppError("Blog not found or not yet published.", StatusCodes.NOT_FOUND);
+  }
+
+  if (!blog.allowFeedback) {
+    throw new AppError("Comments and reviews are disabled for this blog.", StatusCodes.FORBIDDEN);
+  }
+
+  return blog;
+};
+
+export const getPublicBlogFeedback = async (slug, { limit, cursor }) => {
+  return prisma.$transaction(async (tx) => {
+    const blog = await requireFeedbackEnabledBlog(slug, tx);
+    const after = cursor
+      ? await repo.findBlogFeedbackCursor(blog.id, cursor, tx)
+      : null;
+
+    if (cursor && !after) {
+      throw new AppError("Invalid feedback cursor.", StatusCodes.BAD_REQUEST);
+    }
+
+    const [records, summary] = await Promise.all([
+      repo.findBlogFeedbackPage(blog.id, limit, after, tx),
+      repo.getBlogFeedbackSummary(blog.id, tx),
+    ]);
+
+    const hasMore = records.length > limit;
+    const items = records.slice(0, limit);
+
+    return {
+      data: { items, summary },
+      meta: {
+        limit,
+        hasMore,
+        nextCursor: hasMore ? items[items.length - 1].id : null,
+      },
+    };
+  });
+};
+
+export const submitPublicBlogFeedback = async (slug, payload) => {
+  return prisma.$transaction(async (tx) => {
+    const blog = await requireFeedbackEnabledBlog(slug, tx);
+    const item = await repo.createBlogFeedback(blog.id, payload, tx);
+    const summary = await repo.getBlogFeedbackSummary(blog.id, tx);
+
+    return { item, summary };
+  });
 };
 
 export const deleteBlog = async (id, actorId, actorRoleSlug, userPermissions = []) => {

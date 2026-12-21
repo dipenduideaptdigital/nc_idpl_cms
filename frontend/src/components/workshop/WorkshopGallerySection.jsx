@@ -35,7 +35,6 @@ const WorkshopGallerySection = ({ data }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const scrollRef = useRef(null);
 
-  // Auto-shift slides every 4 seconds
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveIndex((prevIndex) => {
@@ -86,7 +85,6 @@ const WorkshopGallerySection = ({ data }) => {
   return (
     <section className="relative w-full bg-[#FAFAF7] py-12 sm:py-16 lg:py-20 px-4 sm:px-8 lg:px-16 overflow-hidden select-none font-kanit">
 
-      {/* Brush Accent Background */}
       <div className="absolute -bottom-12 -left-12 sm:-bottom-16 sm:-left-16 w-64 sm:w-80 aspect-square pointer-events-none z-0 opacity-35">
         <img
           src={brushAccent}
@@ -99,7 +97,6 @@ const WorkshopGallerySection = ({ data }) => {
 
         <div className="block md:hidden">
 
-          {/* Carousel Track */}
           <div
             ref={scrollRef}
             onScroll={handleScroll}
@@ -117,7 +114,6 @@ const WorkshopGallerySection = ({ data }) => {
                   className="w-full h-[250px] xs:h-[290px] sm:h-[320px] object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 />
 
-                {/* Counter Badge */}
                 <div className="absolute top-3 right-3 bg-black/60 backdrop-blur-md text-white text-[11px] font-kanit font-medium px-2.5 py-1 rounded-full shadow-xs">
                   0{idx + 1} / 0{images.length}
                 </div>
@@ -125,9 +121,8 @@ const WorkshopGallerySection = ({ data }) => {
             ))}
           </div>
 
-          {/* Carousel Navigation & Indicators */}
           <div className="flex items-center justify-between mt-4 px-2">
-            {/* Prev / Next Buttons */}
+            
             <div className="flex items-center gap-2">
               <button
                 onClick={handlePrev}
@@ -152,7 +147,6 @@ const WorkshopGallerySection = ({ data }) => {
               </button>
             </div>
 
-            {/* Pill Dots Indicator */}
             <div className="flex items-center gap-1.5">
               {images.map((_, idx) => (
                 <button

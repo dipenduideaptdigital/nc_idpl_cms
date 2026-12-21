@@ -45,7 +45,6 @@ apiClient.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Response Interceptor, Catch 401s and Silent Refresh
 apiClient.interceptors.response.use(
   (response) => response, async (error) => {
     if (!error || !error.config) {
@@ -63,7 +62,6 @@ apiClient.interceptors.response.use(
 
     const originalRequest = error.config;
 
-    // Reject immediately if error is not 401, or if it's already retried, or if it's an auth endpoint
     if (
       !error.response ||
       error.response.status !== 401 ||
@@ -76,6 +74,7 @@ apiClient.interceptors.response.use(
     }
 
     if (isRefreshing) {
+      originalRequest._retry = true;
       return new Promise(function (resolve, reject) {
         failedQueue.push({ resolve, reject });
       })
@@ -90,6 +89,7 @@ apiClient.interceptors.response.use(
 
     originalRequest._retry = true;
     isRefreshing = true;
+    const refreshStartedWithToken = localStorage.getItem('accessToken');
 
     try {
       const { data } = await axios.post(
@@ -100,28 +100,31 @@ apiClient.interceptors.response.use(
 
       const newAccessToken = data.data.accessToken;
 
-      // Save the new token
-      localStorage.setItem('accessToken', newAccessToken);
+      if (localStorage.getItem('accessToken') !== refreshStartedWithToken) {
+        throw new Error('Session changed during refresh.');
+      }
 
-      // Update headers for future requests and the current failed request
-      apiClient.defaults.headers.common['Authorization'] = `Bearer ${newAccessToken}`;
+      localStorage.setItem('accessToken', newAccessToken);
       originalRequest.headers['Authorization'] = `Bearer ${newAccessToken}`;
+
+      if (data.data.user) {
+        window.dispatchEvent(new CustomEvent('auth:permissions-refreshed', {
+          detail: data.data.user,
+        }));
+      }
 
       // Process all queued requests with the new token
       processQueue(null, newAccessToken);
 
-      // Retry the original request
       return apiClient(originalRequest);
     } catch (refreshError) {
-      // Refresh failed (token expired or tampered)
       processQueue(refreshError, null);
 
-      // Wipe local storage 
-      localStorage.removeItem('accessToken');
-      localStorage.removeItem('user');
-
-      // Dispatch global event so React Router can intercept and redirect
-      window.dispatchEvent(new Event('auth:logout'));
+      if (localStorage.getItem('accessToken') === refreshStartedWithToken) {
+        localStorage.removeItem('accessToken');
+        localStorage.removeItem('user');
+        window.dispatchEvent(new Event('auth:logout'));
+      }
 
       return Promise.reject(refreshError);
     } finally {

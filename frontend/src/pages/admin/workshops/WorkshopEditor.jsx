@@ -4,6 +4,7 @@ import { Save, ArrowLeft, Layout, Type, Plus, Trash2, Loader2, CheckCircle, Aler
 import { Puck } from '@measured/puck';
 import '@measured/puck/puck.css';
 import { pagesApi } from '../../../api/pages';
+import { usePermission } from '../../../hooks/usePermission';
 import { ncPuckConfig } from '../../../config/ncPuck.config';
 import ImageField from '../../../components/admin/ImageField';
 import TipTapEditor from '../../../components/admin/TipTapEditor';
@@ -32,6 +33,7 @@ const DEFAULT_OPT_2 = [
 ];
 
 export default function WorkshopEditor() {
+  const { hasPermission } = usePermission();
   const { id } = useParams();
   const isEditMode = !!id;
   const navigate = useNavigate();
@@ -446,7 +448,7 @@ export default function WorkshopEditor() {
           <div>
             <label className={labelClass}>Publish Status</label>
             <select name="status" value={formData.status} onChange={handleChange} className={fieldClass}>
-              <option value="PUBLISHED">Published (Live)</option>
+              <option value="PUBLISHED" disabled={!hasPermission('page.publish')}>Published (Live)</option>
               <option value="DRAFT">Draft (Hidden)</option>
             </select>
           </div>

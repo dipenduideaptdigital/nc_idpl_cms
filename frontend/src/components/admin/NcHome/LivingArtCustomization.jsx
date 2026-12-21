@@ -5,16 +5,17 @@ import ImageField from '../ImageField';
 
 const LivingArtCustomization = ({ data, setData }) => {
   
-  // Generic handler for top-level string fields
   const handleChange = (field, value) => {
     setData(prev => ({ ...prev, [field]: value }));
   };
 
-  // Handlers for nested Tabs array
   const handleTabChange = (index, field, value) => {
     setData(prev => {
       const newTabs = [...(prev.tabs || [])];
-      newTabs[index][field] = value;
+      newTabs[index] = {
+        ...newTabs[index],
+        [field]: value
+      };
       return { ...prev, tabs: newTabs };
     });
   };
@@ -25,7 +26,17 @@ const LivingArtCustomization = ({ data, setData }) => {
       const newId = `0${currentTabs.length + 1}`;
       return {
         ...prev,
-        tabs: [...currentTabs, { id: newId, title: '', desc1: '', desc2: '', image: '' }]
+        tabs: [
+          ...currentTabs,
+          {
+            id: newId,
+            title: '',
+            desc1: '',
+            desc2: '',
+            image: '',
+            buttonLink: ''
+          }
+        ]
       };
     });
   };
@@ -171,6 +182,36 @@ const LivingArtCustomization = ({ data, setData }) => {
                     placeholder="Enter second description..." 
                   />
                 </div>
+                <div className="md:col-span-2">
+                  <label
+                    htmlFor={`living-art-button-link-${idx}`}
+                    className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1.5 transition-colors duration-300"
+                  >
+                    Explore the Art - Button Link
+                  </label>
+
+                  <input
+                    id={`living-art-button-link-${idx}`}
+                    type="text"
+                    value={tab.buttonLink || ''}
+                    onChange={e =>
+                      handleTabChange(
+                        idx,
+                        'buttonLink',
+                        e.target.value
+                      )
+                    }
+                    maxLength={2048}
+                    placeholder="/projects or https://example.com/page"
+                    className="w-full px-4 py-3 border border-zinc-200 dark:border-zinc-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-zinc-900/10 dark:focus:ring-zinc-100/10 focus:border-zinc-900 dark:focus:border-zinc-100 transition-colors text-sm bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500"
+                  />
+
+                  <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
+                    Enter a page path or a full URL.
+                    Leave blank to disable this button.
+                  </p>
+                </div>
+
                 <div className="md:col-span-2">
                   <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1.5 transition-colors duration-300">Product Image</label>
                   <ImageField 

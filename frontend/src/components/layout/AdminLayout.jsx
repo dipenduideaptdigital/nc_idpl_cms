@@ -34,7 +34,7 @@ const isDarkMode = useSelector(
 );
 
 const { hasPermission } = usePermission();
-  const roleSlug = user?.systemRole?.slug?.toUpperCase();
+  const roleSlug = typeof user?.systemRole === 'string' ? user.systemRole : user?.systemRole?.slug;
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const mainContentRef = useRef(null);
   const profileDropdownRef = useRef(null);
@@ -169,11 +169,10 @@ const { hasPermission } = usePermission();
     {
       name: 'Prakriti Lab',
       icon: Layers,
-      permission: 'page.edit',
       children: [
-        { name: 'Field Trips', path: '/admin/prakriti-activities/field-trips', permission: 'page.edit' },
-        { name: 'Community Interaction', path: '/admin/prakriti-activities/community-interaction', permission: 'page.edit' },
-        { name: 'Nature Workshops', path: '/admin/prakriti-activities/nature-workshops', permission: 'page.edit' },
+        { name: 'Field Trips', path: '/admin/prakriti-activities/field-trips', allOf: ['page.view', 'page.edit', 'page.publish'] },
+        { name: 'Community Interaction', path: '/admin/prakriti-activities/community-interaction', allOf: ['page.view', 'page.edit', 'page.publish'] },
+        { name: 'Nature Workshops', path: '/admin/prakriti-activities/nature-workshops', allOf: ['page.view', 'page.edit', 'page.publish'] },
       ]
     },
     { name: 'Workshop Pages', icon: FileText, path: '/admin/workshops', permission: 'page.view' },
@@ -181,16 +180,14 @@ const { hasPermission } = usePermission();
     { 
       name: 'Blogs', 
       icon: BookOpen, 
-      permission: 'blog.view',
       children: [
         { name: 'All Posts', path: '/admin/blogs', permission: 'blog.view' },
-        { name: 'Categories & Tags', path: '/admin/blogs/taxonomies', permission: 'blog.view' },
+        { name: 'Categories & Tags', path: '/admin/blogs/taxonomies', permission: 'taxonomy.view' },
       ]
     },
     { 
       name: 'Dynamic Forms', 
       icon: FilePlus, 
-      permission: hasPermission('form.view') ? 'form.view' : 'settings.manage',
       children: [
         { name: 'All Forms', path: '/admin/forms', permission: 'form.view' },
         { name: 'Create Form', path: '/admin/forms/create', permission: 'form.create' },
@@ -203,19 +200,18 @@ const { hasPermission } = usePermission();
     { name: 'FAQ Management', icon: HelpCircle, path: '/admin/faqs', permission: 'faq.view' },
   ];
 
-  const visibleNavItems = navItems.filter(item => {
-    if (item.superAdminOnly && roleSlug !== 'SUPER_ADMIN') return false;
-    if (!item.permission && !item.superAdminOnly) return true;
-    return hasPermission(item.permission);
-  }).map(item => {
-    if (item.children) {
-      return {
-        ...item,
-        children: item.children.filter(child => !child.permission || hasPermission(child.permission))
-      };
-    }
-    return item;
-  });
+  const canAccessNavItem = (item) =>
+    (!item.superAdminOnly || roleSlug === 'SUPER_ADMIN') &&
+    (!item.permission || hasPermission(item.permission)) &&
+    (!item.allOf || item.allOf.every(hasPermission));
+
+  const visibleNavItems = navItems
+    .filter(canAccessNavItem)
+    .map(item => item.children ? {
+      ...item,
+      children: item.children.filter(canAccessNavItem),
+    } : item)
+    .filter(item => !item.children || item.children.length > 0);
 
   const isPathActive = (path) => {
     const currentFull = location.pathname + location.search;

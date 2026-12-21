@@ -62,13 +62,11 @@ const SortableLinkItem = ({ item, index, arrayName, onLinkChange, onDeleteLink }
 
 const FooterCustomization = ({ footerData, onChange, onLinkChange, onAddLink, onDeleteLink, onDragEnd }) => {
   
-  // Setup Drag Sensors
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
   );
 
-  // Common Input Classes
   const inputClassName = "w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-950/50 border border-zinc-200/80 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-zinc-900/10 dark:focus:ring-zinc-100/10 focus:border-zinc-900 dark:focus:border-zinc-100 focus:bg-white dark:focus:bg-zinc-900 transition-all text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-600";
   const labelClassName = "block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2";
 
@@ -146,7 +144,7 @@ const FooterCustomization = ({ footerData, onChange, onLinkChange, onAddLink, on
         </div>
       </div>
 
-      {/* Address & Contacts Section (Merged from V2) */}
+      {/* Address & Contacts Section */}
       <div className="bg-white dark:bg-[#0a0a0a] border border-zinc-200/80 dark:border-zinc-800/80 overflow-hidden transition-colors rounded-2xl shadow-sm">
         <div className="px-6 py-5 sm:px-8 sm:py-6 border-b border-zinc-100 dark:border-zinc-800/80 flex items-center gap-3">
           <div className="p-2 bg-zinc-100 dark:bg-zinc-900 rounded-lg">
@@ -220,7 +218,7 @@ const FooterCustomization = ({ footerData, onChange, onLinkChange, onAddLink, on
         </div>
       </div>
 
-      {/* SOCIAL LINKS (Dnd-Kit Enabled) */}
+      {/* SOCIAL LINKS */}
       <div className="bg-zinc-50/50 dark:bg-[#0a0a0a] border border-zinc-200/80 dark:border-zinc-800/80 overflow-hidden transition-colors rounded-2xl shadow-sm">
         <div className="px-6 py-5 sm:px-8 sm:py-6 border-b border-zinc-100 dark:border-zinc-800/80 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
           <div className="flex items-center gap-3">
@@ -272,7 +270,7 @@ const FooterCustomization = ({ footerData, onChange, onLinkChange, onAddLink, on
         </div>
       </div>
 
-      {/* DYNAMIC COLUMNS (Dnd-Kit Enabled) */}
+      {/* DYNAMIC COLUMNS */}
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
         
         {/* Column 1 */}
@@ -332,7 +330,6 @@ const FooterCustomization = ({ footerData, onChange, onLinkChange, onAddLink, on
           </div>
         </div>
 
-        {/* Column 2 */}
         <div className="bg-zinc-50/50 dark:bg-[#0a0a0a] border border-zinc-200/80 dark:border-zinc-800/80 overflow-hidden transition-colors flex flex-col rounded-2xl shadow-sm">
           <div className="px-4 py-3 sm:px-5 sm:py-4 border-b border-zinc-100 dark:border-zinc-800/80 flex justify-between items-center bg-white dark:bg-transparent">
             <div className="flex items-center gap-3">

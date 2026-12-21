@@ -33,7 +33,6 @@ export default function ActivityDetail({ data = {} }) {
   const heroImage = hero.image ? resolveAssetUrl(hero.image) : fallbackImg;
   const showHeading = hero.showHeading !== undefined ? hero.showHeading : !isWorkshop;
 
-  // Preserve original GetStartedCtaSection fallback unless customized in admin
   const ctaMappedData = {
     isVisible: cta.visible !== false,
     ...(cta.title?.trim() ? { titlePart1: cta.title } : {}),

@@ -47,16 +47,13 @@ const MaintenancePage = ({ data }) => {
         </>
       )}
 
-      {/* Main Content Wrapper */}
       <div className="relative z-10 w-full max-w-4xl flex flex-col items-center text-center animate-in fade-in duration-1000">
 
-        {/* Logo */}
         <div className="mb-12 animate-in slide-in-from-top-8 duration-1000 delay-150 flex flex-col items-center">
           <img src={SubhaakritiLogo} alt="NatureCube" className="h-10 md:h-12 w-auto opacity-90 drop-shadow-lg" />
           <p className="text-[10px] md:text-xs tracking-[0.3em] uppercase text-zinc-400 mt-4 font-semibold drop-shadow-md">The Design People</p>
         </div>
 
-        {/* Animated Icon Wrapper */}
         <div className="relative w-24 h-24 mb-10 flex items-center justify-center animate-in fade-in zoom-in duration-700 delay-300">
           <div className="absolute inset-0 bg-blue-500/20 rounded-full blur-xl animate-pulse"></div>
           <div className="w-20 h-20 bg-zinc-800/80 border border-white/10 rounded-2xl flex items-center justify-center shadow-2xl transform rotate-3 hover:rotate-12 transition-transform duration-500 z-10 backdrop-blur-md">
@@ -67,17 +64,14 @@ const MaintenancePage = ({ data }) => {
           </div>
         </div>
 
-        {/* Title */}
         <h1 className="font-['Outfit'] text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 tracking-tight leading-tight animate-in slide-in-from-bottom-6 duration-700 delay-500 drop-shadow-xl">
           {title || "We're Upgrading"}
         </h1>
 
-        {/* Description */}
         <p className="text-zinc-300 text-sm md:text-lg lg:text-xl leading-relaxed max-w-2xl mx-auto mb-12 font-light animate-in slide-in-from-bottom-6 duration-700 delay-700 drop-shadow-md">
           {description || "Our digital space is undergoing a premium makeover. We are working diligently behind the scenes and will be back shortly with an improved experience."}
         </p>
 
-        {/* ETA Badge */}
         {estimatedCompletion && (
           <div className="inline-flex items-center gap-3 bg-zinc-900/60 backdrop-blur-md border border-zinc-800/80 text-zinc-300 px-6 py-3 rounded-full text-sm font-medium mb-12 shadow-inner animate-in fade-in duration-700 delay-1000">
             <Clock className="w-4 h-4 text-orange-400" />
@@ -91,7 +85,6 @@ const MaintenancePage = ({ data }) => {
           </div>
         )}
 
-        {/* Contact Links */}
         <div className="w-full pt-6 animate-in fade-in duration-700 delay-1000">
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
             {supportEmail && (
@@ -111,7 +104,6 @@ const MaintenancePage = ({ data }) => {
 
       </div>
 
-      {/* Decorative vertical lines */}
       <div className="absolute top-0 bottom-0 left-6 md:left-12 border-l border-white/5 pointer-events-none hidden sm:block"></div>
       <div className="absolute top-0 bottom-0 right-6 md:right-12 border-r border-white/5 pointer-events-none hidden sm:block"></div>
     </div>

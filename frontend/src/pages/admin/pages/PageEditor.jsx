@@ -21,6 +21,7 @@ import { Puck } from '@measured/puck';
 import '@measured/puck/puck.css';
 import { ncPuckConfig } from '../../../config/ncPuck.config';
 import Can from '../../../components/shared/Can';
+import { usePermission } from '../../../hooks/usePermission';
 import MediaPickerModal from '../../../components/admin/MediaPickerModal';
 import { resolveAssetUrl } from '../../../utils/assetResolver';
 
@@ -30,6 +31,7 @@ import { TemplateEditor } from '../../../components/admin/editor/TemplateEditor'
 import { generateDefaultContent } from '../../../templates/shared/utils/contentGenerator';
 
 const PageEditor = () => {
+  const { hasPermission } = usePermission();
   const { id } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
@@ -454,6 +456,7 @@ const PageEditor = () => {
 
           <button
             type="button"
+            disabled={!hasPermission('page.publish')}
             onClick={() => {
               setIsScheduling(!isScheduling);
               if (isScheduling) setFormData(p => ({ ...p, scheduledUpdateAt: '' }));
@@ -471,6 +474,7 @@ const PageEditor = () => {
           {formData.scheduledUpdateAt && (
             <button
               type="button"
+              disabled={!hasPermission('page.publish')}
               onClick={handleDiscardSchedule}
               className="h-[42px] px-4 rounded-xl border border-red-200 dark:border-red-500/30 bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-500/20 text-sm font-semibold transition-colors flex items-center gap-2 shadow-sm"
               title="Discard future updates and revert to live version"

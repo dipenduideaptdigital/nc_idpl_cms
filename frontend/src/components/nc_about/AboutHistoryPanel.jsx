@@ -1,7 +1,6 @@
 import React from 'react';
 import adaLogo from '../../assets/nc_logo/ada.jpg';
 import person2 from '../../assets/nc_about/person2.png';
-// import naturecubeLogo from '../../assets/nc_logo/WebsiteLogoWhite03.png';
 import naturecubeLogo from '../../assets/nc_logo/image 14.png';
 import { resolveAssetUrl } from '../../utils/assetResolver';
 

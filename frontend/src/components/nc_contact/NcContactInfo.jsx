@@ -23,7 +23,6 @@ const NcContactInfo = ({ data }) => {
   const cleanPhone1 = phone1.replace(/[^0-9+]/g, '');
   const cleanPhone2 = phone2 ? phone2.replace(/[^0-9+]/g, '') : '';
 
-  // Experience Centre
   const experienceTitle =
     data?.experienceTitle?.trim() || 'Experience Centre';
 
@@ -36,7 +35,6 @@ const NcContactInfo = ({ data }) => {
   const cleanExperiencePhone =
     experiencePhone.replace(/[^0-9+]/g, '');
 
-  // Corporate Office
   const corporateTitle =
     data?.corporateTitle?.trim() || 'Corporate';
 
@@ -49,7 +47,6 @@ const NcContactInfo = ({ data }) => {
   const cleanCorporatePhone =
     corporatePhone.replace(/[^0-9+]/g, '');
 
-  // === NEW DYNAMIC FORM INTEGRATION ===
   const assignedSlug = data?.assignedFormSlug || '';
   
   const { 
@@ -60,10 +57,8 @@ const NcContactInfo = ({ data }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (assignedSlug && schema) {
-      // Dynamic Submission through our hook
       await submitForm();
     } else {
-      // Fallback if admin hasn't assigned a form
       alert("No dynamic form assigned to this page. Please assign one from admin settings.");
     }
   };
@@ -73,10 +68,8 @@ const NcContactInfo = ({ data }) => {
       
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
 
-        {/* Header Title & Floating Fish Section */}
         <div className="relative mb-6 md:mb-14">
           
-          {/* Top Left Organic Watercolor Bush Image behind Our Contacts */}
           <div className="absolute -top-12 -left-20 sm:-top-20 sm:-left-28 md:-top-32 md:-left-40 lg:-top-50 lg:-left-90 w-[250px] h-[250px] sm:w-[350px] sm:h-[350px] md:w-[450px] md:h-[450px] lg:w-[540px] lg:h-[500px] pointer-events-none brightness-100 opacity-90 z-0 rotate-4">
             <img 
               src={bushBg} 
@@ -94,8 +87,6 @@ const NcContactInfo = ({ data }) => {
             </p>
           </div>
 
-          {/* Floating Fishes from nc_mandala */}
-          {/* Background Fish (Small, Blurred, Top Right) */}
           <SwimmingFish depth="background" className="absolute right-5 md:right-4 lg:right-[-10px] -top-2 md:-top-10 lg:-top-14 w-14 sm:w-16 md:w-28 lg:w-40 pointer-events-none z-10">
             <img 
               src={fishImg} 
@@ -104,7 +95,6 @@ const NcContactInfo = ({ data }) => {
             />
           </SwimmingFish>
 
-          {/* Foreground Fish (Large, Sharp, Bottom Left) */}
           <SwimmingFish className="absolute right-1 md:right-6 lg:right-40 top-7 md:top-10 w-20 sm:w-24 md:w-36 lg:w-[180px] pointer-events-none z-20">
             <img 
               src={fishImg} 
@@ -114,10 +104,8 @@ const NcContactInfo = ({ data }) => {
           </SwimmingFish>
         </div>
 
-        {/* Main Floating Contact Form Box */}
         <div className="bg-white rounded-3xl md:rounded-[40px] shadow-[0_15px_45px_rgba(0,0,0,0.035)] border border-[#6CA844] p-4 sm:p-6 md:p-10 lg:p-14 relative z-10 overflow-hidden mb-8 md:mb-24">
           
-          {/* Right Side Organic Watercolor Bush Image inside card */}
           <div className="absolute top-[-50px] right-[-50px] lg:top-[-100px] lg:right-[-100px] w-[400px] sm:w-[600px] lg:w-[620px] pointer-events-none opacity-90 z-0 transform rotate-135">
             <img 
               src={bushBg2} 
@@ -128,27 +116,21 @@ const NcContactInfo = ({ data }) => {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-8 lg:gap-6 items-stretch relative z-10">
 
-            {/* Left Form Section */}
             <div className="min-w-0 lg:col-span-7 flex flex-col justify-between relative z-10 pr-0 lg:pr-6">
               
               <form onSubmit={handleSubmit} className="space-y-6 sm:space-y-7">
 
-                {/* Glass Lighting Success Popup Modal */}
                 {formStatus.state === 'success' && (
                   <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 bg-zinc-900/50 backdrop-blur-sm animate-in fade-in duration-300">
                     
-                    {/* The Glass Modal */}
                     <div className="relative w-full max-w-sm p-8 text-center overflow-hidden rounded-[32px] bg-white/60 dark:bg-black/40 backdrop-blur-xl border border-white/60 dark:border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.12)] animate-in zoom-in-95 slide-in-from-bottom-4 duration-500">
                       
-                      {/* Subtle Lighting / Glow Effects behind the glass */}
                       <div className="absolute -top-20 -left-20 w-56 h-56 bg-[#7BA641]/40 dark:bg-[#7BA641]/30 blur-[50px] rounded-full pointer-events-none"></div>
                       <div className="absolute -bottom-20 -right-20 w-56 h-56 bg-blue-400/20 dark:bg-blue-500/20 blur-[50px] rounded-full pointer-events-none"></div>
                       
-                      {/* Inner Glass Reflection */}
                       <div className="absolute inset-0 bg-gradient-to-br from-white/40 to-white/5 dark:from-white/10 dark:to-transparent pointer-events-none rounded-[32px]"></div>
 
                       <div className="relative z-10">
-                        {/* Glowing Icon Container */}
                         <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-[#7BA641]/20 border border-[#7BA641]/30 flex items-center justify-center shadow-[0_0_30px_rgba(123,166,65,0.3)] backdrop-blur-md">
                           <CheckCircle className="w-10 h-10 text-[#7BA641] drop-shadow-lg" />
                         </div>
@@ -164,7 +146,6 @@ const NcContactInfo = ({ data }) => {
                   </div>
                 )}
 
-                {/* Error Banner */}
                 {formStatus.state === 'error' && (
                   <div className="bg-red-50 dark:bg-red-500/10 text-red-800 dark:text-red-400 p-4 rounded-xl flex items-center gap-3 text-sm font-medium border border-red-200 dark:border-red-500/20 mb-6 animate-in fade-in">
                     <AlertCircle className="w-5 h-5 shrink-0" />
@@ -172,7 +153,6 @@ const NcContactInfo = ({ data }) => {
                   </div>
                 )}
 
-                {/* Dynamic Input Fields Grid with Legacy CSS */}
                 {formStatus.state === 'loading' ? (
                   <div className="flex justify-center py-10">
                     <Loader2 className="w-8 h-8 animate-spin text-zinc-400" />
@@ -232,7 +212,6 @@ const NcContactInfo = ({ data }) => {
                             />
                           )}
                           
-                          {/* Field level validation errors from Zod */}
                           {hasError && (
                             <span className="text-[10px] text-red-500 mt-1 font-medium tracking-wide">
                               {fieldErrors[field.key]}
@@ -246,7 +225,6 @@ const NcContactInfo = ({ data }) => {
                   <p className="text-sm text-zinc-500 italic">No form assigned or form is currently unavailable.</p>
                 )}
 
-                {/* Submit Button */}
                 <div className="pt-3">
                   <button
                     type="submit"
@@ -267,7 +245,6 @@ const NcContactInfo = ({ data }) => {
               </form>
             </div>
 
-            {/* Right Card Panel */}
             <div className="lg:col-span-5 flex flex-col justify-center items-start text-left min-w-0 pl-0 lg:pl-10 pt-4 pb-2 md:py-4 relative z-10 md:mt-8 lg:mt-0">
               <h3 className="font-kanit text-3xl sm:text-4xl md:text-5xl lg:text-[50px] font-semibold text-[#06232B] tracking-tight leading-[1.1]">
                 Questions?
@@ -294,13 +271,10 @@ const NcContactInfo = ({ data }) => {
 
         </div>
 
-        {/* Bottom Details Section */}
         <div className="space-y-9 md:space-y-20">
 
-          {/* Row 1: 3 Circular Icon Contacts */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8 items-start md:items-center justify-between border-b border-[#6CA844] pb-6 md:pb-12">
             
-            {/* Email Contact */}
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-full bg-[#edf5e6] flex items-center justify-center shrink-0">
                 <img src={expIcon} alt="Email" className="w-12 h-12 object-contain" />
@@ -310,7 +284,6 @@ const NcContactInfo = ({ data }) => {
               </a>
             </div>
 
-            {/* Address Contact */}
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-full bg-[#edf5e6] flex items-center justify-center shrink-0">
                 <img src={locIcon} alt="Location" className="w-12 h-12 object-contain" />
@@ -320,7 +293,6 @@ const NcContactInfo = ({ data }) => {
               </p>
             </div>
 
-            {/* Phone Contact */}
             <div className="flex items-center gap-4">
               <img src={callIcon} alt="Phone" className="w-12 h-12 object-contain shrink-0" />
               <div className="flex flex-col min-w-0 text-sm font-outfit text-zinc-800 [overflow-wrap:anywhere]">
@@ -331,10 +303,8 @@ const NcContactInfo = ({ data }) => {
 
           </div>
                     
-          {/* Row 2: Experience Centre & Corporate Offices */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-16 max-w-4xl">
 
-            {/* Experience Centre */}
             <div className="flex flex-col">
               <h4 className="text-xl sm:text-2xl font-reem text-zinc-900 mb-3">
                 {experienceTitle}
@@ -362,7 +332,6 @@ const NcContactInfo = ({ data }) => {
               </div>
             </div>
 
-            {/* Corporate */}
             <div className="flex flex-col">
               <h4 className="text-xl sm:text-2xl font-reem text-zinc-900 mb-3">
                 {corporateTitle}

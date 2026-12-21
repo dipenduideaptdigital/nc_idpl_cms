@@ -5,7 +5,7 @@ import Reveal from '../animations/Reveal';
 import BlogDetailHero from '../components/blog/BlogDetailHero';
 import BlogBlockParser from '../components/blog/BlogBlockParser';
 import BlogSidebar from '../components/blog/BlogSidebar';
-// import BlogReviews from '../components/blog/BlogReviews';
+import BlogReviews from '../components/blog/BlogReviews';
 import GetStartedCtaSection from '../components/nature_homepage/GetStartedCtaSection';
 import apiClient from '../api/client';
 import SEOHead from '../components/shared/SEOHead';
@@ -82,11 +82,9 @@ const BlogDetail = () => {
       <div className="container mx-auto px-4 md:px-8 max-w-7xl mt-16 mb-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
 
-          {/* Left Column: Article Body */}
           <div className="lg:col-span-8">
             <article className="bg-transparent">
 
-              {/* Header Badges */}
               <Reveal direction="right" duration={0.4} amount="some" className="mb-6" contentClassName="flex flex-wrap items-center gap-4">
                 {blog.categories?.map(cat => (
                   <span key={cat.id} className="px-4 py-1.5 bg-[#6CA844] text-white text-xs font-bold rounded-full uppercase tracking-widest">
@@ -105,12 +103,9 @@ const BlogDetail = () => {
                 </h1>
               </Reveal>
 
-              {/* Layout Renderer (JSON to HTML) */}
               <div className="blog-content-wrapper">
                 <BlogBlockParser contentPayload={blog.content} animateText />
               </div>
-
-              {/* Dynamic Previous / Next Navigation */}
               <div className="flex flex-col md:flex-row justify-between items-start border-y-2 border-zinc-200 pt-8 pb-8 mt-16 mb-8 gap-8">
                 {navigationSiblings?.prev ? (
                   <Link to={`/blog/${navigationSiblings.prev.slug}`} className="group w-full md:w-1/2 flex flex-col items-start">
@@ -135,12 +130,12 @@ const BlogDetail = () => {
                 )}
               </div>
 
-              {/* Customer Reviews Section */}
-              {/* <BlogReviews /> */}
+              {blog.allowFeedback === true && (
+                <BlogReviews key={blog.id} slug={blog.slug} />
+              )}
             </article>
           </div>
 
-          {/* Right Column: Shared Relational Sidebar */}
           <div className="lg:col-span-4">
             <BlogSidebar animateText
               sidebarData={sidebar}

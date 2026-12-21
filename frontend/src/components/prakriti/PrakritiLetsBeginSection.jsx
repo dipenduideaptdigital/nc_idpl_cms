@@ -25,7 +25,6 @@ const PrakritiLetsBeginSection = ({ data }) => {
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-10 lg:gap-12 items-center">
           
-          {/* Left Column: Heading, Intro & Store CTA */}
           <div className="md:col-span-6 space-y-6 sm:space-y-8">
             <span className="text-xs font-semibold tracking-[0.2em] text-[#7BA641] uppercase block">
               Prakriti Lab Studio
@@ -39,7 +38,6 @@ const PrakritiLetsBeginSection = ({ data }) => {
               dangerouslySetInnerHTML={{ __html: description }}
             />
 
-            {/* Store Link & Button */}
             <div className="flex items-center gap-6 sm:gap-8 flex-wrap pt-4 sm:pt-6">
               <span className="text-xl sm:text-2xl font-bold tracking-tight text-[#1c2826]">
                 {storeUrlText}
@@ -53,11 +51,9 @@ const PrakritiLetsBeginSection = ({ data }) => {
             </div>
           </div>
 
-          {/* Right Column: 2 Overlapping Gallery Image Frames */}
           <div className="md:col-span-6 relative w-full max-w-[360px] xs:max-w-[420px] sm:max-w-[500px] md:max-w-none mx-auto md:ml-0">
             <div className="relative flex justify-start md:justify-end pb-8 sm:pb-12 md:pb-16 pr-4 sm:pr-8 md:pr-10">
               
-              {/* Primary Main Image Frame */}
               <div className="w-[66%] sm:w-[300px] md:w-[270px] lg:w-[340px] xl:w-[380px] h-[230px] xs:h-[280px] sm:h-[370px] md:h-[330px] lg:h-[405px] xl:h-[450px] rounded-sm overflow-hidden shadow-xl bg-zinc-100 transition-transform duration-500 hover:scale-[1.01]">
                 <img
                   src={imageMainSrc}
@@ -66,7 +62,6 @@ const PrakritiLetsBeginSection = ({ data }) => {
                 />
               </div>
 
-              {/* Secondary Overlapping Image Frame */}
               <div className="absolute bottom-0 right-0 sm:right-2 w-[54%] sm:w-[220px] md:w-[240px] lg:w-[280px] h-[170px] xs:h-[210px] sm:h-[250px] md:h-[270px] lg:h-[300px] rounded-sm overflow-hidden shadow-2xl bg-zinc-100 z-10 border-4 border-white transition-transform duration-500 hover:scale-[1.02]">
                 <img
                   src={imageOverlaySrc}

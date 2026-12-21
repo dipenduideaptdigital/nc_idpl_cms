@@ -89,7 +89,6 @@ const BlogContent = () => {
       newParams.delete(key);
     }
 
-    // Reset pagination whenever a filter changes
     if (key !== 'page') {
       newParams.delete('page');
     }
@@ -117,13 +116,12 @@ const BlogContent = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12">
 
-        {/* Left Column: Blog Posts Engine */}
+        {/*  Blog Posts Engine */}
         <div ref={resultsRef} aria-busy={loading} className="scroll-mt-28 lg:col-span-8 space-y-9 md:space-y-16">
           <p role="status" className="sr-only">
             {loading ? "Updating articles" : !loadFailed && (posts.length ? posts.length + " articles shown" : "No articles found")}
           </p>
           {loading && !hasLoaded ? (
-            // Zero Layout Shift (CLS) Skeleton Loaders
             [...Array(3)].map((_, i) => (
               <div key={i} className="animate-pulse">
                 <div className="w-full h-[400px] bg-zinc-200 rounded-none mb-6"></div>
@@ -180,7 +178,6 @@ const BlogContent = () => {
               </article>
             ))
           ) : (
-            // No Results Fallback UI
             <div className="text-center py-10 md:py-20 bg-white rounded-3xl border border-zinc-100 shadow-sm">
               <h3 className="text-2xl font-bold text-zinc-900 mb-2">{loadFailed ? "Articles could not be loaded" : "No Articles Found"}</h3>
               <p className="text-zinc-500 mb-6">{loadFailed ? "Try searching again or clear your filters." : "No posts match your current filters."}</p>
@@ -196,10 +193,9 @@ const BlogContent = () => {
             </div>
           )}
 
-          {/* Pagination Engine */}
           {meta && meta.totalPages > 1 && (
             <div className="flex justify-center items-center gap-3 md:gap-8 mt-6 md:mt-16 pt-2 md:pt-4 w-full mx-auto font-kanit">
-              {/* Previous Page Arrow */}
+              
               {currentPage > 1 && (
                 <button 
                   onClick={() => updateFilters('page', currentPage - 1)}
@@ -234,7 +230,6 @@ const BlogContent = () => {
                 );
               })}
 
-              {/* Next Page Arrow */}
               {currentPage < meta.totalPages && (
                 <button 
                   onClick={() => updateFilters('page', currentPage + 1)}
@@ -248,7 +243,6 @@ const BlogContent = () => {
           )}
         </div>
 
-        {/* Right Column: Shared Relational Sidebar */}
         <div className="lg:col-span-4">
           <BlogSidebar
             sidebarData={sidebarData}

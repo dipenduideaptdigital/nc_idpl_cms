@@ -14,7 +14,7 @@ export const DynamicFormField = ({ field, value, error, onChange, disabled }) =>
         </div>
       );
     }
-    return null; // Silent fail in production
+    return null; 
   }
 
   const Component = registryEntry.component;

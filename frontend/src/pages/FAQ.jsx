@@ -94,7 +94,6 @@ const openQuestion = hoveredQuestion ?? activeQuestion;
                     ${isOpen ? 'bg-[#f5f8f2]' : 'bg-transparent'}
                   `}
                 >
-                  {/* Question */}
                   <h2 className="m-0">
                     <button
                       id={`faq-question-${item.id}`}
@@ -140,7 +139,6 @@ const openQuestion = hoveredQuestion ?? activeQuestion;
                     </button>
                   </h2>
 
-                  {/* Animated Answer */}
                   <div
                     id={`faq-answer-${item.id}`}
                     role="region"

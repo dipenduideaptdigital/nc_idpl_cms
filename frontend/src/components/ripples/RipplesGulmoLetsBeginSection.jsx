@@ -39,8 +39,6 @@ const RipplesGulmoLetsBeginSection = ({ data }) => {
       <div className="max-w-6xl mx-auto">
         <div className="relative flex flex-col md:flex-row gap-8 md:gap-10 lg:gap-12 items-center">
           
-          {/* Left Column: Heading, Intro & Store CTA */}
-          
           <div className="w-full md:w-1/2 min-w-0 space-y-6 md:space-y-8 md:pr-4 text-left">
             <m.h2 {...slide()} className="text-4xl sm:text-5xl md:text-6xl lg:text-[72px] font-reem tracking-tighter text-[#1c2826] leading-none">
               {data?.title || "Let's begin"}
@@ -50,7 +48,6 @@ const RipplesGulmoLetsBeginSection = ({ data }) => {
               {data?.description || 'Founded in 2014 with a vision of promoting ethical fish keeping, Ripples brings over 40 years of expertise to hobbyists in Kolkata and India.'}
             </m.p>
 
-            {/* Store Link & Button */}
             <div className="flex items-center justify-between w-full max-w-[500px] gap-4 pt-4 sm:pt-6 flex-wrap">
               <m.span {...slide()} className="text-lg sm:text-xl md:text-[22px] font-black tracking-tight text-[#1c2826]">
                 {data?.storeUrlText || 'naturecube.store'}
@@ -67,11 +64,9 @@ const RipplesGulmoLetsBeginSection = ({ data }) => {
               
           </div>
 
-          {/* Right Column: 2 Overlapping Gallery Image Frames (Fluid Responsive Layout) */}
           <div className="relative flex justify-center w-full md:w-1/2 min-w-0 pt-4 md:pt-0">
             <div className="relative w-full max-w-[550px] aspect-[550/650]">
               
-              {/* Primary Main Image Frame */}
               <m.div {...slide(0.1, '100vw')} className="absolute top-0 left-0 w-[70%] aspect-[380/450] rounded-xs overflow-hidden shadow-xl bg-zinc-100 transition-[scale] duration-500 hover:scale-[1.01]">
                 <img
                   src={mainImgSrc}
@@ -80,7 +75,6 @@ const RipplesGulmoLetsBeginSection = ({ data }) => {
                 />
               </m.div>
 
-              {/* Secondary Overlapping Image Frame */}
               <m.div {...slide(0.45, '100vw')} className="absolute bottom-0 right-[7%] w-[54%] aspect-[280/300] rounded-xs overflow-hidden shadow-2xl bg-zinc-100 z-10 border-2 border-white transition-[scale] duration-500 hover:scale-[1.02]">
                 <img
                   src={overlayImgSrc}

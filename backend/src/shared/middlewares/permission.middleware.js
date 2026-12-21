@@ -1,5 +1,16 @@
 import { StatusCodes } from "http-status-codes";
 import { AppError } from "../errors/AppError.js";
+import { hasPermission } from "../utils/permissionPolicy.js";
+
+export const requireAnyPermission = (...permissions) => (req, res, next) => {
+  if (!req.user) {
+    return next(new AppError("Authentication required.", StatusCodes.UNAUTHORIZED));
+  }
+  if (permissions.some((permission) => hasPermission(req.user, permission))) {
+    return next();
+  }
+  return next(new AppError("Required permission missing.", StatusCodes.FORBIDDEN));
+};
 
 export const requirePermission = (requiredPermission) => {
   return (req, res, next) => {
@@ -10,22 +21,7 @@ export const requirePermission = (requiredPermission) => {
         throw new AppError("Authentication required. Token missing or invalid.", StatusCodes.UNAUTHORIZED);
       }
 
-      const systemRoleSlug = typeof user.systemRole === 'string' ? user.systemRole : user.systemRole?.slug;
-
-      // SUPER_ADMIN Absolute Bypass
-      if (systemRoleSlug === "SUPER_ADMIN") {
-        return next();
-      }
-
-      // Extract embedded permissions from JWT
-      const userPermissions = user.permissions || [];
-
-      //  O(1) Set Check
-      const permissionsSet = new Set(userPermissions);
-
-      if (permissionsSet.has(requiredPermission)) {
-        return next();
-      }
+      if (hasPermission(user, requiredPermission)) return next();
 
       // Access Denied Fallback
       throw new AppError(

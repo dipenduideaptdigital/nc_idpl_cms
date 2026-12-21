@@ -29,7 +29,6 @@ const ImageField = ({ value, onChange, variant = 'default' }) => {
             className={isLogoPreview ? 'h-full w-full object-contain scale-125' : 'w-full h-full object-cover'}
           />
 
-          {/* Overlay Actions */}
           <div className="absolute inset-0 bg-black/50 dark:bg-black/70 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity flex flex-col items-center justify-center gap-3 backdrop-blur-[2px]">
             <button
               type="button"
@@ -64,7 +63,6 @@ const ImageField = ({ value, onChange, variant = 'default' }) => {
         </div>
       )}
 
-      {/* Render the Modal outside the normal flow */}
       <MediaPickerModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}

@@ -150,9 +150,9 @@ const MediaPickerModal = ({ isOpen, onClose, onSelect }) => {
           )}
         </div>
 
-        {/* Modal Footer (with Pagination inside) */}
+        {/* Modal Footer */}
         <div className="px-6 py-4 border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex items-center justify-between shrink-0 transition-colors duration-300">
-          {/* Pagination Controls */}
+          
           <div className="flex items-center gap-3">
             {meta?.totalPages > 1 && (
               <>

@@ -20,7 +20,7 @@ const AboutProcessBlock = ({ backgroundImage, steps = [] }) => {
 
   return (
     <section className="w-full h-auto lg:h-screen relative overflow-hidden font-['Outfit',sans-serif] py-12 sm:py-16 lg:py-0 flex flex-col justify-center">
-      {/* Background Image */}
+
       <div className="absolute inset-0 z-0">
         <img 
           src={bgImageUrl} 

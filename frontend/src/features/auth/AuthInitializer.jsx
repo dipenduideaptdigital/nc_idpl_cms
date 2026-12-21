@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { verifySession } from './authThunks';
-import { logout } from './authSlice';
+import { logout, syncRefreshedUser } from './authSlice';
 
 const AuthInitializer = ({ children }) => {
   const dispatch = useDispatch();
@@ -18,16 +18,22 @@ const AuthInitializer = ({ children }) => {
       dispatch(logout());
     };
 
+    const handlePermissionsRefreshed = (event) => {
+      dispatch(syncRefreshedUser(event.detail));
+    };
+
     window.addEventListener(
       'auth:logout',
       handleLogout
     );
+    window.addEventListener('auth:permissions-refreshed', handlePermissionsRefreshed);
 
     return () => {
       window.removeEventListener(
         'auth:logout',
         handleLogout
       );
+      window.removeEventListener('auth:permissions-refreshed', handlePermissionsRefreshed);
     };
   }, [dispatch]);
 

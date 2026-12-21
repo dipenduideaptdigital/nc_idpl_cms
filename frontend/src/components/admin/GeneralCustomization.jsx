@@ -20,7 +20,7 @@ const GeneralCustomization = ({ generalData, onChange }) => {
         <div className="space-y-4">
           <label className="block text-sm font-medium text-zinc-700">Active Homepage Layout</label>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* Main Homepage Option */}
+            
             <label className={`relative flex cursor-pointer rounded-xl border p-4 transition-all hover:bg-zinc-50 ${generalData.landingPage === 'default' ? 'border-zinc-900 bg-zinc-50/50 shadow-sm ring-1 ring-zinc-900' : 'border-zinc-200'}`}>
               <input
                 type="radio"
@@ -39,7 +39,6 @@ const GeneralCustomization = ({ generalData, onChange }) => {
               </span>
             </label>
 
-            {/* Reference Homepage Option */}
             <label className={`relative flex cursor-pointer rounded-xl border p-4 transition-all hover:bg-zinc-50 ${generalData.landingPage === 'reference' ? 'border-zinc-900 bg-zinc-50/50 shadow-sm ring-1 ring-zinc-900' : 'border-zinc-200'}`}>
               <input
                 type="radio"

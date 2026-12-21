@@ -22,7 +22,7 @@ const getSystemRoleSlug = (req) =>
     : req.user?.systemRole?.slug;
 
 const requirePublishPermissionWhenPublished = (req, res, next) => {
-  if (req.body?.status !== "PUBLISHED") return next();
+  if (!["PUBLISHED", "SCHEDULED"].includes(req.body?.status)) return next();
 
   if (getSystemRoleSlug(req) === "SUPER_ADMIN") return next();
 

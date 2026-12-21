@@ -9,10 +9,12 @@ import {
 } from 'lucide-react';
 import DynamicBlockEditor from '../../../components/admin/DynamicBlockEditor';
 import Can from '../../../components/shared/Can';
+import { usePermission } from '../../../hooks/usePermission';
 import PreviewManager from '../../../components/admin/PreviewManager';
 import MediaPickerModal from '../../../components/admin/MediaPickerModal';
 
 const BlogEditor = () => {
+  const { hasPermission } = usePermission();
   const { id } = useParams();
   const navigate = useNavigate();
   const isEditMode = !!id;
@@ -42,6 +44,7 @@ const BlogEditor = () => {
     title: '', slug: '', excerpt: '', status: 'DRAFT', publishedAt: '',
     categoryIds: [], tagIds: [], featuredImageId: null, content: { blocks: [] },
     isFeatured: false,
+    allowFeedback: true,
     metaTitle: '', metaDescription: '', metaKeywords: '',
     includeInSitemap: true, noIndex: false, noFollow: false, 
     canonicalUrl: '', ogTitle: '', ogDescription: '', ogImageId: null
@@ -88,6 +91,7 @@ const BlogEditor = () => {
         content: data.content ?? { blocks: [] },
 
         isFeatured: data.isFeatured ?? false,
+        allowFeedback: data.allowFeedback ?? true,
 
         // SEO fields
         metaTitle: data.metaTitle ?? '',
@@ -155,6 +159,7 @@ const BlogEditor = () => {
       status: data.status,
       content: data.content,
       isFeatured: data.isFeatured,
+      allowFeedback: data.allowFeedback,
 
       // Taxonomies
       categoryIds: data.categoryIds,
@@ -279,6 +284,7 @@ const BlogEditor = () => {
 
           <button
             type="button"
+            disabled={!hasPermission('blog.publish')}
             onClick={() => {
               setIsScheduling(!isScheduling);
               if (isScheduling) setFormData(p => ({ ...p, publishedAt: '' }));
@@ -296,6 +302,7 @@ const BlogEditor = () => {
           {formData.status === 'SCHEDULED' && isEditMode && (
             <button
               type="button"
+              disabled={!hasPermission('blog.publish')}
               onClick={handleDiscardSchedule}
               className="h-[42px] px-4 rounded-xl border border-red-200 dark:border-red-500/30 bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-500/20 text-sm font-semibold transition-colors flex items-center gap-2 shadow-sm"
               title="Discard schedule and move to Draft"
@@ -442,6 +449,39 @@ const BlogEditor = () => {
                 ))}
               </div>
             </div>
+          </div>
+
+          {/* Reader Engagement */}
+          <div className="bg-white dark:bg-zinc-900 p-6 rounded-2xl border border-zinc-100 dark:border-zinc-800">
+            <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-100 mb-4">
+              Reader Engagement
+            </h2>
+            <label className="flex items-start justify-between gap-4 cursor-pointer">
+              <span className="min-w-0">
+                <span className="block text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+                  Allow comments &amp; reviews
+                </span>
+                <span className="block mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                  Guests can share feedback on this post. Turning this off hides the section
+                  and prevents new submissions without deleting existing comments.
+                </span>
+              </span>
+              <input
+                type="checkbox"
+                role="switch"
+                aria-label="Allow comments and reviews"
+                checked={formData.allowFeedback}
+                onChange={(e) => setFormData((prev) => ({
+                  ...prev,
+                  allowFeedback: e.target.checked,
+                }))}
+                className="peer sr-only"
+              />
+              <span
+                aria-hidden="true"
+                className="relative mt-1 h-6 w-11 shrink-0 rounded-full bg-zinc-300 transition-colors dark:bg-zinc-700 peer-checked:bg-emerald-600 peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-500 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-white dark:peer-focus-visible:ring-offset-zinc-900 after:absolute after:top-0.5 after:left-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-transform after:content-[''] peer-checked:after:translate-x-5"
+              />
+            </label>
           </div>
 
           {/* SEO ENGINE BLOCK */}

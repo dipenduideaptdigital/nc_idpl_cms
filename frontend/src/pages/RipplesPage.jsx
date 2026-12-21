@@ -13,20 +13,15 @@ const RipplesPage = () => {
 
   return (
     <div className="w-full min-h-screen bg-[#070e06] text-white font-sans antialiased">
-      {/* Hero Section */}
       <RipplesHero />
       <RipplesBreadcrumb />
 
-      {/* Intro & Takashi Amano Quote Section */}
       <RipplesIntroSection />
 
-      {/* What is Nature Aquarium & Our Projects Section */}
       <RipplesNatureAquariumSection />
 
-      {/* Let's Begin Section */}
       <RipplesLetsBeginSection />
 
-      {/* Get Started CTA Section */}
       <GetStartedCtaSection />
     </div>
   );

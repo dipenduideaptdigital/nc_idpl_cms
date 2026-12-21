@@ -1,6 +1,5 @@
 import { pagesApi } from './pages';
 
-// Include older records beyond the API's 100-page-record limit.
 export async function getPublicWorkshopPages() {
   const workshops = [];
   let page = 1;

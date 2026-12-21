@@ -103,19 +103,16 @@ const WhatsAppChatbot = ({ isOpen, onClose, configuredPhoneNumber, configuredDef
   
   const chatEndRef = useRef(null);
   
-  // Format clean digits (e.g. "+91 9831-637-409" -> "919831637409")
   const rawNumber = (configuredPhoneNumber || '919831637409').replace(/[^0-9]/g, '');
   const phoneNumber = rawNumber || '919831637409';
   const customMessage = configuredDefaultMessage || "Hi Naturecube, I am interested in your interior design services.";
   const defaultWhatsAppUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(customMessage)}`;
 
-  // Helper to format current time
   const getCurrentTime = () => {
     const now = new Date();
     return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   };
 
-  // Initialize welcome message
   useEffect(() => {
     if (isOpen && messages.length === 0) {
       setIsTyping(true);
@@ -134,7 +131,6 @@ const WhatsAppChatbot = ({ isOpen, onClose, configuredPhoneNumber, configuredDef
     }
   }, [isOpen]);
 
-  // Scroll to bottom on new messages
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isTyping]);
@@ -142,7 +138,6 @@ const WhatsAppChatbot = ({ isOpen, onClose, configuredPhoneNumber, configuredDef
   const handleOptionClick = (option) => {
     if (isTyping) return;
 
-    // 1. Add User selection bubble
     const userMsgId = `user_${Date.now()}`;
     const userMsg = {
       id: userMsgId,
@@ -153,7 +148,6 @@ const WhatsAppChatbot = ({ isOpen, onClose, configuredPhoneNumber, configuredDef
     
     setMessages(prev => [...prev, userMsg]);
 
-    // 2. Perform actions or load next step
     if (option.action === 'whatsapp') {
       const stepData = chatbotSteps[currentStep];
       const textMessage = stepData.finalMessage || 'Hi Naturecube, I would like to connect with a designer.';
@@ -166,7 +160,6 @@ const WhatsAppChatbot = ({ isOpen, onClose, configuredPhoneNumber, configuredDef
       setCurrentStep(option.nextStep);
       setIsTyping(true);
 
-      // Simulate typing indicator
       const timer = setTimeout(() => {
         const stepData = chatbotSteps[option.nextStep];
         const botMsgId = `bot_${Date.now()}`;
@@ -215,12 +208,10 @@ const WhatsAppChatbot = ({ isOpen, onClose, configuredPhoneNumber, configuredDef
 
   if (!isOpen) return null;
 
-  // Active options based on current step
   const activeOptions = chatbotSteps[currentStep]?.options || [];
 
   return (
     <div className="fixed bottom-24 right-6 z-[9999] w-[calc(100vw-2rem)] sm:w-[380px] h-[500px] bg-zinc-50 rounded-2xl shadow-2xl flex flex-col border border-zinc-200/80 overflow-hidden animate-fade-in-down select-none font-sans">
-      {/* Header */}
       <div className="bg-gradient-to-r from-emerald-600 to-teal-700 text-white px-4 py-3 flex items-center justify-between shadow-md">
         <div className="flex items-center gap-3">
           <div className="relative w-10 h-10 rounded-full bg-white flex items-center justify-center p-1 shadow-inner overflow-hidden border border-emerald-500">
@@ -253,9 +244,7 @@ const WhatsAppChatbot = ({ isOpen, onClose, configuredPhoneNumber, configuredDef
         </div>
       </div>
 
-      {/* Message Feed Area */}
       <div data-lenis-prevent className="flex-grow p-4 overflow-y-auto space-y-4 hide-scrollbar bg-[#efeae2] relative">
-        {/* Subtle WhatsApp-style wallpaper background detail */}
         <div className="absolute inset-0 opacity-[0.04] pointer-events-none bg-[radial-gradient(#000_1px,transparent_1px)] [background-size:16px_16px]"></div>
         
         {messages.map((msg) => (
@@ -280,7 +269,6 @@ const WhatsAppChatbot = ({ isOpen, onClose, configuredPhoneNumber, configuredDef
           </div>
         ))}
 
-        {/* Typing Indicator */}
         {isTyping && (
           <div className="flex flex-col items-start max-w-[85%] mr-auto">
             <div className="px-4 py-3 rounded-2xl rounded-tl-none bg-white border border-zinc-200/50 shadow-sm">
@@ -295,7 +283,6 @@ const WhatsAppChatbot = ({ isOpen, onClose, configuredPhoneNumber, configuredDef
         <div ref={chatEndRef} />
       </div>
 
-      {/* Interactive Options list */}
       <div className="p-3 bg-white border-t border-zinc-100 flex flex-col gap-2 shrink-0">
         {!isTyping && activeOptions.length > 0 && (
           <div className="flex flex-col gap-2">
@@ -317,7 +304,6 @@ const WhatsAppChatbot = ({ isOpen, onClose, configuredPhoneNumber, configuredDef
           </div>
         )}
 
-        {/* Persistent, Always Available Direct Chat Option */}
         <div className="mt-1 pt-2 border-t border-zinc-100/80">
           <a
             href={defaultWhatsAppUrl}
