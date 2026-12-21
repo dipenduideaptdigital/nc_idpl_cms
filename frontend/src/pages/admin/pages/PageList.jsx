@@ -25,7 +25,6 @@ const TABS = [
   { id: 'SCHEDULED', label: 'Scheduled', icon: Clock }
 ];
 
-// --- New Real-Time Countdown Component ---
 const CountdownTimer = ({ targetDate }) => {
   const [timeLeft, setTimeLeft] = useState('');
 
@@ -54,7 +53,7 @@ const CountdownTimer = ({ targetDate }) => {
       setTimeLeft(timeString);
     };
 
-    updateTimer(); // Initial call
+    updateTimer();
     const interval = setInterval(updateTimer, 1000);
     return () => clearInterval(interval);
   }, [targetDate]);
@@ -158,7 +157,7 @@ const PageList = () => {
     }
   });
 
-  // Filter Logic
+  // Filter
   const filteredPages = relevantPages.filter(page => {
     const isScheduledTab = activeTab === 'SCHEDULED';
     const matchesTab = activeTab === 'ALL' 
@@ -252,7 +251,6 @@ const PageList = () => {
       {/* Main Content */}
       <div className="bg-white dark:bg-zinc-900 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800 overflow-hidden transition-colors duration-300">
         
-        {/* TABS NAVIGATION */}
         <div className="flex border-b border-zinc-100 dark:border-zinc-800 px-6 gap-6 bg-zinc-50/50 dark:bg-zinc-900/50 overflow-x-auto transition-colors duration-300">
           {TABS.map(tab => (
             <button 
@@ -323,7 +321,6 @@ const PageList = () => {
                             {page.fullPath || `/${page.slug}`}
                           </span>
                           
-                          {/* Only show External Link if Published */}
                           {page.status === 'PUBLISHED' && (
                             <Can permission="page.preview">
                               <a 

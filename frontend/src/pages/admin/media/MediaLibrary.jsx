@@ -39,7 +39,6 @@ const MediaLibrary = () => {
     return () => clearTimeout(timer);
   }, [searchTerm, fetchMedia]);
 
-  // admin/media/MediaLibrary.jsx
   const handleUpload = async (e) => {
     const files = e.target.files;
     if (!files || files.length === 0) return;
@@ -94,7 +93,7 @@ const MediaLibrary = () => {
 
   return (
     <div className="h-[calc(100vh-125px)] flex flex-col font-sans animate-in fade-in duration-500 text-zinc-900 dark:text-zinc-100">
-      {/* Header */}
+      
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-zinc-900 p-6 rounded-t-2xl shadow-sm border border-zinc-100 dark:border-zinc-800 mb-4 shrink-0 transition-colors duration-300">
         <div>
           <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
@@ -103,7 +102,7 @@ const MediaLibrary = () => {
           </h1>
           <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1 flex items-center gap-2">
             Manage all your uploaded images and assets centrally.
-            {/* Total Item Count Badge */}
+            
             {meta && (
               <span className="px-2 py-0.5 bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 rounded-md font-bold text-xs border border-blue-100 dark:border-blue-500/20">
                 {meta.total} Files
@@ -206,7 +205,7 @@ const MediaLibrary = () => {
           )}
         </div>
 
-        {/* Right Side: Attachment Details Panel */}
+        {/* Attachment Details Panel */}
         {selectedMedia && (
           <div className="w-1/3 bg-zinc-50 dark:bg-zinc-950 rounded-2xl shadow-sm border border-zinc-200 dark:border-zinc-800 overflow-y-auto hidden md:flex flex-col animate-in slide-in-from-right-4 duration-300 transition-colors">
             <div className="p-4 border-b border-zinc-200 dark:border-zinc-800 flex justify-between items-center bg-white dark:bg-zinc-900 sticky top-0 z-10 transition-colors">

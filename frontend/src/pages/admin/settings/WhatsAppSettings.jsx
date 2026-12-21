@@ -47,13 +47,9 @@ const WhatsAppSettings = () => {
       };
 
       await apiClient.put('/cms/section/whatsapp_settings', payload);
-
-      // Local storage cache for instant client updates
       localStorage.setItem('idpl_whatsapp_number', phoneNumber.trim());
       localStorage.setItem('idpl_whatsapp_active', String(isActive));
       localStorage.setItem('idpl_whatsapp_message', defaultMessage.trim());
-
-      // Global window event notification
       window.dispatchEvent(
         new CustomEvent('whatsapp_settings_updated', {
           detail: {
@@ -75,7 +71,7 @@ const WhatsAppSettings = () => {
 
   return (
     <div className="space-y-8 text-zinc-900 dark:text-zinc-100 font-sans transition-colors duration-300">
-      {/* Header */}
+     
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-zinc-900 p-6 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800 transition-colors duration-300">
         <div>
           <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
@@ -129,10 +125,8 @@ const WhatsAppSettings = () => {
         </div>
       )}
 
-      {/* Main Settings Section */}
       <div className="space-y-6 max-w-4xl">
           
-        {/* Chatbot Activation Toggle Card */}
         <div className="bg-white dark:bg-zinc-900 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800 overflow-hidden transition-colors duration-300">
           <div className="px-6 py-4 border-b border-zinc-100 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-800/50 flex items-center justify-between transition-colors duration-300">
             <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
@@ -159,8 +153,6 @@ const WhatsAppSettings = () => {
                 When enabled, the floating WhatsApp widget appears on all website pages. Deactivating it will hide the chatbot from public view.
               </p>
             </div>
-
-            {/* Toggle Switch Button */}
             <button
               type="button"
               onClick={() => setIsActive(!isActive)}
@@ -179,7 +171,6 @@ const WhatsAppSettings = () => {
           </div>
         </div>
 
-        {/* Form Fields Card */}
         <div className="bg-white dark:bg-zinc-900 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800 overflow-hidden transition-colors duration-300">
           <div className="px-6 py-4 border-b border-zinc-100 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-800/50 flex items-center justify-between transition-colors duration-300">
             <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">

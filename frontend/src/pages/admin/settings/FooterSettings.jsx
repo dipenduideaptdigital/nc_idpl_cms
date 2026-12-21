@@ -81,7 +81,6 @@ const FooterSettings = () => {
     });
   };
 
-  // Generic Drag End Handler for any array
   const handleDragEnd = (arrayName, event) => {
     const { active, over } = event;
     if (over && active.id !== over.id) {

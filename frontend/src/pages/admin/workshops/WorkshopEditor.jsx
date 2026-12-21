@@ -48,16 +48,14 @@ export default function WorkshopEditor() {
     pageTitle: 'Terrarium Workshop',
     slug: '',
     status: 'PUBLISHED',
-    // Mapping controls
     activityKey: 'nature-workshops',
     placement: 'upcoming',
     startDate: '',
     endDate: '',
     venue: 'NatureCube Experience Centre, Kolkata',
     thumbnail: '',
-    // Hero Block
+    
     heroImage: '',
-    // Details Block
     title: 'TERRARIUM WORKSHOP',
     mentor: 'GAUTAM GUPTA',
     date: '',
@@ -71,7 +69,7 @@ export default function WorkshopEditor() {
     option1Items: [...DEFAULT_OPT_1],
     option2Title: 'EXTRA CLEAR CUSTOM TANK',
     option2Items: [...DEFAULT_OPT_2],
-    // Gallery Block (5 images)
+    // Gallery Block 
     image1: '',
     image2: '',
     image3: '',
@@ -258,7 +256,6 @@ export default function WorkshopEditor() {
     saveWorkshop(formData);
   };
 
-  // Puck Mode Data Mapping
   const puckData = {
     content: [
       {
@@ -424,7 +421,6 @@ export default function WorkshopEditor() {
         </div>
       )}
 
-      {/* Mapping & Routing Card */}
       <div className="bg-white dark:bg-zinc-900 p-5 rounded-md border border-zinc-200 dark:border-blue-500/20 space-y-4">
         <h2 className="text-[15px] font-semibold text-zinc-900 dark:text-zinc-100 border-b border-zinc-200 dark:border-blue-500/20 pb-3">
          Prakriti Lab Mapping & Placement
@@ -498,7 +494,6 @@ export default function WorkshopEditor() {
         </div>
       </div>
 
-      {/* Hero & Card Thumbnail */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="bg-white dark:bg-zinc-900 p-5 rounded-md border border-zinc-200 dark:border-blue-500/20 space-y-3">
           <h2 className="text-[15px] font-semibold border-b border-zinc-200 dark:border-blue-500/20 pb-3">Hero Banner Image</h2>
@@ -520,7 +515,6 @@ export default function WorkshopEditor() {
         </div>
       </div>
 
-      {/* Workshop Details Section */}
       <div className="bg-white dark:bg-zinc-900 p-5 rounded-md border border-zinc-200 dark:border-blue-500/20 space-y-5">
         <h2 className="text-[15px] font-semibold border-b border-zinc-200 dark:border-blue-500/20 pb-3">Details & Pricing</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -604,9 +598,8 @@ export default function WorkshopEditor() {
           </div>
         </div>
 
-        {/* Packages Option 1 & Option 2 */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-zinc-200 dark:border-blue-500/20">
-          {/* Option 1 */}
+          
           <div className="p-4 rounded-md bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-blue-500/25 space-y-3">
             <label className={labelClass}>Option 01 Package Title</label>
             <input
@@ -656,7 +649,7 @@ export default function WorkshopEditor() {
             </div>
           </div>
 
-          {/* Option 2 */}
+    
           <div className="p-4 rounded-md bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-blue-500/25 space-y-3">
             <label className={labelClass}>Option 02 Package Title</label>
             <input
@@ -708,7 +701,6 @@ export default function WorkshopEditor() {
         </div>
       </div>
 
-      {/* Workshop 5-Image Gallery Section */}
       <div className="bg-white dark:bg-zinc-900 p-5 rounded-md border border-zinc-200 dark:border-blue-500/20 space-y-4">
         <h2 className="text-[15px] font-semibold border-b border-zinc-200 dark:border-blue-500/20 pb-3">Workshop Gallery (5 Images)</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

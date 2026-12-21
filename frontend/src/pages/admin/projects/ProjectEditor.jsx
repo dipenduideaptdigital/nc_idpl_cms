@@ -75,7 +75,6 @@ const ProjectEditor = () => {
 
   const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
-  // Gallery Array Handlers
   const handleGalleryChange = (index, value) => {
     const newGallery = [...formData.galleryImages];
     newGallery[index] = value;
@@ -126,7 +125,6 @@ const ProjectEditor = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
           
-          {/* Basic Details */}
           <div className="bg-white dark:bg-zinc-900 p-6 rounded-2xl shadow-sm space-y-4 border border-zinc-100 dark:border-zinc-800">
             <h2 className="font-semibold text-lg border-b border-zinc-100 dark:border-zinc-800 pb-3 mb-4 text-zinc-900 dark:text-zinc-100">Project Information</h2>
             
@@ -157,7 +155,6 @@ const ProjectEditor = () => {
             </div>
           </div>
 
-          {/* Stack Frames Gallery */}
           <div className="bg-white dark:bg-zinc-900 p-6 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800">
             <div className="flex justify-between items-center border-b border-zinc-100 dark:border-zinc-800 pb-3 mb-6">
               <h2 className="font-semibold text-lg text-zinc-900 dark:text-zinc-100">Stack Frames Gallery</h2>
@@ -180,7 +177,6 @@ const ProjectEditor = () => {
 
         </div>
 
-        {/* Sidebar Image Area */}
         <div className="space-y-6">
           <div className="bg-white dark:bg-zinc-900 p-6 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800">
             <h2 className="font-semibold text-lg border-b border-zinc-100 dark:border-zinc-800 pb-3 mb-4 text-zinc-900 dark:text-zinc-100">Main Hero Background</h2>

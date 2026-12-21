@@ -5,7 +5,6 @@ import { arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSo
 import { CSS } from '@dnd-kit/utilities';
 import apiClient from '../../../api/client';
 
-// DRAGGABLE MENU ITEM COMPONENT
 const SortableMenuItem = ({ item, allItems, onUpdate, onRemove, expandedId, setExpandedId }) => {
   const { attributes, listeners, setNodeRef, transform, transition } = useSortable({ id: item.id });
   const isExpanded = expandedId === item.id;

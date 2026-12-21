@@ -24,8 +24,6 @@ import Can from '../../../components/shared/Can';
 import { usePermission } from '../../../hooks/usePermission';
 import MediaPickerModal from '../../../components/admin/MediaPickerModal';
 import { resolveAssetUrl } from '../../../utils/assetResolver';
-
-// ==== NEW TEMPLATE ENGINE IMPORTS ====
 import { TemplatePicker } from '../../../components/admin/templates/TemplatePicker';
 import { TemplateEditor } from '../../../components/admin/editor/TemplateEditor';
 import { generateDefaultContent } from '../../../templates/shared/utils/contentGenerator';
@@ -49,7 +47,6 @@ const PageEditor = () => {
   const [isScheduling, setIsScheduling] = useState(false);
   const [successMsg, setSuccessMsg] = useState('');
 
-  //TEMPLATE ENGINE STATE 
   const [showTemplatePicker, setShowTemplatePicker] = useState(!isEditMode);
   const [isFeaturedImagePickerOpen, setIsFeaturedImagePickerOpen] = useState(false);
 
@@ -322,7 +319,6 @@ const PageEditor = () => {
     );
   }
 
-  // LEGACY PUCK MODE 
   if (isPuckMode) {
     const puckData = {
       content: (formData.content?.blocks || []).map(b => ({
@@ -441,7 +437,6 @@ const PageEditor = () => {
             </Can>
           </div>
           
-          {/* Minimal Scheduler UI */}
           {isScheduling && (
             <div className="animate-in slide-in-from-right-4 fade-in duration-300">
               <input
@@ -600,7 +595,6 @@ const PageEditor = () => {
             </div>
           </div>
 
-          {/* THE STRANGLER PATTERN ROUTER */}
           
           {showTemplatePicker ? (
             <div className="bg-white dark:bg-zinc-900 p-6 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800 transition-colors duration-300">
@@ -751,7 +745,7 @@ const PageEditor = () => {
               <Settings className="w-5 h-5 text-zinc-400 dark:text-zinc-500" /> Advanced SEO
             </h2>
 
-            {/* Standard SEO */}
+            {/* SEO */}
             <div className="space-y-4">
               <div>
                 <label className="block text-sm font-bold mb-1 text-zinc-700 dark:text-zinc-300 transition-colors duration-300">Meta Title</label>

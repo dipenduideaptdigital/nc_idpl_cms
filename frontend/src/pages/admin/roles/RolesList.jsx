@@ -86,7 +86,6 @@ const RolesList = () => {
         </div>
       )}
 
-      {/* Roles Grid */}
       {roles.length === 0 ? (
         <div className="bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 rounded-2xl p-16 text-center shadow-sm transition-colors duration-300">
           <ShieldCheck className="w-12 h-12 text-zinc-300 dark:text-zinc-600 mx-auto mb-3" />
@@ -109,7 +108,6 @@ const RolesList = () => {
                     </span>
                   </div>
 
-                  {/* Hover actions */}
                   <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0">
                     <Can permission="role.edit">
                       <Link

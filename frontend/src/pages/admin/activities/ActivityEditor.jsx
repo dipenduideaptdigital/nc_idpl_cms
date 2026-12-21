@@ -121,7 +121,6 @@ export default function ActivityEditor() {
       const defaults = getInitialData(key);
       setFormData(defaults);
 
-      // Check admin pages list so even DRAFT activity pages are found
       const listRes = await pagesApi.getPages({ search: `prakriti-lab/activities/${key}`, limit: 20 });
       const existingPage = (listRes?.data || []).find(
         (p) => p.fullPath === `/prakriti-lab/activities/${key}` || p.slug === `prakriti-lab/activities/${key}`
@@ -165,8 +164,6 @@ export default function ActivityEditor() {
     setSaving(true);
     setError(null);
     setSuccess(false);
-
-    // Clean & ensure backend Zod validation rules pass
     const sanitizedData = {
       ...dataToSave,
       activityKey,
@@ -244,7 +241,6 @@ export default function ActivityEditor() {
     }
   };
 
-  // Convert nested formData to flat Puck props for easy visual editing
   const puckData = {
     content: [
       {
@@ -371,7 +367,7 @@ export default function ActivityEditor() {
 
   return (
     <div className="space-y-6 pb-20 animate-in fade-in duration-500">
-      {/* Top Bar & Activity Switcher */}
+      
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center nc-border p-4 rounded-md gap-4">
         <div>
           <h1 className="text-lg font-semibold flex items-center gap-2 text-zinc-900 dark:text-zinc-50">
@@ -403,7 +399,6 @@ export default function ActivityEditor() {
         </div>
       </div>
 
-      {/* Quick Switcher Between the 3 Activities */}
       <div className="flex flex-wrap gap-2">
         {Object.entries(ACTIVITY_META).map(([key, meta]) => (
           <button
@@ -453,10 +448,9 @@ export default function ActivityEditor() {
           </div>
         </div>
 
-        {/* Right Form Content */}
         <div className="lg:col-span-9">
           <div className="nc-border rounded-md p-5 space-y-4">
-            {/* TAB 1: CARD */}
+            {/* CARD */}
             {activeTab === 'card' && (
               <div className="space-y-4">
                 <h2 className="text-[15px] font-semibold border-b border-zinc-200 dark:border-blue-500/20 pb-3">Prakriti Lab Card Settings</h2>
@@ -502,7 +496,7 @@ export default function ActivityEditor() {
               </div>
             )}
 
-            {/* TAB 2: HERO */}
+            {/* HERO */}
             {activeTab === 'hero' && (
               <div className="space-y-4">
                 <div className="flex items-center justify-between border-b border-zinc-200 dark:border-blue-500/20 pb-3">
@@ -535,7 +529,7 @@ export default function ActivityEditor() {
               </div>
             )}
 
-            {/* TAB 3: INTRO & LOGOS */}
+            {/* INTRO & LOGOS */}
             {activeTab === 'intro' && (
               <div className="space-y-4">
                 <div className="flex items-center justify-between border-b border-zinc-200 dark:border-blue-500/20 pb-3">
@@ -628,7 +622,7 @@ export default function ActivityEditor() {
               </div>
             )}
 
-            {/* TAB 4: UPCOMING EVENTS */}
+            {/* UPCOMING EVENTS */}
             {activeTab === 'events' && (
               <div className="space-y-4">
                 <div className="flex items-center justify-between border-b border-zinc-200 dark:border-blue-500/20 pb-3">
@@ -743,7 +737,7 @@ export default function ActivityEditor() {
               </div>
             )}
 
-            {/* TAB 5: ARCHIVE */}
+            {/* ARCHIVE */}
             {activeTab === 'archive' && (
               <div className="space-y-4">
                 <div className="flex items-center justify-between border-b border-zinc-200 dark:border-blue-500/20 pb-3">
@@ -848,7 +842,7 @@ export default function ActivityEditor() {
               </div>
             )}
 
-            {/* TAB 6: CTA */}
+            {/* CTA */}
             {activeTab === 'cta' && (
               <div className="space-y-4">
                 <div className="flex items-center justify-between border-b border-zinc-200 dark:border-blue-500/20 pb-3">

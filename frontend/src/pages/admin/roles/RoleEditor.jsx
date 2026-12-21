@@ -19,7 +19,6 @@ const RoleEditor = () => {
     permissionIds: []
   });
 
-  // --- UI-only state for the permission matrix (search + accordion) ---
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedModules, setExpandedModules] = useState({});
 
@@ -96,7 +95,6 @@ const RoleEditor = () => {
     }
   };
 
-  // --- UI-only derived helpers (do not touch formData/business logic) ---
 
   const toggleModuleExpand = (moduleName) => {
     setExpandedModules(prev => ({ ...prev, [moduleName]: !prev[moduleName] }));
@@ -110,7 +108,6 @@ const RoleEditor = () => {
 
   const collapseAllModules = () => setExpandedModules({});
 
-  // Filters permissions for display only; formData/permissionIds are never filtered or mutated.
   const filteredEntries = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return Object.entries(permissionsMap).map(([moduleName, modulePermissions]) => {
@@ -137,7 +134,6 @@ const RoleEditor = () => {
   return (
     <form onSubmit={handleSubmit} className="max-w-6xl mx-auto pb-16 text-zinc-900 dark:text-zinc-100 font-sans space-y-8 animate-in fade-in duration-500 transition-colors duration-300">
 
-      {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-zinc-900 p-6 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800 transition-colors duration-300">
         <div className="flex items-center gap-3">
           <Link to="/admin/settings/roles" className="p-2 -ml-2 text-zinc-400 dark:text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors flex-shrink-0">
@@ -168,7 +164,6 @@ const RoleEditor = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
-        {/* Left Column: Role Details */}
         <div className="lg:col-span-4 space-y-6">
           <div className="bg-white dark:bg-zinc-900 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800 p-6 space-y-6 transition-colors duration-300">
             <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-3">
@@ -207,7 +202,6 @@ const RoleEditor = () => {
               <p>Roles act as a bundle of permissions. Once created, assign this role to any user from the Team &amp; Users tab.</p>
             </div>
 
-            {/* Clearance Summary */}
             <div className="border border-zinc-200 dark:border-zinc-800 rounded-xl p-5 bg-zinc-50/50 dark:bg-zinc-800/50 flex flex-col items-center justify-center transition-colors duration-300">
               <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-1">Total clearance</p>
               <p className="text-4xl font-extrabold text-zinc-950 dark:text-zinc-100">{formData.permissionIds.length}</p>
@@ -216,7 +210,6 @@ const RoleEditor = () => {
           </div>
         </div>
 
-        {/* Right Column: Permission Matrix */}
         <div className="lg:col-span-8 bg-white dark:bg-zinc-900 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800 p-6 space-y-6 transition-colors duration-300">
           <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-3">
             <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">Permission Matrix</h2>
@@ -225,7 +218,6 @@ const RoleEditor = () => {
             </span>
           </div>
 
-          {/* Search & Expansion Controls */}
           <div className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-zinc-500 w-4 h-4" />
@@ -264,7 +256,6 @@ const RoleEditor = () => {
             </div>
           </div>
 
-          {/* Module Accordions list */}
           <div className="border border-zinc-200 dark:border-zinc-700 rounded-xl divide-y divide-zinc-200 dark:divide-zinc-700 overflow-hidden transition-colors duration-300">
             {filteredEntries.map(({ moduleName, modulePermissions, matches }) => {
               const modulePermIds = modulePermissions.map(p => p.id);
@@ -292,7 +283,7 @@ const RoleEditor = () => {
                     </div>
 
                     <div className="flex items-center gap-3 flex-shrink-0">
-                      {/* coverage bar */}
+                    
                       <div className="w-16 h-1.5 bg-zinc-150 dark:bg-zinc-700 rounded-full overflow-hidden hidden sm:block">
                         <div
                           className={`h-full rounded-full transition-all duration-300 ${isAllSelected ? 'bg-zinc-900 dark:bg-zinc-100' : 'bg-zinc-400 dark:bg-zinc-500'}`}

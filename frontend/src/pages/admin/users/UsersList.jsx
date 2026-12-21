@@ -6,7 +6,6 @@ import {
   Trash2, Mail, X, Loader2, AlertTriangle, Eye, Clock, Key, Activity 
 } from 'lucide-react';
 import { Can } from '../../../components/shared/Can';
-// import { useAuth } from '../../../context/AuthContext';
 import { useSelector } from 'react-redux';
 const TABS = [
   { id: 'team', label: 'Staff & Team', filter: { systemRole: 'ADMIN' } },
@@ -15,7 +14,6 @@ const TABS = [
 ];
 
 const UsersList = () => {
-  // const { user: currentUser } = useAuth();
   const currentUser = useSelector(
   (state) => state.auth.user
 );
@@ -78,8 +76,6 @@ const UsersList = () => {
     }
   };
 
-  // --- Handlers for User Actions ---
-
   const handleOpenDetails = async (userId) => {
     try {
       setDetailsLoading(true);
@@ -128,7 +124,6 @@ const UsersList = () => {
     }
   };
 
-  // --- Handlers for Forms & Roles ---
 
   const toggleFunctionalRoleArray = (stateObj, setter, roleId) => {
     const arr = stateObj.functionalRoleIds;
@@ -193,7 +188,6 @@ const UsersList = () => {
   return (
     <div className="max-w-6xl mx-auto text-zinc-900 dark:text-zinc-100 font-sans transition-colors duration-300">
 
-      {/* Masthead */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-zinc-900 p-6 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800 mb-8 animate-in fade-in duration-500 transition-colors">
         <div>
           <p className="text-xs font-semibold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider mb-1">Personnel Register</p>
@@ -214,10 +208,8 @@ const UsersList = () => {
         </Can>
       </div>
 
-      {/* Main Content Area */}
       <div className="bg-white dark:bg-zinc-900 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800 overflow-hidden transition-colors">
 
-        {/* TABS NAVIGATION */}
         <div className="flex border-b border-zinc-100 dark:border-zinc-800 px-6 gap-6 bg-zinc-50/50 dark:bg-zinc-900/50 overflow-x-auto transition-colors">
           {TABS.map(tab => (
             <button 
@@ -234,7 +226,6 @@ const UsersList = () => {
           ))}
         </div>
 
-        {/* Search Toolbar */}
         <div className="p-6 flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 transition-colors">
           <div className="relative w-full max-w-sm">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-zinc-500 w-4 h-4" />
@@ -248,7 +239,6 @@ const UsersList = () => {
           </div>
         </div>
 
-        {/* Table */}
         <div className="overflow-x-auto">
           <table className="min-w-full text-left border-collapse">
             <thead className="bg-zinc-50/70 dark:bg-zinc-800/50 border-b border-zinc-100 dark:border-zinc-800 transition-colors">
@@ -343,7 +333,6 @@ const UsersList = () => {
                       <td className="px-6 py-4 text-right">
                         <div className="flex items-center justify-end gap-1.5 group-hover:opacity-100 transition-opacity">
                           
-                          {/* Cancel Invite Button (Only for Pending) */}
                           {activeTab === 'pending' && (!isSuperAdmin || isCurrentSuperAdmin) && (
                             <Can permission="user.delete">
                               <button onClick={() => handleCancelInvite(u.email)} className="p-2 text-red-600 dark:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 hover:text-red-700 dark:hover:text-red-400 rounded-lg transition-colors cursor-pointer" title="Cancel Invite">
@@ -352,7 +341,6 @@ const UsersList = () => {
                             </Can>
                           )}
 
-                          {/* View Profile / Settings (For Active/Suspended) */}
                           {activeTab !== 'pending' && (
                             <Can permission="user.view">
                               <button onClick={() => handleOpenDetails(u.id)} className="p-2 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-zinc-100 rounded-lg transition-colors cursor-pointer" title="View Profile">
@@ -361,7 +349,6 @@ const UsersList = () => {
                             </Can>
                           )}
 
-                          {/* Edit Roles (Manage Access) */}
                           {!isSelf && (!isSuperAdmin || isCurrentSuperAdmin) && activeTab !== 'pending' && (
                             <Can permission="user.edit">
                               <button onClick={() => openEditRolesModal(u)} className="p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:text-blue-700 dark:hover:text-blue-300 rounded-lg transition-colors cursor-pointer" title="Manage Access">
@@ -381,7 +368,6 @@ const UsersList = () => {
         </div>
       </div>
 
-      {/* Quick Pagination */}
       {meta?.totalPages > 1 && (
         <div className="pt-6 flex justify-center items-center gap-4 text-sm font-sans">
           <button 
@@ -404,7 +390,6 @@ const UsersList = () => {
         </div>
       )}
 
-      {/*DETAILS MODAL*/}
       {detailsModalUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 dark:bg-zinc-950/80 backdrop-blur-sm p-4 animate-in fade-in duration-200">
           <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-100 dark:border-zinc-800 w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl font-sans transition-colors duration-300">

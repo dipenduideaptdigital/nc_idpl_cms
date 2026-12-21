@@ -1,12 +1,12 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { ArrowDown, Loader2, MessageCircle, Send, Star } from 'lucide-react';
+import { ArrowDown, ChevronDown, Loader2, MessageCircle, Send, Star } from 'lucide-react';
 import { blogsApi } from '../../api/blogs';
 
 const PAGE_SIZE = 6;
 const MAX_COMMENT_LENGTH = 2000;
 const EMPTY_SUMMARY = { totalComments: 0, ratingCount: 0, averageRating: null };
 
-const fieldClass = 'w-full rounded-lg border border-zinc-200 bg-white px-3 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition-colors focus:border-[#6CA844] focus:ring-2 focus:ring-[#6CA844]/15 disabled:opacity-60';
+const fieldClass = 'w-full rounded-sm border border-zinc-200 bg-white px-3 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition-colors focus:border-[#6CA844] focus:ring-2 focus:ring-[#6CA844]/15 disabled:opacity-60';
 
 const formatDate = (value) => new Intl.DateTimeFormat('en-IN', {
   day: 'numeric', month: 'short', year: 'numeric',
@@ -42,6 +42,7 @@ const BlogReviews = ({ slug }) => {
   const commentId = useId();
   const headingId = useId();
   const controllerRef = useRef(null);
+  const composerRef = useRef(null);
   const postingRef = useRef(false);
   const pagingRef = useRef(false);
 
@@ -127,6 +128,11 @@ const BlogReviews = ({ slug }) => {
     setRating(0);
     setSubmitError('');
     setSuccess('');
+
+    if (composerRef.current) {
+      composerRef.current.open = false;
+    }
+
     loadPage(null, controller.signal);
 
     return () => controller.abort();
@@ -169,6 +175,18 @@ const BlogReviews = ({ slug }) => {
       setComment('');
       setRating(0);
       setSuccess('Thank you. Your comment has been published.');
+
+      const composer = composerRef.current;
+
+      if (composer?.open) {
+        if (composer.contains(document.activeElement)) {
+          composer
+            .querySelector('summary')
+            ?.focus({ preventScroll: true });
+        }
+
+        composer.open = false;
+      }
     } catch (error) {
       if (signal.aborted) return;
       if (error.response?.status === 403) {
@@ -243,9 +261,33 @@ const BlogReviews = ({ slug }) => {
         </div>
       ) : (
         <>
-          <form onSubmit={handleSubmit} className="mt-6 rounded-xl border border-zinc-200 bg-zinc-50/60 p-4 sm:p-6">
-            <h3 className="text-lg font-medium tracking-tight">Leave a comment</h3>
-            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+          <details
+            ref={composerRef}
+            className="group border-b border-zinc-200"
+          >
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 transition-colors hover:text-[#517A31] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#6CA844] [&::-webkit-details-marker]:hidden">
+              <span className="min-w-0">
+                <span className="block text-base font-medium tracking-tight">
+                  Write a comment
+                </span>
+
+                <span className="mt-1 block text-sm font-normal text-zinc-500">
+                  Share your thoughts or leave a rating.
+                </span>
+              </span>
+
+              <ChevronDown
+                size={20}
+                aria-hidden="true"
+                className="shrink-0 text-[#517A31] transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+              />
+            </summary>
+
+            <form
+              onSubmit={handleSubmit}
+              className="border-t border-zinc-100 pt-4 pb-6"
+            >
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
               <div className="min-w-0">
                 <label htmlFor={nameId} className="mb-2 block text-sm font-medium">Your name</label>
                 <input
@@ -302,11 +344,11 @@ const BlogReviews = ({ slug }) => {
                 value={comment}
                 onChange={(event) => setComment(event.target.value)}
                 placeholder="Share your thoughts on this article..."
-                rows={4}
+                rows={3}
                 required
                 maxLength={MAX_COMMENT_LENGTH}
                 disabled={posting}
-                className={fieldClass + ' resize-y min-h-[112px]'}
+                className={fieldClass + ' resize-y min-h-[96px]'}
               />
             </div>
 
@@ -317,18 +359,29 @@ const BlogReviews = ({ slug }) => {
               <button
                 type="submit"
                 disabled={posting || loadingMore || !guestName.trim() || !comment.trim()}
-                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-[#517A31] px-5 py-2.5 text-sm font-medium text-white transition-all hover:bg-[#426529] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6CA844] focus-visible:ring-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-sm bg-[#517A31] px-5 py-2.5 text-sm font-medium text-white transition-all hover:bg-[#426529] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6CA844] focus-visible:ring-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {posting ? <Loader2 size={16} className="animate-spin" /> : <Send size={15} />}
                 {posting ? 'Posting...' : 'Post comment'}
               </button>
             </div>
 
-            {submitError && <p role="alert" className="mt-4 text-sm text-red-700">{submitError}</p>}
-            {success && <p role="status" className="mt-4 text-sm text-[#517A31]">{success}</p>}
-          </form>
+            </form>
+          </details>
 
-          <div className="mt-8">
+          {submitError && (
+            <p role="alert" className="mt-3 text-sm text-red-700">
+              {submitError}
+            </p>
+          )}
+
+          {success && (
+            <p role="status" className="mt-3 text-sm text-[#517A31]">
+              {success}
+            </p>
+          )}
+
+          <div className="mt-4">
             {items.length === 0 ? (
               <div className="flex flex-col items-center gap-2 border-y border-zinc-100 px-4 py-10 text-center">
                 <MessageCircle size={24} strokeWidth={1.5} className="text-zinc-400" />

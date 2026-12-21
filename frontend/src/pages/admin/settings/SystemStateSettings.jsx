@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ShieldAlert, Save, Loader2, AlertCircle, CheckCircle, ExternalLink } from 'lucide-react';
 import apiClient from '../../../api/client';
-// import { useAuth } from '../../../context/AuthContext';
 import { useSelector } from 'react-redux';
 import { Navigate } from 'react-router-dom';
 import ImageField from '../../../components/admin/ImageField';
@@ -90,7 +89,6 @@ const SystemStateSettings = () => {
     }
   };
 
-  // Strict RBAC: Only Super Admin
   if (user?.systemRole?.slug !== 'SUPER_ADMIN') {
     return <Navigate to="/admin/dashboard" />;
   }
@@ -153,7 +151,6 @@ const SystemStateSettings = () => {
             </div>
           </div>
 
-          {/* Right Side: Preview Button */}
           {isMaintenance && formData.bypassToken && (
             <button 
               type="button" 

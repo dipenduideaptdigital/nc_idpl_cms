@@ -95,7 +95,6 @@ const GeneralSettings = () => {
   return (
     <form onSubmit={handleSave} className="space-y-6 text-zinc-900 dark:text-zinc-100 font-sans pb-10 transition-colors duration-300">
       
-      {/* Header (Always Visible) */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-zinc-900 p-5 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800 transition-colors duration-300">
         <div>
           <h1 className="text-xl font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
@@ -130,9 +129,9 @@ const GeneralSettings = () => {
           )}
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* Left Column */}
+            
             <div className="space-y-6">
-              {/* Website Identity */}
+              
               <div className="bg-white dark:bg-zinc-900 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800 overflow-hidden transition-colors duration-300">
                 <div className="px-5 py-3 border-b border-zinc-100 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-800/50">
                   <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">Website Identity</h2>
@@ -200,7 +199,6 @@ const GeneralSettings = () => {
                 </div>
               </div>
 
-              {/* Admin Login Customization */}
               <div className="bg-white dark:bg-zinc-900 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800 overflow-hidden transition-colors duration-300">
                 <div className="px-5 py-3 border-b border-zinc-100 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-800/50">
                   <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">Admin Login Page</h2>
@@ -249,7 +247,6 @@ const GeneralSettings = () => {
               </div>
             </div>
 
-            {/* Right Column: 404 Settings */}
             <div className="space-y-6">
               <div className="bg-white dark:bg-zinc-900 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800 overflow-hidden transition-colors duration-300">
                 <div className="px-5 py-3 border-b border-zinc-100 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-800/50">
@@ -343,7 +340,6 @@ const GeneralSettings = () => {
                 </div>
               </div>
 
-              {/* UI Preferences Card */}
               <div className="bg-white dark:bg-zinc-900 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800 overflow-hidden transition-colors duration-300">
                 <div className="px-5 py-3 border-b border-zinc-100 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-800/50">
                   <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">Global UI Preferences</h2>
@@ -372,7 +368,6 @@ const GeneralSettings = () => {
         </div>
       )}
 
-      {/* Media Library Modal */}
       <MediaPickerModal
         isOpen={isMediaModalOpen}
         onClose={() => setIsMediaModalOpen(false)}

@@ -105,7 +105,6 @@ function FaqManagement({ canCreate, canEdit, canDelete }) {
     finally { setBusy(false); }
   };
 
-  // Reorder against the full sibling list, not the filtered table.
   const siblings = (type, item) => type === 'category' ? categories : questions.filter(q => q.categoryId === item.categoryId);
   const move = async (type, item, direction) => {
     if (!canEdit || busy) return;

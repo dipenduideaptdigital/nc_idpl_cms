@@ -16,7 +16,6 @@ const TABS = [
   { id: 'ARCHIVED', label: 'Archived', icon: Archive }
 ];
 
-//Real-Time Countdown Component for Scheduled Blogs
 const CountdownTimer = ({ targetDate }) => {
   const [timeLeft, setTimeLeft] = useState('');
 
@@ -99,7 +98,7 @@ const BlogList = () => {
     }
   };
 
-  // Filter Logic
+  // Filter
   const filteredBlogs = blogs.filter(blog => {
     const matchesTab = activeTab === 'ALL' ? true : blog.status === activeTab;
     const matchesSearch = blog.title?.toLowerCase().includes(searchTerm.toLowerCase());

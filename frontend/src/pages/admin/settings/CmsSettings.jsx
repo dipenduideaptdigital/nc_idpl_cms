@@ -77,7 +77,7 @@ const CmsSettings = () => {
 
   return (
     <div className="space-y-8 text-zinc-900 dark:text-zinc-100 font-sans transition-colors duration-300">
-      {/* Header */}
+      
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-zinc-900 p-6 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800 transition-colors duration-300">
         <div>
           <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
@@ -131,7 +131,6 @@ const CmsSettings = () => {
         </div>
       )}
 
-      {/* Main Settings Card */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 bg-white dark:bg-zinc-900 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800 overflow-hidden transition-colors duration-300">
           <div className="px-6 py-4 border-b border-zinc-100 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-800/50 flex items-center justify-between">
@@ -140,7 +139,7 @@ const CmsSettings = () => {
           </div>
 
           <form onSubmit={handleSave} className="p-6 space-y-6">
-            {/* Toggle Switch */}
+            
             <div className="flex items-center justify-between bg-zinc-50 dark:bg-zinc-800/50 p-4 rounded-xl border border-zinc-200 dark:border-zinc-700">
               <div>
                 <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">Use Image Logo</h3>
@@ -201,7 +200,6 @@ const CmsSettings = () => {
           </form>
         </div>
 
-        {/* Live Preview Card */}
         <div className="bg-white dark:bg-zinc-900 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800 p-6 flex flex-col justify-between transition-colors duration-300">
           <div>
             <h3 className="text-xs font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider mb-4">

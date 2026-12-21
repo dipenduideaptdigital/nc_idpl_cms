@@ -350,7 +350,6 @@ const BlogEditor = () => {
         </div>
       </div>
 
-      {/* Success & Error Messages */}
       {successMsg && (
         <div className="bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-emerald-700 dark:text-emerald-400 px-4 py-3 rounded-xl flex items-center gap-3 shadow-sm transition-colors duration-300">
           <CheckCircle className="w-5 h-5 flex-shrink-0" />
