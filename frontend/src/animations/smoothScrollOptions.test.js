@@ -4,7 +4,7 @@ import { cancelScrollMomentum, createSmoothScrollOptions, isPublicScrollRoute } 
 import { createWheelStepper } from './scrollCarouselWheel.js';
 
 test('enables public pages and excludes admin and authentication routes', () => {
-  for (const path of ['/', '/about', '/projects/aquarium', '/blog', '/preview/token']) {
+  for (const path of ['/', '/about', '/projects/aquarium', '/knowledge', '/preview/token']) {
     assert.equal(isPublicScrollRoute(path), true, path);
   }
   for (const path of ['/admin', '/admin/home-customization', '/login', '/register/', '/reset-password', '/forgot-password', '/admin-setup']) {

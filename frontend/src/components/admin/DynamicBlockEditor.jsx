@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Type, Trash, Plus, ChevronDown, ChevronUp, Edit2 } from 'lucide-react';
 import TipTapEditor from './TipTapEditor';
 import ImageField from './ImageField';
+import { PROJECTS_LISTING_DEFAULTS } from '../../utils/projectsPage';
+import ProjectCategoriesField from './ProjectCategoriesField';
 
 const CollapsibleTiptap = ({ value, onChange }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -80,7 +82,9 @@ const DynamicBlockEditor = ({ block, index, updateBlockData }) => {
               {field.name.replace(/([A-Z])/g, ' $1').trim()}
             </label>
             
-            {field.type === 'tiptap' ? (
+            {field.type === 'projectCategories' ? (
+              <ProjectCategoriesField value={data[field.name]} onChange={(value) => updateBlockData(index, field.name, value)} />
+            ) : field.type === 'tiptap' ? (
               <CollapsibleTiptap
                 value={data[field.name] !== undefined ? data[field.name] : (field.defaultValue || '')}
                 onChange={(htmlValue) => handleTiptapChange(field.name, htmlValue)}
@@ -346,6 +350,14 @@ const DynamicBlockEditor = ({ block, index, updateBlockData }) => {
       return renderGenericFields([
         { name: 'title', type: 'textarea', defaultValue: 'It is a long established fact that a reader\nwill be distracted.' }, // 🛡️ Changed to textarea
         { name: 'backgroundImage', type: 'image' }
+      ]);
+
+    case 'projectsListing':
+      return renderGenericFields([
+        { name: 'title', type: 'text', defaultValue: PROJECTS_LISTING_DEFAULTS.title },
+        { name: 'subHeadline', type: 'textarea', defaultValue: PROJECTS_LISTING_DEFAULTS.subHeadline },
+        { name: 'description', type: 'textarea', defaultValue: PROJECTS_LISTING_DEFAULTS.description },
+        { name: 'categories', type: 'projectCategories' },
       ]);
 
     default:

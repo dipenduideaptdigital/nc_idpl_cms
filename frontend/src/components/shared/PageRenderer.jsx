@@ -43,6 +43,7 @@ import AboutHorizontalScroll from '../nc_about/AboutHorizontalScroll';
 import MandalaHorizontalScroll from '../nc_mandala/MandalaHorizontalScroll';
 
 import NcProjectsHero from '../nc_projects/NcProjectsHero';
+import NcProjectsListing from '../nc_projects/NcProjectsListing';
 import DynamicFormRenderer from '../dynamic-forms/DynamicFormRenderer';
 
 const BlockMapper = memo(({ block, index, lightBackground = false }) => {
@@ -111,6 +112,8 @@ const BlockMapper = memo(({ block, index, lightBackground = false }) => {
       return <MandalaHorizontalScroll key={index} data={data} />;
     case 'projectsBanner':
       return <NcProjectsHero key={index} data={data} />;
+    case 'projectsListing':
+      return <NcProjectsListing key={index} data={data} />;
       
     // Dynamic Form Block
     case 'contactForm':

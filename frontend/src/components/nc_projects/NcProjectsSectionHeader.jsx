@@ -12,9 +12,11 @@ const NcProjectsSectionHeader = ({
     <section className="w-full bg-white pt-10 sm:pt-16 md:pt-24 pb-8 sm:pb-12 px-4 sm:px-8 md:px-16 font-reem">
       <div className="max-w-4xl mx-auto text-center space-y-4 sm:space-y-6 md:space-y-9">
 
-        <h2 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-bold text-black tracking-wider uppercase leading-tight font-reem">
-          {title}
-        </h2>
+        {title && (
+          <h2 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-bold text-black tracking-wider uppercase leading-tight font-reem">
+            {title}
+          </h2>
+        )}
 
         {subHeadline && (
           <div className="text-base sm:text-xl md:text-2xl font-medium text-zinc-500 leading-snug sm:leading-normal max-w-3xl mx-auto font-kanit whitespace-pre-line">
@@ -28,7 +30,7 @@ const NcProjectsSectionHeader = ({
           </p>
         )}
 
-        <div className="pt-4 sm:pt-8 max-w-3xl mx-auto">
+        {categories.length > 0 && <div className="pt-4 sm:pt-8 max-w-3xl mx-auto">
           <div role="group" aria-label="Project categories" className="flex flex-wrap items-center justify-center gap-2 border-y border-[#C5DCAC] py-3 font-kanit md:gap-8 md:py-4">
             {categories.map((cat, index) => {
               const isActive = (selectedCategory || '').toUpperCase() === cat.toUpperCase();
@@ -52,7 +54,7 @@ const NcProjectsSectionHeader = ({
               );
             })}
           </div>
-        </div>
+        </div>}
 
       </div>
     </section>

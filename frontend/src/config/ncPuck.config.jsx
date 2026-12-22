@@ -1,4 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { PROJECTS_LISTING_DEFAULTS } from '../utils/projectsPage';
+import NcProjectsListing from '../components/nc_projects/NcProjectsListing';
+import ProjectCategoriesField from '../components/admin/ProjectCategoriesField';
 import { Edit2, ChevronUp, ChevronDown, Eye, EyeOff } from 'lucide-react';
 import TipTapEditor from '../components/admin/TipTapEditor';
 import ImageField from '../components/admin/ImageField';
@@ -283,12 +286,15 @@ export const ncPuckConfig = {
     getStartedCta: {
       fields: {
         isVisible: { type: "custom", render: ({ value, onChange }) => <VisibilityToggle value={value} onChange={onChange} /> },
-        title: { type: "textarea" },
-        buttonText: { type: "text" }
+        titlePart1: { type: "text", label: "Title" },
+        titlePart2: { type: "text", label: "Italic title" },
+        headline: { type: "textarea" },
+        subtext: { type: "textarea" },
+        buttonText: { type: "text" },
+        buttonLink: { type: "text" }
       },
       defaultProps: {
         isVisible: true,
-        title: 'Ready to build your dream aquarium?',
         buttonText: 'Get Started'
       },
       render: (props) => props.isVisible === false ? <div className="p-6 bg-red-50 text-red-500 text-center font-bold border-2 border-red-200 border-dashed rounded-xl">Hidden: CTA Section</div> : <GetStartedCtaSection data={props} />
@@ -714,23 +720,13 @@ export const ncPuckConfig = {
           type: "custom", 
           render: ({ value, onChange }) => <CollapsibleTiptap label="Subtext" value={value} onChange={onChange} /> 
         },
-        buttonText: { type: "text" },
-        workshops: {
-          type: "array",
-          arrayFields: {
-            id: { type: "text" },
-            title: { type: "text" },
-            image: { type: "custom", render: ({ value, onChange }) => <ImageField value={value} onChange={onChange} /> }
-          },
-          defaultItemProps: { id: '1', title: 'NEW WORKSHOP', image: '' }
-        }
+        buttonText: { type: "text" }
       },
       defaultProps: {
         isVisible: true,
         heading: "UPCOMING WORKSHOPS",
         subtext: "It is a long\nestablished fact\nthat a reader will\nbe distracted.",
-        buttonText: "Reserve Your Seat",
-        workshops: []
+        buttonText: "Reserve Your Seat"
       },
       // Previous render: <PrakritiUpcomingWorkshopsSection data={props} {...props} />
       render: (props) => props.isVisible === false ? <div className="p-6 bg-red-50 text-red-500 text-center font-bold border-2 border-red-200 border-dashed rounded-xl">Hidden: Prakriti Workshops</div> : <PrakritiUpcomingEventsSection data={props} />
@@ -1114,7 +1110,7 @@ export const ncPuckConfig = {
         members_image3: "",
         members_groupImage: ""
       },
-      render: (props) => <AboutHorizontalScroll data={props} />
+      render: (props) => <AboutHorizontalScroll data={props} showNavbar={false} />
     },
 
     // MANDALA HORIZONTAL SCROLL BLOCK
@@ -1176,7 +1172,7 @@ export const ncPuckConfig = {
         p3_mandalaImage: "",
         p3_fishImage: ""
       },
-      render: (props) => <MandalaHorizontalScroll data={props} />
+      render: (props) => <MandalaHorizontalScroll data={props} showNavbar={false} />
     },
 
     projectsBanner: {
@@ -1188,7 +1184,28 @@ export const ncPuckConfig = {
         title: "Projects",
         backgroundImage: ""
       },
-      render: (props) => <NcProjectsHero data={props} />
+      render: (props) => <NcProjectsHero data={props} showNavbar={false} />
+    },
+
+    projectsListing: {
+      label: "Projects: Listing and Filters",
+      fields: {
+        isVisible: { type: "custom", render: ({ value, onChange }) => <VisibilityToggle value={value} onChange={onChange} /> },
+        title: { type: "text" },
+        subHeadline: { type: "textarea", label: "Subheading" },
+        description: { type: "textarea" },
+        categories: {
+          type: "custom",
+          render: ({ value, onChange }) => (
+            <div className="space-y-2">
+              <span className="text-sm font-medium">Categories</span>
+              <ProjectCategoriesField value={value} onChange={onChange} />
+            </div>
+          )
+        }
+      },
+      defaultProps: { ...PROJECTS_LISTING_DEFAULTS, isVisible: true },
+      render: (props) => props.isVisible === false ? <div className="p-6 text-center text-zinc-600">Projects listing is hidden</div> : <NcProjectsListing data={props} preview />
     },
 
     prakritiActivity: {
@@ -1220,6 +1237,7 @@ export const ncPuckConfig = {
             title: { type: "text" },
             venue: { type: "text" },
             date: { type: "text" },
+            buttonUrl: { type: "text", label: "Event link" },
             description: { type: "textarea" },
             image: { type: "custom", render: ({ value, onChange }) => <ImageField value={value} onChange={onChange} /> }
           },

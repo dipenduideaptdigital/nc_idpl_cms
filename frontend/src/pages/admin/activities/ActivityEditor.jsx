@@ -721,6 +721,18 @@ export default function ActivityEditor() {
                             }}
                             className={fieldClass}
                           />
+                          <input
+                            type="text"
+                            aria-label={`Link for event ${idx + 1}`}
+                            placeholder="Event link (e.g. /workshops/terrarium)"
+                            value={ev.buttonUrl === '#contact' ? '' : ev.buttonUrl || ''}
+                            onChange={(e) => {
+                              const next = [...formData.events.items];
+                              next[idx] = { ...next[idx], buttonUrl: e.target.value };
+                              updateSection('events', 'items', next);
+                            }}
+                            className={fieldClass}
+                          />
                         </div>
                         <ImageField
                           value={ev.image}

@@ -3,11 +3,11 @@ import { Link, useLocation } from 'react-router-dom';
 
 const labels = {
   about: 'Who We Are',
-  blog: 'Knowledge',
   contact: 'Contact Us',
   faq: 'FAQs',
   faqs: 'FAQs',
   gulmo: 'Gulmo',
+  knowledge: 'Knowledge',
   mandala: 'Philosophy',
   'prakriti-lab': 'Prakriti Lab',
   'field-trips': 'Field Trips',
@@ -46,8 +46,8 @@ const SiteBreadcrumb = ({ transparent = false, align = 'left' }) => {
     crumbs.push({ label: 'Offerings', to: '/#offerings' });
   } else if (segments[0] === 'projects' && segments.length > 1) {
     crumbs.push({ label: 'Projects', to: '/projects' });
-  } else if (segments[0] === 'blog' && segments.length > 1) {
-    crumbs.push({ label: 'Knowledge', to: '/blog' });
+  } else if (segments[0] === 'knowledge' && segments.length > 1) {
+    crumbs.push({ label: 'Knowledge', to: '/knowledge' });
   } else if (segments[0] === 'services' && segments.length > 1) {
     crumbs.push({ label: 'Services', to: '/services' });
   }

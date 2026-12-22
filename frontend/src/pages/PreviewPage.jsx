@@ -7,6 +7,7 @@ import useScrollAnimation from '../hooks/useScrollAnimation';
 import PageRenderer from '../components/shared/PageRenderer';
 import BlogDetailHero from '../components/blog/BlogDetailHero';
 import BlogBlockParser from '../components/blog/BlogBlockParser';
+import { getProjectsPageContent } from '../utils/projectsPage';
 
 const PreviewPage = () => {
   const { token } = useParams();
@@ -64,7 +65,9 @@ const PreviewPage = () => {
         } : {
           isBlog: false,
           title: res.data.page.title,
-          blocks: res.data.page.content?.blocks,
+          blocks: res.data.page.fullPath === '/projects'
+            ? getProjectsPageContent(res.data.page.content).blocks
+            : res.data.page.content?.blocks,
           expiresAt: res.data.preview?.expiresAt 
         };
 

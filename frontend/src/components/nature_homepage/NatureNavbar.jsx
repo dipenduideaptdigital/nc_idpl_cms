@@ -6,6 +6,7 @@ import OfferingsMegaMenu from '../layout/OfferingsMegaMenu';
 import { preloadOfferingsMegaMenu } from '../../api/offeringsMegaMenu';
 import apiClient from '../../api/client';
 import useNavbarAppearance from '../../animations/useNavbarAppearance';
+import { normalizeKnowledgePath } from '../../utils/knowledgeRoutes';
 
 const NatureNavbar = ({ forceDark = false, solidBackground = false }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -154,7 +155,7 @@ const NatureNavbar = ({ forceDark = false, solidBackground = false }) => {
     { id: 'f2', label: 'OFFERINGS', url: '#offerings', isMega: true },
     { id: 'f3', label: 'PROJECTS', url: '/projects' },
     { id: 'f4', label: 'WHO WE ARE', url: dynamicPaths.about },
-    { id: 'f5', label: 'KNOWLEDGE', url: '/blog' },
+    { id: 'f5', label: 'KNOWLEDGE', url: '/knowledge' },
     { id: 'f6', label: 'CONTACT US', url: '/contact' },
   ]).map((link) => {
     const label = link.label?.trim().toLowerCase();
@@ -175,6 +176,8 @@ const NatureNavbar = ({ forceDark = false, solidBackground = false }) => {
     if (/^(shop|store)$/i.test(link.label?.trim() || '') || /^[/#](shop|store)\/?$/i.test(link.url || '')) {
       return { ...link, url: '/shop' };
     }
+    const knowledgeUrl = normalizeKnowledgePath(url);
+    if (knowledgeUrl !== url) return { ...link, url: knowledgeUrl };
     // Use the designed desktop panel for Offerings in both CMS and fallback menus.
     // Retain saved children for the existing mobile accordion.
     if (link.isMega || link.label?.trim().toLowerCase() === 'offerings') {
@@ -182,10 +185,12 @@ const NatureNavbar = ({ forceDark = false, solidBackground = false }) => {
         ...link,
         isMega: true,
         children: (link.children?.length ? link.children : [
-          { id: 'offer-ripple', label: 'Ripple', url: dynamicPaths.ripple },
+          { id: 'offer-ripple', label: 'Ripples', url: dynamicPaths.ripple },
           { id: 'offer-gulmo', label: 'Gulmo', url: dynamicPaths.gulmo },
           { id: 'offer-prakriti', label: 'Prakriti Lab', url: dynamicPaths.prakriti },
-        ]).filter(child => !/workshop/i.test(child.label || '') && !/workshop/i.test(child.url || '')),
+        ])
+          .filter(child => !/workshop/i.test(child.label || '') && !/workshop/i.test(child.url || ''))
+          .map(child => /^ripple$/i.test(child.label?.trim() || '') ? { ...child, label: 'Ripples' } : child),
       };
     }
     return link;

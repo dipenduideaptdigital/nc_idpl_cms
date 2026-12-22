@@ -11,7 +11,7 @@ import MandalaPanel3 from './MandalaPanel3';
 import grassImg from '../../assets/nc_mandala/grass.png';
 import { resolveAssetUrl } from '../../utils/assetResolver';
 
-const MandalaHorizontalScroll = ({ data }) => {
+const MandalaHorizontalScroll = ({ data, showNavbar = true }) => {
   const containerRef = useRef(null);
   const [activePanel, setActivePanel] = useState(0);
   const [activeStop, setActiveStop] = useState(0);
@@ -145,7 +145,7 @@ const MandalaHorizontalScroll = ({ data }) => {
     <LazyMotion features={domAnimation} strict>
     <div className="relative w-full h-dvh md:h-screen overflow-hidden select-none bg-white text-zinc-900 font-kanit">
       
-      <NatureNavbar solidBackground />
+      {showNavbar && <NatureNavbar solidBackground />}
 
       <div className="pointer-events-none absolute left-0 right-0 top-[84px] z-40 sm:top-[92px]">
         <div className="pointer-events-auto">

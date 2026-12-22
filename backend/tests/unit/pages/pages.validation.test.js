@@ -11,6 +11,25 @@ import {
 describe("Pages Validation Schemas", () => {
 
   describe("1. updatePageSchema (PATCH Request Validation)", () => {
+    it.each([
+      { categories: "ALL\nINTERIOR" },
+      { categories: ["ALL", "INTERIOR"] },
+      { categories: [] },
+    ])("preserves Projects listing categories when a published page is saved ($categories)", ({ categories }) => {
+      const payload = {
+        status: "PUBLISHED",
+        content: {
+          projectsLayout: true,
+          blocks: [
+            { type: "projectsListing", data: { title: "Portfolio", categories, layout: "grid", isVisible: false } },
+            { type: "getStartedCta", data: { buttonLink: "/contact" } },
+          ],
+        },
+      };
+
+      expect(updatePageSchema.parse(payload).content).toEqual(payload.content);
+    });
+
     it("UVAL01, UVAL02, UVAL03, UVAL04: should validate partial update (NOTE: currently injects defaults due to Zod behavior)", async () => {
       const input = { title: "Updated title" };
       const result = await updatePageSchema.safeParseAsync(input);

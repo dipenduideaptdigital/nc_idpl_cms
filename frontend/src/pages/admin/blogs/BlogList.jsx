@@ -237,7 +237,7 @@ const BlogList = () => {
                     <div className="flex items-center justify-end gap-2 group-hover:opacity-100 transition-opacity">
                       
                       <Can permission="blog.preview">
-                        <a href={`/blog/${blog.slug}`} target="_blank" rel="noopener noreferrer" className="p-2 text-[#3B82F6] dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 rounded-lg transition-colors">
+                        <a href={`/knowledge/${blog.slug}`} target="_blank" rel="noopener noreferrer" className="p-2 text-[#3B82F6] dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 rounded-lg transition-colors">
                           <ExternalLink className="w-4 h-4" />
                         </a>
                       </Can>

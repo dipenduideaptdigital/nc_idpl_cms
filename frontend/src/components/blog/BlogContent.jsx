@@ -138,7 +138,7 @@ const BlogContent = () => {
             posts.map((post) => (
               <article key={post.id} className="group animate-in fade-in slide-in-from-bottom-4 duration-700">
                 <Link
-                    to={`/blog/${post.slug}`}
+                    to={`/knowledge/${post.slug}`}
                     className="block rounded-none overflow-hidden mb-4 md:mb-6 bg-zinc-100 shadow-sm"
                   >
                     <img
@@ -162,7 +162,7 @@ const BlogContent = () => {
                   </span>
                 </div>
 
-                <Link to={`/blog/${post.slug}`} className="block">
+                <Link to={`/knowledge/${post.slug}`} className="block">
                   <h2 className="font-kanit text-3xl sm:text-[43px] font-medium leading-[1.1] text-zinc-900 mb-2.5 md:mb-4 cursor-pointer line-clamp-2">
                     {post.title}
                   </h2>
@@ -172,7 +172,7 @@ const BlogContent = () => {
                   {post.excerpt || "Read the full article to explore deep insights and expert opinions on modern architectural and interior design concepts."}
                 </p>
 
-                <Link to={`/blog/${post.slug}`} className="inline-flex items-center text-zinc-900 text-sm font-bold border-b-[3px] border-zinc-900 pb-0.5 hover:text-[#6CA844] hover:border-[#6CA844] transition-colors uppercase tracking-wider">
+                <Link to={`/knowledge/${post.slug}`} className="inline-flex items-center text-zinc-900 text-sm font-bold border-b-[3px] border-zinc-900 pb-0.5 hover:text-[#6CA844] hover:border-[#6CA844] transition-colors uppercase tracking-wider">
                   Read More
                 </Link>
               </article>

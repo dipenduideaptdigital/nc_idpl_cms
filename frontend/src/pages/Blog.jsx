@@ -17,7 +17,7 @@ const KnowledgeSEO = ({ heroData }) => {
   const baseTitle = heroData.heading.trim() || 'Knowledge';
   const title = search ? `Search: "${search}" - ${baseTitle}`
     : category ? `${category} - ${baseTitle}` : baseTitle;
-  const canonical = new URL('/blog', window.location.origin);
+  const canonical = new URL('/knowledge', window.location.origin);
   for (const key of ['categorySlug', 'tagSlug']) {
     if (searchParams.get(key)) canonical.searchParams.set(key, searchParams.get(key));
   }

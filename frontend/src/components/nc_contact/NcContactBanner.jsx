@@ -19,8 +19,7 @@ const NcContactBanner = ({ data }) => {
 
       <div className="relative z-10 w-full max-w-5xl text-center px-5 pb-8 pt-16 sm:px-6 sm:pt-20 md:pb-0 md:pt-16">
         <h1 
-          className="font-larken-medium font-normal text-3xl xs:text-4xl sm:text-5xl md:text-6xl text-white tracking-wide drop-shadow-md [overflow-wrap:anywhere]"
-          style={{ fontFamily: "'Larken-Medium', 'Larken', 'Cormorant Garamond', serif", fontWeight: 400 }}
+          className="font-kanit font-normal text-3xl xs:text-4xl sm:text-5xl md:text-6xl text-white tracking-wide drop-shadow-md [overflow-wrap:anywhere]"
         >
           {title}
         </h1>

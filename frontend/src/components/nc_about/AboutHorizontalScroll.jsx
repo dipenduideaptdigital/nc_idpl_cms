@@ -17,7 +17,7 @@ import tankImg from '../../assets/nc_about/tank.png';
 import brushImg from '../../assets/nc_logo/brush1.png';
 import { resolveAssetUrl } from '../../utils/assetResolver';
 
-const AboutHorizontalScroll = ({ data }) => {
+const AboutHorizontalScroll = ({ data, showNavbar = true }) => {
   const containerRef = useRef(null);
   const [activePanel, setActivePanel] = useState(0);
   const [panelCount, setPanelCount] = useState(0);
@@ -190,7 +190,7 @@ const AboutHorizontalScroll = ({ data }) => {
     <div className="relative w-full h-dvh md:h-screen overflow-hidden select-none bg-black text-white font-kanit">
 
       {/* Persistent Navigation Bar across all panels */}
-      <NatureNavbar solidBackground />
+      {showNavbar && <NatureNavbar solidBackground />}
 
       {/* Matches the Philosophy page: a transparent breadcrumb overlay at the top-right. */}
       <div className="pointer-events-none absolute left-0 right-0 top-[84px] z-40 sm:top-[92px]">

@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { useDynamicHead } from './hooks/useDynamicHead';
 
@@ -9,6 +9,7 @@ import SettingsLayout from './components/layout/SettingsLayout';
 import RequirePermission from './components/shared/RequirePermission';
 import MaintenancePage from './components/shared/MaintenancePage';
 import SmoothScroll from './animations/SmoothScroll';
+import { normalizeKnowledgePath } from './utils/knowledgeRoutes';
 
 // Auth Pages
 const Login = lazy(() => import('./pages/Login'));
@@ -71,6 +72,11 @@ const GlobalSuspenseFallback = () => (
     <div className="w-10 h-10 border-4 border-zinc-200 border-t-[#3B82F6] rounded-full animate-spin"></div>
   </div>
 );
+
+function LegacyBlogRedirect() {
+  const { pathname, search, hash, state } = useLocation();
+  return <Navigate to={{ pathname: normalizeKnowledgePath(pathname), search, hash }} state={state} replace />;
+}
 
 function App() {
   useDynamicHead();
@@ -188,8 +194,10 @@ function App() {
               <Route path="/prakriti-lab/activities/:activitySlug" element={<PrakritiActivityPage />} />
               <Route path="/preview/:token" element={<PreviewPage />} />
               <Route path="/contact" element={<ContactUs />} />
-              <Route path="/blog" element={<Blog />} />
-              <Route path="/blog/:slug" element={<BlogDetail />} />
+              <Route path="/knowledge" element={<Blog />} />
+              <Route path="/knowledge/:slug" element={<BlogDetail />} />
+              <Route path="/blog" element={<LegacyBlogRedirect />} />
+              <Route path="/blog/:slug" element={<LegacyBlogRedirect />} />
               <Route path="/services" element={<ServicePage />} />
               <Route path="/services/:slug" element={<ServicePage />} />
             </Route>

@@ -18,7 +18,7 @@ const BlogHero = ({ data, loading = false }) => {
       </div>}
 
       {!loading && heading.trim() ? <div className="relative z-20 w-full h-full flex items-center justify-center pt-16 sm:pt-20 px-4 sm:px-6 max-w-5xl mx-auto text-center">
-        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[84px] font-larken-medium font-normal text-white tracking-tight drop-shadow-2xl capitalize leading-tight break-words [overflow-wrap:anywhere]">
+        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[84px] font-kanit font-normal text-white tracking-tight drop-shadow-2xl capitalize leading-tight break-words [overflow-wrap:anywhere]">
           {heading}
         </h1>
       </div> : <h1 className="sr-only">Knowledge</h1>}

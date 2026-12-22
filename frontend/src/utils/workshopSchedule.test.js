@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { workshopToday, isWorkshopDate, workshopDateError, workshopPlacement, groupWorkshops, workshopPageToCard } from './workshopSchedule.js';
+import { workshopToday, isWorkshopDate, workshopDateError, workshopPlacement, groupWorkshops, workshopPageToCard, getUpcomingWorkshopCards } from './workshopSchedule.js';
 
 test('archives after the final calendar day in India, including ongoing events', () => {
   const event = { startDate: '2026-12-06', endDate: '2026-12-08' };
@@ -56,4 +56,20 @@ test('maps backend dates and links while preserving workshop content', () => {
   assert.equal(card.date, '20–21 December');
   assert.equal(card.linkUrl, '/workshops/trip');
   assert.equal(card.image, '/uploads/trip.webp');
+});
+
+test('lists only published workshop pages marked upcoming and excludes ended workshops', () => {
+  const page = { template: 'workshop-page', status: 'PUBLISHED' };
+  const events = getUpcomingWorkshopCards([
+    { ...page, id: 'later', fullPath: '/workshops/later', content: { placement: 'upcoming', startDate: '2026-12-10' } },
+    { ...page, id: 'soon', fullPath: '/workshops/soon', content: { placement: 'upcoming', startDate: '2026-12-08' } },
+    { ...page, id: 'undated', fullPath: '/workshops/undated', content: { placement: 'upcoming' } },
+    { ...page, id: 'ended', content: { placement: 'upcoming', startDate: '2026-12-07' } },
+    { ...page, id: 'archive', content: { placement: 'archive', startDate: '2026-12-12' } },
+    { ...page, id: 'unmarked', content: {} },
+    { ...page, id: 'draft', status: 'DRAFT', content: { placement: 'upcoming' } },
+    { ...page, id: 'activity', template: 'prakriti-activity-page', content: { placement: 'upcoming' } },
+  ], '2026-12-08');
+
+  assert.deepEqual(events.map(({ url }) => url), ['/workshops/soon', '/workshops/later', '/workshops/undated']);
 });
