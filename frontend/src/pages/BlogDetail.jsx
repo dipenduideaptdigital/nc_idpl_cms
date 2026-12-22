@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useLayoutEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link, useNavigate, createSearchParams } from 'react-router-dom';
 import { blogsApi } from '../api/blogs';
 import Reveal from '../animations/Reveal';
 import BlogDetailHero from '../components/blog/BlogDetailHero';
@@ -10,6 +10,7 @@ import GetStartedCtaSection from '../components/nature_homepage/GetStartedCtaSec
 import apiClient from '../api/client';
 import SEOHead from '../components/shared/SEOHead';
 import SiteBreadcrumb from '../components/shared/SiteBreadcrumb';
+import { normalizeKnowledgeCanonical, normalizeKnowledgePath } from '../utils/knowledgeRoutes';
 
 const BlogDetail = () => {
   const { slug } = useParams();
@@ -42,7 +43,7 @@ const BlogDetail = () => {
         console.error("Error fetching blog post:", error);
 
         if (error.response?.status === 301 && error.response?.data?.data?.redirect) {
-          navigate(error.response.data.data.newUrl, { replace: true });
+          navigate(normalizeKnowledgePath(error.response.data.data.newUrl), { replace: true });
           return;
         }
 
@@ -71,10 +72,12 @@ const BlogDetail = () => {
   if (!data) return null;
 
   const { blog, sidebar, navigationSiblings } = data;
+  const canonicalUrl = normalizeKnowledgeCanonical(blog.canonicalUrl, window.location.origin);
+  const goToListing = (filter) => navigate({ pathname: '/knowledge', search: `?${createSearchParams(filter)}` });
 
   return (
     <div className="min-h-screen bg-white font-kanit">
-      <SEOHead data={blog} type="blog" />
+      <SEOHead data={{ ...blog, canonicalUrl }} type="blog" />
 
       <BlogDetailHero post={blog} />
       <SiteBreadcrumb />
@@ -108,7 +111,7 @@ const BlogDetail = () => {
               </div>
               <div className="flex flex-col md:flex-row justify-between items-start border-y-2 border-zinc-200 pt-8 pb-8 mt-16 mb-8 gap-8">
                 {navigationSiblings?.prev ? (
-                  <Link to={`/blog/${navigationSiblings.prev.slug}`} className="group w-full md:w-1/2 flex flex-col items-start">
+                  <Link to={`/knowledge/${navigationSiblings.prev.slug}`} className="group w-full md:w-1/2 flex flex-col items-start">
                     <div className="flex items-center gap-2 text-zinc-400 font-bold text-[13px] tracking-widest uppercase mb-3 group-hover:text-[#6CA844] transition-colors">
                       <span className="text-lg leading-none">&larr;</span> Previous Post
                     </div>
@@ -119,7 +122,7 @@ const BlogDetail = () => {
                 ) : <div className="w-full md:w-1/2" />}
 
                 {navigationSiblings?.next && (
-                  <Link to={`/blog/${navigationSiblings.next.slug}`} className="group w-full md:w-1/2 flex flex-col items-start md:items-end text-left md:text-right">
+                  <Link to={`/knowledge/${navigationSiblings.next.slug}`} className="group w-full md:w-1/2 flex flex-col items-start md:items-end text-left md:text-right">
                     <div className="flex items-center gap-2 text-zinc-400 font-bold text-[13px] tracking-widest uppercase mb-3 group-hover:text-[#6CA844] transition-colors">
                       Next Post <span className="text-lg leading-none">&rarr;</span>
                     </div>
@@ -139,9 +142,9 @@ const BlogDetail = () => {
           <div className="lg:col-span-4">
             <BlogSidebar animateText
               sidebarData={sidebar}
-              onSearchSubmit={(term) => navigate(`/blog?search=${term}`)}
-              onCategorySelect={(slug) => navigate(`/blog?categorySlug=${slug}`)}
-              onTagSelect={(slug) => navigate(`/blog?tagSlug=${slug}`)}
+              onSearchSubmit={(term) => goToListing({ search: term })}
+              onCategorySelect={(slug) => goToListing({ categorySlug: slug })}
+              onTagSelect={(slug) => goToListing({ tagSlug: slug })}
             />
           </div>
         </div>

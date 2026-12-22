@@ -79,3 +79,10 @@ export function workshopPageToCard(page) {
     placement: content.placement || 'upcoming', url, buttonUrl: url, linkUrl: url,
   };
 }
+
+export function getUpcomingWorkshopCards(pages, today) {
+  const workshops = pages
+    .filter((page) => page.template === 'workshop-page' && page.status === 'PUBLISHED' && page.content?.placement === 'upcoming')
+    .map(workshopPageToCard);
+  return groupWorkshops({ workshops }, today).upcoming;
+}

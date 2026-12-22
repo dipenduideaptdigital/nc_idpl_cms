@@ -31,6 +31,19 @@ export const projectsApi = {
     return response.data;
   },
 
+  getAllPublicProjects: async () => {
+    const projects = [];
+    let page = 1;
+    let totalPages = 1;
+    do {
+      const { data, meta } = await projectsApi.getPublicProjects({ page, limit: 100 });
+      projects.push(...data);
+      totalPages = meta.totalPages;
+      page += 1;
+    } while (page <= totalPages);
+    return projects;
+  },
+
   getPublicProjectBySlug: async (slug) => {
     const response = await apiClient.get(`/projects/${slug}`);
     return response.data;

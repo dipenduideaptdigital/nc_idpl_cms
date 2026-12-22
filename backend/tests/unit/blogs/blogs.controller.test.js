@@ -321,7 +321,7 @@ describe("Blogs Controller", () => {
         data: {
           redirect: true,
           newSlug: "new-slug",
-          newUrl: "/blog/new-slug"
+          newUrl: "/knowledge/new-slug"
         }
       }));
     });

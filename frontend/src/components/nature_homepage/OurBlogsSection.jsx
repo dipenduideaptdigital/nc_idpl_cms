@@ -79,7 +79,7 @@ const OurBlogsSection = ({ data }) => {
         {!loading && posts.length === 0 && (
           <p role="status" className="mt-8 font-kanit text-[#6A6A6A]">
             {error ? 'Blogs could not be loaded. ' : 'New articles are coming soon. '}
-            <Link to="/blog" className="text-[#6CA844] underline underline-offset-4">Visit our blog</Link>
+            <Link to="/knowledge" className="text-[#6CA844] underline underline-offset-4">Visit our blog</Link>
           </p>
         )}
         <div aria-busy={loading} className="mt-6 lg:mt-4 xl:-mt-24 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-start">
@@ -107,7 +107,7 @@ const OurBlogsSection = ({ data }) => {
                 delay={isDesktop ? index * 0.25 : 0}
                 className={`p-3 -mx-3 ${stepClasses[index] || 'lg:mt-0'}`}
               >
-                <Link to={`/blog/${card.slug}`} className="bg-white p-5 sm:p-3 border border-zinc-100/90 shadow-[0_8px_30px_rgba(0,0,0,0.08)] flex flex-col focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6CA844] motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-2">
+                <Link to={`/knowledge/${card.slug}`} className="bg-white p-5 sm:p-3 border border-zinc-100/90 shadow-[0_8px_30px_rgba(0,0,0,0.08)] flex flex-col focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6CA844] motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-2">
                   <div className="w-full h-[150px] sm:h-[180px] shrink-0 overflow-hidden mb-4 bg-zinc-100">
                     <img
                       src={cardImg}

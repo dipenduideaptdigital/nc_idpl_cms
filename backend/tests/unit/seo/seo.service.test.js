@@ -124,12 +124,12 @@ describe("SEO Service", () => {
   });
 
   describe("4. generateBlogsSitemap()", () => {
-    it("SEO23, SEO24, SEO25, SEO31: should call repo and generate base /blog listing URL with 0.9 priority and fallback date", async () => {
+    it("SEO23, SEO24, SEO25, SEO31: should call repo and generate base /knowledge listing URL with 0.9 priority and fallback date", async () => {
       blogsRepo.getBlogsForSitemap.mockResolvedValue([]);
       const xml = await seoService.generateBlogsSitemap(baseUrl);
 
       expect(blogsRepo.getBlogsForSitemap).toHaveBeenCalledTimes(1);
-      expect(xml).toContain(`<loc>${baseUrl}/blog</loc>`);
+      expect(xml).toContain(`<loc>${baseUrl}/knowledge</loc>`);
       expect(xml).toContain(`<priority>0.9</priority>`);
       expect(xml).toContain(`<lastmod>${fixedDateYMD}</lastmod>`); // SEO31 fallback to current date
     });
@@ -140,10 +140,10 @@ describe("SEO Service", () => {
       ]);
       const xml = await seoService.generateBlogsSitemap(baseUrl);
       
-      expect(xml).toMatch(new RegExp(`<loc>${baseUrl}/blog/blog-1</loc>[\\s\\S]*?<priority>0.7</priority>`));
+      expect(xml).toMatch(new RegExp(`<loc>${baseUrl}/knowledge/blog-1</loc>[\\s\\S]*?<priority>0.7</priority>`));
     });
 
-    it("SEO28, SEO29, SEO30: should calculate latest date for /blog and prioritize updatedAt over publishedAt for individuals", async () => {
+    it("SEO28, SEO29, SEO30: should calculate latest date for /knowledge and prioritize updatedAt over publishedAt for individuals", async () => {
       const oldDate = new Date("2026-01-01T00:00:00Z");
       const latestDate = new Date("2026-05-05T00:00:00Z");
       const midDate = new Date("2026-03-03T00:00:00Z");
@@ -157,11 +157,11 @@ describe("SEO Service", () => {
       const xml = await seoService.generateBlogsSitemap(baseUrl);
 
       // Check listing URL has the latest date (2026-05-05)
-      expect(xml).toMatch(new RegExp(`<loc>${baseUrl}/blog</loc>\\s*<lastmod>2026-05-05</lastmod>`));
+      expect(xml).toMatch(new RegExp(`<loc>${baseUrl}/knowledge</loc>\\s*<lastmod>2026-05-05</lastmod>`));
 
       // Individual dates
-      expect(xml).toMatch(new RegExp(`<loc>${baseUrl}/blog/b1</loc>\\s*<lastmod>2026-01-01</lastmod>`));
-      expect(xml).toMatch(new RegExp(`<loc>${baseUrl}/blog/b3</loc>\\s*<lastmod>2026-03-03</lastmod>`));
+      expect(xml).toMatch(new RegExp(`<loc>${baseUrl}/knowledge/b1</loc>\\s*<lastmod>2026-01-01</lastmod>`));
+      expect(xml).toMatch(new RegExp(`<loc>${baseUrl}/knowledge/b3</loc>\\s*<lastmod>2026-03-03</lastmod>`));
     });
 
     it("SEO32: should escape special XML characters in blog URLs", async () => {
@@ -169,7 +169,7 @@ describe("SEO Service", () => {
         { slug: "blog&<>'\"", updatedAt: new Date() }
       ]);
       const xml = await seoService.generateBlogsSitemap(baseUrl);
-      expect(xml).toContain(`${baseUrl}/blog/blog&amp;&lt;&gt;&apos;&quot;`);
+      expect(xml).toContain(`${baseUrl}/knowledge/blog&amp;&lt;&gt;&apos;&quot;`);
     });
 
     it("SEO34: should propagate repository rejections", async () => {

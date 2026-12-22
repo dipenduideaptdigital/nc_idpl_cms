@@ -3,14 +3,14 @@ import NatureNavbar from '../nature_homepage/NatureNavbar';
 import projectHeroImg from '../../assets/nc_contact/project_hero.png';
 import { resolveAssetUrl } from '../../utils/assetResolver';
 
-const NcProjectsHero = ({ data }) => {
+const NcProjectsHero = ({ data, showNavbar = true }) => {
   const title = data?.title || "It is a long established fact that a reader\nwill be distracted.";
   const bgImageUrl = data?.backgroundImage ? resolveAssetUrl(data.backgroundImage) : projectHeroImg;
 
   return (
     <div className="relative w-full min-h-[320px] xs:min-h-[380px] sm:min-h-[480px] md:min-h-[620px] lg:min-h-[750px] xl:min-h-[850px] bg-zinc-950 font-kanit">
       
-      <NatureNavbar forceDark={true} />
+      {showNavbar && <NatureNavbar forceDark={true} />}
 
       <div
         className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat transition-all duration-700 overflow-hidden"

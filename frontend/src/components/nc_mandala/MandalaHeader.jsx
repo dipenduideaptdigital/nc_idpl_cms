@@ -50,7 +50,7 @@ const MandalaHeader = ({ data }) => {
     { name: 'OFFERINGS', href: '#offerings', isMega: true },
     { name: 'PROJECTS', href: '/projects' },
     { name: 'WHO WE ARE', href: '/who-we-are' },
-    { name: 'KNOWLEDGE', href: '/blog' },
+    { name: 'KNOWLEDGE', href: '/knowledge' },
     { name: 'CONTACT US', href: '/contact' },
   ];
 

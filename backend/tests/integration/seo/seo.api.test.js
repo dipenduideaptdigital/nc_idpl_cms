@@ -175,30 +175,30 @@ describe("SEO API Integration Tests", () => {
       xml = response.text;
     });
 
-    it("SEO-23, SEO-24: Endpoint returns XML and ALWAYS includes /blog listing URL", () => {
+    it("SEO-23, SEO-24: Endpoint returns XML and ALWAYS includes /knowledge listing URL", () => {
       expect(xml).toContain('<?xml version="1.0" encoding="UTF-8"?>');
-      expect(xml).toContain(`<loc>${baseClientUrl}/blog</loc>`);
+      expect(xml).toContain(`<loc>${baseClientUrl}/knowledge</loc>`);
     });
 
-    it("SEO-31: /blog listing has priority 0.9", () => {
-      const listingMatch = new RegExp(`<loc>${baseClientUrl}/blog</loc>\\s*<lastmod>\\d{4}-\\d{2}-\\d{2}</lastmod>\\s*<changefreq>weekly</changefreq>\\s*<priority>0.9</priority>`);
+    it("SEO-31: /knowledge listing has priority 0.9", () => {
+      const listingMatch = new RegExp(`<loc>${baseClientUrl}/knowledge</loc>\\s*<lastmod>\\d{4}-\\d{2}-\\d{2}</lastmod>\\s*<changefreq>weekly</changefreq>\\s*<priority>0.9</priority>`);
       expect(xml).toMatch(listingMatch);
     });
 
     it("SEO-25, SEO-30: Includes published, indexable blog with individual priority 0.7", () => {
-      const individualMatch = new RegExp(`<loc>${baseClientUrl}/blog/b-pub-${runId}</loc>\\s*<lastmod>\\d{4}-\\d{2}-\\d{2}</lastmod>\\s*<changefreq>weekly</changefreq>\\s*<priority>0.7</priority>`);
+      const individualMatch = new RegExp(`<loc>${baseClientUrl}/knowledge/b-pub-${runId}</loc>\\s*<lastmod>\\d{4}-\\d{2}-\\d{2}</lastmod>\\s*<changefreq>weekly</changefreq>\\s*<priority>0.7</priority>`);
       expect(xml).toMatch(individualMatch);
     });
 
     it("SEO-26, SEO-27, SEO-28, SEO-29: Excludes DRAFT, no-sitemap, no-index, and deleted blogs", () => {
-      expect(xml).not.toContain(`/blog/b-draft-${runId}</loc>`);
-      expect(xml).not.toContain(`/blog/b-no-sitemap-${runId}</loc>`);
-      expect(xml).not.toContain(`/blog/b-no-index-${runId}</loc>`);
-      expect(xml).not.toContain(`/blog/b-deleted-${runId}</loc>`);
+      expect(xml).not.toContain(`/knowledge/b-draft-${runId}</loc>`);
+      expect(xml).not.toContain(`/knowledge/b-no-sitemap-${runId}</loc>`);
+      expect(xml).not.toContain(`/knowledge/b-no-index-${runId}</loc>`);
+      expect(xml).not.toContain(`/knowledge/b-deleted-${runId}</loc>`);
     });
 
-    it("SEO-32, SEO-33: /blog listing includes a valid date even if calculations drop back to current date", () => {
-      expect(xml).toMatch(new RegExp(`<loc>${baseClientUrl}/blog</loc>\\s*<lastmod>\\d{4}-\\d{2}-\\d{2}</lastmod>`));
+    it("SEO-32, SEO-33: /knowledge listing includes a valid date even if calculations drop back to current date", () => {
+      expect(xml).toMatch(new RegExp(`<loc>${baseClientUrl}/knowledge</loc>\\s*<lastmod>\\d{4}-\\d{2}-\\d{2}</lastmod>`));
     });
   });
 

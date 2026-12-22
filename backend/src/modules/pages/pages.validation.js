@@ -79,6 +79,17 @@ const mandalaHorizontalScrollBlockSchema = z.object({ type: z.literal("mandalaHo
 
 // PROJECTS BANNER BLOCK
 const projectsBannerBlockSchema = z.object({ type: z.literal("projectsBanner"), data: z.record(z.string(), z.any()).default({}) });
+const projectsListingBlockSchema = z.object({
+  type: z.literal("projectsListing"),
+  data: z.object({
+    isVisible: z.boolean().optional(),
+    title: z.string().optional(),
+    subHeadline: z.string().optional(),
+    description: z.string().optional(),
+    categories: z.union([z.array(z.string()), z.string()]).optional(),
+    layout: z.enum(["mosaic", "grid"]).optional(),
+  }).default({}),
+});
 const prakritiActivityBlockSchema = z.object({ type: z.literal("prakritiActivity"), data: z.record(z.string(), z.any()).default({}) });
 
 const contactFormBlockSchema = z.object({
@@ -134,10 +145,12 @@ const blockSchema = z.discriminatedUnion("type", [
   mandalaHorizontalScrollBlockSchema,
   // PROJECTS BANNER BLOCK
   projectsBannerBlockSchema,
+  projectsListingBlockSchema,
 ]);
 
 const pageContentSchema = z.object({
   blocks: z.array(blockSchema).default([]),
+  projectsLayout: z.boolean().optional(),
 }).catchall(z.any()).default({ blocks: [] });
 
 

@@ -121,7 +121,7 @@ const BlogSidebar = ({ sidebarData, onSearchSubmit, activeCategorySlug, onCatego
             return (
               <div 
                 key={post.id || post.slug} 
-                onClick={() => navigate(`/blog/${post.slug}`)} 
+                onClick={() => navigate(`/knowledge/${post.slug}`)}
                 className="flex items-center gap-4 sm:gap-5 group cursor-pointer border-b border-zinc-100 pb-5 last:border-0"
               >
                 <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden flex-shrink-0 border border-zinc-100 bg-zinc-50 shadow-sm">

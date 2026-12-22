@@ -2,12 +2,17 @@ import React, { useState, useEffect } from 'react';
 import leaveIcon from '../../assets/nc_logo/leave.png';
 import bushBg from '../../assets/nc_logo/bush3.png';
 import apiClient from '../../api/client';
+import { normalizeKnowledgePath } from '../../utils/knowledgeRoutes';
 
 const isFaqLink = (link) => /^faqs?$/i.test(link.label?.trim() || '') || /^[/#]faqs?\/?$/i.test(link.url || '');
+const renderFooterLinkLabel = (link) => /^faqs$/i.test(link.label?.trim() || "")
+  ? <span className="normal-case">FAQs</span>
+  : link.label;
+
 const resolveFooterUrl = (link) => {
   if (isFaqLink(link)) return '/faq';
   if (/^(shop|store)$/i.test(link.label?.trim() || '') || /^[/#](shop|store)\/?$/i.test(link.url || '')) return '/shop';
-  return link.url;
+  return normalizeKnowledgePath(link.url);
 };
 
 const NatureFooter = ({ stackMobileLinks = false }) => {
@@ -33,7 +38,7 @@ const NatureFooter = ({ stackMobileLinks = false }) => {
     { id: '2', label: 'OFFERINGS', url: '#offerings' },
     { id: '3', label: 'PROJECTS', url: '/projects' },
     { id: '4', label: 'WHO WE ARE', url: '/about' },
-    { id: '5', label: 'KNOWLEDGE', url: '/blog' },
+    { id: '5', label: 'KNOWLEDGE', url: '/knowledge' },
     { id: '6', label: 'CONTACT US', url: '/contact' },
   ];
 
@@ -43,11 +48,11 @@ const NatureFooter = ({ stackMobileLinks = false }) => {
     { id: '2', label: 'RESOURCES', url: '#resources' },
     { id: '3', label: 'OUR STORY', url: '/about' },
     { id: '4', label: 'CONTACT US', url: '/contact' },
-    { id: '5', label: 'FAQS', url: '/faq' },
+    { id: '5', label: 'FAQs', url: '/faq' },
   ];
   const col2Links = [...col1Links, ...savedCol2Links].some(isFaqLink)
     ? savedCol2Links
-    : [...savedCol2Links, { id: 'static-faq', label: 'FAQS', url: '/faq' }];
+    : [...savedCol2Links, { id: 'static-faq', label: 'FAQs', url: '/faq' }];
   const linksTitle1 = footerData?.linksTitle1 && !/^column\s*1$/i.test(footerData.linksTitle1.trim())
     ? footerData.linksTitle1
     : 'EXPLORE';
@@ -127,7 +132,7 @@ const NatureFooter = ({ stackMobileLinks = false }) => {
                     href={resolveFooterUrl(link)}
                     className="font-kanit text-sm sm:text-base font-normal tracking-wider text-zinc-200 hover:text-[#6CA844] transition-colors uppercase"
                   >
-                    {link.label}
+                    {renderFooterLinkLabel(link)}
                   </a>
                 ))}
                 <a
@@ -147,7 +152,7 @@ const NatureFooter = ({ stackMobileLinks = false }) => {
                     href={resolveFooterUrl(link)}
                     className="font-kanit text-sm sm:text-base font-normal tracking-wider text-zinc-200 hover:text-[#6CA844] transition-colors uppercase"
                   >
-                    {link.label}
+                    {renderFooterLinkLabel(link)}
                   </a>
                 ))}
 

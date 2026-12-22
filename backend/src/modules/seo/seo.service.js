@@ -70,10 +70,10 @@ export const generateBlogsSitemap = async (baseUrl) => {
     }, new Date(0));
   }
 
-  xml += generateXmlUrlNode(`${baseUrl}/blog`, latestBlogDate, "0.9") + "\n";
+  xml += generateXmlUrlNode(`${baseUrl}/knowledge`, latestBlogDate, "0.9") + "\n";
 
   blogs.forEach(blog => {
-    const url = `${baseUrl}/blog/${blog.slug}`;
+    const url = `${baseUrl}/knowledge/${blog.slug}`;
     const lastModDate = blog.updatedAt || blog.publishedAt || new Date();
     xml += generateXmlUrlNode(url, lastModDate, "0.7") + "\n";
   });

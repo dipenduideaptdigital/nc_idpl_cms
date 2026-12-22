@@ -71,7 +71,7 @@ export const getPublicSingleBlogDetailsController = asyncHandler(async (req, res
           data: {
             redirect: true,
             newSlug: historyRecord.blog.slug,
-            newUrl: `/blog/${historyRecord.blog.slug}`
+            newUrl: `/knowledge/${historyRecord.blog.slug}`
           }
         });
       }

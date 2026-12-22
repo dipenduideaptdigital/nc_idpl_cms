@@ -2,7 +2,20 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { resolveAssetUrl } from '../../utils/assetResolver';
 
-const NcProjectsGrid = ({ projects = [] }) => {
+const cardClass = 'block relative w-full overflow-hidden group shadow-sm bg-zinc-100 cursor-pointer';
+
+const ProjectImageLink = ({ project, sizeClass }) => (
+  <Link to={`/projects/${project.slug}`} className={`${cardClass} ${sizeClass}`}>
+    <img
+      src={resolveAssetUrl(project.featuredImage?.url || project.featuredImageId, '/default-project.png')}
+      alt={project.title}
+      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+      loading="lazy"
+    />
+  </Link>
+);
+
+const NcProjectsGrid = ({ projects = [], layout }) => {
   const chunks = [];
   for (let i = 0; i < projects.length; i += 4) {
     chunks.push(projects.slice(i, i + 4));
@@ -19,7 +32,13 @@ const NcProjectsGrid = ({ projects = [] }) => {
   return (
     <section className="w-full bg-white pb-12 sm:pb-20 pt-2 sm:pt-4 px-4 sm:px-8 md:px-16 font-kanit">
       <div className="max-w-[1728px] mx-auto space-y-3 sm:space-y-6">
-        {chunks.map((chunk, chunkIndex) => (
+        {layout === 'grid' ? (
+          <div className="grid grid-cols-1 gap-3 sm:gap-6 md:grid-cols-2">
+            {projects.map((project) => (
+              <ProjectImageLink key={project.id || project.slug} project={project} sizeClass="aspect-[4/3]" />
+            ))}
+          </div>
+        ) : chunks.map((chunk, chunkIndex) => (
           <React.Fragment key={chunkIndex}>
             
             {chunk[0] && (

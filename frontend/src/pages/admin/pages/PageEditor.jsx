@@ -20,6 +20,7 @@ import PreviewManager from '../../../components/admin/PreviewManager';
 import { Puck } from '@measured/puck';
 import '@measured/puck/puck.css';
 import { ncPuckConfig } from '../../../config/ncPuck.config';
+import { getProjectsPageContent, PROJECTS_LISTING_DEFAULTS } from '../../../utils/projectsPage';
 import Can from '../../../components/shared/Can';
 import { usePermission } from '../../../hooks/usePermission';
 import MediaPickerModal from '../../../components/admin/MediaPickerModal';
@@ -69,7 +70,7 @@ const PageEditor = () => {
     { type: 'ripplesNatureAquarium', label: 'Ripples: Nature Aquarium Projects' },
     { type: 'ripplesLetsBegin', label: 'Ripples: Let\'s Begin Steps' },
     { type: 'ripplesAquascape', label: 'Ripples: Aquascape Categories' },
-    { type: 'getStartedCta', label: 'Ripples: Get Started CTA' },
+    { type: 'getStartedCta', label: 'Get Started CTA' },
     { type: 'gulmoHero', label: 'Gulmo: Hero Section' },
     { type: 'gulmoTerrarium', label: 'Gulmo: Terrarium Showcase' },
     { type: 'gulmoQuote', label: 'Gulmo: Quote Section' },
@@ -89,6 +90,7 @@ const PageEditor = () => {
     { type: 'workshopDetails', label: 'Workshop: Details & Pricing' },
     { type: 'workshopGallery', label: 'Workshop: Photo Gallery' },
     { type: 'projectsBanner', label: 'Projects: Hero Banner' },
+    { type: 'projectsListing', label: 'Projects: Listing and Filters' },
   ];
 
   const [formData, setFormData] = useState({
@@ -145,7 +147,9 @@ const PageEditor = () => {
         templateKey: data.data.templateKey || '',
         templateVersion: data.data.templateVersion || 1,
         template: data.data.template || 'default',
-        content: data.data.content || { blocks: [] },
+        content: data.data.fullPath === '/projects'
+          ? getProjectsPageContent(data.data.content)
+          : data.data.content || { blocks: [] },
         metaTitle: data.data.metaTitle || '',
         metaDescription: data.data.metaDescription || '',
         metaKeywords: data.data.metaKeywords || '',
@@ -199,6 +203,8 @@ const PageEditor = () => {
         defaultData = { content: '' }; break;
       case 'contactForm':
         defaultData = { formId: '', formTitle: 'Get in Touch', submitButtonText: 'Submit Inquiry', redirectPath: '' }; break;
+      case 'projectsListing':
+        defaultData = { ...PROJECTS_LISTING_DEFAULTS }; break;
       default:
         defaultData = {};
     }
