@@ -36,7 +36,6 @@ const isDarkMode = useSelector(
 const { hasPermission } = usePermission();
   const roleSlug = typeof user?.systemRole === 'string' ? user.systemRole : user?.systemRole?.slug;
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const mainContentRef = useRef(null);
   const profileDropdownRef = useRef(null);
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
   const [cmsName, setCmsName] = useState(() => localStorage.getItem('idpl_cms_name') || 'IDPL CMS');
@@ -128,22 +127,6 @@ const { hasPermission } = usePermission();
       ...prev,
       [menuName]: !prev[menuName]
     }));
-  };
-
-  const handleWheel = (e) => {
-    const nav = e.currentTarget;
-    const isAtTop = nav.scrollTop === 0;
-    const isAtBottom = Math.abs(nav.scrollHeight - nav.scrollTop - nav.clientHeight) < 2;
-    const canScrollNav = nav.scrollHeight > nav.clientHeight;
-    
-    const scrollingUp = e.deltaY < 0;
-    const scrollingDown = e.deltaY > 0;
-    
-    if (!canScrollNav || (scrollingUp && isAtTop) || (scrollingDown && isAtBottom)) {
-      if (mainContentRef.current) {
-        mainContentRef.current.scrollTop += e.deltaY;
-      }
-    }
   };
 
   if (!isAuthenticated || !user || (roleSlug !== 'SUPER_ADMIN' && roleSlug !== 'ADMIN')) {
@@ -246,7 +229,7 @@ const { hasPermission } = usePermission();
         <div className="bg-white dark:bg-zinc-900 p-8 rounded-2xl border border-red-100 dark:border-red-900/30 shadow-sm text-center max-w-md transition-colors duration-300">
           <h2 className="text-xl font-bold text-red-600 dark:text-red-500 mb-2">Access Restricted</h2>
           <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-6">Your staff account is active, but you have 0 functional permissions assigned. Please ask a Super Admin to assign you a role.</p>
-          <button onClick={handleLogout} className="w-full py-2.5 bg-zinc-900 dark:bg-zinc-100 hover:bg-zinc-800 dark:hover:bg-white text-white dark:text-zinc-900 font-bold rounded-xl text-sm transition-colors">
+          <button onClick={handleLogout} className="w-full py-2.5 bg-zinc-900 dark:bg-zinc-100 hover:bg-blue-700 dark:hover:bg-white text-white dark:text-zinc-900 font-bold rounded-xl text-sm transition-colors">
             Sign Out
           </button>
         </div>
@@ -312,18 +295,15 @@ const { hasPermission } = usePermission();
                 )}
               </>
             )}
-            <button className="absolute right-4 md:hidden text-white dark:text-zinc-400 hover:bg-blue-800 dark:hover:bg-zinc-800 p-2 rounded-lg transition-colors" onClick={() => setIsMobileMenuOpen(false)}>
+            <button className="absolute right-4 md:hidden text-white dark:text-zinc-400 hover:bg-blue-800 dark:hover:bg-blue-500/20 p-2 rounded-lg transition-colors" onClick={() => setIsMobileMenuOpen(false)}>
               <X className="w-6 h-6" />
             </button>
           </div>
 
-          <nav 
-            onWheel={handleWheel}
-            className="flex-1 py-8 px-4 space-y-2 overflow-y-auto hide-scrollbar"
-          >
+          <nav className="flex-1 py-8 px-4 space-y-2 overflow-y-auto overscroll-y-contain hide-scrollbar">
             <NavLink 
               to="/" 
-              className="flex items-center gap-4 px-4 py-3.5 rounded-xl border border-blue-800/40 dark:border-zinc-800 bg-blue-950/40 dark:bg-zinc-900/50 text-white dark:text-zinc-200 transition-all duration-300 group shadow-inner mb-4 hover:bg-blue-800 dark:hover:bg-zinc-800 hover:border-blue-500/30 dark:hover:border-zinc-700 hover:shadow-lg hover:shadow-blue-950/30 dark:hover:shadow-black/50"
+              className="flex items-center gap-4 px-4 py-3.5 rounded-xl border border-blue-800/40 dark:border-zinc-800 bg-blue-950/40 dark:bg-zinc-900/50 text-white dark:text-zinc-200 transition-all duration-300 group shadow-inner mb-4 hover:bg-blue-800 dark:hover:bg-blue-500/20 hover:border-blue-500/30 dark:hover:border-zinc-700 hover:shadow-lg hover:shadow-blue-950/30 dark:hover:shadow-black/50"
             >
               <Globe className="w-5 h-5 text-white dark:text-zinc-300 group-hover:rotate-12 group-hover:scale-110 transition-all duration-500" strokeWidth={1.5} />
               <span className="font-semibold tracking-wide text-sm">NatureCube</span>
@@ -343,7 +323,7 @@ const { hasPermission } = usePermission();
                           ? 'bg-blue-600 dark:bg-blue-600/20 text-white dark:text-blue-400 shadow-lg shadow-blue-900/50 dark:shadow-none border border-blue-500/50 dark:border-blue-500/30'
                           : isOpen
                           ? 'text-white dark:text-zinc-100 bg-blue-800/30 dark:bg-zinc-800/50'
-                          : 'text-blue-100 dark:text-zinc-400 hover:bg-blue-800 dark:hover:bg-zinc-900 hover:text-white dark:hover:text-zinc-200'
+                          : 'text-blue-100 dark:text-zinc-400 hover:bg-blue-800 dark:hover:bg-blue-500/20 hover:text-white dark:hover:text-zinc-200'
                       }`}
                     >
                       <div className="flex items-center gap-4">
@@ -366,7 +346,7 @@ const { hasPermission } = usePermission();
                               `flex items-center gap-3 px-4 py-2.5 rounded-lg transition-all duration-200 ${
                                 isPathActive(child.path) 
                                   ? 'bg-blue-500/20 dark:bg-blue-500/10 text-white dark:text-blue-400 font-semibold' 
-                                  : 'text-blue-200/70 dark:text-zinc-500 hover:text-white dark:hover:text-zinc-300 hover:bg-blue-800/40 dark:hover:bg-zinc-800/50'
+                                  : 'text-blue-200/70 dark:text-zinc-500 hover:text-white dark:hover:text-zinc-300 hover:bg-blue-800/40 dark:hover:bg-blue-500/10'
                               }`
                             }
                           >
@@ -388,7 +368,7 @@ const { hasPermission } = usePermission();
                     `flex items-center gap-4 px-4 py-3.5 rounded-xl transition-all duration-300 group ${
                       isActive 
                         ? 'bg-blue-600 dark:bg-blue-600/20 text-white dark:text-blue-400 shadow-lg shadow-blue-900/50 dark:shadow-none border border-blue-500/50 dark:border-blue-500/30' 
-                        : 'text-blue-100 dark:text-zinc-400 hover:bg-blue-800 dark:hover:bg-zinc-900 hover:text-white dark:hover:text-zinc-200'
+                        : 'text-blue-100 dark:text-zinc-400 hover:bg-blue-800 dark:hover:bg-blue-500/20 hover:text-white dark:hover:text-zinc-200'
                     }`
                   }
                 >
@@ -406,7 +386,7 @@ const { hasPermission } = usePermission();
                   `flex items-center gap-4 px-4 py-3.5 rounded-xl transition-all duration-300 group ${
                     location.pathname.includes('/admin/settings') 
                       ? 'bg-blue-600 dark:bg-blue-600/20 text-white dark:text-blue-400 shadow-lg shadow-blue-900/50 dark:shadow-none border border-blue-500/50 dark:border-blue-500/30' 
-                      : 'text-blue-100 dark:text-zinc-400 hover:bg-blue-800 dark:hover:bg-zinc-900 hover:text-white dark:hover:text-zinc-200'
+                      : 'text-blue-100 dark:text-zinc-400 hover:bg-blue-800 dark:hover:bg-blue-500/20 hover:text-white dark:hover:text-zinc-200'
                   }`
                 }
               >
@@ -421,7 +401,7 @@ const { hasPermission } = usePermission();
         <main className="flex-1 flex flex-col relative overflow-hidden bg-[#f4f4f5] dark:bg-[#09090b] w-full transition-colors duration-300">
           <header className="h-20 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between px-4 sm:px-10 z-10 shadow-sm shrink-0 transition-colors duration-300">
             <div className="flex items-center gap-4">
-              <button className="md:hidden p-2 -ml-2 rounded-xl text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors" onClick={() => setIsMobileMenuOpen(true)}>
+              <button className="md:hidden p-2 -ml-2 rounded-xl text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-blue-500/20 transition-colors" onClick={() => setIsMobileMenuOpen(true)}>
                 <Menu className="w-6 h-6" />
               </button>
               <h2 className="text-lg sm:text-xl font-semibold text-zinc-800 dark:text-zinc-100 tracking-tight">Admin Portal</h2>
@@ -430,7 +410,7 @@ const { hasPermission } = usePermission();
               
               <button 
                 onClick={() => dispatch(toggleTheme())}
-                className="p-2 rounded-xl text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                className="p-2 rounded-xl text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-blue-500/20 transition-colors cursor-pointer"
                 title={isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
               >
                 {isDarkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
@@ -439,7 +419,7 @@ const { hasPermission } = usePermission();
               <div className="relative" ref={profileDropdownRef}>
                 <button 
                   onClick={() => setIsProfileDropdownOpen(!isProfileDropdownOpen)}
-                  className="flex items-center gap-3 p-1.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 active:bg-zinc-200/70 dark:active:bg-zinc-700 transition-all duration-200 cursor-pointer focus:outline-none select-none border border-transparent hover:border-zinc-200/50 dark:hover:border-zinc-700/50"
+                  className="flex items-center gap-3 p-1.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-blue-500/20 active:bg-zinc-200/70 dark:active:bg-zinc-700 transition-all duration-200 cursor-pointer focus:outline-none select-none border border-transparent hover:border-zinc-200/50 dark:hover:border-zinc-700/50"
                 >
                   <div className="text-right hidden sm:block">
                     <p className="text-sm font-semibold text-zinc-800 dark:text-zinc-100 leading-tight">{user?.name || 'Staff'}</p>
@@ -477,7 +457,7 @@ const { hasPermission } = usePermission();
             </div>
           </header>
 
-          <div ref={mainContentRef} className="flex-1 overflow-auto p-4 sm:p-10 relative">
+          <div className="flex-1 overflow-auto p-4 sm:p-10 relative">
             <div className="max-w-6xl mx-auto">
               <Outlet />
             </div>

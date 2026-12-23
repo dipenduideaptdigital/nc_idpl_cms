@@ -69,7 +69,7 @@ const ProjectList = () => {
           </thead>
           <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
             {projects.map((project) => (
-              <tr key={project.id} className="hover:bg-zinc-50/50 dark:hover:bg-zinc-800/50 transition-colors group">
+              <tr key={project.id} className="hover:bg-zinc-50/50 dark:hover:bg-blue-500/10 transition-colors group">
                 <td className="px-6 py-4 font-medium text-zinc-900 dark:text-zinc-100">{project.title}</td>
                 <td className="px-6 py-4 text-zinc-700 dark:text-zinc-300">{project.category}</td>
                 <td className="px-6 py-4">

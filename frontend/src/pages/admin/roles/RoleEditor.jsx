@@ -136,7 +136,7 @@ const RoleEditor = () => {
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-zinc-900 p-6 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800 transition-colors duration-300">
         <div className="flex items-center gap-3">
-          <Link to="/admin/settings/roles" className="p-2 -ml-2 text-zinc-400 dark:text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors flex-shrink-0">
+          <Link to="/admin/settings/roles" className="p-2 -ml-2 text-zinc-400 dark:text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-blue-500/20 rounded-lg transition-colors flex-shrink-0">
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div>
@@ -149,10 +149,10 @@ const RoleEditor = () => {
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 rounded-xl font-medium hover:bg-zinc-800 dark:hover:bg-white transition-colors shadow-sm focus:ring-2 focus:ring-zinc-900/20 dark:focus:ring-zinc-100/20 flex-shrink-0 text-sm disabled:opacity-70"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 rounded-xl font-semibold hover:bg-blue-700 dark:hover:bg-white transition-colors shadow-sm focus:ring-2 focus:ring-zinc-900/20 dark:focus:ring-zinc-100/20 flex-shrink-0 text-sm disabled:opacity-70"
         >
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-          Save Role
+          Save
         </button>
       </div>
 
@@ -272,7 +272,7 @@ const RoleEditor = () => {
                   <button
                     type="button"
                     onClick={() => toggleModuleExpand(moduleName)}
-                    className="w-full px-4 py-4 flex items-center justify-between gap-4 hover:bg-zinc-50/60 dark:hover:bg-zinc-800/50 transition-colors text-left"
+                    className="w-full px-4 py-4 flex items-center justify-between gap-4 hover:bg-zinc-50/60 dark:hover:bg-blue-500/10 transition-colors text-left"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <ChevronDown className={`w-4 h-4 text-zinc-400 flex-shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
@@ -316,7 +316,7 @@ const RoleEditor = () => {
                           <label
                             key={perm.id}
                             className={`flex items-center gap-3 px-3 py-2 cursor-pointer transition-colors border rounded-xl ${
-                              isSelected ? 'bg-white dark:bg-zinc-800 border-zinc-200/60 dark:border-zinc-700 shadow-sm' : 'border-transparent hover:bg-zinc-50/80 dark:hover:bg-zinc-800/50'
+                              isSelected ? 'bg-white dark:bg-zinc-800 border-zinc-200/60 dark:border-zinc-700 shadow-sm' : 'border-transparent hover:bg-zinc-50/80 dark:hover:bg-blue-500/10'
                             }`}
                           >
                             <div

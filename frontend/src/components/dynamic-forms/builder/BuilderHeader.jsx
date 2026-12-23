@@ -35,7 +35,7 @@ const BuilderHeader = ({ formState, updateFormState, handleSave, isSaving }) => 
           disabled={isSaving}
           className="px-4 py-2 bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-lg text-sm font-semibold hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
         >
-          Save Draft
+          Save
         </button>
         <button 
           onClick={() => handleSave('PUBLISHED')}

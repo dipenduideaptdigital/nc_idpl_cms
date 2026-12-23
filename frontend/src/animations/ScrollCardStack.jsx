@@ -57,7 +57,13 @@ function PinnedStack({ cards, layout }) {
   );
 }
 
-export default function ScrollCardStack({ children, maxCardHeight = Infinity, pinAlignment = 'top' }) {
+export default function ScrollCardStack({
+  children,
+  maxCardHeight = Infinity,
+  pinAlignment = 'top',
+  minPinTop = 0,
+  bottomExtension = 0,
+}) {
   const frameRef = useRef(null);
   const reduceMotion = useReducedMotion();
   const [layout, setLayout] = useState(null);
@@ -68,14 +74,17 @@ export default function ScrollCardStack({ children, maxCardHeight = Infinity, pi
     const measure = () => {
       const visibleEdges = Math.min(Math.max(cards.length - 1, 0), MAX_VISIBLE_EDGES);
       const centered = pinAlignment === 'center';
+      const topPadding = Math.max(16, minPinTop);
       // Centre the card itself, reserving space below it for the stacked edges.
       const availableHeight = centered
-        ? window.innerHeight - 2 * (visibleEdges * EDGE_SPACING + 24)
-        : window.innerHeight - 16 - visibleEdges * EDGE_SPACING - 40;
-      const cardHeight = Math.min(availableHeight, maxCardHeight);
-      const top = centered ? (window.innerHeight - cardHeight) / 2 : 16;
+        ? window.innerHeight - 2 * Math.max(minPinTop, visibleEdges * EDGE_SPACING + 24)
+        : window.innerHeight - topPadding - visibleEdges * EDGE_SPACING - 40;
+      const baseHeight = Math.min(availableHeight, maxCardHeight);
+      const top = centered ? (window.innerHeight - baseHeight) / 2 : topPadding;
+      const roomBelow = window.innerHeight - top - baseHeight - visibleEdges * EDGE_SPACING - 24;
+      const cardHeight = baseHeight + Math.min(bottomExtension, Math.max(0, roomBelow));
       // Keep every service readable on phones, short windows, and with reduced motion.
-      const next = window.innerWidth >= 1024 && cardHeight >= 460
+      const next = window.innerWidth >= 1024 && baseHeight >= 460
         ? { top, cardHeight, travel: window.innerHeight * 0.8 } : null;
       setLayout(previous => JSON.stringify(previous) === JSON.stringify(next) ? previous : next);
     };
@@ -87,7 +96,7 @@ export default function ScrollCardStack({ children, maxCardHeight = Infinity, pi
       observer.disconnect();
       window.removeEventListener('resize', measure);
     };
-  }, [cards.length, maxCardHeight, pinAlignment]);
+  }, [cards.length, maxCardHeight, pinAlignment, minPinTop, bottomExtension]);
 
   return (
     <div ref={frameRef} className="w-full min-w-0">

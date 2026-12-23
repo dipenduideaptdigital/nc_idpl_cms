@@ -401,7 +401,7 @@ const PageEditor = () => {
           <div className="flex items-center gap-4">
             <button
               onClick={() => setIsPuckMode(false)}
-              className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-xl font-medium text-zinc-900 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors shadow-sm"
+              className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-xl font-medium text-zinc-900 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-blue-500/20 transition-colors shadow-sm"
             >
               <ArrowLeft className="w-4 h-4" /> Back to Standard Editor
             </button>
@@ -423,7 +423,7 @@ const PageEditor = () => {
         <div className="flex items-center gap-4">
           <Link
             to={backPath}
-            className="p-2 text-zinc-400 dark:text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-full transition-colors"
+            className="p-2 text-zinc-400 dark:text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-blue-500/20 rounded-full transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
           </Link>
@@ -513,7 +513,7 @@ const PageEditor = () => {
           <button
             type="submit"
             disabled={saving || (isScheduling && !formData.scheduledUpdateAt) || (formData.status === 'SCHEDULED' && !formData.scheduledUpdateAt)}
-            className={`h-[42px] inline-flex items-center justify-center gap-2 px-6 rounded-xl font-medium transition-colors shadow-sm focus:ring-2 disabled:opacity-70 ${
+            className={`h-[42px] inline-flex items-center justify-center gap-2 px-6 rounded-xl font-semibold transition-colors shadow-sm focus:ring-2 disabled:opacity-70 ${
               isScheduling 
                 ? 'bg-indigo-600 hover:bg-indigo-700 text-white focus:ring-indigo-600/20' 
                 : 'bg-blue-600 hover:bg-blue-700 text-white focus:ring-blue-600/20'
@@ -824,7 +824,7 @@ const PageEditor = () => {
         <button
           type="submit"
           disabled={saving}
-          className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-medium tracking-wide flex items-center justify-center gap-2 transition-all shadow-lg shadow-blue-600/20 disabled:opacity-70 text-sm w-full sm:w-auto"
+          className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-semibold tracking-wide flex items-center justify-center gap-2 transition-all shadow-lg shadow-blue-600/20 disabled:opacity-70 text-sm w-full sm:w-auto"
         >
           {saving ? (
             <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>

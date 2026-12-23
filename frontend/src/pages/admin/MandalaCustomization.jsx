@@ -26,10 +26,10 @@ const CollapsibleTiptap = ({ label, value, onChange }) => {
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="w-full px-4 py-3 flex items-center justify-between bg-zinc-50/50 dark:bg-zinc-800/50 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors outline-none"
+          className="w-full px-4 py-3 flex items-center justify-between bg-zinc-50/50 dark:bg-zinc-800/50 hover:bg-zinc-100 dark:hover:bg-blue-500/20 transition-colors outline-none"
         >
           <div className="flex items-center gap-3 overflow-hidden">
-            <Edit2 className="w-4 h-4 text-zinc-500 dark:text-blue-400 shrink-0" />
+            <Edit2 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
             <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300 truncate">
               {isOpen ? 'Close Rich Text Editor' : getPreviewText(value)}
             </span>
@@ -238,7 +238,7 @@ const MandalaCustomization = () => {
           <button onClick={() => setIsPuckMode(true)} className="px-4 py-2.5 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 font-medium rounded-xl flex items-center gap-2 hover:bg-blue-100 dark:hover:bg-blue-900/40 transition-colors">
             <Type className="w-4 h-4"/> Edit Visually
           </button>
-          <button onClick={handleFormSubmit} disabled={saving} className="px-5 py-2.5 bg-blue-600 text-white rounded-xl font-medium hover:bg-blue-700 transition-colors flex items-center gap-2 shadow-sm disabled:opacity-70">
+          <button onClick={handleFormSubmit} disabled={saving} className="px-5 py-2.5 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition-colors flex items-center gap-2 shadow-sm disabled:opacity-70">
             {saving ? <Loader2 className="w-4 h-4 animate-spin"/> : <Save className="w-4 h-4"/>} 
             {saving ? 'Saving...' : 'Save'}
           </button>
@@ -255,7 +255,7 @@ const MandalaCustomization = () => {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${activeTab === tab.id ? 'bg-blue-600 text-white shadow-sm' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'}`}
+                className={`w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${activeTab === tab.id ? 'bg-blue-600 text-white shadow-sm' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-blue-500/20'}`}
               >
                 {tab.label}
               </button>

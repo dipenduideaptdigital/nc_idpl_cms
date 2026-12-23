@@ -77,7 +77,7 @@ const SortableMenuItem = ({ item, allItems, onUpdate, onRemove, expandedId, setE
         </div>
 
         <div className="pt-2 flex justify-between items-center">
-          <button onClick={() => onRemove(item.id)} className="text-red-500 hover:text-red-700 text-sm font-semibold flex items-center gap-1">
+          <button onClick={() => onRemove(item.id)} className="text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 text-sm font-semibold flex items-center gap-1">
             <Trash2 className="w-4 h-4" /> Remove
           </button>
           <button onClick={() => setExpandedId(null)} className="text-blue-600 hover:text-blue-800 text-sm font-semibold">
@@ -213,7 +213,7 @@ const HeaderMenuBuilder = () => {
             <Plus className="w-4 h-4" /> Add Item
           </button>
           <button onClick={handleSave} disabled={isSaving || isLoading} className="px-6 py-2.5 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition-colors disabled:opacity-70 flex items-center gap-2">
-            {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />} Save Menu
+            {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />} Save
           </button>
         </div>
       </div>

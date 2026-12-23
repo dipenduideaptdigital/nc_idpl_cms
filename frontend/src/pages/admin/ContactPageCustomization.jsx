@@ -70,7 +70,7 @@ const ContactPageCustomization = () => {
           <h1 className="text-xl font-bold flex items-center gap-2 text-zinc-900 dark:text-zinc-50"><MapPin className="w-5 h-5 text-blue-600 dark:text-blue-400" /> Contact Page Customization</h1>
           <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1">Manage texts, phones, and images for the Contact Us page.</p>
         </div>
-        <button type="submit" disabled={saving} className="flex items-center gap-2 px-6 py-2.5 bg-zinc-900 dark:bg-blue-600 text-white rounded-xl font-semibold hover:bg-zinc-800 dark:hover:bg-blue-500 transition-colors disabled:opacity-70">
+        <button type="submit" disabled={saving} className="flex items-center gap-2 px-6 py-2.5 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 dark:hover:bg-blue-500 transition-colors disabled:opacity-70">
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />} Save
         </button>
       </div>

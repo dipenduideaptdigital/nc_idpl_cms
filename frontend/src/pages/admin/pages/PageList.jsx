@@ -312,7 +312,7 @@ const PageList = () => {
             <tbody className="bg-white dark:bg-zinc-900 divide-y divide-zinc-100 dark:divide-zinc-800 transition-colors duration-300">
               {filteredPages.length > 0 ? (
                 filteredPages.map((page) => (
-                  <tr key={page.id} className="hover:bg-zinc-50/50 dark:hover:bg-zinc-800/50 transition-colors group">
+                  <tr key={page.id} className="hover:bg-zinc-50/50 dark:hover:bg-blue-500/10 transition-colors group">
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex flex-col">
                         <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 transition-colors duration-300">{page.title}</span>

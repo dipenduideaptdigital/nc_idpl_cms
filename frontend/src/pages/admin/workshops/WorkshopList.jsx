@@ -121,11 +121,12 @@ export default function WorkshopList() {
             <button
               key={key}
               type="button"
+              aria-pressed={filterActivity === key}
               onClick={() => setFilterActivity(key)}
               className={`px-3 h-8 rounded-md text-[13px] font-medium transition-colors cursor-pointer ${
                 filterActivity === key
-                  ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900'
-                  : 'bg-white dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-blue-500/25 hover:bg-zinc-50 dark:hover:bg-zinc-700'
+                  ? 'bg-blue-600 text-white hover:bg-blue-700'
+                  : 'bg-white dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-blue-500/25 hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-blue-500/20 dark:hover:text-blue-300'
               }`}
             >
               {key === 'ALL' ? 'All 3 Pages' : ACTIVITY_LABELS[key]}
@@ -184,7 +185,7 @@ export default function WorkshopList() {
                 const detailsBlock = workshop.content?.blocks?.find((b) => b.type === 'workshopDetails')?.data || {};
 
                 return (
-                  <tr key={workshop.id} className="hover:bg-zinc-50/50 dark:hover:bg-zinc-800/50 transition-colors">
+                  <tr key={workshop.id} className="hover:bg-zinc-50/50 dark:hover:bg-blue-500/10 transition-colors">
                     <td className="px-4 py-3">
                       <div className="text-[13px] font-medium text-zinc-900 dark:text-zinc-100">{workshop.title}</div>
                       <div className="text-xs text-zinc-400 font-mono mt-0.5 flex items-center gap-2">
@@ -212,7 +213,7 @@ export default function WorkshopList() {
                           type="button"
                           onClick={() => handleTogglePlacement(workshop)}
                           title={`Move to ${placement === 'upcoming' ? 'Archive' : 'Upcoming'}`}
-                          className="p-1.5 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-md transition-colors cursor-pointer"
+                          className="p-1.5 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-blue-500/20 rounded-md transition-colors cursor-pointer"
                         >
                           <ArrowRightLeft className="w-3.5 h-3.5" />
                         </button>
@@ -235,7 +236,7 @@ export default function WorkshopList() {
                           href={workshop.fullPath}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="p-1.5 text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-md transition-colors"
+                          className="p-1.5 text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-blue-500/20 rounded-md transition-colors"
                           title="View Live Page"
                         >
                           <ExternalLink className="w-4 h-4" />
@@ -243,7 +244,7 @@ export default function WorkshopList() {
                         <Can permission="page.edit">
                           <Link
                             to={`/admin/workshops/edit/${workshop.id}`}
-                            className="p-1.5 text-blue-600 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-md transition-colors"
+                            className="p-1.5 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-500/20 rounded-md transition-colors"
                             title="Edit Workshop"
                           >
                             <Edit3 className="w-4 h-4" />
@@ -252,7 +253,7 @@ export default function WorkshopList() {
                         <Can permission="page.delete">
                           <button
                             onClick={() => handleDelete(workshop.id)}
-                            className="p-1.5 text-red-600 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-md transition-colors cursor-pointer"
+                            className="p-1.5 text-red-600 dark:text-red-400 hover:bg-zinc-100 dark:hover:bg-blue-500/20 rounded-md transition-colors cursor-pointer"
                             title="Delete Workshop"
                           >
                             <Trash2 className="w-4 h-4" />

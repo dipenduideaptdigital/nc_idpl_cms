@@ -136,7 +136,7 @@ const LivingArtCustomization = ({ data, setData }) => {
         
         <div className="p-6 space-y-6">
           {(data.tabs || []).map((tab, idx) => (
-            <div key={idx} className="border border-zinc-200 dark:border-zinc-800 p-6 rounded-xl bg-zinc-50/30 dark:bg-zinc-800/30 relative hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors">
+            <div key={idx} className="border border-zinc-200 dark:border-zinc-800 p-6 rounded-xl bg-zinc-50/30 dark:bg-zinc-800/30 relative hover:bg-zinc-50 dark:hover:bg-blue-500/10 transition-colors">
               <button 
                 onClick={() => handleRemoveTab(idx)} 
                 className="absolute top-4 right-4 p-2 text-red-500 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-lg transition-colors"

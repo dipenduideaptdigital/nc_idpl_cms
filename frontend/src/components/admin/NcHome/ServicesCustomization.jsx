@@ -84,7 +84,7 @@ const ServicesCustomization = ({ data, setData }) => {
           </div>
           <button 
             onClick={handleAddService}
-            className="text-sm bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 px-4 py-2 rounded-lg hover:bg-zinc-800 dark:hover:bg-white flex items-center gap-2 transition-colors font-medium shadow-sm"
+            className="text-sm bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 px-4 py-2 rounded-lg hover:bg-blue-700 dark:hover:bg-white flex items-center gap-2 transition-colors font-medium shadow-sm"
           >
             <Plus className="w-4 h-4" /> Add Service
           </button>
@@ -92,7 +92,7 @@ const ServicesCustomization = ({ data, setData }) => {
         
         <div className="p-6 space-y-6">
           {(data.services || []).map((svc, idx) => (
-            <div key={idx} className="border border-zinc-200 dark:border-zinc-800 p-6 rounded-xl bg-zinc-50/30 dark:bg-zinc-800/30 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors relative">
+            <div key={idx} className="border border-zinc-200 dark:border-zinc-800 p-6 rounded-xl bg-zinc-50/30 dark:bg-zinc-800/30 hover:bg-zinc-50 dark:hover:bg-blue-500/10 transition-colors relative">
               <button 
                 onClick={() => handleRemoveService(idx)} 
                 className="absolute top-4 right-4 p-2 text-red-500 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-md transition-colors"

@@ -210,7 +210,7 @@ const MediaLibrary = () => {
           <div className="w-1/3 bg-zinc-50 dark:bg-zinc-950 rounded-2xl shadow-sm border border-zinc-200 dark:border-zinc-800 overflow-y-auto hidden md:flex flex-col animate-in slide-in-from-right-4 duration-300 transition-colors">
             <div className="p-4 border-b border-zinc-200 dark:border-zinc-800 flex justify-between items-center bg-white dark:bg-zinc-900 sticky top-0 z-10 transition-colors">
               <h2 className="font-bold text-zinc-800 dark:text-zinc-100">Attachment Details</h2>
-              <button onClick={() => setSelectedMedia(null)} className="p-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-full text-zinc-500 dark:text-zinc-400 transition-colors"><X className="w-5 h-5" /></button>
+              <button onClick={() => setSelectedMedia(null)} className="p-1.5 hover:bg-zinc-100 dark:hover:bg-blue-500/20 rounded-full text-zinc-500 dark:text-zinc-400 transition-colors"><X className="w-5 h-5" /></button>
             </div>
 
             <div className="p-6">
@@ -238,7 +238,7 @@ const MediaLibrary = () => {
                 </div>
                 <button
                   onClick={() => copyToClipboard(selectedMedia.url)}
-                  className="w-full py-2.5 bg-zinc-900 dark:bg-zinc-100 hover:bg-zinc-800 dark:hover:bg-white text-white dark:text-zinc-900 rounded-lg text-sm font-medium flex items-center justify-center gap-2 transition-colors"
+                  className="w-full py-2.5 bg-zinc-900 dark:bg-zinc-100 hover:bg-blue-700 dark:hover:bg-white text-white dark:text-zinc-900 rounded-lg text-sm font-medium flex items-center justify-center gap-2 transition-colors"
                 >
                   {copied ? <CheckCircle className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
                   {copied ? 'Copied to clipboard!' : 'Copy URL to clipboard'}

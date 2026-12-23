@@ -24,7 +24,7 @@ const CollapsibleTiptap = ({ value, onChange }) => {
         className="w-full px-4 py-3 flex items-center justify-between bg-zinc-50/50 hover:bg-zinc-100 transition-colors outline-none"
       >
         <div className="flex items-center gap-3 overflow-hidden">
-          <Edit2 className="w-4 h-4 text-zinc-500 shrink-0" />
+          <Edit2 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
           <span className="text-sm font-medium text-zinc-700 truncate">
             {isOpen ? 'Close Text Editor' : getPreviewText(value)}
           </span>
@@ -114,7 +114,7 @@ const DynamicBlockEditor = ({ block, index, updateBlockData }) => {
                         newArr.splice(itemIdx, 1);
                         updateBlockData(index, field.name, newArr);
                       }}
-                      className="absolute top-2 right-2 p-1.5 text-red-500 hover:bg-red-50 rounded-md transition-colors z-10"
+                      className="absolute top-2 right-2 p-1.5 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-md transition-colors z-10"
                     >
                       <Trash className="w-4 h-4" />
                     </button>
@@ -196,7 +196,7 @@ const DynamicBlockEditor = ({ block, index, updateBlockData }) => {
                         newArr.splice(itemIdx, 1);
                         updateBlockData(index, field.name, newArr);
                       }}
-                      className="p-1.5 text-red-500 hover:bg-red-50 rounded-md transition-colors shrink-0"
+                      className="p-1.5 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-md transition-colors shrink-0"
                     >
                       <Trash className="w-4 h-4" />
                     </button>

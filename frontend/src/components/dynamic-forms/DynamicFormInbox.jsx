@@ -118,7 +118,7 @@ const DynamicFormInbox = () => {
       
       <header className="flex items-center justify-between px-4 py-3 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/50">
         <div className="flex items-center gap-3">
-          <Link to="/admin/forms/entries" className="p-1 hover:bg-zinc-200 dark:hover:bg-zinc-800 rounded-md transition-colors"><ArrowLeft className="w-4 h-4"/></Link>
+          <Link to="/admin/forms/entries" className="p-1 hover:bg-zinc-200 dark:hover:bg-blue-500/20 rounded-md transition-colors"><ArrowLeft className="w-4 h-4"/></Link>
           <Mail className="w-4.5 h-4.5 text-zinc-600 dark:text-zinc-400" />
           <h1 className="text-sm font-semibold tracking-tight">{selectedLead?.form?.title || 'Form Entries'}</h1>
         </div>
@@ -155,7 +155,7 @@ const DynamicFormInbox = () => {
                   <div
                     key={sub.id}
                     onClick={() => handleOpenLead(sub.id)}
-                    className={`p-3 cursor-pointer transition-colors relative ${selectedLead?.id === sub.id ? 'bg-zinc-100/80 dark:bg-zinc-800/80' : 'hover:bg-zinc-50 dark:hover:bg-zinc-900/50'}`}
+                    className={`p-3 cursor-pointer transition-colors relative ${selectedLead?.id === sub.id ? 'bg-zinc-100/80 dark:bg-zinc-800/80' : 'hover:bg-zinc-50 dark:hover:bg-blue-500/10'}`}
                   >
                     <div className="flex justify-between items-start mb-1">
                       <div className="flex items-center gap-1.5">
@@ -196,7 +196,7 @@ const DynamicFormInbox = () => {
                   </select>
                 </div>
                 <Can permission="form.delete">
-                  <button onClick={() => handleDelete(selectedLead.id)} className="p-1.5 text-zinc-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 rounded transition-colors"><Trash2 className="w-4 h-4" /></button>
+                  <button onClick={() => handleDelete(selectedLead.id)} className="p-1.5 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 rounded transition-colors"><Trash2 className="w-4 h-4" /></button>
                 </Can>
               </div>
 
@@ -251,7 +251,7 @@ const DynamicFormInbox = () => {
                   <Can permission="form.edit">
                     <form onSubmit={handleAddNote} className="flex gap-2">
                       <input type="text" value={noteText} onChange={e => setNoteText(e.target.value)} placeholder="Type a note..." className="flex-1 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-md px-3 py-2 text-xs outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-zinc-400 transition-colors placeholder-zinc-400" />
-                      <button type="submit" disabled={updating || !noteText} className="flex items-center justify-center px-3 py-2 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 rounded-md hover:bg-zinc-800 dark:hover:bg-white transition-colors disabled:opacity-50">
+                      <button type="submit" disabled={updating || !noteText} className="flex items-center justify-center px-3 py-2 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 rounded-md hover:bg-blue-700 dark:hover:bg-white transition-colors disabled:opacity-50">
                         {updating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <ArrowRight className="w-3.5 h-3.5" />}
                       </button>
                     </form>

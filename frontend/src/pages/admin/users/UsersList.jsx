@@ -268,7 +268,7 @@ const UsersList = () => {
                   const isSuperAdmin = u.systemRole.slug === 'SUPER_ADMIN';
 
                   return (
-                    <tr key={u.id} className="hover:bg-zinc-50/50 dark:hover:bg-zinc-800/50 transition-colors group">
+                    <tr key={u.id} className="hover:bg-zinc-50/50 dark:hover:bg-blue-500/10 transition-colors group">
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-3">
                           <span className="font-mono text-xs text-zinc-400 dark:text-zinc-500 tabular-nums w-8 flex-shrink-0">
@@ -343,7 +343,7 @@ const UsersList = () => {
 
                           {activeTab !== 'pending' && (
                             <Can permission="user.view">
-                              <button onClick={() => handleOpenDetails(u.id)} className="p-2 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-zinc-100 rounded-lg transition-colors cursor-pointer" title="View Profile">
+                              <button onClick={() => handleOpenDetails(u.id)} className="p-2 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-blue-500/20 hover:text-zinc-900 dark:hover:text-zinc-100 rounded-lg transition-colors cursor-pointer" title="View Profile">
                                 <Eye className="w-4 h-4" />
                               </button>
                             </Can>
@@ -373,7 +373,7 @@ const UsersList = () => {
           <button 
             onClick={() => setCurrentPage(p => Math.max(1, p - 1))} 
             disabled={currentPage === 1} 
-            className="inline-flex items-center justify-center px-4 py-2 border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-xl text-xs font-semibold uppercase tracking-wider transition-colors disabled:opacity-40 disabled:hover:bg-transparent dark:disabled:hover:bg-transparent cursor-pointer disabled:cursor-not-allowed"
+            className="inline-flex items-center justify-center px-4 py-2 border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-blue-500/20 text-zinc-700 dark:text-zinc-300 rounded-xl text-xs font-semibold uppercase tracking-wider transition-colors disabled:opacity-40 disabled:hover:bg-transparent dark:disabled:hover:bg-transparent cursor-pointer disabled:cursor-not-allowed"
           >
             Prev
           </button>
@@ -383,7 +383,7 @@ const UsersList = () => {
           <button 
             onClick={() => setCurrentPage(p => Math.min(meta.totalPages, p + 1))} 
             disabled={currentPage === meta.totalPages} 
-            className="inline-flex items-center justify-center px-4 py-2 border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-xl text-xs font-semibold uppercase tracking-wider transition-colors disabled:opacity-40 disabled:hover:bg-transparent dark:disabled:hover:bg-transparent cursor-pointer disabled:cursor-not-allowed"
+            className="inline-flex items-center justify-center px-4 py-2 border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-blue-500/20 text-zinc-700 dark:text-zinc-300 rounded-xl text-xs font-semibold uppercase tracking-wider transition-colors disabled:opacity-40 disabled:hover:bg-transparent dark:disabled:hover:bg-transparent cursor-pointer disabled:cursor-not-allowed"
           >
             Next
           </button>
@@ -555,7 +555,7 @@ const UsersList = () => {
                          className={`flex items-center gap-2 px-3 py-1.5 border rounded-lg cursor-pointer transition-colors ${
                            inviteData.functionalRoleIds.includes(role.id) 
                              ? 'bg-zinc-900 dark:bg-zinc-100 border-zinc-900 dark:border-zinc-100 text-white dark:text-zinc-900 shadow-sm' 
-                             : 'bg-white dark:bg-zinc-950 border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300'
+                             : 'bg-white dark:bg-zinc-950 border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-blue-500/20 text-zinc-700 dark:text-zinc-300'
                          }`}
                        >
                          <input type="checkbox" className="hidden" checked={inviteData.functionalRoleIds.includes(role.id)} onChange={() => toggleFunctionalRoleArray(inviteData, setInviteData, role.id)} />
@@ -570,14 +570,14 @@ const UsersList = () => {
                  <button 
                    type="button" 
                    onClick={() => setIsInviteModalOpen(false)} 
-                   className="px-5 py-2.5 text-sm font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 rounded-xl transition-colors"
+                   className="px-5 py-2.5 text-sm font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-blue-500/20 rounded-xl transition-colors"
                  >
                    Cancel
                  </button>
                  <button 
                    type="submit" 
                    disabled={inviting} 
-                   className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 rounded-xl font-medium hover:bg-zinc-800 dark:hover:bg-white transition-colors shadow-sm focus:ring-2 focus:ring-zinc-900/20 dark:focus:ring-zinc-100/20 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                   className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 rounded-xl font-medium hover:bg-blue-700 dark:hover:bg-white transition-colors shadow-sm focus:ring-2 focus:ring-zinc-900/20 dark:focus:ring-zinc-100/20 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                  >
                    {inviting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Mail className="w-4 h-4" />} Send Invite
                  </button>
@@ -630,7 +630,7 @@ const UsersList = () => {
                         className={`flex items-center gap-2 px-3 py-1.5 border rounded-lg cursor-pointer transition-colors ${
                           editRoleData.functionalRoleIds.includes(role.id) 
                             ? 'bg-blue-600 dark:bg-blue-600 border-blue-600 dark:border-blue-600 text-white shadow-sm' 
-                            : 'bg-white dark:bg-zinc-950 border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300'
+                            : 'bg-white dark:bg-zinc-950 border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-blue-500/20 text-zinc-700 dark:text-zinc-300'
                         }`}
                       >
                         <input type="checkbox" className="hidden" checked={editRoleData.functionalRoleIds.includes(role.id)} onChange={() => toggleFunctionalRoleArray(editRoleData, setEditRoleData, role.id)} />
@@ -645,7 +645,7 @@ const UsersList = () => {
                 <button 
                   type="button" 
                   onClick={() => setEditingUser(null)} 
-                  className="px-5 py-2.5 text-sm font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 rounded-xl transition-colors"
+                  className="px-5 py-2.5 text-sm font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-blue-500/20 rounded-xl transition-colors"
                 >
                   Cancel
                 </button>

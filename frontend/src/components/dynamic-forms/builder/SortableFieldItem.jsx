@@ -33,7 +33,7 @@ const SortableFieldItem = ({ field, isActive, onSelect, onRemove, onDuplicate })
 
         <button 
           onClick={(e) => { e.stopPropagation(); onRemove(field.id); }} 
-          className="p-1.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30 rounded-md transition-colors"
+          className="p-1.5 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 rounded-md transition-colors"
           title="Remove Field"
         >
           <Trash2 className="w-4 h-4" />

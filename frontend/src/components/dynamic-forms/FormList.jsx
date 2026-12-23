@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { adminDynamicFormsApi } from '../../api/adminDynamicForms';
 import { Can } from '../shared/Can';
-import { FilePlus, Edit3, Trash2, LayoutList, Loader2, AlertCircle } from 'lucide-react';
+import { Plus, Edit3, Trash2, LayoutList, Loader2, AlertCircle } from 'lucide-react';
 
 const FormList = () => {
   const [forms, setForms] = useState([]);
@@ -38,8 +38,8 @@ const FormList = () => {
         </div>
         
         <Can permission="form.create">
-        <Link to="/admin/forms/create" className="px-5 py-2.5 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 rounded-xl font-medium hover:bg-blue-600 transition-colors flex items-center gap-2">
-          <FilePlus className="w-4 h-4" /> Create Form
+        <Link to="/admin/forms/create" className="px-5 py-2.5 bg-blue-600 text-white rounded-xl font-medium hover:bg-blue-700 transition-colors flex items-center gap-2">
+          <Plus className="w-4 h-4" aria-hidden="true" /> Create Form
         </Link>
         </Can>
       </div>
@@ -61,7 +61,7 @@ const FormList = () => {
             {forms.length === 0 ? (
                <tr><td colSpan="5" className="px-6 py-8 text-center text-zinc-500">No forms found. Create your first form!</td></tr>
             ) : forms.map((form) => (
-              <tr key={form.id} className="hover:bg-zinc-50/50 dark:hover:bg-zinc-800/50 transition-colors group">
+              <tr key={form.id} className="hover:bg-zinc-50/50 dark:hover:bg-blue-500/10 transition-colors group">
                 <td className="px-6 py-4 font-bold text-zinc-900 dark:text-zinc-100">
                   {form.title} <span className="text-[10px] text-zinc-400 font-mono ml-2">v{form.version}</span>
                 </td>
@@ -77,12 +77,12 @@ const FormList = () => {
                 <td className="px-6 py-4 text-right">
                   <div className="flex items-center justify-end gap-2">
                     <Can permission="form.edit">
-                    <Link to={`/admin/forms/edit/${form.id}`} className="p-2 text-zinc-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" title="Edit Form">
+                    <Link to={`/admin/forms/edit/${form.id}`} className="p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-500/10 rounded-lg transition-colors" title="Edit Form">
                       <Edit3 className="w-4 h-4" />
                     </Link>
                     </Can>
                     <Can permission="form.delete">
-                    <button className="p-2 text-zinc-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors" title="Delete (Coming Soon)">
+                    <button className="p-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-lg transition-colors" title="Delete (Coming Soon)">
                       <Trash2 className="w-4 h-4" />
                     </button>
                     </Can>

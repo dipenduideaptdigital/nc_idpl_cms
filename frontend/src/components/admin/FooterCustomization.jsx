@@ -22,7 +22,7 @@ const SortableLinkItem = ({ item, index, arrayName, onLinkChange, onDeleteLink }
         type="button"
         {...attributes} 
         {...listeners} 
-        className="cursor-grab active:cursor-grabbing p-1.5 text-zinc-400 dark:text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+        className="cursor-grab active:cursor-grabbing p-1.5 text-zinc-400 dark:text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-blue-500/20 transition-colors"
       >
         <GripVertical className="w-5 h-5" />
       </button>
@@ -51,7 +51,7 @@ const SortableLinkItem = ({ item, index, arrayName, onLinkChange, onDeleteLink }
       <button 
         type="button" 
         onClick={() => onDeleteLink(arrayName, index)} 
-        className="p-2.5 text-zinc-400 hover:text-red-600 dark:text-zinc-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors cursor-pointer shrink-0 opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+        className="p-2.5 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors cursor-pointer shrink-0 opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
         title="Delete Item"
       >
         <Trash2 className="w-4 h-4" />
@@ -233,7 +233,7 @@ const FooterCustomization = ({ footerData, onChange, onLinkChange, onAddLink, on
           <button 
             type="button" 
             onClick={() => onAddLink('socialLinks')} 
-            className="inline-flex justify-center items-center gap-2 px-4 py-2.5 bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-900 text-sm font-semibold rounded-xl transition-all shadow-sm active:scale-95 cursor-pointer"
+            className="inline-flex justify-center items-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl transition-all shadow-sm active:scale-95 cursor-pointer"
           >
             <Plus className="w-4 h-4" /> Add Social
           </button>
@@ -285,7 +285,7 @@ const FooterCustomization = ({ footerData, onChange, onLinkChange, onAddLink, on
             <button 
               type="button" 
               onClick={() => onAddLink('links1')} 
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 text-sm font-medium rounded-lg transition-colors shadow-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition-colors shadow-sm cursor-pointer"
             >
               <Plus className="w-4 h-4" /> Add
             </button>
@@ -341,7 +341,7 @@ const FooterCustomization = ({ footerData, onChange, onLinkChange, onAddLink, on
             <button 
               type="button" 
               onClick={() => onAddLink('links2')} 
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 text-sm font-medium rounded-lg transition-colors shadow-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition-colors shadow-sm cursor-pointer"
             >
               <Plus className="w-4 h-4" /> Add
             </button>

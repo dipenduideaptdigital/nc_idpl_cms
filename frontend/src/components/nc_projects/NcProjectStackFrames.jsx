@@ -25,14 +25,14 @@ const NcProjectStackFrames = ({ images, project }) => {
   return (
     <section
       aria-label={`${project?.title || 'Project'} gallery`}
-      className="w-full bg-white text-zinc-900 py-10 sm:py-14 md:py-16 px-6 sm:px-12 md:px-16 lg:px-24 font-kanit"
+      className="w-full bg-white text-zinc-900 py-10 sm:py-14 md:py-16 px-6 sm:px-8 md:px-12 lg:px-16 font-kanit"
     >
-      <div className="w-full max-w-5xl mx-auto">
-        <ScrollCardStack>
+      <div className="w-full max-w-7xl mx-auto">
+        <ScrollCardStack maxCardHeight={500} pinAlignment="center" minPinTop={96} bottomExtension={40}>
           {imageList.map((src, index) => (
             <figure
               key={`${src}-${index}`}
-              className="relative w-full h-[320px] sm:h-[450px] md:h-[540px] lg:h-full lg:aspect-[1024/620] overflow-hidden rounded-xs border border-zinc-200 shadow-xl bg-zinc-100"
+              className="relative w-full h-[296px] sm:h-[400px] md:h-[460px] lg:h-full lg:max-h-[min(540px,calc(100svh-96px))] lg:aspect-[8/5] overflow-hidden rounded-xs border border-zinc-200 shadow-xl bg-zinc-100"
             >
               <img
                 src={src}
