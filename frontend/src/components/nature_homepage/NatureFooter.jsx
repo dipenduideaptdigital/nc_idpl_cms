@@ -117,7 +117,7 @@ const NatureFooter = ({ stackMobileLinks = false }) => {
 
             {/* Description */}
             <div
-              className="prose prose-invert prose-sm sm:prose-base font-reem font-normal text-sm sm:text-base text-[#E5EEE8] leading-[135%] tracking-[0%] w-full max-w-[400px] min-w-0 break-words overflow-x-auto [&_p]:mt-0 [&_p]:mb-3 [&_p:last-child]:mb-0 [&_p]:leading-[135%] [&_a]:underline [&_a:hover]:text-[#6CA844]"
+              className="prose prose-invert prose-sm sm:prose-base font-reem font-normal text-sm sm:text-base text-[#E5EEE8] leading-[135%] tracking-[0%] w-full max-w-[400px] min-w-0 break-words overflow-x-auto hide-scrollbar hide-scrollbar [&_p]:mt-0 [&_p]:mb-3 [&_p:last-child]:mb-0 [&_p]:leading-[135%] [&_a]:underline [&_a:hover]:text-[#6CA844]"
               dangerouslySetInnerHTML={{
                 __html: DOMPurify.sanitize(
                   toFooterDescriptionHtml(description),
