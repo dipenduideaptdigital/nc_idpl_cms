@@ -4,7 +4,7 @@ const PROJECT_STATUS = ["DRAFT", "PUBLISHED", "ARCHIVED"];
 
 export const createProjectSchema = z.object({
   title: z.string().trim().min(1, "Title is required").max(150),
-  slug: z.string().trim().toLowerCase().regex(/^[a-z0-9-]+$/, "Slug can only contain lowercase letters, numbers, and dashes").optional(),
+  slug: z.string().trim().toLowerCase().max(150).regex(/^[a-z0-9-]+$/, "Slug can only contain lowercase letters, numbers, and dashes").optional(),
   category: z.string().min(1, "Category is required"),
   year: z.string().optional().nullable(),
   location: z.string().optional().nullable(),

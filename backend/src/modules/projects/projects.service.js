@@ -39,18 +39,57 @@ const resolveImageId = async (imageUrlOrId) => {
   }
 };
 
-export const createProject = async (data) => {
-  let slug = data.slug ? generateSlug(data.slug) : generateSlug(data.title);
-  
-  const existing = await repository.findBySlug(slug);
-  if (existing) {
-    slug = `${slug}-${Date.now().toString().slice(-4)}`;
+const toProjectSlug = (value) => {
+  const slug = generateSlug(value)
+    .replace(/\/+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  if (!slug) {
+    throw new AppError("Enter a valid URL slug using letters or numbers", 400);
   }
-  
-  data.featuredImageId = await resolveImageId(data.featuredImageId);
-  data.heroImageId = await resolveImageId(data.heroImageId);
-  
-  return repository.create({ ...data, slug });
+  return slug;
+};
+
+const isSlugAvailable = async (slug, projectId, db) => {
+  const current = await repository.findBySlug(slug, db);
+  if (current && current.id !== projectId) return false;
+  const history = await repository.findSlugHistory(slug, db);
+  return !history || history.projectId === projectId;
+};
+
+const withSlugTransaction = async (work) => {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      return await prisma.$transaction(work, { isolationLevel: "Serializable" });
+    } catch (error) {
+      if (error.code === "P2034" && attempt < 2) continue;
+      if (error.code === "P2002" || error.code === "P2034") {
+        throw new AppError("Project URL conflict. Please retry or choose another slug.", 409);
+      }
+      throw error;
+    }
+  }
+};
+
+export const createProject = async (data) => {
+  const projectData = { ...data };
+  const customSlug = Boolean(data.slug);
+  const baseSlug = toProjectSlug(data.slug || data.title);
+  projectData.featuredImageId = await resolveImageId(data.featuredImageId);
+  projectData.heroImageId = await resolveImageId(data.heroImageId);
+
+  return withSlugTransaction(async (tx) => {
+    let slug = baseSlug;
+    let suffix = 2;
+    while (!(await isSlugAvailable(slug, null, tx))) {
+      if (customSlug || suffix > 100) {
+        throw new AppError("This slug is already in use. Choose another project URL.", 409);
+      }
+      const ending = `-${suffix++}`;
+      slug = `${baseSlug.slice(0, 150 - ending.length).replace(/-+$/, '')}${ending}`;
+    }
+    return repository.create({ ...projectData, slug }, tx);
+  });
 };
 
 export const getProjects = async (query) => {
@@ -84,31 +123,47 @@ export const getProjectById = async (id) => {
 };
 
 export const getProjectBySlug = async (slug) => {
-  const project = await repository.findBySlug(slug);
+  const project = await repository.findBySlug(slug)
+    || await repository.findProjectByOldSlug(slug);
   if (!project) throw new AppError("Project not found", 404);
   return project;
 };
 
 export const updateProject = async (id, data) => {
-  await getProjectById(id); // Check if exists
-
-  if (data.slug) {
-    data.slug = generateSlug(data.slug);
-    const existing = await repository.findBySlug(data.slug);
-    if (existing && existing.id !== id) {
-      throw new AppError("This slug is already in use by another project", 400);
-    }
-  }
+  await getProjectById(id);
+  const projectData = { ...data };
 
   if (Object.prototype.hasOwnProperty.call(data, "featuredImageId")) {
-    data.featuredImageId = await resolveImageId(data.featuredImageId);
+    projectData.featuredImageId = await resolveImageId(data.featuredImageId);
   }
-
   if (Object.prototype.hasOwnProperty.call(data, "heroImageId")) {
-    data.heroImageId = await resolveImageId(data.heroImageId);
+    projectData.heroImageId = await resolveImageId(data.heroImageId);
   }
 
-  return repository.update(id, data);
+  return withSlugTransaction(async (tx) => {
+    const current = await repository.findById(id, tx);
+    if (!current) throw new AppError("Project not found", 404);
+    const updateData = { ...projectData };
+
+    if (updateData.slug !== undefined) {
+      const nextSlug = updateData.slug === current.slug
+        ? current.slug
+        : toProjectSlug(updateData.slug);
+
+      if (nextSlug !== current.slug) {
+        if (!(await isSlugAvailable(nextSlug, id, tx))) {
+          throw new AppError("This slug is already in use by another project", 409);
+        }
+        await repository.removeOwnSlugHistory(id, nextSlug, tx);
+        await repository.rememberSlug(id, current.slug, tx);
+        updateData.slug = nextSlug;
+      } else {
+        delete updateData.slug;
+      }
+    }
+
+    return repository.update(id, updateData, tx);
+  });
 };
 
 export const deleteProject = async (id) => {

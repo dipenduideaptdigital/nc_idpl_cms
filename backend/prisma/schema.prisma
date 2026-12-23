@@ -520,9 +520,22 @@ model Project {
   createdAt       DateTime   @default(now())
   updatedAt       DateTime   @updatedAt
   
+  slugHistories ProjectSlugHistory[]
+
   @@index([category])
   @@index([status])
   @@map("projects")
+}
+
+model ProjectSlugHistory {
+  id        String   @id @default(cuid())
+  projectId String
+  oldSlug   String   @unique
+  createdAt DateTime @default(now())
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@map("project_slug_histories")
 }
 
 model DynamicForm {

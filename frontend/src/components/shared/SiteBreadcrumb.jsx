@@ -23,14 +23,16 @@ const labels = {
 const offeringPages = new Set(['ripples', 'gulmo', 'prakriti-lab', 'workshop']);
 const displayName = (segment) => labels[segment] || segment.replace(/[-_]+/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
 
-const SiteBreadcrumb = ({ transparent = false, align = 'left' }) => {
+const SiteBreadcrumb = ({ transparent = false, align = 'left', currentTitle }) => {
   const { pathname } = useLocation();
   const segments = pathname.split('/').filter(Boolean);
   const currentSegment = segments.at(-1);
 
   if (!currentSegment) return null;
 
-  const currentLabel = displayName(currentSegment);
+  const currentLabel = typeof currentTitle === 'string' && currentTitle.trim()
+    ? currentTitle.trim()
+    : displayName(currentSegment);
   const crumbs = [{ label: 'Home', to: '/' }];
 
   if (
@@ -42,10 +44,10 @@ const SiteBreadcrumb = ({ transparent = false, align = 'left' }) => {
       label: 'Prakriti Lab',
       to: '/prakriti-lab',
     });
-  } else if (offeringPages.has(currentSegment)) {
-    crumbs.push({ label: 'Offerings', to: '/#offerings' });
   } else if (segments[0] === 'projects' && segments.length > 1) {
     crumbs.push({ label: 'Projects', to: '/projects' });
+  } else if (offeringPages.has(currentSegment)) {
+    crumbs.push({ label: 'Offerings', to: '/#offerings' });
   } else if (segments[0] === 'knowledge' && segments.length > 1) {
     crumbs.push({ label: 'Knowledge', to: '/knowledge' });
   } else if (segments[0] === 'services' && segments.length > 1) {

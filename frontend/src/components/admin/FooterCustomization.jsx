@@ -3,6 +3,8 @@ import { Settings, Plus, Trash2, GripVertical, Link as LinkIcon, Share2, MapPin,
 import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy, useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+import TipTapEditor from './TipTapEditor';
+import { toFooterDescriptionHtml } from '../../utils/footerDescription';
 
 const SortableLinkItem = ({ item, index, arrayName, onLinkChange, onDeleteLink }) => {
   const { attributes, listeners, setNodeRef, transform, transition } = useSortable({ id: item.id });  
@@ -85,12 +87,16 @@ const FooterCustomization = ({ footerData, onChange, onLinkChange, onAddLink, on
         <div className="p-6 sm:p-8 space-y-8">
           <div>
             <label className={labelClassName}>About / Description</label>
-            <textarea
-              name="description"
-              value={footerData.description || ''}
-              onChange={onChange}
-              rows={3}
-              className={`${inputClassName} resize-none rounded-xl`}
+            <TipTapEditor
+              value={toFooterDescriptionHtml(footerData.description)}
+              onChange={(html) =>
+                onChange({
+                  target: {
+                    name: 'description',
+                    value: html === '<p></p>' ? '' : html
+                  }
+                })
+              }
               placeholder="Enter general about text shown in the footer..."
             />
           </div>

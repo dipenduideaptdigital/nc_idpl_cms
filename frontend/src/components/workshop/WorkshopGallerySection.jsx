@@ -106,12 +106,12 @@ const WorkshopGallerySection = ({ data }) => {
             {images.map((imgSrc, idx) => (
               <div
                 key={idx}
-                className="snap-center shrink-0 w-[82vw] xs:w-[85vw] sm:w-[440px] relative rounded-2xl overflow-hidden bg-zinc-100 shadow-md border border-zinc-200/80 group"
+                className="snap-center shrink-0 w-[82vw] xs:w-[85vw] sm:w-[440px] relative rounded-none overflow-hidden bg-transparent border border-transparent group"
               >
                 <img
                   src={imgSrc}
                   alt={`Workshop Gallery ${idx + 1}`}
-                  className="w-full h-[250px] xs:h-[290px] sm:h-[320px] object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-[250px] xs:h-[290px] sm:h-[320px] object-contain object-center"
                 />
 
                 <div className="absolute top-3 right-3 bg-black/60 backdrop-blur-md text-white text-[11px] font-kanit font-medium px-2.5 py-1 rounded-full shadow-xs">
@@ -166,23 +166,23 @@ const WorkshopGallerySection = ({ data }) => {
 
         <div className="hidden md:flex flex-col space-y-5 sm:space-y-6">
           <div className="grid grid-cols-12 gap-4 sm:gap-5 items-start">
-            <div className="col-span-4 overflow-hidden rounded-none bg-zinc-100 shadow-sm transition-transform duration-500 hover:scale-[1.01]">
-              <img src={images[0]} alt="Workshop Gallery 1" className="w-full h-[285px] object-cover object-center" />
+            <div className="col-span-4 overflow-hidden rounded-none bg-transparent transition-transform duration-500 hover:scale-[1.01]">
+              <img src={images[0]} alt="Workshop Gallery 1" className="w-full h-[285px] object-contain object-center" />
             </div>
-            <div className="col-span-5 overflow-hidden rounded-none bg-zinc-100 shadow-sm transition-transform duration-500 hover:scale-[1.01]">
-              <img src={images[1]} alt="Workshop Gallery 2" className="w-full h-[310px] object-cover object-center" />
+            <div className="col-span-5 overflow-hidden rounded-none bg-transparent transition-transform duration-500 hover:scale-[1.01]">
+              <img src={images[1]} alt="Workshop Gallery 2" className="w-full h-[310px] object-contain object-center" />
             </div>
-            <div className="col-span-3 overflow-hidden rounded-none bg-zinc-100 shadow-sm transition-transform duration-500 hover:scale-[1.01]">
-              <img src={images[2]} alt="Workshop Gallery 3" className="w-full h-[265px] object-cover object-center" />
+            <div className="col-span-3 overflow-hidden rounded-none bg-transparent transition-transform duration-500 hover:scale-[1.01]">
+              <img src={images[2]} alt="Workshop Gallery 3" className="w-full h-[265px] object-contain object-center" />
             </div>
           </div>
 
           <div className="grid grid-cols-12 gap-4 sm:gap-5 items-start">
-            <div className="col-start-2 col-span-6 overflow-hidden rounded-none bg-zinc-100 shadow-sm transition-transform duration-500 hover:scale-[1.01]">
-              <img src={images[3]} alt="Workshop Gallery 4" className="w-full h-[420px] object-cover object-center" />
+            <div className="col-start-2 col-span-6 overflow-hidden rounded-none bg-transparent transition-transform duration-500 hover:scale-[1.01]">
+              <img src={images[3]} alt="Workshop Gallery 4" className="w-full h-[420px] object-contain object-center" />
             </div>
-            <div className="col-span-4 overflow-hidden rounded-none bg-zinc-100 shadow-sm transition-transform duration-500 hover:scale-[1.01]">
-              <img src={images[4]} alt="Workshop Gallery 5" className="w-full h-[305px] object-cover object-center" />
+            <div className="col-span-4 overflow-hidden rounded-none bg-transparent transition-transform duration-500 hover:scale-[1.01]">
+              <img src={images[4]} alt="Workshop Gallery 5" className="w-full h-[305px] object-contain object-center" />
             </div>
           </div>
         </div>

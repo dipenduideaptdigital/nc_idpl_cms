@@ -29,7 +29,7 @@ export const whatsappSettingsSchema = z.object({
 // Footer Section
 export const footerSchema = z.object({
   content: z.object({
-    description: z.string().max(1000).optional(),
+    description: z.string().max(10000).optional(),
     copyrightText: z.string().max(255).optional(),
     privacyUrl: z.string().max(255).optional(),
     termsUrl: z.string().max(255).optional(),

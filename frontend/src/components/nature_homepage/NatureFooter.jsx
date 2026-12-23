@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import leaveIcon from '../../assets/nc_logo/leave.png';
 import bushBg from '../../assets/nc_logo/bush3.png';
 import apiClient from '../../api/client';
+import DOMPurify from 'dompurify';
+import { toFooterDescriptionHtml } from '../../utils/footerDescription';
 import { normalizeKnowledgePath } from '../../utils/knowledgeRoutes';
 
 const isFaqLink = (link) => /^faqs?$/i.test(link.label?.trim() || '') || /^[/#]faqs?\/?$/i.test(link.url || '');
@@ -114,9 +116,15 @@ const NatureFooter = ({ stackMobileLinks = false }) => {
             </a>
 
             {/* Description */}
-            <p className="font-reem font-normal text-sm sm:text-base text-[#E5EEE8] leading-[135%] tracking-[0%] align-middle max-w-[400px]">
-              {description}
-            </p>
+            <div
+              className="prose prose-invert prose-sm sm:prose-base font-reem font-normal text-sm sm:text-base text-[#E5EEE8] leading-[135%] tracking-[0%] w-full max-w-[400px] min-w-0 break-words overflow-x-auto [&_p]:mt-0 [&_p]:mb-3 [&_p:last-child]:mb-0 [&_p]:leading-[135%] [&_a]:underline [&_a:hover]:text-[#6CA844]"
+              dangerouslySetInnerHTML={{
+                __html: DOMPurify.sanitize(
+                  toFooterDescriptionHtml(description),
+                  { USE_PROFILES: { html: true } }
+                )
+              }}
+            />
           </div>
 
           <div className="lg:col-span-8 flex flex-col space-y-8 sm:space-y-10">

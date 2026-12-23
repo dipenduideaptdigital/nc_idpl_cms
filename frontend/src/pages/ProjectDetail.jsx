@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useLocation, Navigate } from 'react-router-dom';
 import SEOHead from '../components/shared/SEOHead';
 import NcProjectDetailHero from '../components/nc_projects/NcProjectDetailHero';
 import NcProjectOverview from '../components/nc_projects/NcProjectOverview';
@@ -12,42 +12,56 @@ import apiClient from '../api/client';
 
 const ProjectDetail = () => {
   const { slug } = useParams();
+  const { search, hash } = useLocation();
   const [project, setProject] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [resolvedSlug, setResolvedSlug] = useState(null);
+  const [loading, setLoading] = useState(Boolean(slug));
   const [ctaData, setCtaData] = useState(null);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    let cancelled = false;
+    setProject(null);
+    setResolvedSlug(null);
+    setCtaData(null);
 
-    if (slug) {
-      const fetchProject = async () => {
-        try {
-          setLoading(true);
-          const [projectRes, ctaRes] = await Promise.allSettled([
-            projectsApi.getPublicProjectBySlug(slug),
-            apiClient.get('/cms/section/nc_homepage_cta')
-          ]);
+    if (!slug) {
+      setLoading(false);
+      return;
+    }
 
-          if (projectRes.status === 'fulfilled' && projectRes.value?.data) {
-            setProject(projectRes.value.data);
-          }
-          if (ctaRes.status === 'fulfilled' && ctaRes.value?.data?.data?.content) {
-            setCtaData(ctaRes.value.data.data.content);
-          }
-        } catch (err) {
-          console.error("Failed to fetch project detail:", err);
-        } finally {
+    const fetchProject = async () => {
+      try {
+        setLoading(true);
+        const [projectRes, ctaRes] = await Promise.allSettled([
+          projectsApi.getPublicProjectBySlug(slug),
+          apiClient.get('/cms/section/nc_homepage_cta')
+        ]);
+
+        if (cancelled) return;
+        if (projectRes.status === 'fulfilled' && projectRes.value?.data) {
+          setProject(projectRes.value.data);
+        }
+        if (ctaRes.status === 'fulfilled' && ctaRes.value?.data?.data?.content) {
+          setCtaData(ctaRes.value.data.data.content);
+        }
+      } catch (err) {
+        if (!cancelled) console.error("Failed to fetch project detail:", err);
+      } finally {
+        if (!cancelled) {
+          setResolvedSlug(slug);
           setLoading(false);
         }
-      };
-      fetchProject();
-    }
+      }
+    };
+    fetchProject();
+    return () => { cancelled = true; };
   }, [slug]);
 
   const projectTitle = project?.title || "NatureCube Aquascape Project";
   const metaDescription = project?.metaDescription || project?.details?.replace(/<[^>]*>?/gm, '').substring(0, 150) || "Bespoke nature aquascape and living art project detail.";
 
-  if (loading) {
+  if (loading || (slug && resolvedSlug !== slug)) {
     return (
       <div className="w-full h-screen bg-zinc-950 flex items-center justify-center">
          <div className="w-10 h-10 border-4 border-zinc-800 border-t-[#7BA641] rounded-full animate-spin"></div>
@@ -56,6 +70,10 @@ const ProjectDetail = () => {
   }
 
   if (!project) return null;
+
+  if (project.slug && project.slug !== slug) {
+    return <Navigate to={`/projects/${encodeURIComponent(project.slug)}${search}${hash}`} replace />;
+  }
 
   return (
     <div className="min-h-screen bg-zinc-950 text-white font-kanit flex flex-col antialiased selection:bg-[#7BA641] selection:text-white">
@@ -69,7 +87,7 @@ const ProjectDetail = () => {
       
       {/* Hero Section */}
       <NcProjectDetailHero project={project} />
-      <SiteBreadcrumb />
+      <SiteBreadcrumb currentTitle={projectTitle} />
 
       {/* Main Content Sections */}
       <main className="flex-grow w-full">
