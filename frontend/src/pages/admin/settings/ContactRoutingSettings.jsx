@@ -79,7 +79,7 @@ const ContactRoutingSettings = () => {
           <h1 className="text-xl font-bold flex items-center gap-2 text-zinc-900 dark:text-zinc-50"><Send className="w-5 h-5 text-blue-600 dark:text-blue-500" /> Lead Routing</h1>
           <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1">Recipients receive a separate email for each new submission from every dynamic form.</p>
         </div>
-        <button type="submit" disabled={isSaving || isLoading} className="flex items-center gap-2 px-6 py-2.5 bg-zinc-900 dark:bg-blue-600 text-white rounded-xl font-semibold hover:bg-zinc-800 dark:hover:bg-blue-700 transition-colors disabled:opacity-70">
+        <button type="submit" disabled={isSaving || isLoading} className="flex items-center gap-2 px-6 py-2.5 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition-colors disabled:opacity-70">
           {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />} Save
         </button>
       </div>

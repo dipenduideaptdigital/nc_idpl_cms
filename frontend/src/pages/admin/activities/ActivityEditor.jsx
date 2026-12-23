@@ -391,10 +391,10 @@ export default function ActivityEditor() {
             type="button"
             onClick={() => saveToServer(formData)}
             disabled={saving || (!pageId && !hasPermission('page.create'))}
-            className="px-4 h-9 bg-blue-600 text-white rounded-md text-[13px] font-medium flex items-center gap-2 hover:bg-blue-700 transition-colors disabled:opacity-70 cursor-pointer"
+            className="px-4 h-9 bg-blue-600 text-white rounded-md text-[13px] font-semibold flex items-center gap-2 hover:bg-blue-700 transition-colors disabled:opacity-70 cursor-pointer"
           >
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-            {saving ? 'Saving...' : 'Save Changes'}
+            {saving ? 'Saving...' : 'Save'}
           </button>
         </div>
       </div>
@@ -439,7 +439,7 @@ export default function ActivityEditor() {
                 className={`w-full text-left px-3 py-2 rounded-md text-[13px] font-medium transition-colors cursor-pointer ${
                   activeTab === tab.id
                     ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-400'
-                    : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-blue-500/20'
                 }`}
               >
                 {tab.label}
@@ -592,7 +592,7 @@ export default function ActivityEditor() {
                               formData.introduction.logos.filter((_, i) => i !== idx)
                             )
                           }
-                          className="absolute top-2 right-2 text-red-500 p-1 cursor-pointer"
+                          className="absolute top-2 right-2 text-red-600 dark:text-red-400 p-1 cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -694,7 +694,7 @@ export default function ActivityEditor() {
                               formData.events.items.filter((_, i) => i !== idx)
                             )
                           }
-                          className="absolute top-2 right-2 text-red-500 p-1 cursor-pointer"
+                          className="absolute top-2 right-2 text-red-600 dark:text-red-400 p-1 cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -800,7 +800,7 @@ export default function ActivityEditor() {
                               formData.archive.items.filter((_, i) => i !== idx)
                             )
                           }
-                          className="absolute top-2 right-2 text-red-500 p-1 cursor-pointer"
+                          className="absolute top-2 right-2 text-red-600 dark:text-red-400 p-1 cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>

@@ -103,7 +103,7 @@ const FieldProperties = ({ activeFieldId, setActiveFieldId, fields, updateActive
         )}
         
         <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800">
-          <label className="flex items-center gap-3 cursor-pointer p-2 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 rounded-lg transition-colors">
+          <label className="flex items-center gap-3 cursor-pointer p-2 hover:bg-zinc-50 dark:hover:bg-blue-500/10 rounded-lg transition-colors">
             <input 
               type="checkbox" 
               checked={activeField.required} 

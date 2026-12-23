@@ -108,7 +108,7 @@ const GeneralSettings = () => {
         <button
            type="submit"
            disabled={isSaving || isLoading}
-          className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-blue-600 text-white rounded-xl font-medium hover:bg-blue-700 transition-colors shadow-sm focus:ring-2 focus:ring-blue-600/20 flex-shrink-0 disabled:opacity-70 text-sm"
+          className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition-colors shadow-sm focus:ring-2 focus:ring-blue-600/20 flex-shrink-0 disabled:opacity-70 text-sm"
         >
           {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
           {isSaving ? 'Saving...' : 'Save'}

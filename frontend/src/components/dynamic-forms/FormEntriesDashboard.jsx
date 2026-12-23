@@ -76,7 +76,7 @@ const FormEntriesDashboard = () => {
           <p className="text-xl font-bold text-zinc-900 dark:text-zinc-100">No Forms Found</p>
           <p className="text-sm text-zinc-500 mt-1 mb-4">You haven't created any dynamic forms yet.</p>
           <Can permission="form.create">
-          <Link to="/admin/forms/create" className="bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 px-5 py-2.5 rounded-xl text-sm font-semibold transition-transform hover:scale-105 inline-block">
+          <Link to="/admin/forms/create" className="bg-blue-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition hover:bg-blue-700 hover:scale-105 inline-block">
             Create Form
           </Link>
           </Can>

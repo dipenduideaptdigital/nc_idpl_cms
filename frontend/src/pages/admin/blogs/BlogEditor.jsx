@@ -252,7 +252,7 @@ const BlogEditor = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-zinc-900 p-6 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800 transition-colors duration-300">
         <div className="flex items-center gap-4">
-          <Link to="/admin/blogs" className="p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-full text-zinc-900 dark:text-zinc-100"><ArrowLeft className="w-5 h-5"/></Link>
+          <Link to="/admin/blogs" className="p-2 hover:bg-zinc-100 dark:hover:bg-blue-500/20 rounded-full text-zinc-900 dark:text-zinc-100"><ArrowLeft className="w-5 h-5"/></Link>
           <div>
             <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">{isEditMode ? 'Edit Blog Post' : 'Draft New Article'}</h1>
             <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1 transition-colors duration-300">
@@ -338,7 +338,7 @@ const BlogEditor = () => {
           <button 
             type="submit" 
             disabled={saving || (isScheduling && !formData.publishedAt) || (formData.status === 'SCHEDULED' && !formData.publishedAt)} 
-            className={`h-[42px] inline-flex items-center justify-center gap-2 px-6 rounded-xl font-medium transition-colors shadow-sm focus:ring-2 disabled:opacity-70 ${
+            className={`h-[42px] inline-flex items-center justify-center gap-2 px-6 rounded-xl font-semibold transition-colors shadow-sm focus:ring-2 disabled:opacity-70 ${
               isScheduling 
                 ? 'bg-indigo-600 hover:bg-indigo-700 text-white focus:ring-indigo-600/20' 
                 : 'bg-[#3B82F6] hover:bg-blue-600 text-white focus:ring-[#3B82F6]/20'
@@ -562,14 +562,14 @@ const BlogEditor = () => {
         <button 
           type="submit" 
           disabled={saving || (isScheduling && !formData.publishedAt) || (formData.status === 'SCHEDULED' && !formData.publishedAt)} 
-          className="flex items-center gap-2 px-8 py-3 bg-[#3B82F6] text-white rounded-xl font-bold hover:bg-blue-600 transition-all shadow-lg shadow-blue-500/20 disabled:opacity-70 text-sm w-full sm:w-auto justify-center"
+          className="flex items-center gap-2 px-8 py-3 bg-[#3B82F6] text-white rounded-xl font-semibold hover:bg-blue-600 transition-all shadow-lg shadow-blue-500/20 disabled:opacity-70 text-sm w-full sm:w-auto justify-center"
         >
           {saving ? (
             <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
           ) : (
             <Save className="w-5 h-5" />
           )}
-          {isScheduling ? 'Schedule Publish' : 'Save Post'}
+          {isScheduling ? 'Schedule Publish' : 'Save'}
         </button>
       </div>
       <MediaPickerModal 

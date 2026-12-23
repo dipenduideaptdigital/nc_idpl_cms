@@ -24,7 +24,7 @@ export default function ProjectCategoriesField({ value = PROJECTS_LISTING_DEFAUL
             type="button"
             aria-label={category ? `Remove category ${category}` : `Remove category ${index + 1}`}
             onClick={() => onChange(categories.filter((_, rowIndex) => rowIndex !== index))}
-            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-zinc-500 hover:bg-red-50 hover:text-red-700 focus-visible:outline-2 focus-visible:outline-red-700"
+            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 hover:text-red-700 dark:hover:text-red-300 focus-visible:outline-2 focus-visible:outline-red-700"
           >
             <Trash2 size={16} aria-hidden="true" />
           </button>

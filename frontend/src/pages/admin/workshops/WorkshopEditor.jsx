@@ -377,7 +377,7 @@ export default function WorkshopEditor() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center nc-border p-4 rounded-md gap-4">
         <div className="flex items-center gap-3">
-          <Link to="/admin/workshops" className="p-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-md">
+          <Link to="/admin/workshops" className="p-1.5 hover:bg-zinc-100 dark:hover:bg-blue-500/20 rounded-md">
             <ArrowLeft className="w-4 h-4" />
           </Link>
           <div>
@@ -402,10 +402,10 @@ export default function WorkshopEditor() {
           <button
             type="submit"
             disabled={saving}
-            className="px-4 h-9 bg-blue-600 text-white rounded-md text-[13px] font-medium flex items-center gap-2 hover:bg-blue-700 disabled:opacity-70 cursor-pointer"
+            className="px-4 h-9 bg-blue-600 text-white rounded-md text-[13px] font-semibold flex items-center gap-2 hover:bg-blue-700 disabled:opacity-70 cursor-pointer"
           >
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-            {saving ? 'Saving...' : 'Save Workshop'}
+            {saving ? 'Saving...' : 'Save'}
           </button>
         </div>
       </div>
@@ -640,7 +640,7 @@ export default function WorkshopEditor() {
                         option1Items: p.option1Items.filter((_, i) => i !== idx),
                       }))
                     }
-                    className="p-2 text-zinc-400 hover:text-red-500 cursor-pointer"
+                    className="p-2 text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -690,7 +690,7 @@ export default function WorkshopEditor() {
                         option2Items: p.option2Items.filter((_, i) => i !== idx),
                       }))
                     }
-                    className="p-2 text-zinc-400 hover:text-red-500 cursor-pointer"
+                    className="p-2 text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>

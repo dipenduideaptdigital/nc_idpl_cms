@@ -24,10 +24,10 @@ const CollapsibleTiptap = ({ label, value, onChange }) => {
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="w-full px-4 py-3 flex items-center justify-between bg-zinc-50 dark:bg-zinc-800/50 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors outline-none cursor-pointer"
+          className="w-full px-4 py-3 flex items-center justify-between bg-zinc-50 dark:bg-zinc-800/50 hover:bg-zinc-100 dark:hover:bg-blue-500/20 transition-colors outline-none cursor-pointer"
         >
           <div className="flex items-center gap-3 overflow-hidden">
-            <Edit2 className="w-4 h-4 text-zinc-500 dark:text-emerald-400 shrink-0" />
+            <Edit2 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
             <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300 truncate">
               {isOpen ? 'Close Editor' : getPreviewText(value)}
             </span>
@@ -112,11 +112,11 @@ const ProjectEditor = () => {
     <form onSubmit={handleSubmit} className="space-y-6 pb-20">
       <div className="flex justify-between items-center bg-white dark:bg-zinc-900 p-6 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800">
         <div className="flex items-center gap-4">
-          <Link to="/admin/projects" className="p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-full transition-colors text-zinc-900 dark:text-zinc-100"><ArrowLeft className="w-5 h-5"/></Link>
+          <Link to="/admin/projects" className="p-2 hover:bg-zinc-100 dark:hover:bg-blue-500/20 rounded-full transition-colors text-zinc-900 dark:text-zinc-100"><ArrowLeft className="w-5 h-5"/></Link>
           <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">{isEditMode ? 'Edit Project' : 'Add New Project'}</h1>
         </div>
         <Can permission={isEditMode ? 'project.edit' : 'project.create'}>
-          <button type="submit" disabled={saving} className="px-6 py-2.5 bg-zinc-900 dark:bg-emerald-600 hover:bg-zinc-800 dark:hover:bg-emerald-500 transition-colors text-white rounded-xl flex items-center gap-2 disabled:opacity-70">
+          <button type="submit" disabled={saving} className="px-6 py-2.5 bg-zinc-900 dark:bg-emerald-600 hover:bg-blue-700 dark:hover:bg-emerald-500 transition-colors text-white rounded-xl font-semibold flex items-center gap-2 disabled:opacity-70">
             <Save className="w-4 h-4" /> Save
           </button>
         </Can>
@@ -193,7 +193,7 @@ const ProjectEditor = () => {
       
       <div className="flex justify-start mt-8 pt-4">
         <Can permission={isEditMode ? 'project.edit' : 'project.create'}>
-          <button type="submit" disabled={saving} className="px-8 py-3 bg-zinc-900 dark:bg-emerald-600 hover:bg-zinc-800 dark:hover:bg-emerald-500 text-white rounded-xl flex items-center gap-2 transition-all shadow-md cursor-pointer disabled:opacity-70">
+          <button type="submit" disabled={saving} className="px-8 py-3 bg-zinc-900 dark:bg-emerald-600 hover:bg-blue-700 dark:hover:bg-emerald-500 text-white rounded-xl font-semibold flex items-center gap-2 transition-all shadow-md cursor-pointer disabled:opacity-70">
             <Save className="w-5 h-5" /> {saving ? 'Saving...' : 'Save'}
           </button>
         </Can>

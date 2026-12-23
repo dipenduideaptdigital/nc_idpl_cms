@@ -203,9 +203,9 @@ const SystemStateSettings = () => {
           <button 
             type="submit" 
             disabled={saving} 
-            className="w-full sm:w-auto px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold flex items-center justify-center gap-2 disabled:opacity-70 transition-all shadow-sm shadow-blue-500/20 cursor-pointer"
+            className="w-full sm:w-auto px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold flex items-center justify-center gap-2 disabled:opacity-70 transition-all shadow-sm shadow-blue-500/20 cursor-pointer"
           >
-            {saving ? <Loader2 className="w-5 h-5 animate-spin" /> : <Save className="w-5 h-5" />} Save State
+            {saving ? <Loader2 className="w-5 h-5 animate-spin" /> : <Save className="w-5 h-5" />} Save
           </button>
         </div>
       </form>

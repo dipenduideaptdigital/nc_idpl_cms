@@ -5,7 +5,7 @@ import ImageField from '../ImageField';
 
 const PAGE_SIZE = 3;
 const MAX_IMAGES = 30;
-const controlClass = 'rounded-none border border-zinc-200 dark:border-zinc-700 p-2 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-30 disabled:cursor-not-allowed transition-colors';
+const controlClass = 'rounded-none border border-zinc-200 dark:border-zinc-700 p-2 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-blue-500/20 disabled:opacity-30 disabled:cursor-not-allowed transition-colors';
 
 export default function ShowcaseGalleryEditor({ value, onChange }) {
   const images = Array.isArray(value) ? value.filter(url => typeof url === 'string' && url.trim()) : [];

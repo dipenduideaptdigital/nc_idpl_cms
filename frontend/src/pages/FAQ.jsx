@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import DOMPurify from 'dompurify';
 import { Helmet } from 'react-helmet-async';
-import { faqsApi } from '../api/faqs';
+import { DEFAULT_FAQ_BANNER, faqsApi } from '../api/faqs';
 import { Link } from 'react-router-dom';
 import PlusIcon from '../components/shared/PlusIcon';
 import SEOHead from '../components/shared/SEOHead';
@@ -10,6 +10,7 @@ import SiteBreadcrumb from '../components/shared/SiteBreadcrumb';
 
 export default function FAQ() {
   const [categories, setCategories] = useState([]);
+  const [banner, setBanner] = useState(DEFAULT_FAQ_BANNER);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [attempt, setAttempt] = useState(0);
@@ -30,6 +31,13 @@ const openQuestion = hoveredQuestion ?? activeQuestion;
     return () => { active = false; controller.abort(); };
   }, [attempt]);
 
+  useEffect(() => {
+    const controller = new AbortController();
+    faqsApi.getBanner(controller.signal)
+      .then(content => { if (!controller.signal.aborted) setBanner(content); })
+      .catch(() => {}); // Keep the bundled banner if the settings cannot be loaded.
+    return () => controller.abort();
+  }, []);
 
   const handleQuestionEnter = (event, id) => {
     if (event.pointerType === 'mouse') {
@@ -60,7 +68,7 @@ const openQuestion = hoveredQuestion ?? activeQuestion;
     <>
       <SEOHead data={{ title: 'Frequently Asked Questions', metaDescription: 'Answers to common questions about NatureCube aquariums, terrariums, living landscapes, maintenance, and Prakriti LAB.' }} />
       {!loading && !error && faqSchema.mainEntity.length > 0 && <Helmet><script type="application/ld+json">{JSON.stringify(faqSchema).replace(/</g, '\\u003c')}</script></Helmet>}
-      <NcContactBanner data={{ bannerTitle: 'Frequently Asked Questions' }} />
+      <NcContactBanner data={banner} />
       <SiteBreadcrumb />
       <section className="min-h-[75vh] bg-white px-6 pb-[clamp(80px,8vw,128px)] pt-[clamp(56px,6vw,96px)] text-[#303632]" aria-labelledby="faq-heading" data-nav-theme="light">
         <div className="mx-auto grid max-w-[1280px] grid-cols-[minmax(0,0.85fr)_minmax(0,1.55fr)] items-start gap-[clamp(48px,7vw,112px)] max-md:grid-cols-1 max-md:gap-9">

@@ -25,6 +25,9 @@ const PAGE_EDITOR_KEYS = new Set([
 ]);
 
 export const requireCmsSectionPermission = (req, res, next) => {
+  if (req.params.sectionKey === "faq_banner") {
+    return requirePermission("faq.edit")(req, res, next);
+  }
   const permission = PAGE_EDITOR_KEYS.has(req.params.sectionKey)
     ? "page.edit"
     : "settings.manage";

@@ -78,7 +78,7 @@ const TaxonomyManager = () => {
   if (loading) {
     return (
       <div className="p-12 flex flex-col items-center justify-center gap-3">
-        <div className="w-8 h-8 border-2 border-zinc-200 dark:border-zinc-700 border-t-zinc-900 dark:border-t-emerald-400 rounded-full animate-spin"></div>
+        <div className="w-8 h-8 border-2 border-zinc-200 dark:border-zinc-700 border-t-zinc-900 dark:border-t-blue-400 rounded-full animate-spin"></div>
         <p className="text-sm font-semibold text-zinc-500 dark:text-zinc-400">Retrieving records…</p>
       </div>
     );
@@ -91,7 +91,7 @@ const TaxonomyManager = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-zinc-900 p-6 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800">
         <div>
           <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50 flex items-center gap-2">
-            <Archive className="w-6 h-6 text-zinc-900 dark:text-emerald-400" />
+            <Archive className="w-6 h-6 text-blue-600 dark:text-blue-400" />
             Categories &amp; Tags
           </h1>
           <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1">
@@ -113,7 +113,7 @@ const TaxonomyManager = () => {
           <div>
             <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-3 mb-5">
               <div className="flex items-center gap-2">
-                <Archive className="w-5 h-5 text-zinc-700 dark:text-emerald-400" />
+                <Archive className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                 <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">Categories</h2>
               </div>
               <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
@@ -128,11 +128,11 @@ const TaxonomyManager = () => {
                   value={newCat}
                   onChange={(e) => setNewCat(e.target.value)}
                   placeholder="Name a new category…"
-                  className="flex-1 px-4 py-2 border border-zinc-200 dark:border-zinc-700 rounded-xl leading-5 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-zinc-900/10 dark:focus:ring-emerald-400/40 focus:border-zinc-900 dark:focus:border-emerald-500 transition-colors sm:text-sm font-medium"
+                  className="flex-1 px-4 py-2 border border-zinc-200 dark:border-zinc-700 rounded-xl leading-5 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:focus:ring-blue-400/40 focus:border-blue-600 dark:focus:border-blue-500 transition-colors sm:text-sm font-medium"
                 />
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-zinc-900 dark:bg-emerald-600 text-white rounded-xl font-medium hover:bg-zinc-800 dark:hover:bg-emerald-500 transition-colors text-sm flex-shrink-0"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-blue-600 text-white rounded-xl font-medium hover:bg-blue-700 transition-colors text-sm flex-shrink-0"
                 >
                   <Plus className="w-4 h-4" /> Add
                 </button>
@@ -160,7 +160,7 @@ const TaxonomyManager = () => {
                   <Can permission="taxonomy.delete">
                     <button
                       onClick={() => handleDelete(c.id, 'category')}
-                      className="p-1.5 text-zinc-400 dark:text-zinc-500 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg transition-colors opacity-0 group-hover:opacity-100 flex-shrink-0"
+                      className="p-1.5 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg transition-colors opacity-0 group-hover:opacity-100 flex-shrink-0"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -176,7 +176,7 @@ const TaxonomyManager = () => {
           <div>
             <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-3 mb-5">
               <div className="flex items-center gap-2">
-                <Stamp className="w-5 h-5 text-zinc-700 dark:text-emerald-400" />
+                <Stamp className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                 <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">Tags</h2>
               </div>
               <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
@@ -191,11 +191,11 @@ const TaxonomyManager = () => {
                   value={newTag}
                   onChange={(e) => setNewTag(e.target.value)}
                   placeholder="Name a new tag…"
-                  className="flex-1 px-4 py-2 border border-zinc-200 dark:border-zinc-700 rounded-xl leading-5 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-zinc-900/10 dark:focus:ring-emerald-400/40 focus:border-zinc-900 dark:focus:border-emerald-500 transition-colors sm:text-sm font-medium"
+                  className="flex-1 px-4 py-2 border border-zinc-200 dark:border-zinc-700 rounded-xl leading-5 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:focus:ring-blue-400/40 focus:border-blue-600 dark:focus:border-blue-500 transition-colors sm:text-sm font-medium"
                 />
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-zinc-900 dark:bg-emerald-600 text-white rounded-xl font-medium hover:bg-zinc-800 dark:hover:bg-emerald-500 transition-colors text-sm flex-shrink-0"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-blue-600 text-white rounded-xl font-medium hover:bg-blue-700 transition-colors text-sm flex-shrink-0"
                 >
                   <Plus className="w-4 h-4" /> Add
                 </button>
@@ -215,7 +215,7 @@ const TaxonomyManager = () => {
                   <Can permission="taxonomy.delete">
                     <button
                       onClick={() => handleDelete(t.id, 'tag')}
-                      className="text-zinc-400 dark:text-zinc-500 hover:text-red-600 dark:hover:text-red-400 p-0.5 rounded-full hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors"
+                      className="text-red-600 dark:text-red-400 p-0.5 rounded-full hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors"
                     >
                       <Trash2 className="w-3 h-3" />
                     </button>

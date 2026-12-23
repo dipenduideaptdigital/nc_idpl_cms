@@ -71,9 +71,9 @@ export default function KnowledgeSettings() {
         </div>
         <div className="flex items-center gap-3">
           <Link to="/knowledge" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-zinc-300 dark:border-zinc-700 px-4 py-2.5 text-sm">View page</Link>
-          <button type="submit" disabled={disabled} className="flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50">
+          <button type="submit" disabled={disabled} className="flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50">
             {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
-            {saving ? 'Saving...' : 'Save changes'}
+            {saving ? 'Saving...' : 'Save'}
           </button>
         </div>
       </header>

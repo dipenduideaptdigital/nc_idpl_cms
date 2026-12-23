@@ -451,7 +451,7 @@ const NcHomeCustomization = () => {
           <h1 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">NatureCube Home Settings</h1>
           <p className="text-zinc-500 dark:text-zinc-400 mt-1 text-sm">Manage dynamic content for the new NatureCube homepage.</p>
         </div>
-        <button onClick={handleSave} disabled={saving} className="px-5 py-2.5 bg-blue-600 text-white rounded-xl font-medium hover:bg-blue-700 transition-colors flex items-center gap-2 shadow-lg dark:shadow-none text-sm w-full sm:w-auto disabled:opacity-75 disabled:cursor-not-allowed">
+        <button onClick={handleSave} disabled={saving} className="px-5 py-2.5 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition-colors flex items-center gap-2 shadow-lg dark:shadow-none text-sm w-full sm:w-auto disabled:opacity-75 disabled:cursor-not-allowed">
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
           {saving ? 'Saving...' : 'Save'}
         </button>
@@ -480,7 +480,7 @@ const NcHomeCustomization = () => {
           <div className="absolute left-0 mt-2 w-full sm:max-w-md bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-xl dark:shadow-black/50 z-50 transition-colors duration-300">
             <div className="p-2 grid gap-1">
               {TABS.map((tab) => (
-                <button key={tab.key} onClick={() => { setActiveTab(tab.key); setDropdownOpen(false); }} className={`flex items-center gap-3 px-3 py-2.5 rounded-lg w-full text-left transition-colors duration-200 ${activeTab === tab.key ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900' : 'hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300'}`}>
+                <button key={tab.key} onClick={() => { setActiveTab(tab.key); setDropdownOpen(false); }} className={`flex items-center gap-3 px-3 py-2.5 rounded-lg w-full text-left transition-colors duration-200 ${activeTab === tab.key ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900' : 'hover:bg-zinc-100 dark:hover:bg-blue-500/20 text-zinc-700 dark:text-zinc-300'}`}>
                   <span className="font-medium text-sm">{tab.label}</span>
                 </button>
               ))}

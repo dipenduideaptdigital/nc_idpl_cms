@@ -1,6 +1,26 @@
 import apiClient from './client';
 
+const faqBannerEndpoint = '/cms/section/faq_banner';
+export const DEFAULT_FAQ_BANNER = {
+  bannerTitle: 'Frequently Asked Questions',
+  bannerImage: '',
+};
+
 export const faqsApi = {
+  getBanner: async (signal) => {
+    const { data } = await apiClient.get(faqBannerEndpoint, { signal });
+    const content = data?.data?.content;
+    return {
+      bannerTitle: content?.bannerTitle || DEFAULT_FAQ_BANNER.bannerTitle,
+      bannerImage: content?.bannerImage || DEFAULT_FAQ_BANNER.bannerImage,
+    };
+  },
+
+  updateBanner: async (content) => {
+    const { data } = await apiClient.put(faqBannerEndpoint, { content });
+    return data.data.content;
+  },
+
   getAdminCategories: async () => {
     const response = await apiClient.get(
       '/admin/faqs/categories'

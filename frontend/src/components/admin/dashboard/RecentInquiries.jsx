@@ -37,7 +37,7 @@ const RecentInquiries = ({ leads }) => {
                 <Link 
                   key={lead.id} 
                   to={`/admin/forms/${lead.formId}/submissions`}
-                  className="flex flex-col p-3 rounded-xl hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors group"
+                  className="flex flex-col p-3 rounded-xl hover:bg-zinc-50 dark:hover:bg-blue-500/10 transition-colors group"
                 >
                   <div className="flex justify-between items-start mb-1">
                     <span className="font-semibold text-sm text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors truncate pr-2">

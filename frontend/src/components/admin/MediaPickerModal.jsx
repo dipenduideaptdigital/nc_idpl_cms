@@ -186,7 +186,7 @@ const MediaPickerModal = ({ isOpen, onClose, onSelect }) => {
           </div>
 
           <div className="flex gap-3">
-            <button onClick={onClose} className="px-5 py-2.5 text-sm font-semibold text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-xl transition-colors">
+            <button onClick={onClose} className="px-5 py-2.5 text-sm font-semibold text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-blue-500/20 rounded-xl transition-colors">
               Cancel
             </button>
             <button

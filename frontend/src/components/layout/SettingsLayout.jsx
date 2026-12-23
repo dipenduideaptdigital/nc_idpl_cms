@@ -70,7 +70,7 @@ const SettingsLayout = () => {
                   `flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-sm font-semibold group ${
                     isActive
                       ? 'bg-blue-600 text-white shadow-sm'
-                      : 'text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-zinc-800/50'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-500/10'
                   }`
                 }
               >

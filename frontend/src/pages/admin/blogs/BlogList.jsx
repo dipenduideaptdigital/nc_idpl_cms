@@ -144,7 +144,7 @@ const BlogList = () => {
   }
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
+    <div className="min-w-0 space-y-8 animate-in fade-in duration-500">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-zinc-900 p-6 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800">
         <div>
           <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50 flex items-center gap-2">
@@ -152,7 +152,7 @@ const BlogList = () => {
           </h1>
           <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1">Manage articles, news, and publications.</p>
         </div>
-        <Link to="/admin/blogs/create" className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#3B82F6] text-white rounded-xl font-bold hover:bg-blue-600 transition-colors shadow-sm">
+        <Link to="/admin/blogs/create" className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-colors shadow-sm">
           <Plus className="w-4 h-4" /> Create New Post
         </Link>
       </div>
@@ -166,10 +166,12 @@ const BlogList = () => {
       <div className="bg-white dark:bg-zinc-900 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800 overflow-hidden">
         
         {/* TABS NAVIGATION */}
-        <div className="flex border-b border-zinc-100 dark:border-zinc-800 px-6 gap-6 bg-zinc-50/50 dark:bg-zinc-900/50 overflow-x-auto transition-colors duration-300">
+        <div className="flex flex-wrap gap-x-5 border-b border-zinc-100 bg-zinc-50/50 px-4 transition-colors duration-300 dark:border-zinc-800 dark:bg-zinc-900/50 sm:px-6">
           {TABS.map(tab => (
             <button 
               key={tab.id}
+              type="button"
+              aria-pressed={activeTab === tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`py-3.5 text-xs font-semibold uppercase tracking-wider border-b-2 transition-all whitespace-nowrap flex items-center gap-2 cursor-pointer ${
                 activeTab === tab.id 
@@ -184,7 +186,7 @@ const BlogList = () => {
         </div>
 
         <div className="p-4 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-4 bg-zinc-50/50 dark:bg-zinc-800/50">
-          <div className="relative w-full max-w-md">
+          <div className="relative min-w-0 flex-1 max-w-md">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
               <Search className="h-4 w-4 text-zinc-400 dark:text-zinc-500" />
             </div>
@@ -196,60 +198,59 @@ const BlogList = () => {
               className="block w-full pl-10 pr-3 py-2 border border-zinc-200 dark:border-zinc-700 rounded-xl leading-5 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#3B82F6] transition-colors sm:text-sm"
             />
           </div>
-          <div className="text-sm text-zinc-500 dark:text-zinc-400 font-medium">
+          <div className="shrink-0 text-sm text-zinc-500 dark:text-zinc-400 font-medium">
             {filteredBlogs.length} Articles
           </div>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-zinc-200 dark:divide-zinc-800">
-            <thead className="bg-zinc-50 dark:bg-zinc-800/50">
-              <tr>
-                <th className="px-6 py-4 text-left text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Article</th>
-                <th className="px-6 py-4 text-left text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Status</th>
-                <th className="px-6 py-4 text-left text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Author & Stats</th>
-                <th className="px-6 py-4 text-right text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Actions</th>
+          <table role="table" aria-label="Blog posts" className="block w-full table-fixed divide-y divide-zinc-200 dark:divide-zinc-800 lg:table">
+            <thead role="rowgroup" className="hidden bg-zinc-50 dark:bg-zinc-800/50 lg:table-header-group">
+              <tr role="row">
+                <th role="columnheader" scope="col" className="px-4 py-4 text-left text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Article</th>
+                <th role="columnheader" scope="col" className="w-1/5 px-4 py-4 text-left text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Status</th>
+                <th role="columnheader" scope="col" className="w-1/4 px-4 py-4 text-left text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Author & Stats</th>
+                <th role="columnheader" scope="col" className="w-36 px-4 py-4 text-right text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Actions</th>
               </tr>
             </thead>
-            <tbody className="bg-white dark:bg-zinc-900 divide-y divide-zinc-100 dark:divide-zinc-800">
+            <tbody role="rowgroup" className="block bg-white dark:bg-zinc-900 divide-y divide-zinc-100 dark:divide-zinc-800 lg:table-row-group">
               {filteredBlogs.length > 0 ? filteredBlogs.map((blog) => (
-                <tr key={blog.id} className="hover:bg-zinc-50/50 dark:hover:bg-zinc-800/50 transition-colors group">
-                  <td className="px-6 py-4">
+                <tr key={blog.id} role="row" className="group grid grid-cols-2 gap-3 px-4 py-4 transition-colors hover:bg-zinc-50/50 dark:hover:bg-blue-500/10 lg:table-row lg:p-0">
+                  <td role="cell" className="col-span-2 min-w-0 lg:px-4 lg:py-4">
                     <div>
-                      <span className="text-sm font-bold text-zinc-900 dark:text-zinc-100 line-clamp-1">{blog.title}</span>
-                      <div className="flex gap-2 mt-1">
+                      <span className="line-clamp-2 break-words text-sm font-bold text-zinc-900 dark:text-zinc-100 lg:line-clamp-1">{blog.title}</span>
+                      <div className="mt-1 flex flex-wrap gap-2">
                         {blog.categories?.slice(0,2).map(c => (
-                          <span key={c.id} className="text-[10px] bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 px-2 py-0.5 rounded font-semibold">{c.name}</span>
+                          <span key={c.id} className="max-w-full break-words text-[10px] bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 px-2 py-0.5 rounded font-semibold">{c.name}</span>
                         ))}
                       </div>
                     </div>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  <td role="cell" className="min-w-0 lg:px-4 lg:py-4">
                     {getStatusBadge(blog)}
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="text-sm text-zinc-900 dark:text-zinc-100 font-medium">{blog.author?.name}</div>
+                  <td role="cell" className="min-w-0 lg:px-4 lg:py-4">
+                    <div className="break-words text-sm text-zinc-900 dark:text-zinc-100 font-medium">{blog.author?.name}</div>
                     <div className="text-xs text-zinc-500 dark:text-zinc-400 flex items-center gap-2 mt-1">
-                      <Eye className="w-3 h-3"/> {blog.viewCount} views • {blog.readingTime} min
+                      <Eye className="w-3 h-3 shrink-0"/> <span>{blog.viewCount} views • {blog.readingTime} min</span>
                     </div>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                    <div className="flex items-center justify-end gap-2 group-hover:opacity-100 transition-opacity">
+                  <td role="cell" className="col-span-2 text-sm font-medium lg:px-4 lg:py-4 lg:text-right">
+                    <div className="flex flex-wrap items-center gap-2 group-hover:opacity-100 transition-opacity lg:justify-end">
                       
                       <Can permission="blog.preview">
-                        <a href={`/knowledge/${blog.slug}`} target="_blank" rel="noopener noreferrer" className="p-2 text-[#3B82F6] dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 rounded-lg transition-colors">
+                        <a href={`/knowledge/${blog.slug}`} target="_blank" rel="noopener noreferrer" aria-label={`View ${blog.title}`} className="p-2 text-[#3B82F6] dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 rounded-lg transition-colors">
                           <ExternalLink className="w-4 h-4" />
                         </a>
                       </Can>
 
                       <Can permission="blog.edit">
-                        <Link to={`/admin/blogs/edit/${blog.id}`} className="p-2 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 rounded-lg transition-colors">
+                        <Link to={`/admin/blogs/edit/${blog.id}`} aria-label={`Edit ${blog.title}`} className="p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-500/10 rounded-lg transition-colors">
                           <Edit3 className="w-4 h-4" />
                         </Link>
                       </Can>
 
                       <Can permission="blog.delete">
-                        <button onClick={() => handleDelete(blog.id)} disabled={isDeleting === blog.id} className="p-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg transition-colors">
+                        <button type="button" aria-label={`Delete ${blog.title}`} onClick={() => handleDelete(blog.id)} disabled={isDeleting === blog.id} className="p-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg transition-colors">
                           {isDeleting === blog.id ? <div className="w-4 h-4 border-2 border-red-600 dark:border-red-400 border-t-transparent rounded-full animate-spin"></div> : <Trash2 className="w-4 h-4" />}
                         </button>
                       </Can>
@@ -258,11 +259,10 @@ const BlogList = () => {
                   </td>
                 </tr>
               )) : (
-                <tr><td colSpan="4" className="text-center py-12 text-zinc-500 dark:text-zinc-400">No blogs found.</td></tr>
+                <tr role="row" className="block lg:table-row"><td role="cell" colSpan="4" className="block text-center py-12 text-zinc-500 dark:text-zinc-400 lg:table-cell">No blogs found.</td></tr>
               )}
             </tbody>
           </table>
-        </div>
       </div>
     </div>
   );

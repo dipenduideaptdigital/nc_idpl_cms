@@ -424,6 +424,13 @@ export const knowledgePageSchema = z.object({
   }).strict(),
 }).strict();
 
+export const faqBannerSchema = z.object({
+  content: z.object({
+    bannerTitle: z.string().trim().min(1).max(150),
+    bannerImage: megaMenuImage,
+  }).strict(),
+}).strict();
+
 const megaMenuCard = z.object({
   title: megaMenuText,
   image: megaMenuImage.optional(),

@@ -110,7 +110,7 @@ const CollapsibleTiptap = ({ label, value, onChange }) => {
           className="w-full px-4 py-3 flex items-center justify-between bg-gray-50 hover:bg-gray-100 transition-colors outline-none"
         >
           <div className="flex items-center gap-3 overflow-hidden">
-            <Edit2 className="w-4 h-4 text-gray-500 shrink-0" />
+            <Edit2 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
             <span className="text-sm text-gray-600 truncate">
               {isOpen ? 'Close Editor' : getPreviewText(value)}
             </span>

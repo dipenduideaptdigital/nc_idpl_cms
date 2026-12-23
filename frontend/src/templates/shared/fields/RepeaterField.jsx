@@ -37,7 +37,7 @@ export const RepeaterField = ({ field, value, onChange }) => {
       <div className="space-y-4">
         {items.map((item, index) => (
           <div key={index} className="relative p-4 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-700 rounded-lg shadow-sm">
-            <button type="button" onClick={() => handleRemoveItem(index)} className="absolute top-3 right-3 text-red-400 hover:text-red-600 bg-red-50 p-1.5 rounded-md transition-colors">
+            <button type="button" onClick={() => handleRemoveItem(index)} className="absolute top-3 right-3 text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 bg-red-50 dark:bg-red-500/10 p-1.5 rounded-md transition-colors">
               <Trash2 className="w-4 h-4" />
             </button>
             <div className="text-xs font-bold text-zinc-400 mb-3 uppercase tracking-wider">Item {index + 1}</div>
