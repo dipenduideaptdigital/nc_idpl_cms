@@ -219,10 +219,10 @@ const ProjectEditor = () => {
 
           <div className="bg-white dark:bg-zinc-900 p-6 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800">
             <div className="flex justify-between items-center border-b border-zinc-100 dark:border-zinc-800 pb-3 mb-6">
-              <h2 className="font-semibold text-lg text-zinc-900 dark:text-zinc-100">Stack Frames Gallery</h2>
+              <h2 className="font-semibold text-lg text-zinc-900 dark:text-zinc-100">Project Gallery</h2>
               <button type="button" onClick={addGalleryImage} className="text-sm font-bold text-blue-600 dark:text-blue-400 flex items-center gap-1 bg-blue-50 dark:bg-blue-950/40 px-3 py-1.5 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors cursor-pointer"><Plus className="w-4 h-4"/> Add Image</button>
             </div>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-6">These images will appear in the stacked shifting animation at the bottom of the project page.</p>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-6">These images will appear in a responsive gallery on the project details page.</p>
             
             <div className="space-y-4">
                 {formData.galleryImages.map((img, index) => (

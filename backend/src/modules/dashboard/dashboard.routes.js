@@ -18,4 +18,10 @@ router.get("/activity", controller.getDashboardActivityController);
 router.get("/recent-entries",validate(dashboardRecentEntriesQuerySchema, "query"),controller.getRecentEntriesController);
 router.get("/export-leads", controller.exportLeadsController);
 
+router.get(
+  "/report",
+  authorizeSystemRoles("SUPER_ADMIN"),
+  controller.getDashboardReportController
+);
+
 export default router;

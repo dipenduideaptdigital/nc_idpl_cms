@@ -4,7 +4,6 @@ import gallery1 from '../../assets/nc_home/gallery1.png';
 import gallery2 from '../../assets/nc_home/gallery2.png';
 import gallery3 from '../../assets/nc_home/gallery3.png';
 import { resolveAssetUrl } from '../../utils/assetResolver';
-import ScrollCardStack from '../../animations/ScrollCardStack';
 
 const DEFAULT_IMAGES = [aqua1, aqua2, gallery1, gallery2, gallery3];
 
@@ -25,25 +24,35 @@ const NcProjectStackFrames = ({ images, project }) => {
   return (
     <section
       aria-label={`${project?.title || 'Project'} gallery`}
-      className="w-full bg-white text-zinc-900 py-10 sm:py-14 md:py-16 px-6 sm:px-8 md:px-12 lg:px-16 font-kanit"
+      className="w-full bg-white text-zinc-900 pt-2 pb-10 sm:pt-4 sm:pb-14 md:pb-16 px-6 sm:px-8 md:px-12 lg:px-16 font-kanit"
     >
-      <div className="w-full max-w-7xl mx-auto">
-        <ScrollCardStack maxCardHeight={500} pinAlignment="center" minPinTop={96} bottomExtension={40}>
-          {imageList.map((src, index) => (
-            <figure
-              key={`${src}-${index}`}
-              className="relative w-full h-[296px] sm:h-[400px] md:h-[460px] lg:h-full lg:max-h-[min(540px,calc(100svh-96px))] lg:aspect-[8/5] overflow-hidden rounded-xs border border-zinc-200 shadow-xl bg-zinc-100"
-            >
-              <img
-                src={src}
-                alt={`${project?.title || 'Project'} — gallery image ${index + 1} of ${imageList.length}`}
-                loading={index === 0 ? 'eager' : 'lazy'}
-                decoding="async"
-                className="absolute inset-0 w-full h-full object-cover"
-              />
-            </figure>
-          ))}
-        </ScrollCardStack>
+      <div
+        className={`w-full mx-auto grid grid-cols-1 items-start gap-4 sm:gap-5 ${
+          imageList.length === 1
+            ? 'max-w-2xl'
+            : 'max-w-5xl md:grid-cols-[3fr_2fr]'
+        }`}
+      >
+        {imageList.map((src, index) => (
+          <figure
+            key={`${src}-${index}`}
+            className={`m-0 min-w-0 flex justify-center ${
+              imageList.length > 1
+                ? index % 2 === 0
+                  ? 'md:justify-end'
+                  : 'md:justify-start'
+                : ''
+            }`}
+          >
+            <img
+              src={src}
+              alt={`${project?.title || 'Project'} — gallery image ${index + 1} of ${imageList.length}`}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              className="block w-auto h-auto max-w-full max-h-[320px] sm:max-h-[420px] object-contain object-center"
+            />
+          </figure>
+        ))}
       </div>
     </section>
   );

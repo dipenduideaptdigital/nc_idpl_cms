@@ -1,6 +1,17 @@
 import apiClient from './client';
 
 export const dashboardApi = {
+  getReport: async (signal) => {
+    const response = await apiClient.get(
+      '/admin/dashboard/report',
+      {
+        signal,
+        timeout: 25000
+      }
+    );
+
+    return response.data;
+  },
   getMetrics: async () => {
     const response = await apiClient.get('/admin/dashboard/metrics');
     return response.data;

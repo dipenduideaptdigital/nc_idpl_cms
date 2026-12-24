@@ -55,3 +55,22 @@ export const exportLeadsController = asyncHandler(async (req, res) => {
   
   res.status(StatusCodes.OK).send(csvData);
 });
+
+export const getDashboardReportController = asyncHandler(
+  async (req, res) => {
+    res.setHeader(
+      "Cache-Control",
+      "private, no-store"
+    );
+
+    const data =
+      await dashboardService.getDashboardReport();
+
+    sendResponse({
+      res,
+      statusCode: StatusCodes.OK,
+      message: "Dashboard report generated successfully",
+      data
+    });
+  }
+);
