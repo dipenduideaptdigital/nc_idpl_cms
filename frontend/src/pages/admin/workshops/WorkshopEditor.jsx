@@ -7,6 +7,7 @@ import { pagesApi } from '../../../api/pages';
 import { usePermission } from '../../../hooks/usePermission';
 import { ncPuckConfig } from '../../../config/ncPuck.config';
 import ImageField from '../../../components/admin/ImageField';
+import { WORKSHOP_GALLERY_SIZES } from '../../../config/workshopGallery.config';
 import TipTapEditor from '../../../components/admin/TipTapEditor';
 import { formatWorkshopDates, workshopDateError } from '../../../utils/workshopSchedule';
 
@@ -710,6 +711,7 @@ export default function WorkshopEditor() {
               <ImageField
                 value={formData[imgKey]}
                 onChange={(url) => setFormData((p) => ({ ...p, [imgKey]: url }))}
+                recommendedSize={WORKSHOP_GALLERY_SIZES[i]}
               />
             </div>
           ))}

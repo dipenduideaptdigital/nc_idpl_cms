@@ -40,6 +40,7 @@ import ActivityDetail from '../components/prakriti/ActivityDetail';
 import WorkshopHero from '../components/workshop/WorkshopHero';
 import WorkshopDetailsSection from '../components/workshop/WorkshopDetailsSection';
 import WorkshopGallerySection from '../components/workshop/WorkshopGallerySection';
+import { WORKSHOP_GALLERY_SIZES } from './workshopGallery.config';
 
 // ABOUT PAGE COMPONENTS
 import AboutHorizontalScroll from '../components/nc_about/AboutHorizontalScroll';
@@ -927,11 +928,56 @@ export const ncPuckConfig = {
     workshopGallery: {
       fields: {
         isVisible: { type: "custom", render: ({ value, onChange }) => <VisibilityToggle value={value} onChange={onChange} /> },
-        image1: { type: "custom", render: ({ value, onChange }) => <ImageField value={value} onChange={onChange} /> },
-        image2: { type: "custom", render: ({ value, onChange }) => <ImageField value={value} onChange={onChange} /> },
-        image3: { type: "custom", render: ({ value, onChange }) => <ImageField value={value} onChange={onChange} /> },
-        image4: { type: "custom", render: ({ value, onChange }) => <ImageField value={value} onChange={onChange} /> },
-        image5: { type: "custom", render: ({ value, onChange }) => <ImageField value={value} onChange={onChange} /> },
+        image1: {
+          type: "custom",
+          render: ({ value, onChange }) => (
+            <ImageField
+              value={value}
+              onChange={onChange}
+              recommendedSize={WORKSHOP_GALLERY_SIZES[0]}
+            />
+          )
+        },
+        image2: {
+          type: "custom",
+          render: ({ value, onChange }) => (
+            <ImageField
+              value={value}
+              onChange={onChange}
+              recommendedSize={WORKSHOP_GALLERY_SIZES[1]}
+            />
+          )
+        },
+        image3: {
+          type: "custom",
+          render: ({ value, onChange }) => (
+            <ImageField
+              value={value}
+              onChange={onChange}
+              recommendedSize={WORKSHOP_GALLERY_SIZES[2]}
+            />
+          )
+        },
+        image4: {
+          type: "custom",
+          render: ({ value, onChange }) => (
+            <ImageField
+              value={value}
+              onChange={onChange}
+              recommendedSize={WORKSHOP_GALLERY_SIZES[3]}
+            />
+          )
+        },
+        image5: {
+          type: "custom",
+          render: ({ value, onChange }) => (
+            <ImageField
+              value={value}
+              onChange={onChange}
+              recommendedSize={WORKSHOP_GALLERY_SIZES[4]}
+            />
+          )
+        },
       },
       defaultProps: {
         isVisible: true,

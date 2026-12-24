@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { getWorkshopGalleryAspectRatio } from '../../config/workshopGallery.config';
 import wgallery1 from '../../assets/nc_logo/wgallery1.png';
 import wgallery2 from '../../assets/nc_logo/wgallery2.png';
 import wgallery3 from '../../assets/nc_logo/wgallery3.png';
@@ -100,7 +101,7 @@ const WorkshopGallerySection = ({ data }) => {
           <div
             ref={scrollRef}
             onScroll={handleScroll}
-            className="flex overflow-x-auto snap-x snap-mandatory scrollbar-none gap-4 pb-4 -mx-4 px-4 scroll-smooth"
+            className="flex items-start overflow-x-auto snap-x snap-mandatory scrollbar-none gap-4 pb-4 -mx-4 px-4 scroll-smooth"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {images.map((imgSrc, idx) => (
@@ -111,7 +112,8 @@ const WorkshopGallerySection = ({ data }) => {
                 <img
                   src={imgSrc}
                   alt={`Workshop Gallery ${idx + 1}`}
-                  className="w-full h-[250px] xs:h-[290px] sm:h-[320px] object-contain object-center"
+                  style={{ aspectRatio: getWorkshopGalleryAspectRatio(idx) }}
+                  className="block w-full h-auto object-contain object-center"
                 />
 
                 <div className="absolute top-3 right-3 bg-black/60 backdrop-blur-md text-white text-[11px] font-kanit font-medium px-2.5 py-1 rounded-full shadow-xs">
@@ -167,22 +169,47 @@ const WorkshopGallerySection = ({ data }) => {
         <div className="hidden md:flex flex-col space-y-5 sm:space-y-6">
           <div className="grid grid-cols-12 gap-4 sm:gap-5 items-start">
             <div className="col-span-4 overflow-hidden rounded-none bg-transparent transition-transform duration-500 hover:scale-[1.01]">
-              <img src={images[0]} alt="Workshop Gallery 1" className="w-full h-[285px] object-contain object-center" />
+              <img
+                src={images[0]}
+                alt="Workshop Gallery 1"
+                style={{ aspectRatio: getWorkshopGalleryAspectRatio(0) }}
+                className="block w-full h-auto object-contain object-center"
+              />
             </div>
             <div className="col-span-5 overflow-hidden rounded-none bg-transparent transition-transform duration-500 hover:scale-[1.01]">
-              <img src={images[1]} alt="Workshop Gallery 2" className="w-full h-[310px] object-contain object-center" />
+              <img
+                src={images[1]}
+                alt="Workshop Gallery 2"
+                style={{ aspectRatio: getWorkshopGalleryAspectRatio(1) }}
+                className="block w-full h-auto object-contain object-center"
+              />
             </div>
             <div className="col-span-3 overflow-hidden rounded-none bg-transparent transition-transform duration-500 hover:scale-[1.01]">
-              <img src={images[2]} alt="Workshop Gallery 3" className="w-full h-[265px] object-contain object-center" />
+              <img
+                src={images[2]}
+                alt="Workshop Gallery 3"
+                style={{ aspectRatio: getWorkshopGalleryAspectRatio(2) }}
+                className="block w-full h-auto object-contain object-center"
+              />
             </div>
           </div>
 
           <div className="grid grid-cols-12 gap-4 sm:gap-5 items-start">
             <div className="col-start-2 col-span-6 overflow-hidden rounded-none bg-transparent transition-transform duration-500 hover:scale-[1.01]">
-              <img src={images[3]} alt="Workshop Gallery 4" className="w-full h-[420px] object-contain object-center" />
+              <img
+                src={images[3]}
+                alt="Workshop Gallery 4"
+                style={{ aspectRatio: getWorkshopGalleryAspectRatio(3) }}
+                className="block w-full h-auto object-contain object-center"
+              />
             </div>
             <div className="col-span-4 overflow-hidden rounded-none bg-transparent transition-transform duration-500 hover:scale-[1.01]">
-              <img src={images[4]} alt="Workshop Gallery 5" className="w-full h-[305px] object-contain object-center" />
+              <img
+                src={images[4]}
+                alt="Workshop Gallery 5"
+                style={{ aspectRatio: getWorkshopGalleryAspectRatio(4) }}
+                className="block w-full h-auto object-contain object-center"
+              />
             </div>
           </div>
         </div>
