@@ -80,6 +80,12 @@ const DynamicPage = () => {
   const blocks = page.content?.blocks || [];
   const isLegalPage = ['/privacy', '/terms'].includes(page.fullPath);
 
+  const isCareerPage = blocks.some(
+    block =>
+      block.type === 'careerPage' &&
+      block.data?.isVisible !== false
+  );
+
   const hasAboutHorizontalBlock = blocks.some(
     block => block.type === 'aboutHorizontalScroll'
   );
@@ -115,7 +121,10 @@ const DynamicPage = () => {
   }
 
   return (
-    <MainLayout showBreadcrumb={false}>
+    <MainLayout
+      showBreadcrumb={false}
+      lightBackground={isCareerPage}
+    >
       <SEOHead data={page} type="page" />
       {isLegalPage && <LegalPageBanner title={page.title} image={page.featuredImage?.url} />}
       <PageRenderer

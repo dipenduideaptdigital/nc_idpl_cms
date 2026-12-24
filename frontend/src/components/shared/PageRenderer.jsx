@@ -46,11 +46,21 @@ import NcProjectsHero from '../nc_projects/NcProjectsHero';
 import NcProjectsListing from '../nc_projects/NcProjectsListing';
 import DynamicFormRenderer from '../dynamic-forms/DynamicFormRenderer';
 
+import CareerPage from '../career/CareerPage';
+
 const BlockMapper = memo(({ block, index, lightBackground = false }) => {
   const { type, data } = block;
   if (data?.isVisible === false) return null;
 
   switch (type) {
+
+  case 'careerPage':
+    return (
+      <CareerPage
+        key={index}
+        data={data}
+      />
+    );
       
     // Ripples Page Blocks
     case 'ripplesHero': 
@@ -186,7 +196,16 @@ const PageRenderer = memo(({ blocks, template, lightBackground = false, fillView
     );
   }
 
-  let wrapperBg = lightBackground ? "bg-white" : "bg-[#070e06]";
+  const hasCareerPage = blocks.some(
+  block =>
+    block.type === 'careerPage' &&
+    block.data?.isVisible !== false
+);
+
+let wrapperBg =
+  lightBackground || hasCareerPage
+    ? "bg-white"
+    : "bg-[#070e06]";
   
   if (!lightBackground && template === 'prakriti-page') {
     wrapperBg = "bg-[#FAFAF7]";
@@ -210,7 +229,10 @@ const PageRenderer = memo(({ blocks, template, lightBackground = false, fillView
       {blocks.map((block, index) => {
         const isFirstBlock = index === 0;
         const isHero = ['ripplesHero', 'gulmoHero', 'prakritiHero', 'workshopHero', 'projectsBanner'].includes(block.type);
-        const supportsBreadcrumb = !['about-page', 'mandala-page'].includes(template) && !hasPrakritiHero;
+        const supportsBreadcrumb =
+          !['about-page', 'mandala-page'].includes(template) &&
+          !hasPrakritiHero &&
+          !hasCareerPage;
 
         return (
           <React.Fragment key={block.id || index}>

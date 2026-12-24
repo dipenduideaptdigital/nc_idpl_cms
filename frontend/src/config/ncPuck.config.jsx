@@ -6,6 +6,10 @@ import { Edit2, ChevronUp, ChevronDown, Eye, EyeOff } from 'lucide-react';
 import TipTapEditor from '../components/admin/TipTapEditor';
 import ImageField from '../components/admin/ImageField';
 
+import CareerPage, {
+  CAREER_PAGE_DEFAULTS
+} from '../components/career/CareerPage';
+
 // Ripple Components
 import RipplesHero from '../components/ripples/RipplesHero';
 import RipplesIntroSection from '../components/ripples/RipplesIntroSection';
@@ -162,6 +166,246 @@ const VisibilityToggle = ({ value, onChange }) => {
 
 export const ncPuckConfig = {
   components: {
+
+    careerPage: {
+      label: "Career Page",
+
+      fields: {
+
+        isVisible: {
+          type: "custom",
+          render: ({ value, onChange }) => (
+            <VisibilityToggle
+              value={value}
+              onChange={onChange}
+            />
+          )
+        },
+
+        // Hero section
+
+        heading: {
+          type: "textarea"
+        },
+
+        intro: {
+          type: "textarea"
+        },
+
+        heroImage: {
+          type: "custom",
+          render: ({ value, onChange }) => (
+            <ImageField
+              value={value}
+              onChange={onChange}
+              recommendedSize={{
+                width: 1600,
+                height: 1200
+              }}
+            />
+          )
+        },
+
+        heroImageAlt: {
+          type: "text"
+        },
+
+
+        // Company culture
+
+        cultureHeading: {
+          type: "text"
+        },
+
+        cultureIntro: {
+          type: "textarea"
+        },
+
+        values: {
+          type: "array",
+
+          arrayFields: {
+            title: { type: "text" },
+            description: { type: "textarea" }
+          },
+
+          defaultItemProps: {
+            title: "",
+            description: ""
+          }
+        },
+
+
+        // Job openings
+
+        jobsHeading: {
+          type: "text"
+        },
+
+        jobsIntro: {
+          type: "textarea"
+        },
+
+        jobs: {
+          type: "array",
+
+          arrayFields: {
+
+            title: {
+              type: "text"
+            },
+
+            department: {
+              type: "text"
+            },
+
+            location: {
+              type: "text"
+            },
+
+            employmentType: {
+              type: "text"
+            },
+
+            experience: {
+              type: "text"
+            },
+
+            summary: {
+              type: "textarea"
+            },
+
+            responsibilities: {
+              type: "textarea",
+              label: "Responsibilities (one per line)"
+            },
+
+            qualifications: {
+              type: "textarea",
+              label: "Qualifications (one per line)"
+            },
+
+            status: {
+              type: "radio",
+
+              options: [
+                {
+                  label: "Draft / Hidden",
+                  value: "draft"
+                },
+                {
+                  label: "Open",
+                  value: "open"
+                }
+              ]
+            }
+
+          },
+
+          defaultItemProps: {
+            title: "",
+            department: "",
+            location: "",
+            employmentType: "",
+            experience: "",
+            summary: "",
+            responsibilities: "",
+            qualifications: "",
+            status: "draft"
+          }
+        },
+
+        applicationEmail: {
+          type: "text",
+          label: "Hiring email"
+        },
+
+
+        // Application process
+
+        processHeading: {
+          type: "text"
+        },
+
+        steps: {
+          type: "array",
+
+          arrayFields: {
+            title: { type: "text" },
+            description: { type: "textarea" }
+          },
+
+          defaultItemProps: {
+            title: "",
+            description: ""
+          }
+        },
+
+
+        // Career FAQs
+
+        faqHeading: {
+          type: "text"
+        },
+
+        faqs: {
+          type: "array",
+
+          arrayFields: {
+            question: { type: "text" },
+            answer: { type: "textarea" }
+          },
+
+          defaultItemProps: {
+            question: "",
+            answer: ""
+          }
+        },
+
+
+        // General applications
+
+        generalApplications: {
+          type: "radio",
+
+          options: [
+            {
+              label: "Disabled",
+              value: "disabled"
+            },
+            {
+              label: "Enabled",
+              value: "enabled"
+            }
+          ]
+        },
+
+        generalHeading: {
+          type: "text"
+        },
+
+        generalDescription: {
+          type: "textarea"
+        }
+
+      },
+
+      defaultProps: CAREER_PAGE_DEFAULTS,
+
+      render: (props) =>
+        props.isVisible === false
+          ? (
+            <div className="p-6 bg-red-50 text-red-600 text-center">
+              Hidden: Career Page
+            </div>
+          )
+          : (
+            <CareerPage
+              data={props}
+              isEditor
+            />
+          )
+    },
 
     // GENERIC BLOCKS
     dynamicButton: {

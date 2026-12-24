@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Reveal from '../../animations/Reveal';
 import useTimedCarousel from '../../animations/useTimedCarousel';
 import { Link } from 'react-router-dom';
@@ -52,7 +53,7 @@ export default function PrakritiUpcomingEventsSection({ data = {} }) {
   const event = events[index];
   const eventTitle = event?.title || 'Upcoming Event';
   const actionClass = 'bg-[#6CA844] px-5 py-2 text-sm text-white transition-colors hover:bg-[#568c36]';
-  const navigationClass = 'flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-lg font-bold text-zinc-800 shadow-md transition-colors enabled:cursor-pointer enabled:hover:bg-[#7BA641] enabled:hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#477230] disabled:cursor-not-allowed';
+  const navigationClass = 'w-10 h-10 rounded-full bg-[#f0f4ec] hover:bg-[#6CA844] text-zinc-700 hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#477230] disabled:cursor-not-allowed';
   const canNavigate = events.length > 1;
 
   return (
@@ -70,13 +71,28 @@ export default function PrakritiUpcomingEventsSection({ data = {} }) {
             <div className="relative aspect-[4/3] min-w-0 overflow-hidden md:aspect-square md:-translate-y-4">
               <img src={resolveImage(event.image)} alt={eventTitle} className="absolute inset-0 h-full w-full object-cover" />
             </div>
-            <div className="my-3 flex items-center justify-center gap-4 md:col-start-1 md:row-start-2 md:mb-0 md:-translate-y-4">
-              <button type="button" onClick={previous} disabled={!canNavigate} aria-label="Previous event" className={navigationClass}>
-                &larr;
+            <div className="my-3 flex items-center justify-center gap-5 md:col-start-1 md:row-start-2 md:mb-0 md:-translate-y-4">
+
+              <button
+                type="button"
+                onClick={previous}
+                disabled={!canNavigate}
+                aria-label="Previous event"
+                className={navigationClass}
+              >
+                <ChevronLeft className="w-5 h-5 transition-transform group-hover:-translate-x-0.5" />
               </button>
-              <button type="button" onClick={next} disabled={!canNavigate} aria-label="Next event" className={navigationClass}>
-                &rarr;
+
+              <button
+                type="button"
+                onClick={next}
+                disabled={!canNavigate}
+                aria-label="Next event"
+                className={navigationClass}
+              >
+                <ChevronRight className="w-5 h-5 transition-transform group-hover:translate-x-0.5" />
               </button>
+
             </div>
             <div className="relative flex min-w-0 flex-col justify-center bg-[#06252c] p-5 text-white md:col-start-2 md:row-start-1 md:translate-y-4 md:p-7 lg:p-8">
               <Reveal direction="left" amount={0.2} duration={1.4}>

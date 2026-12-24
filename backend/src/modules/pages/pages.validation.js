@@ -106,7 +106,92 @@ const dynamicButtonBlockSchema = z.object({
   data: z.record(z.string(), z.any()).default({}) 
 });
 
+// CAREER PAGE BLOCK
+
+const careerTextItemSchema = z.object({
+  title: z.string().trim().max(150).optional(),
+  description: z.string().max(2000).optional()
+});
+
+const careerJobSchema = z.object({
+  title: z.string().trim().max(150).optional(),
+  department: z.string().max(100).optional(),
+  location: z.string().max(150).optional(),
+  employmentType: z.string().max(100).optional(),
+  experience: z.string().max(150).optional(),
+  summary: z.string().max(4000).optional(),
+  responsibilities: z.string().max(8000).optional(),
+  qualifications: z.string().max(8000).optional(),
+
+  status: z.enum(["draft", "open"]).optional()
+
+}).refine(
+  job => job.status !== "open" || Boolean(job.title),
+  {
+    message: "Open positions must have a job title.",
+    path: ["title"]
+  }
+);
+
+const careerPageBlockSchema = z.object({
+  type: z.literal("careerPage"),
+
+  data: z.object({
+    isVisible: z.boolean().optional(),
+
+    heading: z.string().max(200).optional(),
+    intro: z.string().max(2000).optional(),
+    heroImage: z.string().max(2048).optional(),
+    heroImageAlt: z.string().max(250).optional(),
+
+    cultureHeading: z.string().max(150).optional(),
+    cultureIntro: z.string().max(2000).optional(),
+
+    values: z.array(careerTextItemSchema)
+      .max(12)
+      .optional(),
+
+    jobsHeading: z.string().max(150).optional(),
+    jobsIntro: z.string().max(2000).optional(),
+
+    jobs: z.array(careerJobSchema)
+      .max(30)
+      .optional(),
+
+    applicationEmail: z.union([
+      z.literal(""),
+      z.string().trim().email().max(254)
+    ]).optional(),
+
+    processHeading: z.string().max(150).optional(),
+
+    steps: z.array(careerTextItemSchema)
+      .max(10)
+      .optional(),
+
+    faqHeading: z.string().max(150).optional(),
+
+    faqs: z.array(
+      z.object({
+        question: z.string().max(250).optional(),
+        answer: z.string().max(3000).optional()
+      })
+    ).max(20).optional(),
+
+    generalApplications: z.enum([
+      "disabled",
+      "enabled"
+    ]).optional(),
+
+    generalHeading: z.string().max(150).optional(),
+    generalDescription: z.string().max(2000).optional()
+
+  }).default({})
+});
+
+
 const blockSchema = z.discriminatedUnion("type", [
+  careerPageBlockSchema,
   prakritiActivityBlockSchema,
   richTextBlockSchema,
   contactFormBlockSchema,

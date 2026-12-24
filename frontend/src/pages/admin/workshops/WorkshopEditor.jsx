@@ -33,6 +33,24 @@ const DEFAULT_OPT_2 = [
   'TWEEZER',
 ];
 
+const DEFAULT_WORKSHOP_CTA = {
+  isVisible: true,
+  titlePart1: 'LIVING',
+  titlePart2: 'art',
+  headline: 'It is a long established<br />fact that a reader will be<br />distracted.',
+  subtext: 'It is a long established fact that a reader will be distracted.',
+  buttonText: "LET'S GET STARTED",
+  buttonLink: '#contact',
+};
+
+const getWorkshopCta = (data, fallback = DEFAULT_WORKSHOP_CTA) =>
+  Object.fromEntries(
+    Object.entries(fallback).map(([key, value]) => [
+      key,
+      typeof data?.[key] === typeof value ? data[key] : value,
+    ])
+  );
+
 export default function WorkshopEditor() {
   const { hasPermission } = usePermission();
   const { id } = useParams();
@@ -76,6 +94,7 @@ export default function WorkshopEditor() {
     image3: '',
     image4: '',
     image5: '',
+    livingArt: { ...DEFAULT_WORKSHOP_CTA },
   });
 
   useEffect(() => {
@@ -99,6 +118,7 @@ export default function WorkshopEditor() {
       const hero = blocks.find((b) => b.type === 'workshopHero')?.data || {};
       const details = blocks.find((b) => b.type === 'workshopDetails')?.data || {};
       const gallery = blocks.find((b) => b.type === 'workshopGallery')?.data || {};
+      const cta = blocks.find((b) => b.type === 'getStartedCta')?.data;
 
       const extractStr = (val) => (typeof val === 'object' ? val.item || val.name || val.title || '' : String(val || ''));
 
@@ -137,6 +157,7 @@ export default function WorkshopEditor() {
         image3: gallery.image3 || '',
         image4: gallery.image4 || '',
         image5: gallery.image5 || '',
+        livingArt: getWorkshopCta(cta),
       }));
     } catch (err) {
       console.error(err);
@@ -149,6 +170,16 @@ export default function WorkshopEditor() {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleLivingArtChange = (field, value) => {
+    setFormData((prev) => ({
+      ...prev,
+      livingArt: {
+        ...prev.livingArt,
+        [field]: value,
+      },
+    }));
   };
 
   const buildPagePayload = (stateData) => {
@@ -212,9 +243,7 @@ export default function WorkshopEditor() {
           },
           {
             type: 'getStartedCta',
-            data: {
-              isVisible: true,
-            },
+            data: getWorkshopCta(stateData.livingArt),
           },
         ],
       },
@@ -296,7 +325,10 @@ export default function WorkshopEditor() {
       },
       {
         type: 'getStartedCta',
-        props: { id: 'ws-cta', isVisible: true },
+        props: {
+          ...formData.livingArt,
+          id: 'ws-cta',
+        },
       },
     ],
     root: { props: { title: formData.pageTitle || formData.title } },
@@ -308,6 +340,7 @@ export default function WorkshopEditor() {
     const heroProps = blocks.find((b) => b.type === 'workshopHero')?.props || {};
     const detailProps = blocks.find((b) => b.type === 'workshopDetails')?.props || {};
     const galleryProps = blocks.find((b) => b.type === 'workshopGallery')?.props || {};
+    const ctaProps = blocks.find((b) => b.type === 'getStartedCta')?.props;
 
     const nextState = {
       ...formData,
@@ -333,6 +366,7 @@ export default function WorkshopEditor() {
       image3: galleryProps.image3 ?? formData.image3,
       image4: galleryProps.image4 ?? formData.image4,
       image5: galleryProps.image5 ?? formData.image5,
+      livingArt: getWorkshopCta(ctaProps, formData.livingArt),
     };
 
     setFormData(nextState);
@@ -716,6 +750,126 @@ export default function WorkshopEditor() {
             </div>
           ))}
         </div>
+      </div>
+      {/* Living Art Section */}
+      <div className="bg-white dark:bg-zinc-900 p-5 rounded-md border border-zinc-200 dark:border-blue-500/20 space-y-4">
+
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 dark:border-blue-500/20 pb-3">
+
+          <h2 className="text-[15px] font-semibold">
+            Living Art Section
+          </h2>
+
+          <label className="flex items-center gap-2 text-[13px] font-medium text-zinc-600 dark:text-zinc-400 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={formData.livingArt.isVisible}
+              onChange={(e) =>
+                handleLivingArtChange('isVisible', e.target.checked)
+              }
+              className="w-4 h-4 accent-blue-600 cursor-pointer"
+            />
+            Show on public page
+          </label>
+
+        </div>
+
+        {/* Section Titles */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+          <div>
+            <label className={labelClass}>Title Part 1</label>
+            <input
+              type="text"
+              value={formData.livingArt.titlePart1}
+              onChange={(e) =>
+                handleLivingArtChange('titlePart1', e.target.value)
+              }
+              placeholder="LIVING"
+              className={fieldClass}
+            />
+          </div>
+
+          <div>
+            <label className={labelClass}>Title Part 2 (Italic)</label>
+            <input
+              type="text"
+              value={formData.livingArt.titlePart2}
+              onChange={(e) =>
+                handleLivingArtChange('titlePart2', e.target.value)
+              }
+              placeholder="art"
+              className={fieldClass}
+            />
+          </div>
+
+        </div>
+
+        {/* Main Headline */}
+        <div>
+          <label className={`${labelClass} mb-2`}>
+            Main Headline
+          </label>
+
+          <div className="border border-zinc-200 dark:border-blue-500/25 rounded-md overflow-hidden">
+            <TipTapEditor
+              value={formData.livingArt.headline}
+              onChange={(val) =>
+                handleLivingArtChange('headline', val)
+              }
+            />
+          </div>
+        </div>
+
+        {/* Supporting Description */}
+        <div>
+          <label className={`${labelClass} mb-2`}>
+            Supporting Description
+          </label>
+
+          <div className="border border-zinc-200 dark:border-blue-500/25 rounded-md overflow-hidden">
+            <TipTapEditor
+              value={formData.livingArt.subtext}
+              onChange={(val) =>
+                handleLivingArtChange('subtext', val)
+              }
+            />
+          </div>
+        </div>
+
+        {/* CTA Button Settings */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-zinc-200 dark:border-blue-500/20">
+
+          <div>
+            <label className={labelClass}>Button Text</label>
+
+            <input
+              type="text"
+              value={formData.livingArt.buttonText}
+              onChange={(e) =>
+                handleLivingArtChange('buttonText', e.target.value)
+              }
+              placeholder="LET'S GET STARTED"
+              className={fieldClass}
+            />
+          </div>
+
+          <div>
+            <label className={labelClass}>Button Link URL</label>
+
+            <input
+              type="text"
+              value={formData.livingArt.buttonLink}
+              onChange={(e) =>
+                handleLivingArtChange('buttonLink', e.target.value)
+              }
+              placeholder="/contact"
+              className={fieldClass}
+            />
+          </div>
+
+        </div>
+
       </div>
     </form>
   );
