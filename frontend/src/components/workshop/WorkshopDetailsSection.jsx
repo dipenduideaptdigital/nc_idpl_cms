@@ -193,14 +193,6 @@ const WorkshopDetailsSection = ({ data }) => {
                     ))}
                   </ul>
                 </div>
-                
-                <span className="lg:hidden text-[#6A6A6A]/80 italic font-kanit font-normal text-[11px] sm:text-xs mt-4 pt-3 border-t border-zinc-100 block">
-                  *LIGHT NOT INCLUDED
-                </span>
-
-                <span className="hidden lg:block text-[#6A6A6A]/70 italic font-kanit font-normal text-[11px] sm:text-xs mt-3">
-                  *LIGHT NOT INCLUDED
-                </span>
               </div>
 
               <div className="bg-white lg:bg-transparent border border-zinc-200/80 lg:border-0 rounded-2xl lg:rounded-none p-5 sm:p-6 lg:p-0 shadow-xs lg:shadow-none flex flex-col justify-between hover:border-[#7BA641]/50 lg:hover:border-transparent transition-colors duration-300">
@@ -234,13 +226,6 @@ const WorkshopDetailsSection = ({ data }) => {
                   </ul>
                 </div>
 
-                <span className="lg:hidden text-[#6A6A6A]/80 italic font-kanit font-normal text-[11px] sm:text-xs mt-4 pt-3 border-t border-zinc-100 block">
-                  *LIGHT NOT INCLUDED
-                </span>
-
-                <span className="hidden lg:block text-[#6A6A6A]/70 italic font-kanit font-normal text-[11px] sm:text-xs mt-3">
-                  *LIGHT NOT INCLUDED
-                </span>
               </div>
             </div>
 
