@@ -13,7 +13,7 @@ const renderFooterLinkLabel = (link) => /^faqs$/i.test(link.label?.trim() || "")
 
 const resolveFooterUrl = (link) => {
   if (isFaqLink(link)) return '/faq';
-  if (/^(shop|store)$/i.test(link.label?.trim() || '') || /^[/#](shop|store)\/?$/i.test(link.url || '')) return '/shop';
+  if (/^(shop|store)$/i.test(link.label?.trim() || '') || /^[/#](shop|store)\/?$/i.test(link.url || '')) return '/store';
   return normalizeKnowledgePath(link.url);
 };
 
@@ -144,7 +144,7 @@ const NatureFooter = ({ stackMobileLinks = false }) => {
                   </a>
                 ))}
                 <a
-                  href="/shop"
+                  href="/store"
                   className="mt-2 w-[130px] sm:w-[145px] h-[38px] sm:h-[42px] bg-[#6CA844] hover:bg-[#5f973a] text-white font-kanit font-normal text-base sm:text-lg uppercase rounded-md transition-all duration-300 flex items-center justify-center shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.98]"
                 >
                   STORE
@@ -201,7 +201,7 @@ const NatureFooter = ({ stackMobileLinks = false }) => {
               href="https://ideaptdigital.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white transition-colors underline underline-offset-2"
+              className="hover:text-white transition-colors no-underline"
             >
               IDEAPTDIGITAL
             </a>

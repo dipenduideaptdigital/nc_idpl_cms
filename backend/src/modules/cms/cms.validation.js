@@ -449,3 +449,29 @@ export const offeringsMegaMenuSchema = z.object({
     prakriti: megaMenuCard.extend({ description: z.string().max(1000).optional() }).optional(),
   }).strict()
 });
+
+const shopComingSoonLink = z.string().trim().max(500).refine(
+  (value) => value === '' || /^\/(?![\/\\])[^\\\s]*$/.test(value) || /^https?:\/\/[^\s]+$/i.test(value),
+  'Use an internal path starting with / or an HTTP/HTTPS URL'
+);
+
+export const shopComingSoonSchema = z.object({
+  content: z.object({
+    seoTitle: z.string().trim().max(150),
+    seoDescription: z.string().trim().max(500),
+    eyebrow: z.string().trim().max(100),
+    headingLine1: z.string().trim().max(150),
+    headingAccent: z.string().trim().max(150),
+    description: z.string().trim().max(500),
+    primaryButtonText: z.string().trim().max(80),
+    primaryButtonLink: shopComingSoonLink,
+    secondaryButtonText: z.string().trim().max(80),
+    secondaryButtonLink: shopComingSoonLink,
+    image: megaMenuImage.nullable(),
+    imageAlt: z.string().trim().max(300),
+    backgroundImage: megaMenuImage.nullable().optional(),
+    isFooterVisible: z.boolean(),
+    footerTagline: z.string().trim().max(150),
+    footerItems: z.array(z.string().trim().max(80)).max(10),
+  }).strict(),
+}).strict();

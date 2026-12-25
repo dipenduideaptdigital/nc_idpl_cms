@@ -130,6 +130,7 @@ const DynamicPage = () => {
       <PageRenderer
         blocks={page.content?.blocks}
         template={page.template}
+        pageTitle={page.title}
         lightBackground={isLegalPage}
       />
     </MainLayout>

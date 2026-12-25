@@ -32,7 +32,8 @@ import {
   gulmoLetsBeginSchema,
   gulmoConceptSchema,
   headerMenuSchema,
-  offeringsMegaMenuSchema
+  offeringsMegaMenuSchema,
+  shopComingSoonSchema
 } from "./cms.validation.js";
 
 export const CMS_REGISTRY = {
@@ -47,6 +48,7 @@ export const CMS_REGISTRY = {
   "contact_routing_settings": contactRoutingSettingsSchema,
   "nc_contact_page": ncContactPageSchema,
   "knowledge_page": knowledgePageSchema,
+  "shop_coming_soon": shopComingSoonSchema,
   "faq_banner": faqBannerSchema,
   
   // NATURE CUBE SECTIONS

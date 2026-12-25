@@ -174,7 +174,7 @@ const NatureNavbar = ({ forceDark = false, solidBackground = false }) => {
     }
 
     if (/^(shop|store)$/i.test(link.label?.trim() || '') || /^[/#](shop|store)\/?$/i.test(link.url || '')) {
-      return { ...link, url: '/shop' };
+      return { ...link, url: '/store' };
     }
     const knowledgeUrl = normalizeKnowledgePath(url);
     if (knowledgeUrl !== url) return { ...link, url: knowledgeUrl };
@@ -295,7 +295,7 @@ const NatureNavbar = ({ forceDark = false, solidBackground = false }) => {
 
           {/* Store CTA Button */}
           <div className="hidden lg:block">
-            <a href="/shop" className="font-kanit inline-flex items-center justify-center bg-[#7BA641] hover:bg-[#6b9337] text-white font-medium text-xs tracking-wider px-7 py-2.5 rounded-sm shadow-md transition-all duration-300 hover:shadow-[0_4px_15px_rgba(123,166,65,0.4)] uppercase">
+            <a href="/store" className="font-kanit inline-flex items-center justify-center bg-[#7BA641] hover:bg-[#6b9337] text-white font-medium text-xs tracking-wider px-7 py-2.5 rounded-sm shadow-md transition-all duration-300 hover:shadow-[0_4px_15px_rgba(123,166,65,0.4)] uppercase">
               STORE
             </a>
           </div>
@@ -345,7 +345,7 @@ const NatureNavbar = ({ forceDark = false, solidBackground = false }) => {
                   </a>
                 );
               })}
-              <a href="/shop" onClick={() => setMobileMenuOpen(false)} className="block text-center bg-[#7BA641]/90 hover:bg-[#7BA641] text-white font-medium text-xs tracking-wider px-6 py-3.5 rounded-xl shadow-[0_4px_15px_rgba(123,166,65,0.4)] backdrop-blur-md transition-all duration-300 uppercase mt-4">
+              <a href="/store" onClick={() => setMobileMenuOpen(false)} className="block text-center bg-[#7BA641]/90 hover:bg-[#7BA641] text-white font-medium text-xs tracking-wider px-6 py-3.5 rounded-xl shadow-[0_4px_15px_rgba(123,166,65,0.4)] backdrop-blur-md transition-all duration-300 uppercase mt-4">
                 STORE
               </a>
             </div>
@@ -419,7 +419,7 @@ const NatureNavbar = ({ forceDark = false, solidBackground = false }) => {
 
         {/* Store CTA Button */}
         <div className="hidden lg:block">
-          <a href="/shop" className="font-kanit inline-flex items-center justify-center bg-[#7BA641] hover:bg-[#6b9337] text-white font-medium text-xs tracking-wider px-6 py-2.5 rounded-sm shadow-md transition-all duration-300 hover:shadow-[0_0_15px_rgba(123,166,65,0.4)] uppercase">
+          <a href="/store" className="font-kanit inline-flex items-center justify-center bg-[#7BA641] hover:bg-[#6b9337] text-white font-medium text-xs tracking-wider px-6 py-2.5 rounded-sm shadow-md transition-all duration-300 hover:shadow-[0_0_15px_rgba(123,166,65,0.4)] uppercase">
             STORE
           </a>
         </div>
@@ -468,7 +468,7 @@ const NatureNavbar = ({ forceDark = false, solidBackground = false }) => {
                 </a>
               );
             })}
-            <a href="/shop" onClick={() => setMobileMenuOpen(false)} className="block text-center bg-[#7BA641]/90 hover:bg-[#7BA641] text-white font-medium text-xs tracking-wider px-6 py-3.5 rounded-xl shadow-[0_4px_20px_rgba(123,166,65,0.4)] backdrop-blur-md transition-all duration-300 border border-[#7BA641]/30 uppercase mt-4 font-kanit">
+            <a href="/store" onClick={() => setMobileMenuOpen(false)} className="block text-center bg-[#7BA641]/90 hover:bg-[#7BA641] text-white font-medium text-xs tracking-wider px-6 py-3.5 rounded-xl shadow-[0_4px_20px_rgba(123,166,65,0.4)] backdrop-blur-md transition-all duration-300 border border-[#7BA641]/30 uppercase mt-4 font-kanit">
               STORE
             </a>
           </div>

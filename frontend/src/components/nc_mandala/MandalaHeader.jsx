@@ -137,7 +137,7 @@ const MandalaHeader = ({ data }) => {
         {/* Store CTA Button */}
         <div className="hidden lg:block">
           <a
-            href="/shop"
+            href="/store"
             onClick={handleLinkClick}
             className="font-kanit inline-flex items-center justify-center bg-[#6CA844] hover:bg-[#5f973a] text-white font-medium text-xs tracking-wider px-7 py-2.5 rounded-sm shadow-md transition-all duration-300 hover:shadow-[0_4px_15px_rgba(108,168,68,0.4)] uppercase"
           >
@@ -191,7 +191,7 @@ const MandalaHeader = ({ data }) => {
             );
           })}
           <a
-            href="/shop"
+            href="/store"
             onClick={handleLinkClick}
             className="block text-center bg-[#6CA844] hover:bg-[#5f973a] text-white font-bold text-xs tracking-widest px-6 py-3 rounded-sm uppercase mt-4"
           >

@@ -185,7 +185,7 @@ const BlockMapper = memo(({ block, index, lightBackground = false }) => {
   }
 });
 
-const PageRenderer = memo(({ blocks, template, lightBackground = false, fillViewport = true }) => {
+const PageRenderer = memo(({ blocks, template, pageTitle, lightBackground = false, fillViewport = true }) => {
   if (!blocks || blocks.length === 0) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center bg-[#070e06]">
@@ -223,6 +223,15 @@ let wrapperBg =
 
   // Prakriti renders its breadcrumb inside the hero beneath the navbar.
   const hasPrakritiHero = blocks.some((block) => block.type === 'prakritiHero' && block.data?.isVisible !== false);
+  const isWorkshopPage =
+    template === 'workshop-page' ||
+    blocks.some((block) => ['workshopHero', 'workshopDetails'].includes(block.type) && block.data?.isVisible !== false);
+  const breadcrumbElement = (
+    <SiteBreadcrumb
+      isWorkshop={isWorkshopPage}
+      currentTitle={isWorkshopPage ? pageTitle : undefined}
+    />
+  );
 
   return (
     <div className={`animate-in fade-in duration-700 w-full ${fillViewport ? "min-h-screen" : ""} ${wrapperBg}`}>
@@ -236,9 +245,9 @@ let wrapperBg =
 
         return (
           <React.Fragment key={block.id || index}>
-            {isFirstBlock && supportsBreadcrumb && !isHero && <SiteBreadcrumb />}
+            {isFirstBlock && supportsBreadcrumb && !isHero && breadcrumbElement}
           <BlockMapper block={block} index={index} lightBackground={lightBackground} />
-            {isFirstBlock && supportsBreadcrumb && isHero && <SiteBreadcrumb />}
+            {isFirstBlock && supportsBreadcrumb && isHero && breadcrumbElement}
           </React.Fragment>
         );
       })}

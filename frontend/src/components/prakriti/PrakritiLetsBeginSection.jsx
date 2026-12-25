@@ -43,7 +43,7 @@ const PrakritiLetsBeginSection = ({ data }) => {
                 {storeUrlText}
               </span>
               <a
-                href="/shop"
+                href="/store"
                 className="bg-[#7BA641] hover:bg-[#6b9337] text-white text-xs sm:text-sm font-semibold tracking-wider px-8 py-3 rounded-xs uppercase transition-all duration-300 shadow-md hover:shadow-[0_0_20px_rgba(123,166,65,0.4)] cursor-pointer inline-block"
               >
                 {btnText}
