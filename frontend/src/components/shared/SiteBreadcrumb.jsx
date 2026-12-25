@@ -66,7 +66,7 @@ const SiteBreadcrumb = ({ transparent = false, align = 'left', currentTitle, isW
   }
 
   return (
-    <nav aria-label="Breadcrumb" className={`relative z-10 px-5 py-3.5 font-kanit sm:px-8 sm:py-4 md:px-12 lg:px-20 ${transparent ? 'bg-transparent' : 'bg-[#f6faef]'}`}>
+    <nav aria-label="Breadcrumb" className={`relative z-10 px-5 py-1.5 font-kanit sm:px-8 sm:py-2 md:px-12 lg:px-20 ${transparent ? 'bg-transparent' : 'bg-[#f6faef]'}`}>
       <ol className={`mx-auto flex max-w-7xl flex-wrap items-center gap-2 font-kanit text-xs font-normal text-[#657168] sm:gap-2.5 sm:text-sm ${align === 'right' ? 'justify-end' : ''}`}>
         {crumbs.map((crumb) => (
           <React.Fragment key={crumb.to}>

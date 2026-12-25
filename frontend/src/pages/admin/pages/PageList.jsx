@@ -22,8 +22,8 @@ import {
 const STORE_COMING_SOON_ENTRY = {
   id: 'system-store-coming-soon',
   title: 'Store Coming Soon',
-  slug: 'shop',
-  fullPath: '/shop',
+  slug: 'store',
+  fullPath: '/store',
   status: 'PUBLISHED',
   author: { name: 'CMS Section' },
   scheduledUpdateAt: null,

@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import {
   Save,
   Loader2,
-  RotateCcw,
   CheckCircle,
   AlertCircle,
   ExternalLink,
@@ -163,11 +162,6 @@ export default function ShopComingSoonCustomization() {
     setMessage(null);
   };
 
-  const handleReset = () => {
-    setData(DEFAULT_SHOP_COMING_SOON);
-    setMessage(null);
-  };
-
   const handleSave = async (event) => {
     event.preventDefault();
     if (!allowed || loading || saving || loadFailed) return;
@@ -235,13 +229,13 @@ export default function ShopComingSoonCustomization() {
             Store Coming Soon
           </h1>
           <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-            Control every section of the public store coming soon page (`/shop`).
+            Control every section of the public store coming soon page (`/store`).
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <Link
-            to="/shop"
+            to="/store"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-2.5 text-sm font-medium hover:bg-zinc-50 dark:hover:bg-blue-500/20 transition-colors"
@@ -249,16 +243,6 @@ export default function ShopComingSoonCustomization() {
             <ExternalLink className="w-4 h-4" />
             View Page
           </Link>
-
-          <button
-            type="button"
-            onClick={handleReset}
-            disabled={disabled}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 rounded-xl text-sm font-medium hover:bg-zinc-50 dark:hover:bg-blue-500/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <RotateCcw className="w-4 h-4" />
-            Reset Defaults
-          </button>
 
           <button
             type="submit"
@@ -323,7 +307,7 @@ export default function ShopComingSoonCustomization() {
                   onChange={(value) => updateField('eyebrow', value)}
                   maxLength={100}
                   placeholder="Store / Coming soon"
-                  helpText="Leave blank to hide the uppercase label above the title."
+                  helpText="Leave blank to hide the uppercase label displayed below the action buttons."
                 />
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -404,8 +388,8 @@ export default function ShopComingSoonCustomization() {
 
             <div className="space-y-6">
               <SectionCard
-                title="Showcase Artwork"
-                description="Featured product artwork displayed on the right side."
+                title="Showcase Artwork & Background"
+                description="Featured product artwork and optional full-width section background image."
               >
                 <div className={saving ? 'pointer-events-none' : ''}>
                   <span className={labelClass}>Featured Image</span>
@@ -414,15 +398,7 @@ export default function ShopComingSoonCustomization() {
                     onChange={(value) => updateField('image', value)}
                   />
                   <div className="mt-3 flex flex-wrap items-center gap-4 text-xs">
-                    {data.image === '' ? (
-                      <button
-                        type="button"
-                        onClick={() => updateField('image', null)}
-                        className="font-medium text-blue-600 dark:text-blue-400 underline underline-offset-4"
-                      >
-                        Restore default artwork
-                      </button>
-                    ) : (
+                    {data.image !== '' && (
                       <button
                         type="button"
                         onClick={() => updateField('image', '')}
@@ -445,6 +421,28 @@ export default function ShopComingSoonCustomization() {
                   maxLength={300}
                   placeholder="Describe the artwork for accessibility"
                 />
+
+                <div className={`pt-4 border-t border-zinc-100 dark:border-zinc-800 ${saving ? 'pointer-events-none' : ''}`}>
+                  <span className={labelClass}>Section Background Image</span>
+                  <ImageField
+                    value={data.backgroundImage || ''}
+                    onChange={(value) => updateField('backgroundImage', value)}
+                  />
+                  <div className="mt-2 flex flex-wrap items-center gap-4 text-xs">
+                    {data.backgroundImage && (
+                      <button
+                        type="button"
+                        onClick={() => updateField('backgroundImage', '')}
+                        className="font-medium text-red-600 dark:text-red-400 underline underline-offset-4"
+                      >
+                        Remove background image
+                      </button>
+                    )}
+                    <span className="text-zinc-500 dark:text-zinc-400">
+                      Optional subtle texture or full-bleed background behind the store section.
+                    </span>
+                  </div>
+                </div>
               </SectionCard>
 
               <SectionCard
@@ -534,7 +532,7 @@ export default function ShopComingSoonCustomization() {
                 value={data.seoTitle}
                 onChange={(value) => updateField('seoTitle', value)}
                 maxLength={150}
-                placeholder="Shop — Coming Soon"
+                placeholder="Store — Coming Soon"
               />
               <Field
                 id="shop-seo-description"

@@ -190,8 +190,8 @@ function App() {
             {/* Public Routes INSIDE MainLayout */}
             <Route path="/faq" element={<MainLayout><FAQ /></MainLayout>} />
             <Route path="/faqs" element={<Navigate to="/faq" replace />} />
-            <Route path="/shop" element={<ShopComingSoon />} />
-            <Route path="/store" element={<Navigate to="/shop" replace />} />
+            <Route path="/store" element={<ShopComingSoon />} />
+            <Route path="/shop" element={<Navigate to="/store" replace />} />
             <Route element={<MainLayout />}>
               <Route path="/prakriti-lab/activities/:activitySlug" element={<PrakritiActivityPage />} />
               <Route path="/preview/:token" element={<PreviewPage />} />

@@ -469,6 +469,7 @@ export const shopComingSoonSchema = z.object({
     secondaryButtonLink: shopComingSoonLink,
     image: megaMenuImage.nullable(),
     imageAlt: z.string().trim().max(300),
+    backgroundImage: megaMenuImage.nullable().optional(),
     isFooterVisible: z.boolean(),
     footerTagline: z.string().trim().max(150),
     footerItems: z.array(z.string().trim().max(80)).max(10),

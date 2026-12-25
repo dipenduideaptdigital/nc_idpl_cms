@@ -1,7 +1,7 @@
 export const SHOP_COMING_SOON_KEY = 'shop_coming_soon';
 
 export const DEFAULT_SHOP_COMING_SOON = {
-  seoTitle: 'Shop — Coming Soon',
+  seoTitle: 'Store — Coming Soon',
   seoDescription: 'Good things take root. The NatureCube online store is growing. Living art for your space is on its way.',
   eyebrow: 'Store / Coming soon',
   headingLine1: 'Good things',
@@ -14,6 +14,7 @@ export const DEFAULT_SHOP_COMING_SOON = {
   // null keeps the bundled artwork; an empty string explicitly removes the image.
   image: null,
   imageAlt: 'A lush glass aquascape with ferns, moss, driftwood and small fish on a limestone plinth',
+  backgroundImage: '',
   isFooterVisible: true,
   footerTagline: 'Nature, closer than ever.',
   footerItems: ['Aquascapes', 'Terrariums', 'Living art'],
@@ -49,6 +50,10 @@ export function normalizeShopComingSoon(content) {
 
   if (source.image === null || typeof source.image === 'string') {
     result.image = source.image;
+  }
+
+  if (source.backgroundImage === null || typeof source.backgroundImage === 'string') {
+    result.backgroundImage = source.backgroundImage ?? '';
   }
 
   if (typeof source.isFooterVisible === 'boolean') {
