@@ -201,7 +201,7 @@ const NatureFooter = ({ stackMobileLinks = false }) => {
               href="https://ideaptdigital.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white transition-colors underline underline-offset-2"
+              className="hover:text-white transition-colors no-underline"
             >
               IDEAPTDIGITAL
             </a>

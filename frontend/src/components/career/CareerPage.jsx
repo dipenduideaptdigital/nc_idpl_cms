@@ -223,15 +223,16 @@ const CareerPage = ({
     item => item.title?.trim()
   );
 
-  const steps = list(content.steps).filter(
-    item => item.title?.trim()
-  );
-
-  const faqs = list(content.faqs).filter(
-    item =>
-      item.question?.trim() &&
-      item.answer?.trim()
-  );
+  // Hidden on career page per request: How to apply (steps) and Application questions (faqs)
+  // const steps = list(content.steps).filter(
+  //   item => item.title?.trim()
+  // );
+  //
+  // const faqs = list(content.faqs).filter(
+  //   item =>
+  //     item.question?.trim() &&
+  //     item.answer?.trim()
+  // );
 
   const generalHref = getMailto(
     content.applicationEmail,
@@ -484,93 +485,7 @@ const CareerPage = ({
       </section>
 
 
-      {/* Application Process */}
-
-      {steps.length > 0 && (
-
-        <section className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-14 md:py-16">
-
-          <h2 className="text-3xl md:text-4xl font-semibold text-[#06232B] tracking-tight mb-8">
-            {content.processHeading}
-          </h2>
-
-          <ol className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-
-            {steps.map((step, index) => (
-
-              <li
-                key={index}
-                className="border-t border-[#7BA641] pt-5"
-              >
-
-                <h3 className="text-lg font-semibold text-[#06232B]">
-
-                  <span className="text-[#527B32] mr-2 tabular-nums">
-                    {String(index + 1).padStart(2, '0')}.
-                  </span>
-
-                  {step.title}
-
-                </h3>
-
-                <p className="text-zinc-600 mt-2 whitespace-pre-line">
-                  {step.description}
-                </p>
-
-              </li>
-
-            ))}
-
-          </ol>
-
-        </section>
-
-      )}
-
-
-      {/* Career FAQs */}
-
-      {faqs.length > 0 && (
-
-        <section className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-10 grid md:grid-cols-[2fr_3fr] gap-8">
-
-          <h2 className="text-3xl md:text-4xl font-semibold text-[#06232B] tracking-tight">
-            {content.faqHeading}
-          </h2>
-
-          <div className="border-y border-zinc-200 divide-y divide-zinc-200">
-
-            {faqs.map((faq, index) => (
-
-              <details
-                key={index}
-                className="group py-4"
-              >
-
-                <summary className="list-none flex justify-between items-center gap-4 cursor-pointer font-medium text-[#06232B] focus-visible:outline-2 focus-visible:outline-[#527B32] [&::-webkit-details-marker]:hidden">
-
-                  {faq.question}
-
-                  <Plus
-                    className="w-4 h-4 shrink-0 text-[#527B32] group-open:rotate-45 transition-transform"
-                    aria-hidden="true"
-                  />
-
-                </summary>
-
-                <p className="mt-3 text-zinc-600 whitespace-pre-line break-words">
-                  {faq.answer}
-                </p>
-
-              </details>
-
-            ))}
-
-          </div>
-
-        </section>
-
-      )}
+      {/* Application Process & Career FAQs hidden on career page per request */}
 
 
       {/* General Applications CTA */}

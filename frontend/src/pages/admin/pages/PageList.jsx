@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { pagesApi } from '../../../api/pages';
+import apiClient from '../../../api/client';
+import { DEFAULT_SHOP_COMING_SOON, SHOP_COMING_SOON_KEY } from '../../../config/shopComingSoon';
 import Can from '../../../components/shared/Can';
 import { 
   FileText, 
@@ -16,6 +18,18 @@ import {
   FileEdit,
   Clock
 } from 'lucide-react';
+
+const STORE_COMING_SOON_ENTRY = {
+  id: 'system-store-coming-soon',
+  title: 'Store Coming Soon',
+  slug: 'shop',
+  fullPath: '/shop',
+  status: 'PUBLISHED',
+  author: { name: 'CMS Section' },
+  scheduledUpdateAt: null,
+  editPath: '/admin/store-coming-soon',
+  isSystemPage: true,
+};
 
 const TABS = [
   { id: 'ALL', label: 'All Pages' },
@@ -75,6 +89,7 @@ const PageList = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [activeTab, setActiveTab] = useState('ALL');
   const [isDeleting, setIsDeleting] = useState(null);
+  const [showStorePage, setShowStorePage] = useState(true);
   
   const navigate = useNavigate();
   const location = useLocation();
@@ -127,6 +142,23 @@ const PageList = () => {
 
 
   const handleDelete = async (id) => {
+    if (id === STORE_COMING_SOON_ENTRY.id) {
+      if (!window.confirm('Reset Store Coming Soon custom content to defaults and remove it from this list?')) {
+        return;
+      }
+      try {
+        setIsDeleting(id);
+        await apiClient.put(`/cms/section/${SHOP_COMING_SOON_KEY}`, { content: DEFAULT_SHOP_COMING_SOON });
+        setShowStorePage(false);
+      } catch (err) {
+        console.error('Failed to reset Store Coming Soon:', err);
+        alert('Failed to delete/reset page. You may not have permission.');
+      } finally {
+        setIsDeleting(null);
+      }
+      return;
+    }
+
     if (!window.confirm('Are you sure you want to delete this page? This action cannot be undone.')) {
       return;
     }
@@ -143,7 +175,7 @@ const PageList = () => {
     }
   };
 
-  const relevantPages = pages.filter(page => {
+  const dbRelevantPages = pages.filter(page => {
     const currentSlug = (page.slug || '').toLowerCase().trim();
     const fullPath = (page.fullPath || '').toLowerCase().trim();
     
@@ -156,6 +188,10 @@ const PageList = () => {
       return !isServicePage && !isWorkshopOrActivityPage;
     }
   });
+
+  const relevantPages = isServicesMode || !showStorePage
+    ? dbRelevantPages
+    : [STORE_COMING_SOON_ENTRY, ...dbRelevantPages];
 
   // Filter
   const filteredPages = relevantPages.filter(page => {
@@ -345,7 +381,7 @@ const PageList = () => {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm text-zinc-600 dark:text-zinc-300 transition-colors duration-300">
-                        {page.updatedAt ? new Date(page.updatedAt).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : 'Unknown'}
+                        {page.updatedAt ? new Date(page.updatedAt).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : (page.isSystemPage ? 'Built-in' : 'Unknown')}
                       </div>
                       <div className="text-xs text-zinc-400 dark:text-zinc-500 transition-colors duration-300">
                         {page.updatedAt ? new Date(page.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''}
@@ -355,7 +391,7 @@ const PageList = () => {
                       <div className="flex items-center justify-end gap-2">
                         <Can permission="page.edit">
                           <Link 
-                            to={`${basePath}/edit/${page.id}`}
+                            to={page.editPath || `${basePath}/edit/${page.id}`}
                             className="p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-500/10 rounded-lg transition-colors"
                             title="Edit Page"
                           >

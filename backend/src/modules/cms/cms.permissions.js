@@ -4,6 +4,7 @@ const PAGE_EDITOR_KEYS = new Set([
   "global_offerings_mega_menu",
   "nc_contact_page",
   "knowledge_page",
+  "shop_coming_soon",
   "nc_homepage_hero",
   "nc_homepage_mandalas",
   "nc_homepage_living_art",

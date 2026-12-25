@@ -105,7 +105,7 @@ const WhatTheySaySection = ({ data }) => {
             <div className="hidden lg:block w-full max-w-[360px] relative rounded-xs overflow-hidden shadow-lg group mt-4 sm:mt-6 lg:-mt-4 ml-auto lg:mr-0 z-20">
               <div className="aspect-[4/5] w-full relative">
                 <img src={getImageUrl(secondaryItem.image)} alt={secondaryItem.name || 'Testimonial'} className="w-full h-full object-cover object-left" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 via-40% to-transparent p-6 sm:p-8 flex flex-col justify-end text-white">
+                <div className="absolute inset-0 p-6 sm:p-8 flex flex-col justify-end text-white">
                   <Reveal direction="right" amount={0.25} duration={1.4}>
                   <h4 className="font-kanit font-medium text-lg sm:text-xl text-white mb-1">{secondaryItem.name}</h4>
                   <p className="font-kanit font-medium text-sm sm:text-base text-white/90 mb-2">{secondaryItem.location}</p>
@@ -149,7 +149,7 @@ const WhatTheySaySection = ({ data }) => {
           <div className="relative mx-auto mt-0 ml-0 w-full overflow-hidden rounded-xs shadow-2xl lg:mx-0">
             <div className="w-full aspect-[4/5] max-h-[360px] xs:max-h-[420px] sm:max-h-[500px] lg:max-h-[630px] relative">
               <img src={getImageUrl(activeItem.image)} alt={activeItem.name || 'Testimonial'} className="w-full h-full object-cover object-left" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 via-40% to-transparent p-6 sm:p-8 lg:p-10 flex flex-col justify-end text-white">
+              <div className="absolute inset-0 p-6 sm:p-8 lg:p-10 flex flex-col justify-end text-white">
                 <Reveal direction="left" amount={0.25} duration={1.4}>
                 <h3 className="font-kanit font-medium text-2xl sm:text-3xl lg:text-[32px] text-white mb-1 tracking-tight">{activeItem.name}</h3>
                 <p className="font-kanit font-medium text-sm sm:text-base lg:text-[17px] text-white mb-3 sm:mb-5">{activeItem.location}</p>

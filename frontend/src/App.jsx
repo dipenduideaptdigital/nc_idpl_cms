@@ -39,6 +39,7 @@ const WorkshopList = lazy(() => import('./pages/admin/workshops/WorkshopList'));
 const WorkshopEditor = lazy(() => import('./pages/admin/workshops/WorkshopEditor'));
 const MegaMenuCustomization = lazy(() => import('./pages/admin/MegaMenuCustomization'));
 const KnowledgeSettings = lazy(() => import('./pages/admin/knowledge/KnowledgeSettings'));
+const ShopComingSoonCustomization = lazy(() => import('./pages/admin/ShopComingSoonCustomization'));
 const NcHomeCustomization = lazy(() => import('./pages/admin/NcHomeCustomization'));
 const AboutCustomization = lazy(() => import('./pages/admin/AboutCustomization'));
 const MandalaCustomization = lazy(() => import('./pages/admin/MandalaCustomization'));
@@ -128,6 +129,7 @@ function App() {
               <Route path="home-customization" element={<RequirePermission permission="page.edit"><NcHomeCustomization /></RequirePermission>} />
               <Route path="mega-menu" element={<RequirePermission permission="page.edit"><MegaMenuCustomization /></RequirePermission>} />
               <Route path="knowledge" element={<RequirePermission permission="page.edit"><KnowledgeSettings /></RequirePermission>} />
+              <Route path="store-coming-soon" element={<RequirePermission permission="page.edit"><ShopComingSoonCustomization /></RequirePermission>} />
               <Route path="about-customization" element={<RequirePermission permission="page.edit"><AboutCustomization /></RequirePermission>} />
               <Route path="mandala-customization" element={<RequirePermission permission="page.edit"><MandalaCustomization /></RequirePermission>} />
               <Route path="contact-customization" element={<RequirePermission permission="page.edit"><ContactPageCustomization /></RequirePermission>} />
