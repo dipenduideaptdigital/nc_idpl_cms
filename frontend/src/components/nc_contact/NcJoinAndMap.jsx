@@ -34,7 +34,7 @@ const NcJoinAndMap = ({ data }) => {
 
             <div>
               <a
-                href="#careers"
+                href="/career"
                 className="inline-flex items-center justify-center bg-[#7BA641] hover:bg-[#6b9535] active:scale-95 text-white font-medium text-xs sm:text-sm tracking-widest uppercase px-8 py-3.5 sm:px-9 sm:py-4 rounded-full sm:rounded-sm transition-all duration-300 shadow-[0_4px_20px_rgba(123,166,65,0.4)] cursor-pointer"
               >
                 JOIN NOW

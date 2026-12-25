@@ -53,7 +53,7 @@ export default function PrakritiUpcomingEventsSection({ data = {} }) {
   const event = events[index];
   const eventTitle = event?.title || 'Upcoming Event';
   const actionClass = 'bg-[#6CA844] px-5 py-2 text-sm text-white transition-colors hover:bg-[#568c36]';
-  const navigationClass = 'w-10 h-10 rounded-full bg-[#f0f4ec] hover:bg-[#6CA844] text-zinc-700 hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#477230] disabled:cursor-not-allowed';
+  const navigationClass = 'w-9 h-9 rounded-full bg-[#f0f4ec] hover:bg-[#6CA844] text-zinc-700 hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#477230] disabled:cursor-not-allowed';
   const canNavigate = events.length > 1;
 
   return (
@@ -71,7 +71,7 @@ export default function PrakritiUpcomingEventsSection({ data = {} }) {
             <div className="relative aspect-[4/3] min-w-0 overflow-hidden md:aspect-square md:-translate-y-4">
               <img src={resolveImage(event.image)} alt={eventTitle} className="absolute inset-0 h-full w-full object-cover" />
             </div>
-            <div className="my-3 flex items-center justify-center gap-5 md:col-start-1 md:row-start-2 md:mb-0 md:-translate-y-4">
+            <div className="my-3 flex items-center justify-center gap-5 md:justify-end md:pr-5 md:col-start-1 md:row-start-2 md:mb-0 md:-translate-y-4">
 
               <button
                 type="button"
@@ -80,7 +80,7 @@ export default function PrakritiUpcomingEventsSection({ data = {} }) {
                 aria-label="Previous event"
                 className={navigationClass}
               >
-                <ChevronLeft className="w-5 h-5 transition-transform group-hover:-translate-x-0.5" />
+                <ChevronLeft className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
               </button>
 
               <button
@@ -90,7 +90,7 @@ export default function PrakritiUpcomingEventsSection({ data = {} }) {
                 aria-label="Next event"
                 className={navigationClass}
               >
-                <ChevronRight className="w-5 h-5 transition-transform group-hover:translate-x-0.5" />
+                <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
               </button>
 
             </div>
