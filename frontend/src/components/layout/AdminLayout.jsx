@@ -118,7 +118,7 @@ const { hasPermission } = usePermission();
 
   const [openMenus, setOpenMenus] = useState({
     'Prakriti Lab': location.pathname.includes('/admin/prakriti-activities'),
-    'Blogs': location.pathname.includes('/admin/blogs'),
+    'Blogs': location.pathname.includes('/admin/blogs') || location.pathname === '/admin/knowledge',
     'Dynamic Forms': location.pathname.includes('/admin/forms') || location.pathname.includes('/admin/contact-customization')
   });
   
@@ -159,13 +159,13 @@ const { hasPermission } = usePermission();
       ]
     },
     { name: 'Workshop Pages', icon: FileText, path: '/admin/workshops', permission: 'page.view' },
-    { name: 'Knowledge', icon: BookOpen, path: '/admin/knowledge', permission: 'page.edit' },
-    { 
-      name: 'Blogs', 
-      icon: BookOpen, 
+    {
+      name: 'Blogs',
+      icon: BookOpen,
       children: [
         { name: 'All Posts', path: '/admin/blogs', permission: 'blog.view' },
         { name: 'Categories & Tags', path: '/admin/blogs/taxonomies', permission: 'taxonomy.view' },
+        { name: 'Knowledge Settings', path: '/admin/knowledge', permission: 'page.edit' },
       ]
     },
     { 

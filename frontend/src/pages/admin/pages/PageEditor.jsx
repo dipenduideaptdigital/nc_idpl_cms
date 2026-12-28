@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useParams, Link, useLocation } from 'react-router-dom';
 import { pagesApi } from '../../../api/pages';
 import {
@@ -45,6 +45,8 @@ const PageEditor = () => {
   const [error, setError] = useState(null);
   const [showBlockMenu, setShowBlockMenu] = useState(false);
   const [isPuckMode, setIsPuckMode] = useState(false);
+  const puckSaveLock = useRef(false);
+  const puckCreatedId = useRef(null);
   const [isScheduling, setIsScheduling] = useState(false);
   const [successMsg, setSuccessMsg] = useState('');
 
@@ -327,10 +329,13 @@ const PageEditor = () => {
 
   if (isPuckMode) {
     const puckData = {
-      content: (formData.content?.blocks || []).map(b => ({
-        type: b.type,
-        props: { ...(b.data || {}), id: b.id || b.data?.id || `puck-id-${Math.random().toString(36).slice(2)}` }
-      })),
+      content: (formData.content?.blocks || []).map((b, index) => ({
+      type: b.type,
+      props: {
+        ...(b.data || {}),
+        id: b.id || b.data?.id || `puck-id-${index}`,
+      },
+    })),
       root: { props: { title: formData.title || "" } },
       zones: {}
     };
@@ -338,12 +343,15 @@ const PageEditor = () => {
     const handlePuckPublish = async (data) => {
       const blocks = (data.content || []).map(item => {
         const { id, ...cleanProps } = item.props || {};
-        return { type: item.type, data: cleanProps, id: Date.now().toString() + Math.random().toString() };
+        return {
+        type: item.type,
+        data: cleanProps,
+        id: id || Date.now().toString() + Math.random().toString(),
+      };
       });
 
       const updatedContent = { ...formData.content, blocks };
       setFormData(prev => ({ ...prev, content: updatedContent }));
-      setIsPuckMode(false);
 
       const payload = { ...formData, content: updatedContent };
       delete payload.featuredImageUrl;
@@ -358,7 +366,10 @@ const PageEditor = () => {
       }
 
       if (payload.content && payload.content.blocks) {
-        payload.content.blocks = payload.content.blocks.map(({ id, ...block }) => block);
+        payload.content = {
+          ...payload.content,
+          blocks: payload.content.blocks.map(({ id, ...block }) => block),
+        };
       }
       if (!payload.slug || payload.slug.trim() === '') {
         delete payload.slug;
@@ -375,17 +386,17 @@ const PageEditor = () => {
         setError(null);
         setSuccessMsg('');
 
-        if (isEditMode) {
-          await pagesApi.updatePage(id, payload);
+        const targetId = id || puckCreatedId.current;
+
+        if (targetId) {
+          await pagesApi.updatePage(targetId, payload);
           setSuccessMsg('Page updated successfully!');
-          setTimeout(() => setSuccessMsg(''), 3000);
         } else {
           const res = await pagesApi.createPage(payload);
+
+          puckCreatedId.current = res.data.id;
+
           setSuccessMsg('Page created successfully!');
-          setTimeout(() => {
-            setSuccessMsg('');
-            navigate(`${backPath}/edit/${res.data.id}`, { replace: true });
-          }, 1500);
         }
       } catch (err) {
         console.error('Failed to save page:', err);
@@ -400,17 +411,72 @@ const PageEditor = () => {
         <div className="flex items-center justify-between p-4 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 transition-colors duration-300">
           <div className="flex items-center gap-4">
             <button
-              onClick={() => setIsPuckMode(false)}
+              disabled={saving}
+              onClick={() => {
+                setIsPuckMode(false);
+
+                if (!id && puckCreatedId.current) {
+                  const savedId = puckCreatedId.current;
+                  puckCreatedId.current = null;
+
+                  navigate(`${backPath}/edit/${savedId}`, {
+                    replace: true,
+                  });
+                }
+              }}
               className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-xl font-medium text-zinc-900 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-blue-500/20 transition-colors shadow-sm"
             >
               <ArrowLeft className="w-4 h-4" /> Back to Standard Editor
             </button>
             <span className="font-bold text-lg text-zinc-900 dark:text-zinc-100 transition-colors duration-300">Puck Visual Editor</span>
           </div>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400 transition-colors duration-300">Click "Publish" in Puck to apply changes to the form</p>
+          <p
+            role="status"
+            aria-live="polite"
+            className={`max-w-sm break-words text-sm font-medium text-right ${
+              saving
+                ? 'text-blue-600 dark:text-blue-400'
+                : error
+                  ? 'text-red-600 dark:text-red-400'
+                  : successMsg
+                    ? 'text-emerald-600 dark:text-emerald-400'
+                    : 'text-zinc-500 dark:text-zinc-400'
+            }`}
+          >
+            {saving
+              ? 'Saving changes...'
+              : error
+                ? String(error)
+                : successMsg || 'Click "Publish" to save changes'}
+          </p>
         </div>
         <div className="flex-1 overflow-y-auto h-full min-h-[calc(100vh-70px)]">
-          <Puck config={ncPuckConfig} data={puckData} onPublish={handlePuckPublish} iframe={{ enabled: false }} />
+          <Puck
+            config={ncPuckConfig}
+            data={puckData}
+            onPublish={async (data) => {
+              if (saving || puckSaveLock.current) return;
+
+              puckSaveLock.current = true;
+
+              try {
+                await handlePuckPublish(data);
+              } catch (err) {
+                console.error('Puck save failed:', err);
+
+                setError(
+                  err.response?.data?.message ||
+                  err.message ||
+                  'Failed to save changes.'
+                );
+
+                setSaving(false);
+              } finally {
+                puckSaveLock.current = false;
+              }
+            }}
+            iframe={{ enabled: false }}
+          />
         </div>
       </div>
     );

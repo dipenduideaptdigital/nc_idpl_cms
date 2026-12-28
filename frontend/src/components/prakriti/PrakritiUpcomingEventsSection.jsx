@@ -68,9 +68,13 @@ export default function PrakritiUpcomingEventsSection({ data = {} }) {
         {status === 'ready' && !events.length && <p className="mt-6 text-[#09242b]">New events will be announced soon.</p>}
         {event && (
           <article className="mx-auto mt-6 grid max-w-[420px] items-stretch md:mt-10 md:max-w-none md:grid-cols-2 md:pb-5">
-            <div className="relative aspect-[4/3] min-w-0 overflow-hidden md:aspect-square md:-translate-y-4">
-              <img src={resolveImage(event.image)} alt={eventTitle} className="absolute inset-0 h-full w-full object-cover" />
-            </div>
+            <div className="relative min-w-0 self-start overflow-hidden md:-translate-y-4 xl:-ml-24 min-[1440px]:-ml-48">
+                <img
+                  src={resolveImage(event.image)}
+                  alt={eventTitle}
+                  className="block w-full h-auto object-contain"
+                />
+              </div>
             <div className="my-3 flex items-center justify-center gap-5 md:justify-end md:pr-5 md:col-start-1 md:row-start-2 md:mb-0 md:-translate-y-4">
 
               <button

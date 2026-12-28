@@ -255,13 +255,23 @@ export const deleteBlogAndPreviewTokens = async (id) => {
 };
 
 export const findBlogsPaginated = async ({ skip, take, search, status, authorId, categorySlug, tagSlug, isFeatured, sortBy, sortOrder }, isPublic = true) => {
-  const where = { ...baseFilterMask };
+  const isTrashed = !isPublic && status === "TRASHED";
+
+  const where = {
+    deletedAt: isTrashed ? { not: null } : null
+  };
+
   if (isPublic) {
     where.status = "PUBLISHED";
-    where.publishedAt = { lte: new Date() }; 
+    where.publishedAt = { lte: new Date() };
   } else {
-    if (status) where.status = status;
-    if (authorId) where.authorId = authorId; 
+    if (status && !isTrashed) {
+      where.status = status;
+    }
+
+    if (authorId) {
+      where.authorId = authorId;
+    }
   }
 
   if (isFeatured !== undefined) where.isFeatured = isFeatured;
@@ -294,7 +304,12 @@ export const findBlogsPaginated = async ({ skip, take, search, status, authorId,
 
   const [records, total] = await Promise.all([
     prisma.blog.findMany({
-      where, skip, take, orderBy: { [sortBy]: sortOrder },
+      where,
+      skip,
+      take,
+      orderBy: isTrashed
+        ? [{ deletedAt: "desc" }, { id: "desc" }]
+        : { [sortBy]: sortOrder },
       include: isPublic ? BLOG_PUBLIC_SELECT_INCLUDE : BLOG_ADMIN_SELECT_INCLUDE
     }),
     prisma.blog.count({ where })

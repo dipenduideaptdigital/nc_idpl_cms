@@ -135,9 +135,15 @@ export const softDeletePage = async (page, actorId) => {
 };
 
 export const findPagesList = async ({ skip, take, search, status, template, authorId, parentId, sortBy, sortOrder }) => {
-  const where = { ...activeCondition };
+  const isTrashed = status === "TRASHED";
 
-  if (status) where.status = status;
+  const where = {
+    deletedAt: isTrashed ? { not: null } : null
+  };
+
+  if (status && !isTrashed) {
+    where.status = status;
+  }
   if (template) where.template = template;
   if (authorId) where.authorId = authorId;
   if (parentId !== undefined) where.parentId = parentId;
@@ -156,8 +162,10 @@ export const findPagesList = async ({ skip, take, search, status, template, auth
       where,
       skip,
       take,
-      orderBy: { [sortBy]: sortOrder },
-      include: PAGES_ADMIN_INCLUDE,
+      orderBy: isTrashed
+      ? [{ deletedAt: "desc" }, { id: "desc" }]
+      : { [sortBy]: sortOrder },
+    include: PAGES_ADMIN_INCLUDE,      include: PAGES_ADMIN_INCLUDE,
     }),
     prisma.page.count({ where })
   ]);

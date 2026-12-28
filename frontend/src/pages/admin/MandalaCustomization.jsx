@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Save, Layout, Type, ArrowLeft, Loader2, CheckCircle, AlertCircle, ChevronDown, ChevronUp, Edit2, Image as ImageIcon } from 'lucide-react';
 import { pagesApi } from '../../api/pages';
 import TipTapEditor from '../../components/admin/TipTapEditor';
@@ -54,6 +54,7 @@ const MandalaCustomization = () => {
   const [pageId, setPageId] = useState(null);
   
   const [isPuckMode, setIsPuckMode] = useState(false);
+const puckSaveLock = useRef(false);
   const [activeTab, setActiveTab] = useState('panel1');
 
   const [isMediaModalOpen, setIsMediaModalOpen] = useState(false);
@@ -170,7 +171,9 @@ const MandalaCustomization = () => {
         setPageId(res.data.id);
       }
       setSuccess(true);
-      setTimeout(() => setSuccess(false), 3000);
+      if (!isPuckMode) {
+        setTimeout(() => setSuccess(false), 3000);
+      }
     } catch (err) {
       setError('Failed to save. Please try again.');
     } finally {
@@ -184,13 +187,20 @@ const MandalaCustomization = () => {
   };
 
   const handlePuckPublish = async (data) => {
-    const block = data.content[0];
-    if (block) {
-      const { id, ...cleanData } = block.props;
-      setFormData(cleanData);
-      await saveToServer(cleanData);
+    const block = data.content?.find(
+      (item) => item.type === 'mandalaHorizontalScroll'
+    );
+
+    if (!block?.props) {
+      setSuccess(false);
+      setError('Mandala content block is missing.');
+      return;
     }
-    setIsPuckMode(false);
+
+    const { id, ...cleanData } = block.props;
+
+    setFormData(cleanData);
+    await saveToServer(cleanData);
   };
 
   const puckData = {
@@ -215,13 +225,63 @@ const MandalaCustomization = () => {
     return (
       <div className="fixed inset-0 z-[100] bg-white dark:bg-zinc-950 flex flex-col">
         <div className="flex items-center justify-between p-4 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900">
-          <button onClick={() => setIsPuckMode(false)} className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 rounded-xl font-medium shadow-sm hover:bg-zinc-50 dark:hover:bg-zinc-700 transition-colors">
+          <button disabled={saving}
+            onClick={() => setIsPuckMode(false)} className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 rounded-xl font-medium shadow-sm hover:bg-zinc-50 dark:hover:bg-zinc-700 transition-colors">
             <ArrowLeft className="w-4 h-4" /> Back to Standard Form
           </button>
-          <span className="font-bold text-lg text-zinc-900 dark:text-zinc-100">Puck Visual Editor: Living Mandalas</span>
+          <span className="font-bold text-lg text-zinc-900 dark:text-zinc-100">
+           Puck Visual Editor: Living Mandalas
+          </span>
+
+          <p
+            role="status"
+            aria-live="polite"
+            className={`max-w-sm break-words text-sm font-medium text-right ${
+              saving
+                ? 'text-blue-600 dark:text-blue-400'
+                : error
+                  ? 'text-red-600 dark:text-red-400'
+                  : success
+                    ? 'text-emerald-600 dark:text-emerald-400'
+                    : 'text-zinc-500 dark:text-zinc-400'
+            }`}
+          >
+            {saving
+              ? 'Saving changes...'
+              : error
+                ? String(error)
+                : success
+                  ? 'Changes saved successfully!'
+                  : 'Click "Publish" to save changes'}
+          </p>
         </div>
         <div className="flex-1 overflow-y-auto min-h-[calc(100vh-70px)]">
-          <Puck config={ncPuckConfig} data={puckData} onPublish={handlePuckPublish} iframe={{ enabled: false }} />
+          <Puck
+            config={ncPuckConfig}
+            data={puckData}
+            onPublish={async (data) => {
+              if (saving || puckSaveLock.current) return;
+
+              puckSaveLock.current = true;
+
+              try {
+                await handlePuckPublish(data);
+              } catch (err) {
+                console.error('Puck save failed:', err);
+
+                setError(
+                  err.response?.data?.message ||
+                  err.message ||
+                  'Failed to save changes.'
+                );
+
+                setSaving(false);
+              } finally {
+                puckSaveLock.current = false;
+              }
+            }}
+            iframe={{ enabled: false }}
+          />
         </div>
       </div>
     );

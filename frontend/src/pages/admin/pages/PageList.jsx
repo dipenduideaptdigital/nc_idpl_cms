@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { pagesApi } from '../../../api/pages';
 import apiClient from '../../../api/client';
@@ -36,7 +36,8 @@ const TABS = [
   { id: 'PUBLISHED', label: 'Published', icon: CheckCircle },
   { id: 'DRAFT', label: 'Drafts', icon: FileEdit },
   { id: 'ARCHIVED', label: 'Archived', icon: Archive },
-  { id: 'SCHEDULED', label: 'Scheduled', icon: Clock }
+  { id: 'SCHEDULED', label: 'Scheduled', icon: Clock },
+  { id: 'TRASHED', label: 'Trashed', icon: Trash2 }
 ];
 
 const CountdownTimer = ({ targetDate }) => {
@@ -89,6 +90,9 @@ const PageList = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [activeTab, setActiveTab] = useState('ALL');
   const [isDeleting, setIsDeleting] = useState(null);
+
+  const isTrashTab = activeTab === 'TRASHED';
+  const listRequestId = useRef(0);
   const [showStorePage, setShowStorePage] = useState(true);
   
   const navigate = useNavigate();
@@ -102,17 +106,23 @@ const PageList = () => {
   if (isServicesMode) basePath = '/admin/services';
 
   useEffect(() => {
-    fetchPages();
-  }, [location.pathname]); 
+  fetchPages();
 
-  
+    return () => {
+      listRequestId.current += 1;
+    };
+  }, [location.pathname, isTrashTab]);
+
   const fetchPages = async () => {
+    const requestId = ++listRequestId.current;
+
     try {
       setLoading(true);
+      setError(null);
 
       let currentPage = 1;
       let totalPages = 1;
-      const allPages = [];
+      const records = [];
 
       do {
         const response = await pagesApi.getPages({
@@ -120,23 +130,30 @@ const PageList = () => {
           limit: 100,
           sortBy: 'createdAt',
           sortOrder: 'desc',
+          ...(isTrashTab ? { status: 'TRASHED' } : {})
         });
 
-        allPages.push(...(response.data || []));
+        if (requestId !== listRequestId.current) return;
 
+        records.push(...(response.data || []));
         totalPages = response.meta?.totalPages || 1;
         currentPage++;
 
       } while (currentPage <= totalPages);
 
-      setPages(allPages);
-      setError(null);
+      setPages(records);
 
     } catch (err) {
+      if (requestId !== listRequestId.current) return;
+
       console.error('Failed to fetch pages:', err);
+      setPages([]);
       setError('Failed to load pages. Please try again.');
+
     } finally {
-      setLoading(false);
+      if (requestId === listRequestId.current) {
+        setLoading(false);
+      }
     }
   };
 
@@ -159,14 +176,14 @@ const PageList = () => {
       return;
     }
 
-    if (!window.confirm('Are you sure you want to delete this page? This action cannot be undone.')) {
+    if (!window.confirm('Move this page to Trash?')) {
       return;
     }
     
     try {
       setIsDeleting(id);
       await pagesApi.deletePage(id);
-      setPages(pages.filter(page => page.id !== id));
+      setPages(prev => prev.filter(page => page.id !== id));
     } catch (err) {
       console.error('Failed to delete page:', err);
       alert('Failed to delete page. It might be in use or you do not have permission.');
@@ -176,7 +193,13 @@ const PageList = () => {
   };
 
   const dbRelevantPages = pages.filter(page => {
-    const currentSlug = (page.slug || '').toLowerCase().trim();
+      const rawSlug = page.slug || '';
+
+  const currentSlug = (
+    page.deletedAt
+      ? rawSlug.replace(/__deleted__\d+$/, '')
+      : rawSlug
+  ).toLowerCase().trim();
     const fullPath = (page.fullPath || '').toLowerCase().trim();
     
     const isServicePage = currentSlug === 'services' || currentSlug === 'service' || fullPath.startsWith('/services') || page.template === 'service-page';
@@ -195,12 +218,18 @@ const PageList = () => {
 
   // Filter
   const filteredPages = relevantPages.filter(page => {
-    const isScheduledTab = activeTab === 'SCHEDULED';
-    const matchesTab = activeTab === 'ALL' 
-      ? true 
-      : (isScheduledTab 
-          ? (page.status === 'SCHEDULED' || page.scheduledUpdateAt !== null) 
-          : page.status === activeTab);
+    const isTrashed = Boolean(page.deletedAt);
+
+    if (isTrashed !== isTrashTab) return false;
+
+    const matchesTab =
+      isTrashTab ||
+      activeTab === 'ALL' ||
+      (
+        activeTab === 'SCHEDULED'
+          ? page.status === 'SCHEDULED' || Boolean(page.scheduledUpdateAt)
+          : page.status === activeTab
+      );
 
     const matchesSearch = 
       page.title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -210,6 +239,14 @@ const PageList = () => {
   });
 
   const getStatusBadge = (page) => {
+    if (page.deletedAt) {
+      return (
+        <span className="px-3 py-1 rounded-full text-xs font-medium bg-red-100 dark:bg-red-500/10 text-red-700 dark:text-red-400">
+          Trashed
+        </span>
+      );
+    }
+
     let badge = null;
     switch (page.status) {
       case 'PUBLISHED':
@@ -292,6 +329,7 @@ const PageList = () => {
             <button 
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
+              disabled={isDeleting !== null}
               className={`py-3.5 text-xs font-semibold uppercase tracking-wider border-b-2 transition-all whitespace-nowrap flex items-center gap-2 cursor-pointer ${
                 activeTab === tab.id 
                   ? 'border-zinc-950 dark:border-white text-zinc-950 dark:text-white font-bold' 
@@ -338,7 +376,7 @@ const PageList = () => {
                   Author
                 </th>
                 <th scope="col" className="px-6 py-4 text-left text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider transition-colors duration-300">
-                  Last Updated
+                  {isTrashTab ? 'Deleted At' : 'Last Updated'}
                 </th>
                 <th scope="col" className="px-6 py-4 text-right text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider transition-colors duration-300">
                   Actions
@@ -354,10 +392,12 @@ const PageList = () => {
                         <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 transition-colors duration-300">{page.title}</span>
                         <div className="flex items-center gap-1 mt-1">
                           <span className="text-xs text-zinc-500 dark:text-zinc-400 font-mono bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded transition-colors duration-300">
-                            {page.fullPath || `/${page.slug}`}
+                            {page.deletedAt
+                              ? (page.fullPath || `/${page.slug}`).replace(/__deleted__\d+$/, '')
+                              : (page.fullPath || `/${page.slug}`)}
                           </span>
                           
-                          {page.status === 'PUBLISHED' && (
+                          {!page.deletedAt && page.status === 'PUBLISHED' && (
                             <Can permission="page.preview">
                               <a 
                                 href={page.fullPath?.startsWith('/') ? page.fullPath : `/${page.fullPath || page.slug}`}
@@ -381,13 +421,26 @@ const PageList = () => {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm text-zinc-600 dark:text-zinc-300 transition-colors duration-300">
-                        {page.updatedAt ? new Date(page.updatedAt).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : (page.isSystemPage ? 'Built-in' : 'Unknown')}
+                        {(page.deletedAt || page.updatedAt)
+                          ? new Date(page.deletedAt || page.updatedAt).toLocaleDateString(
+                              undefined,
+                              { year: 'numeric', month: 'short', day: 'numeric' }
+                            )
+                          : (page.isSystemPage ? 'Built-in' : 'Unknown')}
                       </div>
                       <div className="text-xs text-zinc-400 dark:text-zinc-500 transition-colors duration-300">
-                        {page.updatedAt ? new Date(page.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''}
+                        {(page.deletedAt || page.updatedAt)
+                        ? new Date(page.deletedAt || page.updatedAt).toLocaleTimeString(
+                            [],
+                            { hour: '2-digit', minute: '2-digit' }
+                          )
+                        : ''}
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                      {page.deletedAt ? (
+                        <span className="text-zinc-400">—</span>
+                      ) : (
                       <div className="flex items-center justify-end gap-2">
                         <Can permission="page.edit">
                           <Link 
@@ -402,7 +455,7 @@ const PageList = () => {
                         <Can permission="page.delete">
                           <button 
                             onClick={() => handleDelete(page.id)}
-                            disabled={isDeleting === page.id}
+                            disabled={isDeleting !== null}
                             className="p-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-lg transition-colors disabled:opacity-50"
                             title="Delete Page"
                           >
@@ -412,8 +465,9 @@ const PageList = () => {
                               <Trash2 className="w-4 h-4" />
                             )}
                           </button>
-                        </Can>
-                      </div>
+                            </Can>
+                        </div>
+                      )}
                     </td>
                   </tr>
                 ))
@@ -425,13 +479,23 @@ const PageList = () => {
                       <p className="text-lg font-medium text-zinc-900 dark:text-zinc-100 transition-colors duration-300">
                         {activeTab !== 'ALL' ? `No ${activeTab.toLowerCase()} pages found` : 'No pages found'}
                       </p>
-                      <p className="text-sm mt-1">Get started by creating a new page.</p>
-                      <Link 
-                        to={`${basePath}/create`}
-                        className="mt-4 text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors"
-                      >
-                        Create your first page &rarr;
-                      </Link>
+                      {isTrashTab ? (
+                        <p className="text-sm mt-1">
+                          Deleted pages will appear here.
+                        </p>
+                      ) : (
+                        <>
+                          <p className="text-sm mt-1">
+                            Get started by creating a new page.
+                          </p>
+                          <Link
+                            to={`${basePath}/create`}
+                            className="mt-4 text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors"
+                          >
+                            Create your first page &rarr;
+                          </Link>
+                        </>
+                      )}
                     </div>
                   </td>
                 </tr>

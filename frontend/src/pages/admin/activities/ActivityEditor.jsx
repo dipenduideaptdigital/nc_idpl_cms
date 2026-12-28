@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Save, Layout, Type, ArrowLeft, Loader2, CheckCircle, AlertCircle, Plus, Trash2 } from 'lucide-react';
 import { Puck } from '@measured/puck';
@@ -96,6 +96,7 @@ export default function ActivityEditor() {
   const [success, setSuccess] = useState(false);
   const [pageId, setPageId] = useState(null);
   const [isPuckMode, setIsPuckMode] = useState(false);
+  const puckSaveLock = useRef(false);
   const [activeTab, setActiveTab] = useState('card');
   const [formData, setFormData] = useState(() => getInitialData(activityKey));
 
@@ -232,7 +233,9 @@ export default function ActivityEditor() {
         setPageId(res.data.id);
       }
       setSuccess(true);
-      setTimeout(() => setSuccess(false), 3000);
+      if (!isPuckMode) {
+        setTimeout(() => setSuccess(false), 3000);
+      }
     } catch (err) {
       console.error(err);
       setError(err.response?.data?.message || 'Failed to save activity page. Check date formats (YYYY-MM-DD) or URLs.');
@@ -280,8 +283,14 @@ export default function ActivityEditor() {
   };
 
   const handlePuckPublish = async (data) => {
-    const block = data.content?.[0];
-    if (block?.props) {
+    const block = data.content?.find(
+      (item) => item.type === 'prakritiActivity'
+    );
+
+    if (!block?.props) {
+      setSuccess(false);
+      setError('Prakriti activity content block is missing.');
+    } else {
       const p = block.props;
       const updated = {
         ...formData,
@@ -327,7 +336,6 @@ export default function ActivityEditor() {
       setFormData(updated);
       await saveToServer(updated);
     }
-    setIsPuckMode(false);
   };
 
   const fieldClass =
@@ -348,6 +356,7 @@ export default function ActivityEditor() {
       <div className="fixed inset-0 z-[100] bg-white dark:bg-zinc-950 flex flex-col">
         <div className="flex items-center justify-between p-4 border-b border-zinc-200 dark:border-blue-500/20 bg-zinc-50 dark:bg-zinc-900">
           <button
+            disabled={saving}
             onClick={() => setIsPuckMode(false)}
             className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-blue-500/25 text-zinc-900 dark:text-zinc-100 rounded-md text-[13px] font-medium cursor-pointer"
           >
@@ -356,10 +365,55 @@ export default function ActivityEditor() {
           <span className="font-bold text-lg text-zinc-900 dark:text-zinc-100">
             Puck Visual Editor: {ACTIVITY_META[activityKey]?.label}
           </span>
-          <p className="text-sm text-zinc-500">Click "Publish" to save changes</p>
+          <p
+            role="status"
+            aria-live="polite"
+            className={`max-w-sm break-words text-sm font-medium text-right ${
+              saving
+                ? 'text-blue-600 dark:text-blue-400'
+                : error
+                  ? 'text-red-600 dark:text-red-400'
+                  : success
+                    ? 'text-emerald-600 dark:text-emerald-400'
+                    : 'text-zinc-500 dark:text-zinc-400'
+            }`}
+          >
+            {saving
+              ? 'Saving changes...'
+              : error
+                ? String(error)
+                : success
+                  ? 'Changes saved successfully!'
+                  : 'Click "Publish" to save changes'}
+          </p>
         </div>
         <div className="flex-1 overflow-y-auto min-h-[calc(100vh-70px)]">
-          <Puck config={ncPuckConfig} data={puckData} onPublish={handlePuckPublish} iframe={{ enabled: false }} />
+          <Puck
+            config={ncPuckConfig}
+            data={puckData}
+            onPublish={async (data) => {
+              if (saving || puckSaveLock.current) return;
+
+              puckSaveLock.current = true;
+
+              try {
+                await handlePuckPublish(data);
+              } catch (err) {
+                console.error('Puck save failed:', err);
+
+                setError(
+                  err.response?.data?.message ||
+                  err.message ||
+                  'Failed to save changes.'
+                );
+
+                setSaving(false);
+              } finally {
+                puckSaveLock.current = false;
+              }
+            }}
+            iframe={{ enabled: false }}
+          />
         </div>
       </div>
     );

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { projectsApi } from '../../../api/projects';
-import { Plus, Edit3, Trash2, Briefcase, AlertCircle } from 'lucide-react';
+import { Plus, Edit3, Trash2, Briefcase, AlertCircle, ExternalLink } from 'lucide-react';
 import Can from '../../../components/shared/Can';
 
 const ProjectList = () => {
@@ -70,7 +70,33 @@ const ProjectList = () => {
           <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
             {projects.map((project) => (
               <tr key={project.id} className="hover:bg-zinc-50/50 dark:hover:bg-blue-500/10 transition-colors group">
-                <td className="px-6 py-4 font-medium text-zinc-900 dark:text-zinc-100">{project.title}</td>
+                <td className="px-6 py-4">
+                <div className="flex flex-col items-start">
+                  <span className="font-medium text-zinc-900 dark:text-zinc-100">
+                    {project.title}
+                  </span>
+
+                  {project.status === 'PUBLISHED' && project.slug && (
+                    <a
+                      href={`/projects/${encodeURIComponent(project.slug)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1 inline-flex items-center gap-1 text-xs font-mono
+                                text-zinc-500 dark:text-zinc-400
+                                bg-zinc-100 dark:bg-zinc-800
+                                px-1.5 py-0.5 rounded
+                                hover:text-blue-600 dark:hover:text-blue-400
+                                transition-colors"
+                      title="View Public Project"
+                    >
+                      <span className="break-all">
+                        /projects/{project.slug}
+                      </span>
+                      <ExternalLink className="w-3 h-3 shrink-0" />
+                    </a>
+                  )}
+                </div>
+              </td>
                 <td className="px-6 py-4 text-zinc-700 dark:text-zinc-300">{project.category}</td>
                 <td className="px-6 py-4">
                   <span className={`px-3 py-1 rounded-full text-xs font-medium ${project.status === 'PUBLISHED' ? 'bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400' : 'bg-amber-100 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400'}`}>

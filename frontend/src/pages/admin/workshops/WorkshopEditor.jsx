@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { Save, ArrowLeft, Layout, Type, Plus, Trash2, Loader2, CheckCircle, AlertCircle, Sparkles } from 'lucide-react';
 import { Puck } from '@measured/puck';
@@ -62,6 +62,8 @@ export default function WorkshopEditor() {
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
   const [isPuckMode, setIsPuckMode] = useState(false);
+  const puckSaveLock = useRef(false);
+  const puckCreatedId = useRef(null);
 
   const [formData, setFormData] = useState({
     pageTitle: 'Terrarium Workshop',
@@ -262,17 +264,31 @@ export default function WorkshopEditor() {
     setSuccess(false);
     try {
       const payload = buildPagePayload(stateToSave);
-      if (isEditMode) {
-        await pagesApi.updatePage(id, payload);
-        setSuccess(true);
+      const targetId = id || puckCreatedId.current;
+
+    if (targetId) {
+      await pagesApi.updatePage(targetId, payload);
+
+      setSuccess(true);
+
+      if (!isPuckMode) {
         setTimeout(() => setSuccess(false), 3000);
+      }
+    } else {
+      const res = await pagesApi.createPage(payload);
+
+      setSuccess(true);
+
+      if (isPuckMode) {
+        puckCreatedId.current = res.data.id;
       } else {
-        const res = await pagesApi.createPage(payload);
-        setSuccess(true);
         setTimeout(() => {
-          navigate(`/admin/workshops/edit/${res.data.id}`, { replace: true });
+          navigate(`/admin/workshops/edit/${res.data.id}`, {
+            replace: true,
+          });
         }, 1000);
       }
+    }
     } catch (err) {
       console.error(err);
       setError(err.response?.data?.message || 'Failed to save workshop page.');
@@ -370,7 +386,6 @@ export default function WorkshopEditor() {
     };
 
     setFormData(nextState);
-    setIsPuckMode(false);
     await saveWorkshop(nextState);
   };
 
@@ -392,16 +407,73 @@ export default function WorkshopEditor() {
         <div className="flex items-center justify-between p-4 border-b border-zinc-200 dark:border-blue-500/20 bg-zinc-50 dark:bg-zinc-900">
           <button
             type="button"
-            onClick={() => setIsPuckMode(false)}
+            disabled={saving}
+            onClick={() => {
+              setIsPuckMode(false);
+
+              if (!id && puckCreatedId.current) {
+                const savedId = puckCreatedId.current;
+                puckCreatedId.current = null;
+
+                navigate(`/admin/workshops/edit/${savedId}`, {
+                  replace: true,
+                });
+              }
+            }}
             className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-blue-500/25 rounded-md text-[13px] font-medium cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" /> Back to Workshop Form
           </button>
           <span className="font-semibold text-base">Puck Visual Editor: {formData.pageTitle || formData.title}</span>
-          <p className="text-sm text-zinc-500">Click "Publish" to save</p>
+          <p
+            role="status"
+            aria-live="polite"
+            className={`max-w-sm break-words text-sm font-medium text-right ${
+              saving
+                ? 'text-blue-600 dark:text-blue-400'
+                : error
+                  ? 'text-red-600 dark:text-red-400'
+                  : success
+                    ? 'text-emerald-600 dark:text-emerald-400'
+                    : 'text-zinc-500 dark:text-zinc-400'
+            }`}
+          >
+            {saving
+              ? 'Saving changes...'
+              : error
+                ? String(error)
+                : success
+                  ? 'Changes saved successfully!'
+                  : 'Click "Publish" to save changes'}
+          </p>
         </div>
         <div className="flex-1 overflow-y-auto min-h-[calc(100vh-70px)]">
-          <Puck config={ncPuckConfig} data={puckData} onPublish={handlePuckPublish} iframe={{ enabled: false }} />
+          <Puck
+            config={ncPuckConfig}
+            data={puckData}
+            onPublish={async (data) => {
+              if (saving || puckSaveLock.current) return;
+
+              puckSaveLock.current = true;
+
+              try {
+                await handlePuckPublish(data);
+              } catch (err) {
+                console.error('Puck save failed:', err);
+
+                setError(
+                  err.response?.data?.message ||
+                  err.message ||
+                  'Failed to save changes.'
+                );
+
+                setSaving(false);
+              } finally {
+                puckSaveLock.current = false;
+              }
+            }}
+            iframe={{ enabled: false }}
+          />
         </div>
       </div>
     );

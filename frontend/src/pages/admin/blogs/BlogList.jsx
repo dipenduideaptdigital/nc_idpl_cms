@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { blogsApi } from '../../../api/blogs';
 import Can from '../../../components/shared/Can';
@@ -13,7 +13,8 @@ const TABS = [
   { id: 'PUBLISHED', label: 'Published', icon: CheckCircle },
   { id: 'DRAFT', label: 'Drafts', icon: FileEdit },
   { id: 'SCHEDULED', label: 'Scheduled', icon: Clock },
-  { id: 'ARCHIVED', label: 'Archived', icon: Archive }
+  { id: 'ARCHIVED', label: 'Archived', icon: Archive },
+  { id: 'TRASHED', label: 'Trashed', icon: Trash2 }
 ];
 
 const CountdownTimer = ({ targetDate }) => {
@@ -67,30 +68,67 @@ const BlogList = () => {
   const [activeTab, setActiveTab] = useState('ALL');
   const [isDeleting, setIsDeleting] = useState(null);
 
+  const isTrashTab = activeTab === 'TRASHED';
+  const listRequestId = useRef(0);
+
   useEffect(() => {
     fetchBlogs();
-  }, []);
+
+    return () => {
+      listRequestId.current += 1;
+    };
+  }, [isTrashTab]);
 
   const fetchBlogs = async () => {
+    const requestId = ++listRequestId.current;
+
     try {
       setLoading(true);
-      const data = await blogsApi.getAdminBlogs({ limit: 50 }); 
-      setBlogs(data.data || []);
       setError(null);
+
+      let currentPage = 1;
+      let totalPages = 1;
+      const records = [];
+
+      do {
+        const response = await blogsApi.getAdminBlogs({
+          page: currentPage,
+          limit: isTrashTab ? 100 : 50,
+          sortBy: 'createdAt',
+          sortOrder: 'desc',
+          ...(isTrashTab ? { status: 'TRASHED' } : {})
+        });
+
+        if (requestId !== listRequestId.current) return;
+
+        records.push(...(response.data || []));
+        totalPages = response.meta?.totalPages || 1;
+        currentPage++;
+
+      } while (isTrashTab && currentPage <= totalPages);
+
+      setBlogs(records);
+
     } catch (err) {
+      if (requestId !== listRequestId.current) return;
+
       console.error('Failed to fetch blogs:', err);
+      setBlogs([]);
       setError('Failed to load blogs. Please try again.');
+
     } finally {
-      setLoading(false);
+      if (requestId === listRequestId.current) {
+        setLoading(false);
+      }
     }
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm('Are you sure you want to delete this blog post?')) return;
+    if (!window.confirm('Move this blog post to Trash?')) return;
     try {
       setIsDeleting(id);
       await blogsApi.deleteBlogPost(id);
-      setBlogs(blogs.filter(blog => blog.id !== id));
+      setBlogs(prev => prev.filter(blog => blog.id !== id));
     } catch (err) {
       alert('Failed to delete blog.');
     } finally {
@@ -100,12 +138,27 @@ const BlogList = () => {
 
   // Filter
   const filteredBlogs = blogs.filter(blog => {
-    const matchesTab = activeTab === 'ALL' ? true : blog.status === activeTab;
+    const isTrashed = Boolean(blog.deletedAt);
+
+    if (isTrashed !== isTrashTab) return false;
+
+    const matchesTab =
+      isTrashTab ||
+      activeTab === 'ALL' ||
+      blog.status === activeTab;
     const matchesSearch = blog.title?.toLowerCase().includes(searchTerm.toLowerCase());
     return matchesTab && matchesSearch;
   });
 
   const getStatusBadge = (blog) => {
+    if (blog.deletedAt) {
+      return (
+        <span className="px-3 py-1 rounded-full text-xs font-medium bg-red-100 dark:bg-red-500/10 text-red-700 dark:text-red-400">
+          Trashed
+        </span>
+      );
+    }
+
     let badge = null;
     switch (blog.status) {
       case 'PUBLISHED': 
@@ -173,6 +226,7 @@ const BlogList = () => {
               type="button"
               aria-pressed={activeTab === tab.id}
               onClick={() => setActiveTab(tab.id)}
+              disabled={isDeleting !== null}
               className={`py-3.5 text-xs font-semibold uppercase tracking-wider border-b-2 transition-all whitespace-nowrap flex items-center gap-2 cursor-pointer ${
                 activeTab === tab.id 
                   ? 'border-zinc-950 dark:border-white text-zinc-950 dark:text-white font-bold' 
@@ -209,7 +263,7 @@ const BlogList = () => {
                 <th role="columnheader" scope="col" className="px-4 py-4 text-left text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Article</th>
                 <th role="columnheader" scope="col" className="w-1/5 px-4 py-4 text-left text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Status</th>
                 <th role="columnheader" scope="col" className="w-1/4 px-4 py-4 text-left text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Author & Stats</th>
-                <th role="columnheader" scope="col" className="w-36 px-4 py-4 text-right text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Actions</th>
+                <th role="columnheader" scope="col" className="w-36 px-4 py-4 text-right text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">{isTrashTab ? 'Deleted At' : 'Actions'}</th>
               </tr>
             </thead>
             <tbody role="rowgroup" className="block bg-white dark:bg-zinc-900 divide-y divide-zinc-100 dark:divide-zinc-800 lg:table-row-group">
@@ -235,6 +289,11 @@ const BlogList = () => {
                     </div>
                   </td>
                   <td role="cell" className="col-span-2 text-sm font-medium lg:px-4 lg:py-4 lg:text-right">
+                    {blog.deletedAt ? (
+                      <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                        {new Date(blog.deletedAt).toLocaleString()}
+                      </span>
+                    ) : (
                     <div className="flex flex-wrap items-center gap-2 group-hover:opacity-100 transition-opacity lg:justify-end">
                       
                       <Can permission="blog.preview">
@@ -250,16 +309,16 @@ const BlogList = () => {
                       </Can>
 
                       <Can permission="blog.delete">
-                        <button type="button" aria-label={`Delete ${blog.title}`} onClick={() => handleDelete(blog.id)} disabled={isDeleting === blog.id} className="p-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg transition-colors">
+                        <button type="button" aria-label={`Delete ${blog.title}`} onClick={() => handleDelete(blog.id)} disabled={isDeleting !== null} className="p-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg transition-colors">
                           {isDeleting === blog.id ? <div className="w-4 h-4 border-2 border-red-600 dark:border-red-400 border-t-transparent rounded-full animate-spin"></div> : <Trash2 className="w-4 h-4" />}
                         </button>
                       </Can>
-
                     </div>
+                    )}
                   </td>
                 </tr>
               )) : (
-                <tr role="row" className="block lg:table-row"><td role="cell" colSpan="4" className="block text-center py-12 text-zinc-500 dark:text-zinc-400 lg:table-cell">No blogs found.</td></tr>
+                <tr role="row" className="block lg:table-row"><td role="cell" colSpan="4" className="block text-center py-12 text-zinc-500 dark:text-zinc-400 lg:table-cell">{isTrashTab ? 'No trashed blogs found.' : 'No blogs found.'}</td></tr>
               )}
             </tbody>
           </table>
