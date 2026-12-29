@@ -111,3 +111,13 @@ export const getPublicPageController = asyncHandler(async (req, res) => {
     throw error;
   }
 });
+
+export const restoreTrashedPageController = asyncHandler(async (req, res) => {
+  const page = await pagesService.restoreTrashedPage(req.params.id, req.user.id);
+  sendResponse({
+    res,
+    statusCode: StatusCodes.OK,
+    message: "Page restored as draft.",
+    data: page
+  });
+});

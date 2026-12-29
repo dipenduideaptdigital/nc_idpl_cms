@@ -95,4 +95,11 @@ router.delete(
   controller.deletePageController
 );
 
+router.post(
+  "/:id/restore",
+  requirePermission("page.edit"),
+  validate(pageIdParamSchema, "params"),
+  controller.restoreTrashedPageController
+);
+
 export default router;

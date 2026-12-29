@@ -119,4 +119,11 @@ router.delete(
   controller.deleteBlogPostController
 );
 
+router.post(
+  "/:id/restore",
+  requirePermission("blog.edit"),
+  validate(blogParamSchema, "params"),
+  controller.restoreTrashedBlogController
+);
+
 export default router;

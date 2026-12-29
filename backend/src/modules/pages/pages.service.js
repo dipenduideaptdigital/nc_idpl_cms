@@ -1,4 +1,5 @@
 import { StatusCodes } from "http-status-codes";
+import { prisma } from "../../config/db.js";
 import { AppError } from "../../shared/errors/AppError.js";
 import { generateSlug } from "../../shared/utils/slugify.js";
 import { serializePage } from "../../shared/utils/serializePage.js";
@@ -405,4 +406,82 @@ export const restorePageToRevision = async (pageId, revisionId, actorId, actor) 
   }
 
   return serializePage(restoredPage, "admin");
+};
+
+export const restoreTrashedPage = async (id, actorId) => {
+  try {
+    return await prisma.$transaction(async (tx) => {
+      const page = await tx.page.findFirst({
+        where: { id, deletedAt: { not: null } },
+        select: { id: true, slug: true, parentId: true }
+      });
+
+      if (!page) {
+        throw new AppError("Trashed page not found.", StatusCodes.NOT_FOUND);
+      }
+
+      const slug = page.slug.replace(/__deleted__\d+$/, "");
+      if (!slug) {
+        throw new AppError("Original page slug is unavailable.", StatusCodes.CONFLICT);
+      }
+
+      let parentPath = "";
+      if (page.parentId) {
+        const parent = await tx.page.findFirst({
+          where: { id: page.parentId, deletedAt: null },
+          select: { fullPath: true }
+        });
+
+        if (!parent) {
+          throw new AppError("Restore the parent page first.", StatusCodes.CONFLICT);
+        }
+        parentPath = parent.fullPath;
+      }
+
+      const fullPath = `${parentPath}/${slug}`.replace(/\/{2,}/g, "/");
+
+      const conflict = await tx.page.findFirst({
+        where: {
+          id: { not: id },
+          OR: [
+            { fullPath },
+            { parentId: page.parentId, slug, deletedAt: null }
+          ]
+        },
+        select: { id: true }
+      });
+
+      if (conflict) {
+        throw new AppError("The original page URL is already in use. Resolve the URL conflict before restoring.", StatusCodes.CONFLICT);
+      }
+
+      const restored = await tx.page.updateMany({
+        where: { id, deletedAt: { not: null } },
+        data: {
+          slug,
+          fullPath,
+          deletedAt: null,
+          status: "DRAFT",
+          scheduledUpdateAt: null,
+          updatedById: actorId
+        }
+      });
+
+      if (restored.count !== 1) {
+        throw new AppError("The page is no longer in Trash.", StatusCodes.CONFLICT);
+      }
+
+      await tx.pagePreviewToken.deleteMany({ where: { pageId: id } });
+
+      return { id, slug, fullPath, status: "DRAFT", deletedAt: null };
+    }, { isolationLevel: "Serializable" });
+  } catch (error) {
+    if (error.code === "P2002") {
+      throw new AppError("The original page URL is already in use.", StatusCodes.CONFLICT);
+    }
+    if (error.code === "P2034") {
+      throw new AppError("Another change is in progress. Please try again.", StatusCodes.CONFLICT);
+    }
+    throw error;
+  }
 };

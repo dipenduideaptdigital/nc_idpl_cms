@@ -1,6 +1,10 @@
 import apiClient from './client';
 
 export const pagesApi = {
+  restorePage: async (id) => {
+    const response = await apiClient.post(`/admin/pages/${id}/restore`);
+    return response.data;
+  },
   getPages: async (params = {}) => {
     const response = await apiClient.get('/admin/pages', { params });
     return response.data;

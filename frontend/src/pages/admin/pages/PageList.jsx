@@ -16,7 +16,8 @@ import {
   Archive,
   CheckCircle,
   FileEdit,
-  Clock
+  Clock,
+  RotateCcw
 } from 'lucide-react';
 
 const STORE_COMING_SOON_ENTRY = {
@@ -90,6 +91,10 @@ const PageList = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [activeTab, setActiveTab] = useState('ALL');
   const [isDeleting, setIsDeleting] = useState(null);
+  const [restoringId, setRestoringId] = useState(null);
+  const [restoreVersion, setRestoreVersion] = useState(0);
+
+const isActionBusy = isDeleting !== null || restoringId !== null;
 
   const isTrashTab = activeTab === 'TRASHED';
   const listRequestId = useRef(0);
@@ -111,7 +116,7 @@ const PageList = () => {
     return () => {
       listRequestId.current += 1;
     };
-  }, [location.pathname, isTrashTab]);
+  }, [location.pathname, isTrashTab, restoreVersion]);
 
   const fetchPages = async () => {
     const requestId = ++listRequestId.current;
@@ -157,8 +162,24 @@ const PageList = () => {
     }
   };
 
+  const handleRestore = async (id) => {
+  if (!isTrashTab || isActionBusy) return;
+  if (!window.confirm('Restore this page as a draft?')) return;
+
+  try {
+    setRestoringId(id);
+    await pagesApi.restorePage(id);
+    setRestoreVersion(prev => prev + 1);
+    window.alert('Page restored successfully. You can find it in Drafts.');
+  } catch (err) {
+    window.alert(err.response?.data?.message || 'Failed to restore page. Please try again.');
+  } finally {
+    setRestoringId(null);
+  }
+};
 
   const handleDelete = async (id) => {
+  if (isActionBusy) return;
     if (id === STORE_COMING_SOON_ENTRY.id) {
       if (!window.confirm('Reset Store Coming Soon custom content to defaults and remove it from this list?')) {
         return;
@@ -222,7 +243,7 @@ const PageList = () => {
   );
 
   const handlePermanentDelete = async (page) => {
-    if (!isTrashTab || isDeleting !== null) return;
+    if (!isTrashTab || isActionBusy) return;
 
     const isDeleteAll = page === null;
 
@@ -386,7 +407,7 @@ const PageList = () => {
             <button 
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              disabled={isDeleting !== null}
+              disabled={isActionBusy}
               className={`py-3.5 text-xs font-semibold uppercase tracking-wider border-b-2 transition-all whitespace-nowrap flex items-center gap-2 cursor-pointer ${
                 activeTab === tab.id 
                   ? 'border-zinc-950 dark:border-white text-zinc-950 dark:text-white font-bold' 
@@ -420,7 +441,7 @@ const PageList = () => {
                   type="button"
                   onClick={() => handlePermanentDelete(null)}
                   disabled={
-                    isDeleting !== null ||
+                    isActionBusy ||
                     trashedPages.length === 0
                   }
                   className="inline-flex items-center justify-center gap-2
@@ -527,14 +548,37 @@ const PageList = () => {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                       {page.deletedAt ? (
-                        <Can
-                          permission="page.delete"
-                          fallback={<span className="text-zinc-400">—</span>}
-                        >
+                        <div className="flex items-center justify-end gap-2">
+
+                          <Can permission="page.edit">
+                            <button
+                              type="button"
+                              onClick={() => handleRestore(page.id)}
+                              disabled={isActionBusy}
+                              title="Restore as Draft"
+                              aria-label={`Restore ${page.title}`}
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1.5
+                                        text-xs font-medium text-emerald-600
+                                        dark:text-emerald-400 hover:bg-emerald-50
+                                        dark:hover:bg-emerald-500/10 rounded-md
+                                        transition-colors disabled:opacity-50
+                                        disabled:cursor-not-allowed"
+                            >
+                              <RotateCcw
+                                className={`w-4 h-4 ${
+                                  restoringId === page.id ? 'animate-spin' : ''
+                                }`}
+                              />
+
+                              {restoringId === page.id ? 'Restoring...' : 'Restore'}
+                            </button>
+                          </Can>
+
+                          <Can permission="page.delete">
                           <button
                             type="button"
                             onClick={() => handlePermanentDelete(page)}
-                            disabled={isDeleting !== null}
+                            disabled={isActionBusy}
                             title="Permanently Delete"
                             aria-label={`Permanently delete ${page.title}`}
                             className="p-2 text-red-600 dark:text-red-400
@@ -549,6 +593,7 @@ const PageList = () => {
                             )}
                           </button>
                         </Can>
+                        </div>
                       ) : (
                       <div className="flex items-center justify-end gap-2">
                         <Can permission="page.edit">
@@ -564,7 +609,7 @@ const PageList = () => {
                         <Can permission="page.delete">
                           <button 
                             onClick={() => handleDelete(page.id)}
-                            disabled={isDeleting !== null}
+                            disabled={isActionBusy}
                             className="p-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-lg transition-colors disabled:opacity-50"
                             title="Delete Page"
                           >

@@ -5,7 +5,7 @@ import Can from '../../../components/shared/Can';
 import { 
   FileText, Plus, Edit3, Trash2, Search, 
   ExternalLink, AlertCircle, Clock, Eye,
-  CheckCircle, FileEdit, Archive
+  CheckCircle, FileEdit, Archive, RotateCcw
 } from 'lucide-react';
 
 const TABS = [
@@ -67,6 +67,10 @@ const BlogList = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [activeTab, setActiveTab] = useState('ALL');
   const [isDeleting, setIsDeleting] = useState(null);
+  const [restoringId, setRestoringId] = useState(null);
+  const [restoreVersion, setRestoreVersion] = useState(0);
+
+  const isActionBusy = isDeleting !== null || restoringId !== null;
 
   const isTrashTab = activeTab === 'TRASHED';
   const listRequestId = useRef(0);
@@ -77,7 +81,7 @@ const BlogList = () => {
     return () => {
       listRequestId.current += 1;
     };
-  }, [isTrashTab]);
+  }, [isTrashTab, restoreVersion]);
 
   const fetchBlogs = async () => {
     const requestId = ++listRequestId.current;
@@ -93,7 +97,7 @@ const BlogList = () => {
       do {
         const response = await blogsApi.getAdminBlogs({
           page: currentPage,
-          limit: isTrashTab ? 100 : 50,
+          limit: 100,
           sortBy: 'createdAt',
           sortOrder: 'desc',
           ...(isTrashTab ? { status: 'TRASHED' } : {})
@@ -105,7 +109,7 @@ const BlogList = () => {
         totalPages = response.meta?.totalPages || 1;
         currentPage++;
 
-      } while (isTrashTab && currentPage <= totalPages);
+      } while (currentPage <= totalPages);
 
       setBlogs(records);
 
@@ -123,7 +127,24 @@ const BlogList = () => {
     }
   };
 
+  const handleRestore = async (id) => {
+  if (!isTrashTab || isActionBusy) return;
+  if (!window.confirm('Restore this blog as a draft?')) return;
+
+  try {
+    setRestoringId(id);
+    await blogsApi.restoreBlogPost(id);
+    setRestoreVersion(prev => prev + 1);
+    window.alert('Blog restored successfully. You can find it in Drafts.');
+  } catch (err) {
+    window.alert(err.response?.data?.message || 'Failed to restore blog. Please try again.');
+  } finally {
+    setRestoringId(null);
+  }
+};
+
   const handleDelete = async (id) => {
+  if (isActionBusy) return;
     if (!window.confirm('Move this blog post to Trash?')) return;
     try {
       setIsDeleting(id);
@@ -137,7 +158,7 @@ const BlogList = () => {
   };
 
   const handlePermanentDelete = async (blog) => {
-    if (!isTrashTab || isDeleting !== null) return;
+    if (!isTrashTab || isActionBusy) return;
 
     const isDeleteAll = blog === null;
 
@@ -264,7 +285,7 @@ const BlogList = () => {
               type="button"
               aria-pressed={activeTab === tab.id}
               onClick={() => setActiveTab(tab.id)}
-              disabled={isDeleting !== null}
+              disabled={isActionBusy}
               className={`py-3.5 text-xs font-semibold uppercase tracking-wider border-b-2 transition-all whitespace-nowrap flex items-center gap-2 cursor-pointer ${
                 activeTab === tab.id 
                   ? 'border-zinc-950 dark:border-white text-zinc-950 dark:text-white font-bold' 
@@ -297,7 +318,7 @@ const BlogList = () => {
                   type="button"
                   onClick={() => handlePermanentDelete(null)}
                   disabled={
-                    isDeleting !== null ||
+                    isActionBusy ||
                     !blogs.some(blog => blog.deletedAt)
                   }
                   className="inline-flex items-center justify-center gap-2
@@ -359,12 +380,37 @@ const BlogList = () => {
                   </td>
                   <td role="cell" className="col-span-2 text-sm font-medium lg:px-4 lg:py-4 lg:text-right">
                     {blog.deletedAt ? (
-                    <div className="flex items-center justify-between gap-3 lg:justify-end">
+                    <div className="flex flex-wrap items-center justify-between gap-2 lg:justify-end">
+
+                      <Can permission="blog.edit">
+                        <button
+                          type="button"
+                          onClick={() => handleRestore(blog.id)}
+                          disabled={isActionBusy}
+                          title="Restore as Draft"
+                          aria-label={`Restore ${blog.title}`}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5
+                                    text-xs font-medium text-emerald-600
+                                    dark:text-emerald-400 hover:bg-emerald-50
+                                    dark:hover:bg-emerald-500/10 rounded-md
+                                    transition-colors disabled:opacity-50
+                                    disabled:cursor-not-allowed"
+                        >
+                          <RotateCcw
+                            className={`w-4 h-4 ${
+                              restoringId === blog.id ? 'animate-spin' : ''
+                            }`}
+                          />
+
+                          {restoringId === blog.id ? 'Restoring...' : 'Restore'}
+                        </button>
+                      </Can>
+
                       <Can permission="blog.delete">
                         <button
                           type="button"
                           onClick={() => handlePermanentDelete(blog)}
-                          disabled={isDeleting !== null}
+                          disabled={isActionBusy}
                           title="Permanently Delete"
                           aria-label={`Permanently delete ${blog.title}`}
                           className="shrink-0 p-2 text-red-600 dark:text-red-400
@@ -400,7 +446,7 @@ const BlogList = () => {
                       </Can>
 
                       <Can permission="blog.delete">
-                        <button type="button" aria-label={`Delete ${blog.title}`} onClick={() => handleDelete(blog.id)} disabled={isDeleting !== null} className="p-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg transition-colors">
+                        <button type="button" aria-label={`Delete ${blog.title}`} onClick={() => handleDelete(blog.id)} disabled={isActionBusy} className="p-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg transition-colors">
                           {isDeleting === blog.id ? <div className="w-4 h-4 border-2 border-red-600 dark:border-red-400 border-t-transparent rounded-full animate-spin"></div> : <Trash2 className="w-4 h-4" />}
                         </button>
                       </Can>

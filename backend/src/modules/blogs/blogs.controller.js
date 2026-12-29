@@ -172,3 +172,23 @@ export const deleteTagController = asyncHandler(async (req, res) => {
   await blogService.deleteTag(req.params.id);
   sendResponse({ res, statusCode: StatusCodes.OK, message: "Tag configuration dropped safely." });
 });
+
+export const restoreTrashedBlogController = asyncHandler(async (req, res) => {
+  const roleSlug = typeof req.user.systemRole === "string"
+    ? req.user.systemRole
+    : req.user.systemRole?.slug;
+
+  const blog = await blogService.restoreTrashedBlog(
+    req.params.id,
+    req.user.id,
+    roleSlug,
+    req.user.permissions
+  );
+
+  sendResponse({
+    res,
+    statusCode: StatusCodes.OK,
+    message: "Blog restored as draft.",
+    data: blog
+  });
+});

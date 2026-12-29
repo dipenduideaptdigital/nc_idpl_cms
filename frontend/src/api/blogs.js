@@ -1,6 +1,10 @@
 import apiClient from './client';
 
 export const blogsApi = {
+  restoreBlogPost: async (id) => {
+    const response = await apiClient.post(`/admin/blogs/${id}/restore`);
+    return response.data;
+  },
   getPublicBlogs: async (params = {}, { signal } = {}) => {
     const response = await apiClient.get('/blogs', { params, signal });
     return response.data;

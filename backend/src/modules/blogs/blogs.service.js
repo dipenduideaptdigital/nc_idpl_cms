@@ -429,3 +429,57 @@ export const deleteTag = async (id) => {
 export const getAllTags = async () => {
   return await repo.findAllTags();
 };
+
+export const restoreTrashedBlog = async (id, actorId, actorRoleSlug, userPermissions = []) => {
+  try {
+    return await prisma.$transaction(async (tx) => {
+      const blog = await tx.blog.findFirst({
+        where: { id, deletedAt: { not: null } },
+        select: { id: true, slug: true, authorId: true }
+      });
+
+      if (!blog) {
+        throw new AppError("Trashed blog not found.", StatusCodes.NOT_FOUND);
+      }
+
+      enforceContentOwnershipBoundary(blog, actorId, actorRoleSlug, userPermissions);
+
+      const slug = blog.slug.replace(/__deleted__\d+$/, "");
+      if (!slug) {
+        throw new AppError("Original blog slug is unavailable.", StatusCodes.CONFLICT);
+      }
+
+      const conflict = await tx.blog.findFirst({
+        where: { id: { not: id }, slug },
+        select: { id: true }
+      });
+
+      if (conflict) {
+        throw new AppError("The original blog URL is already in use. Resolve the URL conflict before restoring.", StatusCodes.CONFLICT);
+      }
+
+      const restored = await tx.blog.updateMany({
+        where: { id, deletedAt: { not: null } },
+        data: {
+          slug,
+          status: "DRAFT",
+          deletedAt: null
+        }
+      });
+
+      if (restored.count !== 1) {
+        throw new AppError("The blog is no longer in Trash.", StatusCodes.CONFLICT);
+      }
+
+      return { id, slug, status: "DRAFT", deletedAt: null };
+    }, { isolationLevel: "Serializable" });
+  } catch (error) {
+    if (error.code === "P2002") {
+      throw new AppError("The original blog URL is already in use.", StatusCodes.CONFLICT);
+    }
+    if (error.code === "P2034") {
+      throw new AppError("Another change is in progress. Please try again.", StatusCodes.CONFLICT);
+    }
+    throw error;
+  }
+};
