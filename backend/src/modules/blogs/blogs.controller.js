@@ -31,6 +31,26 @@ export const deleteBlogPostController = asyncHandler(async (req, res) => {
   sendResponse({ res, statusCode: StatusCodes.OK, message: "Archived." });
 });
 
+export const permanentlyDeleteBlogsController = asyncHandler(
+  async (req, res) => {
+    const role = req.user.systemRole;
+
+    const result = await blogService.permanentlyDeleteTrashedBlogs({
+      id: req.params.id ?? null,
+      actorId: req.user.id,
+      actorRoleSlug: typeof role === "string" ? role : role?.slug,
+      userPermissions: req.user.permissions || []
+    });
+
+    sendResponse({
+      res,
+      statusCode: StatusCodes.OK,
+      message: "Trash permanently deleted.",
+      data: result
+    });
+  }
+);
+
 export const getBlogPreviewStatusController = asyncHandler(async (req, res) => {
   const status = await blogService.getBlogPreviewStatus(req.params.id); 
   sendResponse({ res, statusCode: StatusCodes.OK, message: "Blog preview link status retrieved successfully.", data: status });

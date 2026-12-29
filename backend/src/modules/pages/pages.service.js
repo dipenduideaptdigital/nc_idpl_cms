@@ -307,6 +307,31 @@ export const deletePage = async (id, actorId) => {
   return await repo.softDeletePage(page, actorId); 
 };
 
+export const permanentlyDeleteTrashedPages = async (ids) => {
+  const uniqueIds = [...new Set(ids)];
+
+  if (uniqueIds.length === 0) {
+    throw new AppError(
+      "No pages selected.",
+      StatusCodes.BAD_REQUEST
+    );
+  }
+
+  try {
+    return await repo.permanentlyDeleteTrashedPages(uniqueIds);
+
+  } catch (err) {
+    if (err.code === "P2034") {
+      throw new AppError(
+        "Another update is in progress. Refresh and try again.",
+        StatusCodes.CONFLICT
+      );
+    }
+
+    throw err;
+  }
+};
+
 export const getPagesList = async (query) => {
   const { page, limit, ...filters } = query;
   const skip = (page - 1) * limit;

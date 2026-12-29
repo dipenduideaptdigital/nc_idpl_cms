@@ -216,6 +216,63 @@ const PageList = () => {
     ? dbRelevantPages
     : [STORE_COMING_SOON_ENTRY, ...dbRelevantPages];
 
+
+  const trashedPages = dbRelevantPages.filter(
+    page => page.deletedAt && !page.isSystemPage
+  );
+
+  const handlePermanentDelete = async (page) => {
+    if (!isTrashTab || isDeleting !== null) return;
+
+    const isDeleteAll = page === null;
+
+    if (!isDeleteAll && (!page?.deletedAt || page.isSystemPage)) {
+      return;
+    }
+
+    const ids = isDeleteAll
+      ? [...new Set(trashedPages.map(item => item.id))]
+      : [page.id];
+
+    if (ids.length === 0) return;
+
+    if (ids.length > 5000) {
+      alert('A maximum of 5000 pages can be deleted per request.');
+      return;
+    }
+
+    const confirmed = window.confirm(
+      isDeleteAll
+        ? `Permanently delete all ${ids.length} trashed pages in this section, including pages hidden by search? This action cannot be undone.`
+        : `Permanently delete "${page.title}"? This action cannot be undone.`
+    );
+
+    if (!confirmed) return;
+
+    const requestId = listRequestId.current;
+
+    try {
+      setIsDeleting(isDeleteAll ? 'ALL_TRASH' : page.id);
+
+      await pagesApi.permanentlyDeletePages(ids);
+
+      if (requestId === listRequestId.current) {
+        await fetchPages();
+      }
+
+    } catch (err) {
+      console.error('Permanent page deletion failed:', err);
+
+      alert(
+        err.response?.data?.message ||
+        'Failed to permanently delete pages.'
+      );
+
+    } finally {
+      setIsDeleting(null);
+    }
+  };
+
   // Filter
   const filteredPages = relevantPages.filter(page => {
     const isTrashed = Boolean(page.deletedAt);
@@ -356,8 +413,39 @@ const PageList = () => {
               className="block w-full pl-10 pr-3 py-2 border border-zinc-200 dark:border-zinc-700 rounded-xl leading-5 bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-zinc-900/10 dark:focus:ring-zinc-100/10 focus:border-zinc-900 dark:focus:border-zinc-100 transition-colors sm:text-sm"
             />
           </div>
-          <div className="text-sm text-zinc-500 dark:text-zinc-400 font-medium transition-colors duration-300">
-            {filteredPages.length} {filteredPages.length === 1 ? 'page' : 'pages'} found
+          <div className="flex flex-wrap items-center justify-end gap-3 shrink-0">
+            {isTrashTab && (
+              <Can permission="page.delete">
+                <button
+                  type="button"
+                  onClick={() => handlePermanentDelete(null)}
+                  disabled={
+                    isDeleting !== null ||
+                    trashedPages.length === 0
+                  }
+                  className="inline-flex items-center justify-center gap-2
+                            px-3 py-2 text-sm font-medium rounded-lg
+                            border border-red-200 dark:border-red-500/20
+                            bg-red-50 dark:bg-red-500/10
+                            text-red-600 dark:text-red-400
+                            hover:bg-red-100 dark:hover:bg-red-500/20
+                            transition-colors disabled:opacity-50
+                            disabled:cursor-not-allowed"
+                >
+                  {isDeleting === 'ALL_TRASH' ? (
+                    <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                  ) : (
+                    <Trash2 className="w-4 h-4" />
+                  )}
+
+                  {isDeleting === 'ALL_TRASH' ? 'Deleting...' : 'Delete All'}
+                </button>
+              </Can>
+            )}
+
+            <div className="text-sm text-zinc-500 dark:text-zinc-400 font-medium transition-colors duration-300">
+              {filteredPages.length} {filteredPages.length === 1 ? 'page' : 'pages'} found
+            </div>
           </div>
         </div>
 
@@ -439,7 +527,28 @@ const PageList = () => {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                       {page.deletedAt ? (
-                        <span className="text-zinc-400">—</span>
+                        <Can
+                          permission="page.delete"
+                          fallback={<span className="text-zinc-400">—</span>}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => handlePermanentDelete(page)}
+                            disabled={isDeleting !== null}
+                            title="Permanently Delete"
+                            aria-label={`Permanently delete ${page.title}`}
+                            className="p-2 text-red-600 dark:text-red-400
+                                      hover:bg-red-50 dark:hover:bg-red-950/40
+                                      rounded-lg transition-colors
+                                      disabled:opacity-50 disabled:cursor-not-allowed"
+                          >
+                            {isDeleting === page.id ? (
+                              <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                            ) : (
+                              <Trash2 className="w-4 h-4" />
+                            )}
+                          </button>
+                        </Can>
                       ) : (
                       <div className="flex items-center justify-end gap-2">
                         <Can permission="page.edit">

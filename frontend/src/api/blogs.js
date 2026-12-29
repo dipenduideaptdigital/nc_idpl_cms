@@ -61,6 +61,18 @@ export const blogsApi = {
     return response.data;
   },
 
+  permanentlyDeleteBlog: async (id) => {
+    const response = await apiClient.delete(
+      `/admin/blogs/trash/${encodeURIComponent(id)}`
+    );
+    return response.data;
+  },
+
+  emptyBlogTrash: async () => {
+    const response = await apiClient.delete('/admin/blogs/trash');
+    return response.data;
+  },
+
   generatePreviewLink: async (id) => {
     const response = await apiClient.post(`/admin/blogs/${id}/preview-link`);
     return response.data;

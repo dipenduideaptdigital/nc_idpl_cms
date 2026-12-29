@@ -43,6 +43,20 @@ export const deletePageController = asyncHandler(async (req, res) => {
   sendResponse({ res, statusCode: StatusCodes.OK, message: "Page archived successfully" });
 });
 
+export const permanentlyDeletePagesController = asyncHandler(
+  async (req, res) => {
+    const result = await pagesService.permanentlyDeleteTrashedPages(
+      req.body.ids
+    );
+
+    sendResponse({
+      res,
+      statusCode: StatusCodes.OK,
+      message: "Pages permanently deleted.",
+      data: result
+    });
+  }
+);
 
 export const getPageRevisionsController = asyncHandler(async (req, res) => {
   const history = await pagesService.getPageRevisionsList(req.params.id);

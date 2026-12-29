@@ -9,6 +9,7 @@ import {
   updatePageSchema, 
   pageQuerySchema, 
   pageIdParamSchema,
+  permanentlyDeletePagesSchema,
   pageRevisionParamSchema 
 } from "./pages.validation.js";
 
@@ -78,6 +79,13 @@ router.post(
   requirePermission("page.create"), 
   validate(pageIdParamSchema, "params"), 
   controller.duplicatePageController
+);
+
+router.post(
+  "/trash/permanent-delete",
+  requirePermission("page.delete"),
+  validate(permanentlyDeletePagesSchema, "body"),
+  controller.permanentlyDeletePagesController
 );
 
 router.delete(

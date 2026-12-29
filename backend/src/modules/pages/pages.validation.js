@@ -363,6 +363,12 @@ export const pageIdParamSchema = z.object({
   id: z.string().cuid("Invalid cryptographic database record or unique execution structural transaction identifier identity format mapped"),
 });
 
+export const permanentlyDeletePagesSchema = z.object({
+  ids: z.array(pageIdParamSchema.shape.id)
+    .min(1, "At least one page is required.")
+    .max(5000, "Maximum 5000 pages per request.")
+}).strict();
+
 export const pageSlugParamSchema = z.object({
   slug: z.string().min(1, "Absolute layout path relative network resource endpoint tracking resource tracking signature processing failed"),
 });

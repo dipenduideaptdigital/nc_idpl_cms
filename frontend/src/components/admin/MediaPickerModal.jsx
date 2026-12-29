@@ -11,6 +11,9 @@ const MediaPickerModal = ({ isOpen, onClose, onSelect }) => {
   const [selectedMedia, setSelectedMedia] = useState(null);
   const [meta, setMeta] = useState(null);
   const [page, setPage] = useState(1);
+  const storage = meta?.storage;
+  const uploadBlocked = !storage?.available || storage.uploadBlocked;
+  const uploadDisabled = uploading || uploadBlocked;
 
   const fetchMedia = useCallback(async (searchQuery = '', currentPage = 1) => {
     try {
@@ -21,6 +24,7 @@ const MediaPickerModal = ({ isOpen, onClose, onSelect }) => {
     } catch (error) {
       console.error("Failed to fetch media:", error);
       setMediaList([]);
+      setMeta(null);
     } finally {
       setLoading(false);
     }
@@ -36,33 +40,42 @@ const MediaPickerModal = ({ isOpen, onClose, onSelect }) => {
   }, [searchTerm, isOpen, fetchMedia]);
 
   const handleUpload = async (e) => {
-    const files = e.target.files;
-    if (!files || files.length === 0) return;
+    const input = e.currentTarget;
+    const files = Array.from(input.files || []);
+    if (!files.length || uploadDisabled) return;
 
-    const formData = new FormData();
-    if (files.length === 1) {
-      formData.append('image', files[0]);
-    } else {
-      Array.from(files).forEach(file => formData.append('images', file));
-    }
+    setUploading(true);
+    const failures = [];
 
     try {
-      setUploading(true);
-      let res;
-      if (files.length === 1) {
-        res = await mediaApi.uploadImage(formData);
-      } else {
-        await mediaApi.uploadMultipleImages(formData);
+      for (const file of files) {
+        try {
+          if (file.size > 10 * 1024 * 1024) {
+            failures.push(`${file.name}: Maximum file size is 10 MB.`);
+            continue;
+          }
+
+          const formData = new FormData();
+          formData.append('image', file);
+          const res = await mediaApi.uploadImage(formData);
+          if (files.length === 1 && res?.data) setSelectedMedia(res.data);
+        } catch (err) {
+          const reason = err.response?.data?.message ||
+            (err.response?.status === 413
+              ? 'Upload size limit exceeded. Check the server upload limit.'
+              : 'Upload failed. Please try again.');
+          failures.push(`${file.name}: ${reason}`);
+        }
       }
+
       setPage(1);
-      fetchMedia(searchTerm, 1);
-      if (files.length === 1 && res?.data) {
-        setSelectedMedia(res.data);
+      await fetchMedia(searchTerm, 1);
+      if (failures.length) {
+        alert(`Failed uploads (${failures.length}/${files.length}):\n${failures.join('\n')}`);
       }
-    } catch (err) {
-      alert(err.response?.data?.message || 'Upload failed');
     } finally {
       setUploading(false);
+      input.value = '';
     }
   };
 
@@ -107,10 +120,10 @@ const MediaPickerModal = ({ isOpen, onClose, onSelect }) => {
               className="w-full pl-9 pr-4 py-2 border border-zinc-200 dark:border-zinc-700 rounded-lg text-sm bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-blue-500 dark:focus:border-blue-400 transition-colors"
             />
           </div>
-          <label className="inline-flex items-center gap-2 px-4 py-2 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 rounded-lg text-sm font-medium transition-colors cursor-pointer">
+          <label title={uploadBlocked ? (storage?.available ? '6 GB upload budget reached' : 'Storage usage unavailable') : undefined} className={`inline-flex items-center gap-2 px-4 py-2 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 rounded-lg text-sm font-medium transition-colors ${uploadDisabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}>
             {uploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
-            {uploading ? 'Uploading...' : 'Upload New'}
-            <input type="file" multiple accept="image/*" className="hidden" onChange={handleUpload} disabled={uploading} />
+            {uploading ? 'Uploading...' : storage?.available && storage.uploadBlocked ? 'Storage Full' : 'Upload New'}
+            <input type="file" multiple accept="image/*" className="hidden" onChange={handleUpload} disabled={uploadDisabled} />
           </label>
         </div>
 

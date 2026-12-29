@@ -98,6 +98,25 @@ router.patch(
   requirePublishPermissionWhenPublished,
   controller.updateBlogPostController
 );
-router.delete("/:id", requirePermission("blog.delete"), validate(blogParamSchema, "params"), controller.deleteBlogPostController);
+
+router.delete(
+  "/trash",
+  requirePermission("blog.delete"),
+  controller.permanentlyDeleteBlogsController
+);
+
+router.delete(
+  "/trash/:id",
+  requirePermission("blog.delete"),
+  validate(blogParamSchema, "params"),
+  controller.permanentlyDeleteBlogsController
+);
+
+router.delete(
+  "/:id",
+  requirePermission("blog.delete"),
+  validate(blogParamSchema, "params"),
+  controller.deleteBlogPostController
+);
 
 export default router;

@@ -259,6 +259,47 @@ export const deleteBlog = async (id, actorId, actorRoleSlug, userPermissions = [
   return await repo.deleteBlogAndPreviewTokens(id);
 };
 
+export const permanentlyDeleteTrashedBlogs = async ({
+  id,
+  actorId,
+  actorRoleSlug,
+  userPermissions = []
+}) => {
+  if (!actorId) {
+    throw new AppError(
+      "Authentication required.",
+      StatusCodes.UNAUTHORIZED
+    );
+  }
+
+  if (id !== null && (typeof id !== "string" || !id.trim())) {
+    throw new AppError(
+      "Invalid blog ID.",
+      StatusCodes.BAD_REQUEST
+    );
+  }
+
+  const canManageAll =
+    actorRoleSlug?.toUpperCase() === "SUPER_ADMIN" ||
+    userPermissions.includes("blog.edit");
+
+  const { count } = await repo.permanentlyDeleteTrashedBlogs({
+    id,
+    authorId: canManageAll ? null : actorId
+  });
+
+  if (id !== null && count === 0) {
+    throw new AppError(
+      "Trashed blog not found or access denied.",
+      StatusCodes.NOT_FOUND
+    );
+  }
+
+  return {
+    deletedCount: count
+  };
+};
+
 const hashToken = (token) => crypto.createHash("sha256").update(token).digest("hex");
 
 export const getBlogPreviewStatus = async (blogId) => {

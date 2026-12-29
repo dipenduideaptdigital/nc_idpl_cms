@@ -1,4 +1,6 @@
 import { prisma } from "../../config/db.js";
+import { StatusCodes } from "http-status-codes";
+import { AppError } from "../../shared/errors/AppError.js";
 
 export const PAGES_ADMIN_INCLUDE = {
   author: { select: { id: true, name: true, email: true } },
@@ -131,6 +133,60 @@ export const softDeletePage = async (page, actorId) => {
       status: "ARCHIVED",
       updatedById: actorId,
     }
+  });
+};
+
+export const permanentlyDeleteTrashedPages = async (ids) => {
+  return prisma.$transaction(async (tx) => {
+    const where = {
+      id: { in: ids },
+      deletedAt: { not: null }
+    };
+
+    const eligibleCount = await tx.page.count({ where });
+
+    if (eligibleCount !== ids.length) {
+      throw new AppError(
+        "Some selected pages are not in Trash. Refresh and try again.",
+        StatusCodes.CONFLICT
+      );
+    }
+
+    const remainingChild = await tx.page.findFirst({
+      where: {
+        parentId: { in: ids },
+        OR: [
+          { deletedAt: null },
+          { id: { notIn: ids } }
+        ]
+      },
+      select: { id: true }
+    });
+
+    if (remainingChild) {
+      throw new AppError(
+        "A selected page has child pages that are not included in this deletion. Delete those child pages first.",
+        StatusCodes.CONFLICT
+      );
+    }
+
+    const { count } = await tx.page.deleteMany({ where });
+
+    if (count !== ids.length) {
+      throw new AppError(
+        "Page Trash changed during deletion. Refresh and try again.",
+        StatusCodes.CONFLICT
+      );
+    }
+
+    return {
+      deletedCount: count
+    };
+
+  }, {
+    isolationLevel: "Serializable",
+    maxWait: 5000,
+    timeout: 15000
   });
 };
 

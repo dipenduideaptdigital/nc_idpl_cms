@@ -254,6 +254,16 @@ export const deleteBlogAndPreviewTokens = async (id) => {
   });
 };
 
+export const permanentlyDeleteTrashedBlogs = async ({ id, authorId }) => {
+  return prisma.blog.deleteMany({
+    where: {
+      deletedAt: { not: null },
+      ...(id === null ? {} : { id }),
+      ...(authorId === null ? {} : { authorId })
+    }
+  });
+};
+
 export const findBlogsPaginated = async ({ skip, take, search, status, authorId, categorySlug, tagSlug, isFeatured, sortBy, sortOrder }, isPublic = true) => {
   const isTrashed = !isPublic && status === "TRASHED";
 

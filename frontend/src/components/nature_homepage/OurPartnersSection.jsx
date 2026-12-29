@@ -19,7 +19,6 @@ const getAssetUrl = (path) => {
   return baseUrl + path;
 };
 
-// Keep the CMS's source slots intact; swap JUWEL (0) and ADA (4) when displaying them.
 const defaultPartnerLogos = [juwelLogo, oaseLogo, swaLogo, ntlabsLogo, adaLogo, aquaticLogo];
 
 const OurPartnersSection = ({ data }) => {
@@ -83,14 +82,9 @@ const OurPartnersSection = ({ data }) => {
           <Reveal direction="right" subtle clip={false} amount={0.3} delay={0.3} duration={1.25} className="px-1 pb-1 -mx-1">
             <a
               href={buttonLink}
-              className="inline-flex items-center gap-3 bg-[#6CA844] hover:bg-[#5a9436] text-white px-5 py-2.5 mt-1 sm:mt-2 rounded-xs transition-colors shadow-sm group"
+              className="mt-1 sm:mt-2 font-kanit inline-flex items-center justify-center bg-[#7BA641] hover:bg-[#6b9337] text-white font-medium text-xs tracking-wider px-7 py-2.5 rounded-sm shadow-md transition-all duration-300 hover:shadow-[0_4px_15px_rgba(123,166,65,0.4)] uppercase"
             >
-              <span className="font-kanit font-bold text-xs sm:text-sm tracking-wider uppercase">{buttonText}</span>
-              <span className="w-6 h-6 rounded-full bg-[#1b2b16] flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                <svg className="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
-                </svg>
-              </span>
+              {buttonText}
             </a>
           </Reveal>
         </div>

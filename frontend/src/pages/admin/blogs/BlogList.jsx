@@ -136,6 +136,44 @@ const BlogList = () => {
     }
   };
 
+  const handlePermanentDelete = async (blog) => {
+    if (!isTrashTab || isDeleting !== null) return;
+
+    const isDeleteAll = blog === null;
+
+    if (isDeleteAll && !blogs.some(item => item.deletedAt)) return;
+    if (!isDeleteAll && !blog?.deletedAt) return;
+
+    const confirmed = window.confirm(
+      isDeleteAll
+        ? 'Permanently delete all trashed blogs you have access to, including those hidden by search? This action cannot be undone.'
+        : `Permanently delete "${blog.title}"? This action cannot be undone.`
+    );
+
+    if (!confirmed) return;
+
+    try {
+      setIsDeleting(isDeleteAll ? 'ALL_TRASH' : blog.id);
+
+      if (isDeleteAll) {
+        await blogsApi.emptyBlogTrash();
+      } else {
+        await blogsApi.permanentlyDeleteBlog(blog.id);
+      }
+
+      await fetchBlogs();
+
+    } catch (err) {
+      console.error('Permanent blog deletion failed:', err);
+
+      alert(
+        err.response?.data?.message ||
+        'Failed to permanently delete blog content.'
+      );
+    } finally {
+      setIsDeleting(null);
+    }
+  };
   // Filter
   const filteredBlogs = blogs.filter(blog => {
     const isTrashed = Boolean(blog.deletedAt);
@@ -252,8 +290,39 @@ const BlogList = () => {
               className="block w-full pl-10 pr-3 py-2 border border-zinc-200 dark:border-zinc-700 rounded-xl leading-5 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#3B82F6] transition-colors sm:text-sm"
             />
           </div>
-          <div className="shrink-0 text-sm text-zinc-500 dark:text-zinc-400 font-medium">
-            {filteredBlogs.length} Articles
+          <div className="flex flex-wrap items-center justify-end gap-3 shrink-0">
+            {isTrashTab && (
+              <Can permission="blog.delete">
+                <button
+                  type="button"
+                  onClick={() => handlePermanentDelete(null)}
+                  disabled={
+                    isDeleting !== null ||
+                    !blogs.some(blog => blog.deletedAt)
+                  }
+                  className="inline-flex items-center justify-center gap-2
+                            px-3 py-2 text-sm font-medium rounded-lg
+                            border border-red-200 dark:border-red-500/20
+                            bg-red-50 dark:bg-red-500/10
+                            text-red-600 dark:text-red-400
+                            hover:bg-red-100 dark:hover:bg-red-500/20
+                            transition-colors disabled:opacity-50
+                            disabled:cursor-not-allowed"
+                >
+                  {isDeleting === 'ALL_TRASH' ? (
+                    <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                  ) : (
+                    <Trash2 className="w-4 h-4" />
+                  )}
+
+                  {isDeleting === 'ALL_TRASH' ? 'Deleting...' : 'Delete All'}
+                </button>
+              </Can>
+            )}
+
+            <div className="text-sm text-zinc-500 dark:text-zinc-400 font-medium">
+              {filteredBlogs.length} Articles
+            </div>
           </div>
         </div>
 
@@ -263,7 +332,7 @@ const BlogList = () => {
                 <th role="columnheader" scope="col" className="px-4 py-4 text-left text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Article</th>
                 <th role="columnheader" scope="col" className="w-1/5 px-4 py-4 text-left text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Status</th>
                 <th role="columnheader" scope="col" className="w-1/4 px-4 py-4 text-left text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Author & Stats</th>
-                <th role="columnheader" scope="col" className="w-36 px-4 py-4 text-right text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">{isTrashTab ? 'Deleted At' : 'Actions'}</th>
+                <th role="columnheader" scope="col" className={`${isTrashTab ? 'w-52' : 'w-36'} px-4 py-4 text-right text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider`}>{isTrashTab ? 'Deleted At' : 'Actions'}</th>
               </tr>
             </thead>
             <tbody role="rowgroup" className="block bg-white dark:bg-zinc-900 divide-y divide-zinc-100 dark:divide-zinc-800 lg:table-row-group">
@@ -290,10 +359,32 @@ const BlogList = () => {
                   </td>
                   <td role="cell" className="col-span-2 text-sm font-medium lg:px-4 lg:py-4 lg:text-right">
                     {blog.deletedAt ? (
+                    <div className="flex items-center justify-between gap-3 lg:justify-end">
+                      <Can permission="blog.delete">
+                        <button
+                          type="button"
+                          onClick={() => handlePermanentDelete(blog)}
+                          disabled={isDeleting !== null}
+                          title="Permanently Delete"
+                          aria-label={`Permanently delete ${blog.title}`}
+                          className="shrink-0 p-2 text-red-600 dark:text-red-400
+                                    hover:bg-red-50 dark:hover:bg-red-950/40
+                                    rounded-lg transition-colors
+                                    disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                          {isDeleting === blog.id ? (
+                            <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                          ) : (
+                            <Trash2 className="w-4 h-4" />
+                          )}
+                        </button>
+                      </Can>
+
                       <span className="text-xs text-zinc-500 dark:text-zinc-400">
                         {new Date(blog.deletedAt).toLocaleString()}
                       </span>
-                    ) : (
+                    </div>
+                  ) : (
                     <div className="flex flex-wrap items-center gap-2 group-hover:opacity-100 transition-opacity lg:justify-end">
                       
                       <Can permission="blog.preview">
