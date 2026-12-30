@@ -14,7 +14,7 @@ function FallbackImage({ image, fallback, className }) {
 function MenuCardLogo({
   logo,
   label,
-  className = "block w-full max-w-[150px] h-[72px] object-contain object-center",
+  className = "block w-full max-w-[140px] h-[64px] object-contain object-center",
   fallbackClassName = "text-lg",
   fallbackTag: FallbackTag = "span",
 }) {
@@ -56,7 +56,7 @@ export default function OfferingsMegaMenuPanel({ links, content, isLoading = fal
         aria-busy="true"
         aria-label="Loading offerings"
       >
-        <div className="mx-auto grid w-[89.4%] max-w-[1600px] grid-cols-[1fr_1.16fr_1.02fr] gap-[clamp(28px,5.5vw,88px)] py-[clamp(32px,3.8vw,64px)] motion-safe:animate-pulse">
+        <div className="mx-auto grid w-[89.4%] max-w-[1600px] grid-cols-[1fr_1.16fr_1.02fr] gap-[clamp(28px,5.5vw,88px)] py-[clamp(24px,2.5vw,44px)] motion-safe:animate-pulse">
           <div className="space-y-6 pt-2"><span className="block h-[5px] w-[86px] bg-[#6ca844]/45" /><span className="block h-10 w-4/5 rounded bg-[#dce8d1]" /><span className="block h-6 w-full rounded bg-[#dce8d1]/70" /></div>
           <div className="space-y-6"><span className="block h-[138px] rounded bg-white/70" /><span className="block h-[138px] rounded bg-white/70" /></div>
           <span className="block min-h-[300px] rounded bg-[#06232b]/75" />
@@ -74,18 +74,18 @@ export default function OfferingsMegaMenuPanel({ links, content, isLoading = fal
       onMouseLeave={onMouseLeave}
       aria-label={menu.label}
     >
-      <div className="mx-auto grid w-[89.4%] max-w-[1600px] grid-cols-[1fr_1.16fr_1.02fr] items-stretch gap-[clamp(28px,5.5vw,88px)] py-[clamp(32px,3.8vw,64px)] lg:max-xl:w-[92%] lg:max-xl:grid-cols-[1fr_1.1fr_1fr] lg:max-xl:gap-7">
+      <div className="mx-auto grid w-[89.4%] max-w-[1600px] grid-cols-[1fr_1.16fr_1.02fr] items-stretch gap-[clamp(28px,5.5vw,88px)] py-[clamp(24px,2.5vw,44px)] lg:max-xl:w-[92%] lg:max-xl:grid-cols-[1fr_1.1fr_1fr] lg:max-xl:gap-7">
         <div className="flex flex-col items-start">
           <span className="h-[5px] w-[86px] bg-[#6ca844]" aria-hidden="true" />
-          <p className="mb-[34px] mt-11 text-[17px] font-medium lg:max-xl:mb-[22px] lg:max-xl:mt-7">{menu.label}</p>
-          <h2 className="m-0 text-[clamp(26px,2.25vw,38px)] font-normal leading-[1.5] text-[#363636] lg:max-xl:text-[26px]"><strong className="font-semibold">{menu.headingLine1}</strong><br />{menu.headingLine2}</h2>
-          <p className="mt-[30px] whitespace-pre-line text-[clamp(15px,1.15vw,19px)] font-medium leading-[1.5]">
+          <p className="mb-4 mt-6 text-base font-medium lg:max-xl:mb-3 lg:max-xl:mt-5">{menu.label}</p>
+          <h2 className="m-0 text-[clamp(24px,2vw,34px)] font-normal leading-[1.28] text-[#363636] lg:max-xl:text-[24px]"><strong className="font-semibold">{menu.headingLine1}</strong><br />{menu.headingLine2}</h2>
+          <p className="mt-5 whitespace-pre-line text-[clamp(15px,1.15vw,19px)] font-medium leading-[1.5]">
             {menu.description}
           </p>
-          <p className="mt-auto pt-9 text-[clamp(14px,1.1vw,18px)] font-semibold tracking-[0.025em] text-[#4a712e]">{menu.tagline}</p>
+          <p className="mt-6 text-[clamp(14px,1.1vw,18px)] font-semibold tracking-[0.025em] text-[#4a712e]">{menu.tagline}</p>
         </div>
 
-        <div className="grid grid-rows-2 gap-[clamp(24px,2.4vw,38px)]">
+        <div className="grid grid-rows-2 gap-[clamp(16px,1.5vw,24px)]">
           {[
             {
               id: 'ripple',
@@ -104,11 +104,11 @@ export default function OfferingsMegaMenuPanel({ links, content, isLoading = fal
               fallback: gulmoImage
             },
           ].map(({ id, label, href, image, logo, fallback }) => (
-            <Link key={id} to={href} onClick={onClose} className="grid min-h-[138px] grid-cols-[56.3%_1fr] overflow-hidden rounded-[3px] bg-white text-[#24383b] no-underline shadow-[0_2px_12px_rgb(0_0_0_/_24%)] transition-[box-shadow,color] duration-[250ms] ease-in-out hover:text-[#4a712e] hover:shadow-[0_4px_16px_rgb(0_0_0_/_28%)] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#6ca844] motion-reduce:transition-none">
+            <Link key={id} to={href} onClick={onClose} className="grid min-h-[132px] xl:min-h-[144px] grid-cols-[56.3%_1fr] overflow-hidden rounded-[3px] bg-white text-[#24383b] no-underline shadow-[0_2px_12px_rgb(0_0_0_/_24%)] transition-[box-shadow,color] duration-[250ms] ease-in-out hover:text-[#4a712e] hover:shadow-[0_4px_16px_rgb(0_0_0_/_28%)] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#6ca844] motion-reduce:transition-none">
               <div className="relative min-w-0 after:absolute after:inset-0 after:bg-[linear-gradient(110deg,transparent_35%,rgb(6_35_43_/_70%))]">
                 <FallbackImage image={image} fallback={fallback} className="absolute size-full object-cover" />
               </div>
-              <div className="flex min-w-0 items-center justify-center px-4 py-5 xl:px-6">
+              <div className="flex min-w-0 items-center justify-center px-4 py-3 xl:px-5">
                 <MenuCardLogo
                   logo={logo}
                   label={label}
@@ -118,7 +118,7 @@ export default function OfferingsMegaMenuPanel({ links, content, isLoading = fal
           ))}
         </div>
 
-        <div className="relative isolate flex flex-col justify-between gap-12 overflow-hidden rounded-[3px] bg-[#06232b] p-[clamp(28px,3.3vw,54px)] text-white lg:max-xl:p-7">
+        <div className="relative isolate flex flex-col justify-between gap-6 overflow-hidden rounded-[3px] bg-[#06232b] p-[clamp(20px,2.2vw,36px)] text-white lg:max-xl:p-5">
           <div className="absolute inset-0 -z-10" aria-hidden="true">
             <FallbackImage image={menu.prakriti.image} fallback={prakritiCardImage} className="size-full object-cover object-center brightness-[.58]" />
           </div>
@@ -131,13 +131,13 @@ export default function OfferingsMegaMenuPanel({ links, content, isLoading = fal
               <MenuCardLogo
                 logo={menu.prakriti.logo}
                 label={menu.prakriti.title}
-                className="block w-full max-w-[220px] h-[76px] object-contain object-left"
+                className="block w-full max-w-[190px] h-[64px] object-contain object-left"
                 fallbackClassName="font-semibold leading-[1.25]"
               />
             </Link>
             {/* <Link to={links.workshop} onClick={onClose} className="mt-[3px] text-[19px] font-light text-inherit no-underline transition-colors duration-[250ms] hover:text-[#a4cf86] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#6ca844] motion-reduce:transition-none">Workshop</Link> */}
           </div>
-          <p className="m-0 text-[clamp(18px,1.45vw,24px)] font-light leading-[1.4] tracking-[0.025em] text-[#d1dcdd]">{menu.prakriti.description}</p>
+          <p className="m-0 text-[clamp(16px,1.2vw,21px)] font-light leading-[1.45] tracking-[0.015em] text-[#d1dcdd]">{menu.prakriti.description}</p>
         </div>
       </div>
     </div>

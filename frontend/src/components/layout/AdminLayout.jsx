@@ -12,6 +12,7 @@ import apiClient from '../../api/client';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { toggleTheme } from '../../features/theme/themeSlice';
+import { SnowfallToggle } from '../../features/snowfall/SnowfallProvider';
 import { logoutUser } from '../../features/auth/authThunks';
 const AdminLayout = () => {
   const navigate = useNavigate();
@@ -408,6 +409,8 @@ const { hasPermission } = usePermission();
             </div>
             <div className="flex items-center gap-4">
               
+              {hasPermission('settings.manage') && <SnowfallToggle />}
+
               <button 
                 onClick={() => dispatch(toggleTheme())}
                 className="p-2 rounded-xl text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-blue-500/20 transition-colors cursor-pointer"

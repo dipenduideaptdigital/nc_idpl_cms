@@ -9,6 +9,7 @@ import SettingsLayout from './components/layout/SettingsLayout';
 import RequirePermission from './components/shared/RequirePermission';
 import MaintenancePage from './components/shared/MaintenancePage';
 import SmoothScroll from './animations/SmoothScroll';
+import SnowfallProvider from './features/snowfall/SnowfallProvider';
 import { normalizeKnowledgePath } from './utils/knowledgeRoutes';
 
 // Auth Pages
@@ -107,6 +108,7 @@ function App() {
 
   return (
     <HelmetProvider>
+      <SnowfallProvider>
       <BrowserRouter>
         <SmoothScroll />
         <Suspense fallback={<GlobalSuspenseFallback />}>
@@ -210,6 +212,7 @@ function App() {
           </Routes>
         </Suspense>
       </BrowserRouter>
+      </SnowfallProvider>
     </HelmetProvider>
   );
 }

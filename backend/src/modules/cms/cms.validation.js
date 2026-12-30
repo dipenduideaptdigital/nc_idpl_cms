@@ -1,5 +1,11 @@
 import { z } from "zod";
 
+export const snowfallSettingsSchema = z.object({
+  content: z.object({
+    enabled: z.boolean()
+  }).strict()
+}).strict();
+
 // General Settings Section
 export const generalSettingsSchema = z.object({
   content: z.object({

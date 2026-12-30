@@ -29,7 +29,9 @@ router.get("/section/:sectionKey", (req, res, next) => {
 }, ...privateRouting, getDynamicSectionController);
 
 router.put("/section/:sectionKey", (req, res, next) => {
-  if (req.params.sectionKey !== "contact_routing_settings") return next("route");
+  if (!["contact_routing_settings", "snowfall_settings"].includes(req.params.sectionKey)) {
+    return next("route");
+  }
   next();
 }, ...privateRouting, dynamicCmsValidator, updateDynamicSectionController);
 router.get("/section/:sectionKey", getDynamicSectionController);

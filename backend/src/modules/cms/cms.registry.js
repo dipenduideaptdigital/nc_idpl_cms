@@ -2,6 +2,7 @@ import {
   // ---- GLOBAL SETTINGS SCHEMAS ----
   generalSettingsSchema,
   cmsSettingsSchema,
+  snowfallSettingsSchema,
   whatsappSettingsSchema,
   globalGeneralSettingsSchema,
   footerSchema,
@@ -43,6 +44,7 @@ export const CMS_REGISTRY = {
   "homepage_general": generalSettingsSchema,
   "homepage_footer": footerSchema,
   "cms_settings": cmsSettingsSchema,
+  "snowfall_settings": snowfallSettingsSchema,
   "whatsapp_settings": whatsappSettingsSchema,
   "global_general_settings": globalGeneralSettingsSchema,
   "contact_routing_settings": contactRoutingSettingsSchema,

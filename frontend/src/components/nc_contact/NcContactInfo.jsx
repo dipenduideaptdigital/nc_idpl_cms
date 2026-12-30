@@ -229,7 +229,7 @@ const NcContactInfo = ({ data }) => {
                   <button
                     type="submit"
                     disabled={formStatus.state === 'submitting' || !schema}
-                    className="bg-black hover:bg-zinc-800 text-white font-semibold text-[11px] tracking-wider uppercase px-7 py-3 rounded-full transition-all duration-300 shadow-sm cursor-pointer disabled:opacity-50 inline-flex items-center gap-2"
+                    className="font-kanit inline-flex items-center justify-center gap-2 bg-[#7BA641] hover:bg-[#6b9337] text-white font-medium text-xs tracking-wider px-6 py-2.5 rounded-sm shadow-md transition-all duration-300 hover:shadow-[0_0_15px_rgba(123,166,65,0.4)] uppercase cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {formStatus.state === 'submitting' ? (
                       <>

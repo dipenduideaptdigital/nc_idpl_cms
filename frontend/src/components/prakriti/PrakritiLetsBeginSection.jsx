@@ -54,7 +54,7 @@ const PrakritiLetsBeginSection = ({ data }) => {
           <div className="md:col-span-6 relative w-full max-w-[360px] xs:max-w-[420px] sm:max-w-[500px] md:max-w-none mx-auto md:ml-0">
             <div className="relative flex justify-start md:justify-end pb-8 sm:pb-12 md:pb-16 pr-4 sm:pr-8 md:pr-10">
               
-              <div className="w-[66%] sm:w-[300px] md:w-[270px] lg:w-[340px] xl:w-[380px] h-[230px] xs:h-[280px] sm:h-[370px] md:h-[330px] lg:h-[405px] xl:h-[450px] rounded-sm overflow-hidden shadow-xl bg-zinc-100 transition-transform duration-500 hover:scale-[1.01]">
+              <div className="w-[66%] sm:w-[300px] md:w-[270px] lg:w-[340px] xl:w-[380px] h-[230px] xs:h-[280px] sm:h-[370px] md:h-[330px] lg:h-[405px] xl:h-[450px] rounded-sm overflow-hidden bg-zinc-100 transition-transform duration-500 hover:scale-[1.01]">
                 <img
                   src={imageMainSrc}
                   alt="Prakriti Lab Showcase 1"
@@ -62,7 +62,7 @@ const PrakritiLetsBeginSection = ({ data }) => {
                 />
               </div>
 
-              <div className="absolute bottom-0 right-0 sm:right-2 w-[54%] sm:w-[220px] md:w-[240px] lg:w-[280px] h-[170px] xs:h-[210px] sm:h-[250px] md:h-[270px] lg:h-[300px] rounded-sm overflow-hidden shadow-2xl bg-zinc-100 z-10 border-4 border-white transition-transform duration-500 hover:scale-[1.02]">
+              <div className="absolute bottom-0 right-0 sm:right-2 w-[54%] sm:w-[220px] md:w-[240px] lg:w-[280px] h-[170px] xs:h-[210px] sm:h-[250px] md:h-[270px] lg:h-[300px] rounded-sm overflow-hidden bg-zinc-100 z-10 transition-transform duration-500 hover:scale-[1.02]">
                 <img
                   src={imageOverlaySrc}
                   alt="Prakriti Lab Showcase 2"
