@@ -46,7 +46,7 @@ const LeadChart = () => {
   const { line, fill } = generateChartPath(chartData);
 
   return (
-    <div className="bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200/80 dark:border-zinc-800 shadow-sm p-6 flex flex-col relative overflow-hidden h-full min-h-[300px] transition-colors duration-300">
+    <div className="bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200/80 dark:border-zinc-800 shadow-sm p-6 flex flex-col relative isolate overflow-hidden h-full min-h-[300px] transition-colors duration-300">
       <div className="flex justify-between items-center mb-8 z-20 relative">
         <div>
           <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-100 transition-colors">Lead Generation</h2>

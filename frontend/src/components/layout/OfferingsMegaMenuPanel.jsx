@@ -121,7 +121,7 @@ export default function OfferingsMegaMenuPanel({ links, content, isLoading = fal
         <Link
             to={safePath(menu.prakriti.href, links.prakriti)}
             onClick={onClose}
-            className="relative isolate flex flex-col justify-between gap-6 overflow-hidden rounded-[3px] bg-[#06232b] p-[clamp(20px,2.2vw,36px)] text-white lg:max-xl:p-5 no-underline cursor-pointer transition-colors duration-[250ms] hover:text-[#a4cf86] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#6ca844] motion-reduce:transition-none"
+            className="relative isolate flex flex-col justify-start gap-6 overflow-hidden rounded-[3px] bg-[#06232b] p-[clamp(20px,2.2vw,36px)] text-white lg:max-xl:p-5 no-underline cursor-pointer transition-colors duration-[250ms] hover:text-[#a4cf86] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#6ca844] motion-reduce:transition-none"
           >
             <div className="absolute inset-0 -z-10 pointer-events-none" aria-hidden="true">
               <FallbackImage

@@ -1,6 +1,22 @@
 import apiClient from './client';
 
 export const adminDynamicFormsApi = {
+  getLeadNotificationCount: async (signal) => {
+    const response = await apiClient.get('/admin/dynamic-forms/lead-notifications', {
+      signal,
+      timeout: 10000
+    });
+    return response.data;
+  },
+
+  openLeadNotifications: async (signal) => {
+    const response = await apiClient.post('/admin/dynamic-forms/lead-notifications/read', {}, {
+      signal,
+      timeout: 10000
+    });
+    return response.data;
+  },
+
   createForm: async (payload) => {
     const response = await apiClient.post('/admin/dynamic-forms', payload);
     return response.data;

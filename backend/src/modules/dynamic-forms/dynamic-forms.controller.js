@@ -72,6 +72,18 @@ export const submitPublicFormController = asyncHandler(async (req, res) => {
 });
 
 // SUBMISSION MANAGEMENT CONTROLLERS
+
+export const getLeadNotificationCountController = asyncHandler(async (req, res) => {
+  const data = await formService.getLeadNotificationCount(req.user.id);
+  res.set("Cache-Control", "no-store");
+  sendResponse({ res, statusCode: StatusCodes.OK, data });
+});
+
+export const openLeadNotificationsController = asyncHandler(async (req, res) => {
+  const data = await formService.openLeadNotifications(req.user.id);
+  res.set("Cache-Control", "no-store");
+  sendResponse({ res, statusCode: StatusCodes.OK, data });
+});
 export const getFormSubmissionsController = asyncHandler(async (req, res) => {
   const submissions = await formService.getFormSubmissions(req.params.id, req.query);
   sendResponse({ res, statusCode: StatusCodes.OK, data: submissions });

@@ -189,7 +189,65 @@ export const submitPublicForm = async (slug, payload, ipAddress, fingerprint, us
   };
 };
 
-// SUBMISSION MANAGEMENT SERVICES 
+// SUBMISSION MANAGEMENT SERVICES
+
+const notificationLeadFilter = {
+  deletedAt: null,
+  form: { is: { deletedAt: null } }
+};
+
+export const getLeadNotificationCount = async (userId, db = prisma) => {
+  const user = await db.user.findUnique({
+    where: { id: userId },
+    select: { leadNotificationsSeenAt: true }
+  });
+
+  if (!user) {
+    throw new AppError("Account not found.", StatusCodes.NOT_FOUND);
+  }
+
+  const unreadCount = await db.formSubmission.count({
+    where: {
+      ...notificationLeadFilter,
+      createdAt: { gte: user.leadNotificationsSeenAt }
+    }
+  });
+
+  return { unreadCount };
+};
+
+export const openLeadNotifications = async (userId, db = prisma) => {
+  return db.$transaction(async (tx) => {
+    // Use the database clock, which also timestamps form submissions.
+    const [row] = await tx.$queryRaw`SELECT CURRENT_TIMESTAMP(3) AS cutoff`;
+    const cutoff = row.cutoff;
+
+    const items = await tx.formSubmission.findMany({
+      where: {
+        ...notificationLeadFilter,
+        createdAt: { lt: cutoff }
+      },
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+      take: 10,
+      select: {
+        id: true,
+        formId: true,
+        createdAt: true,
+        form: { select: { title: true } }
+      }
+    });
+
+    await tx.user.updateMany({
+      where: {
+        id: userId,
+        leadNotificationsSeenAt: { lt: cutoff }
+      },
+      data: { leadNotificationsSeenAt: cutoff }
+    });
+
+    return { unreadCount: 0, items };
+  });
+}; 
 export const getFormSubmissions = async (formId, query) => {
   const { status, limit = 15 } = query;
   

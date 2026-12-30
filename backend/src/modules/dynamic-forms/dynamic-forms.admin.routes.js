@@ -11,6 +11,18 @@ const router = Router();
 
 router.use(authenticate, authorizeSystemRoles("SUPER_ADMIN", "ADMIN"));
 
+router.get(
+  "/lead-notifications",
+  requirePermission("form.submission.view"),
+  controller.getLeadNotificationCountController
+);
+
+router.post(
+  "/lead-notifications/read",
+  requirePermission("form.submission.view"),
+  controller.openLeadNotificationsController
+);
+
 // Create a new dynamic form
 router.post(
   "/",
