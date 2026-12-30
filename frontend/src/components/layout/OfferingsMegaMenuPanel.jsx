@@ -122,21 +122,32 @@ export default function OfferingsMegaMenuPanel({ links, content, isLoading = fal
           <div className="absolute inset-0 -z-10" aria-hidden="true">
             <FallbackImage image={menu.prakriti.image} fallback={prakritiCardImage} className="size-full object-cover object-center brightness-[.58]" />
           </div>
-          <div className="flex flex-col items-start">
-            <Link
-              to={safePath(menu.prakriti.href, links.prakriti)}
-              onClick={onClose}
-              className="block w-full text-[clamp(25px,2vw,34px)] font-semibold leading-[1.25] text-inherit no-underline transition-colors duration-[250ms] hover:text-[#a4cf86] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#6ca844] motion-reduce:transition-none"
-            >
+          <Link
+            to={safePath(menu.prakriti.href, links.prakriti)}
+            onClick={onClose}
+            className="relative isolate flex flex-col justify-between gap-6 overflow-hidden rounded-[3px] bg-[#06232b] p-[clamp(20px,2.2vw,36px)] text-white lg:max-xl:p-5 no-underline cursor-pointer transition-colors duration-[250ms] hover:text-[#a4cf86] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#6ca844] motion-reduce:transition-none"
+          >
+            <div className="absolute inset-0 -z-10 pointer-events-none" aria-hidden="true">
+              <FallbackImage
+                image={menu.prakriti.image}
+                fallback={prakritiCardImage}
+                className="size-full object-cover object-center brightness-[.58]"
+              />
+            </div>
+
+            <div className="flex flex-col items-start w-full text-[clamp(25px,2vw,34px)] font-semibold leading-[1.25]">
               <MenuCardLogo
                 logo={menu.prakriti.logo}
                 label={menu.prakriti.title}
                 className="block w-full max-w-[190px] h-[64px] object-contain object-left"
                 fallbackClassName="font-semibold leading-[1.25]"
               />
-            </Link>
-            {/* <Link to={links.workshop} onClick={onClose} className="mt-[3px] text-[19px] font-light text-inherit no-underline transition-colors duration-[250ms] hover:text-[#a4cf86] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#6ca844] motion-reduce:transition-none">Workshop</Link> */}
-          </div>
+            </div>
+
+            <p className="m-0 text-[clamp(16px,1.2vw,21px)] font-light leading-[1.45] tracking-[0.015em] text-[#d1dcdd]">
+              {menu.prakriti.description}
+            </p>
+          </Link>
           <p className="m-0 text-[clamp(16px,1.2vw,21px)] font-light leading-[1.45] tracking-[0.015em] text-[#d1dcdd]">{menu.prakriti.description}</p>
         </div>
       </div>
