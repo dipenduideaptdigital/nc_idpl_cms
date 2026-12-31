@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { resolveAssetUrl } from '../../utils/assetResolver';
-import { mergeMegaMenu } from '../../config/offeringsMegaMenu';
+import { mergeMegaMenu, megaMenuDescriptionHtml } from '../../config/offeringsMegaMenu';
 import { Link } from 'react-router-dom';
 import rippleImage from '../../assets/nc_home/aqua2.png';
 import gulmoImage from '../../assets/nc_mandala/gulmo_tank.png';
@@ -42,7 +42,7 @@ function MenuCardLogo({
     />
   );
 }
-
+const descriptionClass = "min-w-0 w-full break-words [&_p]:m-0 [&_p+p]:mt-2 [&_ul]:list-disc [&_ol]:list-decimal [&_ul]:pl-5 [&_ol]:pl-5 [&_strong]:font-semibold [&_a]:underline [&_h1]:font-semibold [&_h1]:text-[1.2em] [&_h2]:font-semibold [&_h2]:text-[1.1em] [&_blockquote]:border-l-2 [&_blockquote]:pl-3 [&_table]:w-full [&_table]:table-fixed [&_td]:border [&_th]:border [&_td]:p-1 [&_th]:p-1 [&_pre]:whitespace-pre-wrap";
 const safePath = (value, fallback) => /^\/(?![/\\])[^\\\s]*$/.test(value || '') ? value : fallback;
 
 export default function OfferingsMegaMenuPanel({ links, content, isLoading = false, onClose, onMouseEnter, onMouseLeave }) {
@@ -79,9 +79,10 @@ export default function OfferingsMegaMenuPanel({ links, content, isLoading = fal
           <span className="h-[5px] w-[86px] bg-[#6ca844]" aria-hidden="true" />
           <p className="mb-4 mt-6 text-base font-medium lg:max-xl:mb-3 lg:max-xl:mt-5">{menu.label}</p>
           <h2 className="m-0 text-[clamp(24px,2vw,34px)] font-normal leading-[1.28] text-[#363636] lg:max-xl:text-[24px]"><strong className="font-semibold">{menu.headingLine1}</strong><br />{menu.headingLine2}</h2>
-          <p className="mt-5 whitespace-pre-line text-[clamp(15px,1.15vw,19px)] font-medium leading-[1.5]">
-            {menu.description}
-          </p>
+          <div
+            className={`mt-5 text-[clamp(15px,1.15vw,19px)] font-medium leading-[1.5] ${descriptionClass}`}
+            dangerouslySetInnerHTML={{ __html: megaMenuDescriptionHtml(menu.description) }}
+          />
           <p className="mt-6 text-[clamp(14px,1.1vw,18px)] font-semibold tracking-[0.025em] text-[#4a712e]">{menu.tagline}</p>
         </div>
 
@@ -140,9 +141,12 @@ export default function OfferingsMegaMenuPanel({ links, content, isLoading = fal
               />
             </div>
 
-            <p className="m-0 text-[clamp(16px,1.2vw,21px)] font-light leading-[1.45] tracking-[0.015em] text-[#d1dcdd]">
-              {menu.prakriti.description}
-            </p>
+            <div
+              className={`m-0 text-[clamp(16px,1.2vw,21px)] font-light leading-[1.45] tracking-[0.015em] text-[#d1dcdd] ${descriptionClass}`}
+              dangerouslySetInnerHTML={{
+                __html: megaMenuDescriptionHtml(menu.prakriti.description, { allowLinks: false })
+              }}
+            />
           </Link>
       </div>
     </div>

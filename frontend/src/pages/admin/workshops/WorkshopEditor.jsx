@@ -7,6 +7,10 @@ import { pagesApi } from '../../../api/pages';
 import { usePermission } from '../../../hooks/usePermission';
 import { ncPuckConfig } from '../../../config/ncPuck.config';
 import ImageField from '../../../components/admin/ImageField';
+import {
+  getWorkshopHighlights,
+  WORKSHOP_HIGHLIGHT_ICON_OPTIONS,
+} from '../../../components/workshop/WorkshopDetailsSection';
 import { WORKSHOP_GALLERY_SIZES } from '../../../config/workshopGallery.config';
 import TipTapEditor from '../../../components/admin/TipTapEditor';
 import { formatWorkshopDates, workshopDateError } from '../../../utils/workshopSchedule';
@@ -86,6 +90,8 @@ export default function WorkshopEditor() {
     detailsSubtitle: 'AN ALL-INCLUSIVE WORKSHOP EXPERIENCE',
     detailsDescription:
       "<p>At Naturecube, we take students from schools and colleges on extensive field tours to natural surroundings and nature reserves, teaching them about nature, conservation, and ecosystem functions. Using both outdoor environments and our gallery's aquariums and terrariums as models.</p>",
+    highlightsTitle: 'HIGHLIGHTS',
+    highlights: getWorkshopHighlights(),
     option1Title: 'DOOA GLASS POT MARU 95',
     option1Items: [...DEFAULT_OPT_1],
     option2Title: 'EXTRA CLEAR CUSTOM TANK',
@@ -144,6 +150,8 @@ export default function WorkshopEditor() {
         buttonText: details.buttonText || 'BOOK NOW',
         detailsSubtitle: details.detailsSubtitle || 'AN ALL-INCLUSIVE WORKSHOP EXPERIENCE',
         detailsDescription: details.detailsDescription || prev.detailsDescription,
+        highlightsTitle: typeof details.highlightsTitle === 'string' ? details.highlightsTitle : 'HIGHLIGHTS',
+        highlights: getWorkshopHighlights(details.highlights),
         option1Title: details.option1Title || 'DOOA GLASS POT MARU 95',
         option1Items:
           Array.isArray(details.option1Items) && details.option1Items.length > 0
@@ -172,6 +180,15 @@ export default function WorkshopEditor() {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleHighlightChange = (index, field, value) => {
+    setFormData((prev) => ({
+      ...prev,
+      highlights: prev.highlights.map((item, i) =>
+        i === index ? { ...item, [field]: value } : item
+      ),
+    }));
   };
 
   const handleLivingArtChange = (field, value) => {
@@ -226,6 +243,8 @@ export default function WorkshopEditor() {
               buttonText: stateData.buttonText,
               detailsSubtitle: stateData.detailsSubtitle,
               detailsDescription: stateData.detailsDescription,
+              highlightsTitle: stateData.highlightsTitle,
+              highlights: getWorkshopHighlights(stateData.highlights),
               option1Title: stateData.option1Title,
               option1Items: (stateData.option1Items || []).filter(Boolean),
               option2Title: stateData.option2Title,
@@ -321,6 +340,8 @@ export default function WorkshopEditor() {
           buttonText: formData.buttonText,
           detailsSubtitle: formData.detailsSubtitle,
           detailsDescription: formData.detailsDescription,
+          highlightsTitle: formData.highlightsTitle,
+          highlights: formData.highlights,
           option1Title: formData.option1Title,
           option1Items: formData.option1Items.map((item) => ({ item })),
           option2Title: formData.option2Title,
@@ -369,6 +390,10 @@ export default function WorkshopEditor() {
       buttonText: detailProps.buttonText ?? formData.buttonText,
       detailsSubtitle: detailProps.detailsSubtitle ?? formData.detailsSubtitle,
       detailsDescription: detailProps.detailsDescription ?? formData.detailsDescription,
+      highlightsTitle: detailProps.highlightsTitle ?? formData.highlightsTitle,
+      highlights: Array.isArray(detailProps.highlights)
+        ? getWorkshopHighlights(detailProps.highlights)
+        : formData.highlights,
       option1Title: detailProps.option1Title ?? formData.option1Title,
       option1Items: Array.isArray(detailProps.option1Items)
         ? detailProps.option1Items.map((x) => (typeof x === 'string' ? x : x.item || ''))
@@ -703,6 +728,88 @@ export default function WorkshopEditor() {
               onChange={(val) => setFormData((p) => ({ ...p, detailsDescription: val }))}
             />
           </div>
+        </div>
+
+        <div className="space-y-4 pt-4 border-t border-zinc-200 dark:border-blue-500/20">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-[15px] font-semibold text-zinc-900 dark:text-zinc-100">Highlights</h3>
+            <button
+              type="button"
+              onClick={() => setFormData((prev) => ({
+                ...prev,
+                highlights: [...prev.highlights, { title: '', preset: 'none', icon: '' }],
+              }))}
+              className="text-[13px] font-medium text-blue-600 dark:text-blue-400 flex items-center gap-1 cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" /> Add Highlight
+            </button>
+          </div>
+
+          <div>
+            <label className={labelClass}>Highlights Heading</label>
+            <input
+              type="text"
+              name="highlightsTitle"
+              value={formData.highlightsTitle}
+              onChange={handleChange}
+              className={fieldClass}
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            {formData.highlights.map((item, idx) => (
+              <div key={idx} className="p-3 border border-zinc-200 dark:border-blue-500/25 rounded-md space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className={labelClass}>Highlight {idx + 1}</span>
+                  <button
+                    type="button"
+                    aria-label={`Remove highlight ${idx + 1}`}
+                    onClick={() => setFormData((prev) => ({
+                      ...prev,
+                      highlights: prev.highlights.filter((_, i) => i !== idx),
+                    }))}
+                    className="p-2 text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 cursor-pointer"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+                <div>
+                  <label className={labelClass}>Highlight Text</label>
+                  <input
+                    type="text"
+                    value={item.title}
+                    onChange={(e) => handleHighlightChange(idx, 'title', e.target.value)}
+                    placeholder="e.g. Knowledge Session"
+                    className={fieldClass}
+                  />
+                </div>
+                <div>
+                  <label className={labelClass}>Built-in Icon</label>
+                  <select
+                    value={item.preset}
+                    onChange={(e) => handleHighlightChange(idx, 'preset', e.target.value)}
+                    className={fieldClass}
+                  >
+                    {WORKSHOP_HIGHLIGHT_ICON_OPTIONS.map((option) => (
+                      <option key={option.value} value={option.value}>{option.label}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <span className={labelClass}>Custom Icon (Optional)</span>
+                  <ImageField
+                    value={item.icon}
+                    onChange={(url) => handleHighlightChange(idx, 'icon', url)}
+                  />
+                  <p className="mt-1 text-xs text-zinc-500">Overrides the built-in icon.</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            Remove all highlights to hide this section on the public page.
+          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-zinc-200 dark:border-blue-500/20">

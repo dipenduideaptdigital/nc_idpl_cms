@@ -1,21 +1,23 @@
-
 import React, { useEffect, useState } from 'react';
 import {
   Save,
   Loader2,
-  RotateCcw,
+  ChevronDown,
   CheckCircle,
   AlertCircle,
 } from 'lucide-react';
 
 import apiClient from '../../api/client';
 import ImageField from '../../components/admin/ImageField';
+import TipTapEditor from '../../components/admin/TipTapEditor';
 import { usePermission } from '../../hooks/usePermission';
 
 import {
   DEFAULT_MEGA_MENU,
   MEGA_MENU_KEY,
   mergeMegaMenu,
+  megaMenuDescriptionHtml,
+  MEGA_MENU_DESCRIPTION_MAX_LENGTH,
 } from '../../config/offeringsMegaMenu';
 
 const inputClass =
@@ -41,7 +43,6 @@ const Field = ({
   label,
   value,
   onChange,
-  multiline = false,
   maxLength = 200,
   placeholder = '',
 }) => {
@@ -49,34 +50,42 @@ const Field = ({
     <label className="block">
       <span className={labelClass}>{label}</span>
 
-      {multiline ? (
-        <textarea
-          className={`${inputClass} resize-y`}
-          rows={3}
-          value={value || ''}
-          onChange={(e) => onChange(e.target.value)}
-          maxLength={maxLength}
-          placeholder={placeholder}
-        />
-      ) : (
-        <input
-          type="text"
-          className={inputClass}
-          value={value || ''}
-          onChange={(e) => onChange(e.target.value)}
-          maxLength={maxLength}
-          placeholder={placeholder}
-        />
-      )}
+      <input
+        type="text"
+        className={inputClass}
+        value={value || ''}
+        onChange={(e) => onChange(e.target.value)}
+        maxLength={maxLength}
+        placeholder={placeholder}
+      />
     </label>
   );
 };
+
+const withDescriptionHtml = (content) => {
+  const menu = mergeMegaMenu(content);
+  return {
+    ...menu,
+    description: megaMenuDescriptionHtml(menu.description),
+    prakriti: {
+      ...menu.prakriti,
+      description: megaMenuDescriptionHtml(menu.prakriti.description),
+    },
+  };
+};
+
+const DescriptionField = ({ value, onChange, label }) => (
+  <div className="min-w-0 space-y-1.5">
+    <p className={labelClass}>{label}</p>
+    <TipTapEditor value={value} onChange={onChange} />
+  </div>
+);
 
 const MegaMenuCustomization = () => {
   const { hasPermission } = usePermission();
   const allowed = hasPermission('page.edit');
 
-  const [data, setData] = useState(DEFAULT_MEGA_MENU);
+  const [data, setData] = useState(() => withDescriptionHtml(DEFAULT_MEGA_MENU));
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -102,7 +111,7 @@ const MegaMenuCustomization = () => {
 
         if (!controller.signal.aborted) {
           setData(
-            mergeMegaMenu(res.data?.data?.content)
+            withDescriptionHtml(res.data?.data?.content)
           );
         }
       } catch (error) {
@@ -150,17 +159,30 @@ const MegaMenuCustomization = () => {
     }));
   };
 
-  // Reset form to default content
-  const handleReset = () => {
-    setData(DEFAULT_MEGA_MENU);
-    setMessage(null);
-  };
-
-  // Save mega menu settings
   const handleSave = async (e) => {
     e.preventDefault();
 
     if (!allowed || loading || loadFailed || saving) {
+      return;
+    }
+
+    const payload = {
+      ...data,
+      description: megaMenuDescriptionHtml(data.description),
+      prakriti: {
+        ...data.prakriti,
+        description: megaMenuDescriptionHtml(data.prakriti.description),
+      },
+    };
+
+    if (
+      payload.description.length > MEGA_MENU_DESCRIPTION_MAX_LENGTH ||
+      payload.prakriti.description.length > MEGA_MENU_DESCRIPTION_MAX_LENGTH
+    ) {
+      setMessage({
+        type: 'error',
+        text: 'One of the descriptions is too long. Please shorten it before saving.',
+      });
       return;
     }
 
@@ -170,12 +192,18 @@ const MegaMenuCustomization = () => {
     try {
       const res = await apiClient.put(
         `/cms/section/${MEGA_MENU_KEY}`,
-        { content: data }
+        { content: payload }
       );
 
-      setData(
-        mergeMegaMenu(res.data?.data?.content || data)
-      );
+      const saved = mergeMegaMenu(res.data?.data?.content || payload);
+      setData((prev) => ({
+        ...saved,
+        description: prev.description,
+        prakriti: {
+          ...saved.prakriti,
+          description: prev.prakriti.description,
+        },
+      }));
 
       setMessage({
         type: 'success',
@@ -224,16 +252,6 @@ const MegaMenuCustomization = () => {
         </div>
 
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={handleReset}
-            disabled={isDisabled}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 rounded-xl text-sm font-medium hover:bg-zinc-50 dark:hover:bg-blue-500/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <RotateCcw className="w-4 h-4" />
-            Reset Defaults
-          </button>
-
           <button
             type="submit"
             disabled={isDisabled}
@@ -287,45 +305,44 @@ const MegaMenuCustomization = () => {
       ) : !loadFailed ? (
         <fieldset
           disabled={saving}
+          inert={saving ? '' : undefined}
           className="min-w-0 disabled:opacity-75"
         >
           <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-sm transition-colors duration-300">
 
             {/* General Content */}
-            <section className="p-5 space-y-4">
-              <div className="border-b border-zinc-100 dark:border-zinc-800 pb-3">
-                <h2 className="text-lg font-bold text-zinc-800 dark:text-zinc-100">
-                  General Content
-                </h2>
+            <details open className="group/general">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 rounded-t-2xl hover:bg-zinc-50 dark:hover:bg-zinc-800/40 focus-visible:outline-2 focus-visible:outline-blue-500 [&::-webkit-details-marker]:hidden">
+                <div>
+                  <h2 className="text-lg font-bold text-zinc-800 dark:text-zinc-100">
+                    General Content
+                  </h2>
+                  <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+                    Manage the content displayed on the left side of the menu.
+                  </p>
+                </div>
+                <ChevronDown className="h-5 w-5 shrink-0 text-zinc-500 transition-transform group-open/general:rotate-180" />
+              </summary>
 
-                <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
-                  Manage the content displayed on the left side of the menu.
-                </p>
+              <div className="p-5 pt-4 space-y-4 border-t border-zinc-100 dark:border-zinc-800">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {textFields.map(({ key, label }) => (
+                    <Field
+                      key={key}
+                      label={label}
+                      value={data[key]}
+                      onChange={(value) => handleChange(key, value)}
+                    />
+                  ))}
+                </div>
+
+                <DescriptionField
+                  label="Description"
+                  value={data.description}
+                  onChange={(value) => handleChange('description', value)}
+                />
               </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {textFields.map(({ key, label }) => (
-                  <Field
-                    key={key}
-                    label={label}
-                    value={data[key]}
-                    onChange={(value) =>
-                      handleChange(key, value)
-                    }
-                  />
-                ))}
-              </div>
-
-              <Field
-                label="Description"
-                value={data.description}
-                onChange={(value) =>
-                  handleChange('description', value)
-                }
-                multiline
-                maxLength={1000}
-              />
-            </section>
+            </details>
 
             {/* Menu Items */}
             <section className="p-5 border-t border-zinc-200 dark:border-zinc-800">
@@ -339,17 +356,20 @@ const MegaMenuCustomization = () => {
                 </p>
               </div>
 
-              <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
+              <div className="mt-4 space-y-3">
                 {menuCards.map(({ key, label }) => (
-                  <div
+                  <details
                     key={key}
-                    className="py-5 last:pb-0"
+                    className="group/card rounded-xl border border-zinc-200 dark:border-zinc-800"
                   >
-                    <h3 className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 mb-3">
-                      {label}
-                    </h3>
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 rounded-xl hover:bg-zinc-50 dark:hover:bg-zinc-800/40 focus-visible:outline-2 focus-visible:outline-blue-500 [&::-webkit-details-marker]:hidden">
+                      <h3 className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+                        {label}
+                      </h3>
+                      <ChevronDown className="h-4 w-4 shrink-0 text-zinc-500 transition-transform group-open/card:rotate-180" />
+                    </summary>
 
-                    <div className="grid grid-cols-1 md:grid-cols-[240px_minmax(0,1fr)] gap-5">
+                    <div className="p-4 border-t border-zinc-200 dark:border-zinc-800 grid grid-cols-1 md:grid-cols-[240px_minmax(0,1fr)] gap-5">
 
                       {/* Image Field */}
                       <div className="w-full max-w-[320px]">
@@ -402,24 +422,24 @@ const MegaMenuCustomization = () => {
                           placeholder="Leave empty for automatic page link"
                         />
 
-                        {key === 'prakriti' && (
-                          <Field
+                      </div>
+
+                      {key === 'prakriti' && (
+                        <div className="md:col-span-2 min-w-0">
+                          <DescriptionField
                             label="Description"
                             value={data[key].description}
                             onChange={(value) =>
-                              handleCardChange(
-                                key,
-                                'description',
-                                value
-                              )
+                              handleCardChange(key, 'description', value)
                             }
-                            multiline
-                            maxLength={1000}
                           />
-                        )}
-                      </div>
+                          <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
+                            The whole card uses its destination path. Links in this description are displayed as text.
+                          </p>
+                        </div>
+                      )}
                     </div>
-                  </div>
+                  </details>
                 ))}
               </div>
             </section>

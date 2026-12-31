@@ -2,6 +2,37 @@ import React from 'react';
 import knowledgeIcon from '../../assets/nc_logo/knowledge.png';
 import demoIcon from '../../assets/nc_logo/demo.png';
 import handsIcon from '../../assets/nc_logo/hands.png';
+import { resolveAssetUrl } from '../../utils/assetResolver';
+
+export const WORKSHOP_HIGHLIGHT_ICON_OPTIONS = [
+  { label: 'None', value: 'none' },
+  { label: 'Knowledge', value: 'knowledge' },
+  { label: 'Demo', value: 'demo' },
+  { label: 'Hands-on', value: 'hands' },
+];
+
+const WORKSHOP_HIGHLIGHT_ICONS = {
+  knowledge: knowledgeIcon,
+  demo: demoIcon,
+  hands: handsIcon,
+};
+
+const DEFAULT_WORKSHOP_HIGHLIGHTS = [
+  { title: 'Knowledge Session', preset: 'knowledge', icon: '' },
+  { title: 'Demo Session', preset: 'demo', icon: '' },
+  { title: 'Hands-on-Experience', preset: 'hands', icon: '' },
+];
+
+export const getWorkshopHighlights = (items) =>
+  (Array.isArray(items) ? items : DEFAULT_WORKSHOP_HIGHLIGHTS)
+    .filter((item) => item && typeof item === 'object')
+    .map((item) => ({
+      title: typeof item.title === 'string' ? item.title : '',
+      preset: WORKSHOP_HIGHLIGHT_ICON_OPTIONS.some((option) => option.value === item.preset)
+        ? item.preset
+        : 'none',
+      icon: typeof item.icon === 'string' ? item.icon : '',
+    }));
 
 const WorkshopDetailsSection = ({ data }) => {
   const handleBookNow = () => {
@@ -57,6 +88,11 @@ const WorkshopDetailsSection = ({ data }) => {
   const rawOpt2 = Array.isArray(data?.option2Items) && data.option2Items.length > 0 ? data.option2Items : defaultOpt2;
   
   const option2Items = rawOpt2.map(extractText);
+
+  const highlightsTitle = typeof data?.highlightsTitle === 'string'
+    ? data.highlightsTitle
+    : 'HIGHLIGHTS';
+  const highlights = getWorkshopHighlights(data?.highlights).filter((item) => item.title.trim());
 
   return (
     <section className="w-full bg-[#FAFAF7] text-zinc-900 py-10 sm:py-16 lg:py-24 px-4 sm:px-8 lg:px-20 xl:px-24 select-none font-kanit">
@@ -128,36 +164,33 @@ const WorkshopDetailsSection = ({ data }) => {
               />
             </div>
 
-            <div>
-              <h2 className="text-[#6A6A6A] font-kanit font-medium text-xs sm:text-base tracking-wider uppercase mb-4 sm:mb-6">
-                HIGHLIGHTS
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3 sm:gap-5 lg:gap-0 lg:space-y-6">
-                
-                <div className="flex items-center sm:flex-col lg:flex-row text-left sm:text-center lg:text-left gap-4 lg:gap-5 p-4 sm:p-5 lg:p-0 bg-white lg:bg-transparent rounded-xl lg:rounded-none border border-zinc-200/60 lg:border-0 shadow-2xs lg:shadow-none transition-all duration-300">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 flex-shrink-0 flex items-center justify-center">
-                    <img src={knowledgeIcon} alt="Knowledge Session" className="w-full h-full object-contain" />
-                  </div>
-                  <span className="text-[#0C1A22] font-kanit font-medium text-base sm:text-lg lg:text-xl tracking-wide">Knowledge Session</span>
-                </div>
+            {highlights.length > 0 && (
+              <div>
+                {highlightsTitle.trim() && (
+                  <h2 className="text-[#6A6A6A] font-kanit font-medium text-xs sm:text-base tracking-wider uppercase mb-4 sm:mb-6">
+                    {highlightsTitle}
+                  </h2>
+                )}
+                <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3 sm:gap-5 lg:gap-0 lg:space-y-6">
+                  {highlights.map((item, index) => {
+                    const iconSrc = item.icon
+                      ? resolveAssetUrl(item.icon)
+                      : WORKSHOP_HIGHLIGHT_ICONS[item.preset];
 
-                {/* Demo Session */}
-                <div className="flex items-center sm:flex-col lg:flex-row text-left sm:text-center lg:text-left gap-4 lg:gap-5 p-4 sm:p-5 lg:p-0 bg-white lg:bg-transparent rounded-xl lg:rounded-none border border-zinc-200/60 lg:border-0 shadow-2xs lg:shadow-none transition-all duration-300">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 flex-shrink-0 flex items-center justify-center">
-                    <img src={demoIcon} alt="Demo Session" className="w-full h-full object-contain" />
-                  </div>
-                  <span className="text-[#0C1A22] font-kanit font-medium text-base sm:text-lg lg:text-xl tracking-wide">Demo Session</span>
-                </div>
-
-                {/* Hands-on Experience */}
-                <div className="flex items-center sm:flex-col lg:flex-row text-left sm:text-center lg:text-left gap-4 lg:gap-5 p-4 sm:p-5 lg:p-0 bg-white lg:bg-transparent rounded-xl lg:rounded-none border border-zinc-200/60 lg:border-0 shadow-2xs lg:shadow-none transition-all duration-300">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 flex-shrink-0 flex items-center justify-center">
-                    <img src={handsIcon} alt="Hands-on-Experience" className="w-full h-full object-contain" />
-                  </div>
-                  <span className="text-[#0C1A22] font-kanit font-medium text-base sm:text-lg lg:text-xl tracking-wide">Hands-on-Experience</span>
+                    return (
+                      <div key={index} className="flex items-center sm:flex-col lg:flex-row text-left sm:text-center lg:text-left gap-4 lg:gap-5 p-4 sm:p-5 lg:p-0 bg-white lg:bg-transparent rounded-xl lg:rounded-none border border-zinc-200/60 lg:border-0 shadow-2xs lg:shadow-none transition-all duration-300">
+                        {iconSrc && (
+                          <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 flex-shrink-0 flex items-center justify-center">
+                            <img src={iconSrc} alt="" className="w-full h-full object-contain" />
+                          </div>
+                        )}
+                        <span className="text-[#0C1A22] font-kanit font-medium text-base sm:text-lg lg:text-xl tracking-wide">{item.title}</span>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
-            </div>
+            )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 pt-2 lg:pt-4">
               

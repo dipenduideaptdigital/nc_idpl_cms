@@ -422,7 +422,7 @@ const megaMenuImage = z.string().trim().max(2048).refine(
   'Use a media URL or an internal media path'
 );
 const megaMenuText = z.string().trim().max(200).optional();
-// Empty strings intentionally remove the visible heading or background image.
+const megaMenuDescription = z.string().max(12000).optional();
 export const knowledgePageSchema = z.object({
   content: z.object({
     heading: z.string().trim().max(150),
@@ -448,11 +448,11 @@ export const offeringsMegaMenuSchema = z.object({
     label: megaMenuText,
     headingLine1: megaMenuText,
     headingLine2: megaMenuText,
-    description: z.string().max(1000).optional(),
+    description: megaMenuDescription,
     tagline: megaMenuText,
     ripple: megaMenuCard.optional(),
     gulmo: megaMenuCard.optional(),
-    prakriti: megaMenuCard.extend({ description: z.string().max(1000).optional() }).optional(),
+    prakriti: megaMenuCard.extend({ description: megaMenuDescription }).optional(),
   }).strict()
 });
 

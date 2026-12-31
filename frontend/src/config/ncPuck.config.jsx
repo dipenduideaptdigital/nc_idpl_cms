@@ -42,7 +42,10 @@ import ActivityDetail from '../components/prakriti/ActivityDetail';
 
 // Workshop Components
 import WorkshopHero from '../components/workshop/WorkshopHero';
-import WorkshopDetailsSection from '../components/workshop/WorkshopDetailsSection';
+import WorkshopDetailsSection, {
+  getWorkshopHighlights,
+  WORKSHOP_HIGHLIGHT_ICON_OPTIONS,
+} from '../components/workshop/WorkshopDetailsSection';
 import WorkshopGallerySection from '../components/workshop/WorkshopGallerySection';
 import { WORKSHOP_GALLERY_SIZES } from './workshopGallery.config';
 
@@ -1128,6 +1131,26 @@ export const ncPuckConfig = {
           type: "custom", 
           render: ({ value, onChange }) => <CollapsibleTiptap label="Details Description" value={value} onChange={onChange} /> 
         },
+        highlightsTitle: { type: "text", label: "Highlights Heading" },
+        highlights: {
+          type: "array",
+          label: "Highlights",
+          arrayFields: {
+            title: { type: "text", label: "Highlight Text" },
+            preset: {
+              type: "radio",
+              label: "Built-in Icon",
+              options: WORKSHOP_HIGHLIGHT_ICON_OPTIONS,
+            },
+            icon: {
+              type: "custom",
+              label: "Custom Icon (Overrides Built-in)",
+              render: ({ value, onChange }) => <ImageField value={value} onChange={onChange} />,
+            },
+          },
+          defaultItemProps: { title: "New Highlight", preset: "none", icon: "" },
+          getItemSummary: (item) => item.title || "New Highlight",
+        },
         option1Title: { type: "text" },
         option1Items: {
           type: "array",
@@ -1151,6 +1174,8 @@ export const ncPuckConfig = {
         buttonText: "BOOK NOW",
         detailsSubtitle: "AN ALL-INCLUSIVE WORKSHOP EXPERIENCE",
         detailsDescription: "At Naturecube, we take students from schools and colleges on extensive field tours...",
+        highlightsTitle: "HIGHLIGHTS",
+        highlights: getWorkshopHighlights(),
         option1Title: "DOOA GLASS POT MARU 95",
         option1Items: [{ item: "DOOA GLASS POT MARU 95" }, { item: "DOOA JUNGLE SOIL 700ML" }],
         option2Title: "EXTRA CLEAR CUSTOM TANK",
