@@ -25,6 +25,7 @@ import Can from '../../../components/shared/Can';
 import { usePermission } from '../../../hooks/usePermission';
 import MediaPickerModal from '../../../components/admin/MediaPickerModal';
 import { resolveAssetUrl } from '../../../utils/assetResolver';
+import { toLocalDateTimeInput } from '../../../utils/scheduleDateTime';
 import { TemplatePicker } from '../../../components/admin/templates/TemplatePicker';
 import { TemplateEditor } from '../../../components/admin/editor/TemplateEditor';
 import { generateDefaultContent } from '../../../templates/shared/utils/contentGenerator';
@@ -164,10 +165,10 @@ const PageEditor = () => {
         ogImageId: data.data.ogImageId || null,
         featuredImageId: data.data.featuredImageId || null,
         featuredImageUrl: data.data.featuredImage?.url || '',
-        scheduledUpdateAt: data.data.scheduledUpdateAt ? new Date(data.data.scheduledUpdateAt).toISOString().slice(0, 16) : ''
+        scheduledUpdateAt: toLocalDateTimeInput(data.data.scheduledUpdateAt)
       });
 
-      if (data.data.scheduledUpdateAt) setIsScheduling(true);
+      setIsScheduling(Boolean(data.data.scheduledUpdateAt));
       setShowTemplatePicker(false);
     } catch (err) {
       console.error('Failed to fetch page:', err);
@@ -514,6 +515,8 @@ const PageEditor = () => {
               <input
                 type="datetime-local"
                 name="scheduledUpdateAt"
+                aria-label={`Schedule time (${Intl.DateTimeFormat().resolvedOptions().timeZone})`}
+                title={`Schedule time (${Intl.DateTimeFormat().resolvedOptions().timeZone})`}
                 value={formData.scheduledUpdateAt}
                 onChange={handleInputChange}
                 className="h-[42px] px-3 border border-indigo-200 dark:border-indigo-500/30 rounded-xl bg-indigo-50/80 dark:bg-indigo-500/10 text-indigo-800 dark:text-indigo-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500/40 transition-colors [color-scheme:light] dark:[color-scheme:dark] shadow-sm cursor-pointer"

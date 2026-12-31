@@ -3,6 +3,7 @@ import { useNavigate, useParams, Link } from 'react-router-dom';
 import { blogsApi } from '../../../api/blogs';
 import apiClient from '../../../api/client';
 import { resolveAssetUrl } from '../../../utils/assetResolver';
+import { toLocalDateTimeInput } from '../../../utils/scheduleDateTime';
 import { 
   Save, ArrowLeft, Layout, Type, Plus, Trash2, Settings, 
   ChevronDown, Upload, CalendarClock, TimerOff, CheckCircle, AlertCircle 
@@ -77,11 +78,7 @@ const BlogEditor = () => {
         excerpt: data.excerpt ?? '',
         status: data.status ?? 'DRAFT',
 
-        publishedAt: data.publishedAt
-          ? new Date(data.publishedAt)
-              .toISOString()
-              .slice(0, 16)
-          : '',
+        publishedAt: toLocalDateTimeInput(data.publishedAt),
 
         categoryIds: (data.categories ?? []).map(c => c.id),
         tagIds: (data.tags ?? []).map(t => t.id),
@@ -275,6 +272,8 @@ const BlogEditor = () => {
               <input
                 type="datetime-local"
                 name="publishedAt"
+                aria-label={`Schedule time (${Intl.DateTimeFormat().resolvedOptions().timeZone})`}
+                title={`Schedule time (${Intl.DateTimeFormat().resolvedOptions().timeZone})`}
                 value={formData.publishedAt}
                 onChange={e => setFormData(p => ({ ...p, publishedAt: e.target.value }))}
                 className="h-[42px] px-3 border border-indigo-200 dark:border-indigo-500/30 rounded-xl bg-indigo-50/80 dark:bg-indigo-500/10 text-indigo-800 dark:text-indigo-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500/40 transition-colors [color-scheme:light] dark:[color-scheme:dark] shadow-sm cursor-pointer"
