@@ -249,6 +249,111 @@ export const getMediaById = async (id) => {
   return media;
 };
 
+// Check saved JSON/HTML media references without loading every record at once.
+const createMediaReferenceMatcher = (media) => {
+  const urls = [media.url, media.thumbnailUrl].filter(
+    (value) => typeof value === "string" && value.trim()
+  );
+  const identifiers = new Set([media.id, media.filename].filter(
+    (value) => typeof value === "string" && value.trim()
+  ));
+
+  // Match common Cloudinary transformation/version variants of the same public ID.
+  let uploadHost;
+  let uploadPathPrefix;
+  try {
+    const original = new URL(media.url);
+    const uploadIndex = original.pathname.indexOf("/image/upload/");
+    if (uploadIndex !== -1) {
+      uploadHost = original.host;
+      uploadPathPrefix = original.pathname.slice(0, uploadIndex + "/image/upload/".length);
+    }
+  } catch {
+    // Plain/legacy URLs are still checked by exact stored URL below.
+  }
+
+  return (value) => {
+    const pending = [value];
+
+    while (pending.length) {
+      const current = pending.pop();
+      if (typeof current === "string") {
+        const text = current.trim();
+
+        if (identifiers.has(text) || urls.some((url) => text.includes(url))) {
+          return true;
+        }
+
+        if (uploadPathPrefix && media.filename && text.includes(uploadHost)) {
+          const candidates = text.match(/https?:\/\/[^\s"'<>\\)]+/gi) || [];
+          for (const candidate of candidates) {
+            try {
+              const parsed = new URL(candidate);
+              if (parsed.host !== uploadHost || !parsed.pathname.startsWith(uploadPathPrefix)) {
+                continue;
+              }
+
+              const path = decodeURIComponent(parsed.pathname);
+              const publicId = `/${media.filename}`;
+              if (path.endsWith(publicId) ||
+                  path.replace(/\.[a-z0-9]+$/i, "").endsWith(publicId)) {
+                return true;
+              }
+            } catch {
+              // An unrelated or malformed URL not break the check.
+            }
+          }
+        }
+      } else if (current && typeof current === "object") {
+        for (const child of Object.values(current)) pending.push(child);
+      }
+    }
+
+    return false;
+  };
+};
+
+const findMediaContentReference = async (media) => {
+  const containsReference = createMediaReferenceMatcher(media);
+  const sources = [
+    { model: prisma.page, label: "page content or a scheduled page update",
+      select: { id: true, content: true, scheduledUpdateData: true } },
+    { model: prisma.blog, label: "blog content",
+      select: { id: true, content: true } },
+    { model: prisma.project, label: "project content or gallery",
+      select: { id: true, galleryImages: true, description: true, details: true, subtitle: true, specifications: true } },
+    { model: prisma.setting, label: "site settings",
+      select: { id: true, value: true } },
+    { model: prisma.faqQuestion, label: "FAQ content",
+      select: { id: true, answer: true } },
+    { model: prisma.dynamicForm, label: "dynamic form configuration",
+      select: { id: true, schema: true, settings: true } },
+  ];
+
+  const batchSize = 50;
+  for (const { model, label, select } of sources) {
+    let lastId = null;
+
+    while (true) {
+      const rows = await model.findMany({
+        ...(lastId ? { where: { id: { gt: lastId } } } : {}),
+        orderBy: { id: "asc" },
+        take: batchSize,
+        select,
+      });
+
+      for (const { id, ...fields } of rows) {
+        if (containsReference(fields)) return label;
+      }
+
+      if (rows.length < batchSize) break;
+      lastId = rows[rows.length - 1].id;
+    }
+  }
+
+  return null;
+};
+
 export const deleteMediaItem = (id) => withMediaMutation(async () => {
   const media = await prisma.media.findFirst({
     where: { id, deletedAt: null },
@@ -268,6 +373,27 @@ export const deleteMediaItem = (id) => withMediaMutation(async () => {
   if (!media) throw new AppError("Media not found", StatusCodes.NOT_FOUND);
   if (Object.values(media._count).some(count => count > 0)) {
     throw new AppError("This image is linked to a page, blog or project. Remove those references before deleting it.", 409);
+  }
+
+  let contentReference;
+  try {
+    contentReference = await findMediaContentReference(media);
+  } catch (error) {
+    logger.warn(
+      { mediaId: media.id, reason: error.message },
+      "Media deletion blocked: reference check failed"
+    );
+    throw new AppError(
+      "Could not verify image usage. Nothing was deleted. Please retry.",
+      StatusCodes.SERVICE_UNAVAILABLE
+    );
+  }
+
+  if (contentReference) {
+    throw new AppError(
+      `This image is used in ${contentReference}. Remove the reference before deleting it.`,
+      StatusCodes.CONFLICT
+    );
   }
 
   // Only delete the database row after Cloudinary confirms deletion.

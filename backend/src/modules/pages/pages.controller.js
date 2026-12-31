@@ -75,7 +75,7 @@ export const restoreRevisionSnapshotController = asyncHandler(async (req, res) =
 
 export const getPublicPagesFlatCollectionController = asyncHandler(async (req, res) => {
   const queryOverrides = { ...req.query, status: "PUBLISHED" };
-  const matrixResult = await pagesService.getPagesList(queryOverrides);
+  const matrixResult = await pagesService.getPagesList(queryOverrides, "public");
   sendResponse({ res, statusCode: StatusCodes.OK, message: "Public production pages collection list compiled safely.", data: matrixResult.data, meta: matrixResult.meta });
 });
 

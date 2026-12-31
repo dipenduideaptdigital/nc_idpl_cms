@@ -190,7 +190,10 @@ export const permanentlyDeleteTrashedPages = async (ids) => {
   });
 };
 
-export const findPagesList = async ({ skip, take, search, status, template, authorId, parentId, sortBy, sortOrder }) => {
+export const findPagesList = async (
+  { skip, take, search, status, template, authorId, parentId, sortBy, sortOrder },
+  includeParams = PAGES_ADMIN_INCLUDE
+) => {
   const isTrashed = status === "TRASHED";
 
   const where = {
@@ -221,7 +224,7 @@ export const findPagesList = async ({ skip, take, search, status, template, auth
       orderBy: isTrashed
       ? [{ deletedAt: "desc" }, { id: "desc" }]
       : { [sortBy]: sortOrder },
-    include: PAGES_ADMIN_INCLUDE,      include: PAGES_ADMIN_INCLUDE,
+    include: includeParams,
     }),
     prisma.page.count({ where })
   ]);

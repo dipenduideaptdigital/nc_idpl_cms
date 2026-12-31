@@ -150,9 +150,11 @@ export const createNewPage = async (payload, authorId, actor) => {
   }
 };
 
-export const updateExistingPage = async (id, payload, actorId) => {
+export const updateExistingPage = async (id, payload, actorId, actor) => {
   const existingPage = await repo.findPageById(id);
   if (!existingPage) throw new AppError("Page not found", StatusCodes.NOT_FOUND);
+
+  assertPublishAccess(actor, "page.publish", existingPage, payload);
 
   if (payload.featuredImageId !== undefined) {
     await validateFeaturedImageAssetMimeType(payload.featuredImageId);
@@ -333,13 +335,19 @@ export const permanentlyDeleteTrashedPages = async (ids) => {
   }
 };
 
-export const getPagesList = async (query) => {
+export const getPagesList = async (query, context = "admin") => {
   const { page, limit, ...filters } = query;
   const skip = (page - 1) * limit;
-  const { pages, total } = await repo.findPagesList({ skip, take: limit, ...filters });
+  const includeParams = context === "public"
+    ? repo.PAGES_PUBLIC_INCLUDE
+    : repo.PAGES_ADMIN_INCLUDE;
+  const { pages, total } = await repo.findPagesList(
+    { skip, take: limit, ...filters },
+    includeParams
+  );
   
   return {
-    data: pages.map(p => serializePage(p, "admin")),
+    data: pages.map(p => serializePage(p, context)),
     meta: { total, page, limit, totalPages: Math.ceil(total / limit) }
   };
 };
