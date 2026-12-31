@@ -1,4 +1,5 @@
 import React, { memo } from 'react';
+import { safeHtml, safeLinkUrl } from '../../utils/safeHtml';
 
 //Ripples
 import RipplesHero from '../ripples/RipplesHero';
@@ -157,7 +158,7 @@ const BlockMapper = memo(({ block, index, lightBackground = false }) => {
       return (
         <div key={index} className={`w-full py-8 px-6 flex ${data?.alignment || 'justify-center'}`}>
           <a 
-            href={data?.actionType === 'link' ? (data?.url || '#') : '#'} 
+            href={data?.actionType === 'link' ? safeLinkUrl(data?.url) : '#'} 
             onClick={handleClick}
             className="bg-[#7BA641] hover:bg-[#6b9337] text-white font-kanit font-semibold tracking-wider text-sm uppercase px-8 py-3.5 rounded-md shadow-md transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5"
           >
@@ -174,7 +175,7 @@ const BlockMapper = memo(({ block, index, lightBackground = false }) => {
           <div className="max-w-4xl mx-auto px-4 sm:px-6 w-full">
             <div 
               className={`prose sm:prose-lg max-w-none w-full mx-auto prose-headings:font-semibold prose-a:text-[#7BA641] hover:prose-a:text-[#6b9337] prose-img:rounded-xl prose-img:w-full break-words overflow-x-auto hide-scrollbar ${lightBackground ? 'text-[#363636] prose-headings:text-[#06232B] prose-headings:font-kanit' : 'prose-invert'}`}
-              dangerouslySetInnerHTML={{ __html: data?.content || '' }}
+              dangerouslySetInnerHTML={{ __html: safeHtml(data?.content || '') }}
             />
           </div>
         </div>

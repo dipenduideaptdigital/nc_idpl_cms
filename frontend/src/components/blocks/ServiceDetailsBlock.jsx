@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { safeHtml } from '../../utils/safeHtml';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, Check } from 'lucide-react';
 import disruptiveInnovation from '../../assets/service/disruptive-innovation.png';
@@ -185,7 +186,7 @@ const ServiceDetailsBlock = ({
 
               <div
                 className="text-gray-600 text-[15px] sm:text-[16px] leading-6 sm:leading-7 mb-8 sm:mb-10 prose prose-sm max-w-none prose-p:my-2 prose-strong:font-bold prose-strong:text-gray-900 prose-ul:list-disc prose-ol:list-decimal prose-li:ml-4"
-                dangerouslySetInnerHTML={{ __html: aboutDescription || '' }}
+                dangerouslySetInnerHTML={{ __html: safeHtml(aboutDescription || '') }}
               />
 
               <div className="grid grid-cols-2 gap-y-6 gap-x-4 sm:gap-y-8 sm:gap-x-10 mb-10 sm:mb-14">
@@ -218,7 +219,7 @@ const ServiceDetailsBlock = ({
               </h1>
               <div
                 className="text-gray-600 text-[15px] sm:text-[16px] leading-6 sm:leading-7 mb-8 px-3 sm:mb-10 prose prose-sm max-w-none prose-p:my-2 prose-strong:font-bold prose-strong:text-gray-900 prose-ul:list-disc prose-ol:list-decimal prose-li:ml-4"
-                dangerouslySetInnerHTML={{ __html: typesDescription || '' }}
+                dangerouslySetInnerHTML={{ __html: safeHtml(typesDescription || '') }}
               />
 
               <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-bold text-gray-900 mb-5 tracking-tight leading-tight">
@@ -226,7 +227,7 @@ const ServiceDetailsBlock = ({
               </h1>
               <div
                 className="text-gray-600 text-[15px] px-3 sm:text-[16px] leading-6 sm:leading-7 mb-8 sm:mb-10 prose prose-sm max-w-none prose-p:my-2 prose-strong:font-bold prose-strong:text-gray-900 prose-ul:list-disc prose-ol:list-decimal prose-li:ml-4"
-                dangerouslySetInnerHTML={{ __html: elementsDescription || '' }}
+                dangerouslySetInnerHTML={{ __html: safeHtml(elementsDescription || '') }}
               />
 
               {/* Mobile-only*/}
@@ -262,7 +263,7 @@ const ServiceDetailsBlock = ({
 
               <div
                 className="text-gray-600 text-[15px] sm:text-[16px] px-3 leading-6 sm:leading-7 mt-6 sm:mt-8 mb-8 sm:mb-10 prose prose-sm max-w-none prose-p:my-2 prose-strong:font-bold prose-strong:text-gray-900 prose-ul:list-disc prose-ol:list-decimal prose-li:ml-4"
-                dangerouslySetInnerHTML={{ __html: footerDescription || '' }}
+                dangerouslySetInnerHTML={{ __html: safeHtml(footerDescription || '') }}
               />
 
               <div className="mt-6 sm:mt-8 pt-6 sm:pt-10">

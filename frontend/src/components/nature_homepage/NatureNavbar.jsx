@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { safeLinkUrl } from '../../utils/safeHtml';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import leaveIcon from '../../assets/nc_logo/leave.png';
@@ -268,7 +269,7 @@ const NatureNavbar = ({ forceDark = false, solidBackground = false }) => {
                     {openDropdownId === link.id && (
                       <div className="absolute top-full left-0 mt-2 min-w-[200px] bg-white/95 backdrop-blur-md rounded-xl shadow-xl border border-zinc-200 p-3 z-50 animate-in fade-in slide-in-from-top-2">
                         {link.children.map(child => (
-                          <Link key={child.id} to={child.url} onClick={() => setOpenDropdownId(null)} className="block px-4 py-2.5 text-sm font-medium tracking-wide uppercase rounded-lg transition-colors text-zinc-700 hover:text-[#7BA641] hover:bg-zinc-50">
+                          <Link key={child.id} to={safeLinkUrl(child.url)} onClick={() => setOpenDropdownId(null)} className="block px-4 py-2.5 text-sm font-medium tracking-wide uppercase rounded-lg transition-colors text-zinc-700 hover:text-[#7BA641] hover:bg-zinc-50">
                             {child.label}
                           </Link>
                         ))}
@@ -280,12 +281,12 @@ const NatureNavbar = ({ forceDark = false, solidBackground = false }) => {
 
               // Standard Links
               return link.url.startsWith('/') ? (
-                <Link key={link.id} to={link.url} className="font-kanit text-sm font-medium tracking-wide text-inherit hover:text-[#7BA641] uppercase py-1 relative group">
+                <Link key={link.id} to={safeLinkUrl(link.url)} className="font-kanit text-sm font-medium tracking-wide text-inherit hover:text-[#7BA641] uppercase py-1 relative group">
                   {link.label}
                   <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-[#7BA641] transition-all duration-300 group-hover:w-full" />
                 </Link>
               ) : (
-                <a key={link.id} href={link.url} target="_blank" rel="noopener noreferrer" className="font-kanit text-sm font-medium tracking-wide text-inherit hover:text-[#7BA641] uppercase py-1 relative group">
+                <a key={link.id} href={safeLinkUrl(link.url)} target="_blank" rel="noopener noreferrer" className="font-kanit text-sm font-medium tracking-wide text-inherit hover:text-[#7BA641] uppercase py-1 relative group">
                   {link.label}
                   <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-[#7BA641] transition-all duration-300 group-hover:w-full" />
                 </a>
@@ -325,7 +326,7 @@ const NatureNavbar = ({ forceDark = false, solidBackground = false }) => {
                       {openMobileDropdownId === link.id && (
                         <div className="pl-6 border-l-2 border-zinc-200 ml-6 my-2 space-y-1 animate-in fade-in slide-in-from-top-1">
                           {link.children.map(child => (
-                            <Link key={child.id} to={child.url} onClick={() => setMobileMenuOpen(false)} className="block py-2 text-xs font-medium tracking-wide text-zinc-600 hover:text-[#7BA641] uppercase">
+                            <Link key={child.id} to={safeLinkUrl(child.url)} onClick={() => setMobileMenuOpen(false)} className="block py-2 text-xs font-medium tracking-wide text-zinc-600 hover:text-[#7BA641] uppercase">
                               {child.label}
                             </Link>
                           ))}
@@ -336,11 +337,11 @@ const NatureNavbar = ({ forceDark = false, solidBackground = false }) => {
                 }
 
                 return link.url.startsWith('/') ? (
-                  <Link key={link.id} to={link.url} onClick={() => setMobileMenuOpen(false)} className="block text-sm font-medium tracking-wide text-[#000000] hover:text-[#7BA641] hover:bg-black/5 px-4 py-3 rounded-xl border border-transparent hover:border-black/5 transition-all duration-200 uppercase" style={{ transitionDelay: `${idx * 30}ms` }}>
+                  <Link key={link.id} to={safeLinkUrl(link.url)} onClick={() => setMobileMenuOpen(false)} className="block text-sm font-medium tracking-wide text-[#000000] hover:text-[#7BA641] hover:bg-black/5 px-4 py-3 rounded-xl border border-transparent hover:border-black/5 transition-all duration-200 uppercase" style={{ transitionDelay: `${idx * 30}ms` }}>
                     {link.label}
                   </Link>
                 ) : (
-                  <a key={link.id} href={link.url} onClick={() => setMobileMenuOpen(false)} className="block text-sm font-medium tracking-wide text-[#000000] hover:text-[#7BA641] hover:bg-black/5 px-4 py-3 rounded-xl border border-transparent hover:border-black/5 transition-all duration-200 uppercase" style={{ transitionDelay: `${idx * 30}ms` }}>
+                  <a key={link.id} href={safeLinkUrl(link.url)} onClick={() => setMobileMenuOpen(false)} className="block text-sm font-medium tracking-wide text-[#000000] hover:text-[#7BA641] hover:bg-black/5 px-4 py-3 rounded-xl border border-transparent hover:border-black/5 transition-all duration-200 uppercase" style={{ transitionDelay: `${idx * 30}ms` }}>
                     {link.label}
                   </a>
                 );
@@ -392,7 +393,7 @@ const NatureNavbar = ({ forceDark = false, solidBackground = false }) => {
                   {openDropdownId === link.id && (
                     <div className="absolute top-full left-0 mt-2 min-w-[200px] bg-[#070e06]/95 backdrop-blur-md rounded-xl shadow-xl border border-zinc-800 p-3 z-50 animate-in fade-in slide-in-from-top-2">
                       {link.children.map(child => (
-                        <Link key={child.id} to={child.url} onClick={() => setOpenDropdownId(null)} className="block px-4 py-2.5 text-sm font-medium tracking-wide uppercase rounded-lg transition-colors text-zinc-300 hover:text-[#7BA641] hover:bg-zinc-800/80">
+                        <Link key={child.id} to={safeLinkUrl(child.url)} onClick={() => setOpenDropdownId(null)} className="block px-4 py-2.5 text-sm font-medium tracking-wide uppercase rounded-lg transition-colors text-zinc-300 hover:text-[#7BA641] hover:bg-zinc-800/80">
                           {child.label}
                         </Link>
                       ))}
@@ -404,12 +405,12 @@ const NatureNavbar = ({ forceDark = false, solidBackground = false }) => {
 
             // Standard Links
             return link.url.startsWith('/') ? (
-              <Link key={link.id} to={link.url} className="font-kanit text-sm font-medium tracking-wide text-inherit hover:text-[#7BA641] uppercase py-1 relative group">
+              <Link key={link.id} to={safeLinkUrl(link.url)} className="font-kanit text-sm font-medium tracking-wide text-inherit hover:text-[#7BA641] uppercase py-1 relative group">
                 {link.label}
                 <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-[#7BA641] transition-all duration-300 group-hover:w-full" />
               </Link>
             ) : (
-              <a key={link.id} href={link.url} target="_blank" rel="noopener noreferrer" className="font-kanit text-sm font-medium tracking-wide text-inherit hover:text-[#7BA641] uppercase py-1 relative group">
+              <a key={link.id} href={safeLinkUrl(link.url)} target="_blank" rel="noopener noreferrer" className="font-kanit text-sm font-medium tracking-wide text-inherit hover:text-[#7BA641] uppercase py-1 relative group">
                 {link.label}
                 <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-[#7BA641] transition-all duration-300 group-hover:w-full" />
               </a>
@@ -448,7 +449,7 @@ const NatureNavbar = ({ forceDark = false, solidBackground = false }) => {
                     {openMobileDropdownId === link.id && (
                       <div className="pl-6 border-l-2 border-zinc-800 ml-6 my-2 space-y-1 animate-in fade-in slide-in-from-top-1">
                         {link.children.map(child => (
-                          <Link key={child.id} to={child.url} onClick={() => setMobileMenuOpen(false)} className="block py-2 text-xs font-medium tracking-wide text-zinc-400 hover:text-[#7BA641] uppercase transition-colors">
+                          <Link key={child.id} to={safeLinkUrl(child.url)} onClick={() => setMobileMenuOpen(false)} className="block py-2 text-xs font-medium tracking-wide text-zinc-400 hover:text-[#7BA641] uppercase transition-colors">
                             {child.label}
                           </Link>
                         ))}
@@ -459,11 +460,11 @@ const NatureNavbar = ({ forceDark = false, solidBackground = false }) => {
               }
 
               return link.url.startsWith('/') ? (
-                <Link key={link.id} to={link.url} onClick={() => setMobileMenuOpen(false)} className="block text-sm font-medium tracking-wide text-zinc-100 hover:text-[#7BA641] hover:bg-white/10 px-4 py-3 rounded-xl border border-transparent hover:border-[#7BA641]/20 transition-all duration-200 uppercase" style={{ transitionDelay: `${idx * 30}ms` }}>
+                <Link key={link.id} to={safeLinkUrl(link.url)} onClick={() => setMobileMenuOpen(false)} className="block text-sm font-medium tracking-wide text-zinc-100 hover:text-[#7BA641] hover:bg-white/10 px-4 py-3 rounded-xl border border-transparent hover:border-[#7BA641]/20 transition-all duration-200 uppercase" style={{ transitionDelay: `${idx * 30}ms` }}>
                   {link.label}
                 </Link>
               ) : (
-                <a key={link.id} href={link.url} onClick={() => setMobileMenuOpen(false)} className="block text-sm font-medium tracking-wide text-zinc-100 hover:text-[#7BA641] hover:bg-white/10 px-4 py-3 rounded-xl border border-transparent hover:border-[#7BA641]/20 transition-all duration-200 uppercase" style={{ transitionDelay: `${idx * 30}ms` }}>
+                <a key={link.id} href={safeLinkUrl(link.url)} onClick={() => setMobileMenuOpen(false)} className="block text-sm font-medium tracking-wide text-zinc-100 hover:text-[#7BA641] hover:bg-white/10 px-4 py-3 rounded-xl border border-transparent hover:border-[#7BA641]/20 transition-all duration-200 uppercase" style={{ transitionDelay: `${idx * 30}ms` }}>
                   {link.label}
                 </a>
               );

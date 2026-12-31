@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { safeLinkUrl } from '../../utils/safeHtml';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import naturecubeLogo from '../../assets/nc_logo/WebsiteLogoWhite03.png';
@@ -109,7 +110,7 @@ const MandalaHeader = ({ data }) => {
             return link.href.startsWith('/') ? (
               <Link
                 key={link.name}
-                to={link.href}
+                to={safeLinkUrl(link.href)}
                 onClick={handleLinkClick}
                 className={`font-kanit text-sm tracking-wide transition-colors uppercase py-1 relative group ${
                   isActive ? 'text-[#6CA844] font-semibold' : 'text-[#000000] hover:text-[#6CA844] font-medium'
@@ -121,7 +122,7 @@ const MandalaHeader = ({ data }) => {
             ) : (
               <a
                 key={link.name}
-                href={link.href}
+                href={safeLinkUrl(link.href)}
                 onClick={handleLinkClick}
                 className={`font-kanit text-sm tracking-wide transition-colors uppercase py-1 relative group ${
                   isActive ? 'text-[#6CA844] font-semibold' : 'text-[#000000] hover:text-[#6CA844] font-medium'
@@ -169,7 +170,7 @@ const MandalaHeader = ({ data }) => {
             return link.href.startsWith('/') ? (
               <Link
                 key={link.name}
-                to={link.href}
+                to={safeLinkUrl(link.href)}
                 onClick={handleLinkClick}
                 className={`block text-sm tracking-widest uppercase ${
                   isActive ? 'text-[#6CA844] font-extrabold' : 'text-[#000000] hover:text-[#6CA844] font-bold'
@@ -180,7 +181,7 @@ const MandalaHeader = ({ data }) => {
             ) : (
               <a
                 key={link.name}
-                href={link.href}
+                href={safeLinkUrl(link.href)}
                 onClick={handleLinkClick}
                 className={`block text-sm tracking-widest uppercase ${
                   isActive ? 'text-[#6CA844] font-extrabold' : 'text-[#000000] hover:text-[#6CA844] font-bold'

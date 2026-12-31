@@ -1,4 +1,5 @@
 import React, { memo } from 'react';
+import { safeHtml } from '../../utils/safeHtml';
 import Reveal from '../../animations/Reveal';
 import { resolveAssetUrl } from '../../utils/assetResolver';
 
@@ -59,7 +60,7 @@ const BlockRendererNode = memo(({ block, animateText }) => {
         <Reveal enabled={animateText} direction="right" duration={0.4} amount="some"
           className="blog-rich-text prose prose-zinc max-w-none mb-6 text-left"
           dangerouslySetInnerHTML={{
-            __html: data?.content || data?.text || ''
+            __html: safeHtml(data?.content || data?.text || '')
           }}
         />
       );
@@ -72,7 +73,7 @@ const BlockRendererNode = memo(({ block, animateText }) => {
           <Reveal enabled={animateText} direction="right" duration={0.4} amount="some" className="relative z-10 pt-4">
             <div
               className="text-lg md:text-2xl font-bold text-zinc-900 leading-snug mb-4 max-w-2xl mx-auto italic prose prose-lg prose-zinc max-w-none prose-p:my-0"
-              dangerouslySetInnerHTML={{ __html: data?.text || data?.content || '' }}
+              dangerouslySetInnerHTML={{ __html: safeHtml(data?.text || data?.content || '') }}
             />
           </Reveal>
         </div>

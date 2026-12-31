@@ -3,7 +3,7 @@ import { Loader2, CheckCircle, AlertCircle } from 'lucide-react';
 import { useDynamicForm } from './useDynamicForm.js';
 import { DynamicFormField } from './DynamicFormField';
 
-const DynamicFormRenderer = ({ slug, className = '' }) => {
+const DynamicFormRenderer = ({ slug, className = '', readOnly = false, showUnavailable = false }) => {
   const { 
     schema, settings, formData, fieldErrors, status, 
     handleFieldChange, submitForm, resetStatus 
@@ -11,6 +11,7 @@ const DynamicFormRenderer = ({ slug, className = '' }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (readOnly) return;
     submitForm();
   };
 
@@ -18,7 +19,15 @@ const DynamicFormRenderer = ({ slug, className = '' }) => {
     return <div className={`flex justify-center p-8 ${className}`}><Loader2 className="w-6 h-6 animate-spin text-zinc-400" /></div>;
   }
 
-  if (!schema) return null; 
+  if (!schema) {
+    return showUnavailable && status.state === 'error' ? (
+      <p className={`text-sm text-zinc-500 ${className}`} role="status">
+        {readOnly
+          ? 'The selected form is unavailable. Please select a published form.'
+          : 'The contact form is currently unavailable. Please contact us by phone.'}
+      </p>
+    ) : null;
+  } 
 
   const isSubmitting = status.state === 'submitting';
 
@@ -67,7 +76,7 @@ const DynamicFormRenderer = ({ slug, className = '' }) => {
                 value={formData[field.key]}
                 error={fieldErrors[field.key]}
                 onChange={handleFieldChange}
-                disabled={isSubmitting}
+                disabled={isSubmitting || readOnly}
               />
             </div>
           ))}
@@ -75,7 +84,7 @@ const DynamicFormRenderer = ({ slug, className = '' }) => {
 
         <button
           type="submit"
-          disabled={isSubmitting}
+          disabled={isSubmitting || readOnly}
           className="w-full bg-[#7BA641] hover:bg-[#6CA844] text-white font-kanit tracking-widest text-sm uppercase py-3.5 rounded-md transition-colors flex justify-center items-center gap-2 shadow-md mt-2 disabled:opacity-75 disabled:cursor-not-allowed nc-submit-btn cursor-pointer"
         >
           {isSubmitting ? (

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { safeLinkUrl } from '../../utils/safeHtml';
 import DOMPurify from 'dompurify';
 import Reveal from '../../animations/Reveal';
 import HeadingReveal from '../../animations/HeadingReveal';
@@ -263,7 +264,7 @@ const LivingArtSection = ({ data }) => {
 
                 <div className="pt-4">
                   <a
-                    href={buttonLink || undefined}
+                    href={safeLinkUrl(buttonLink, null)}
                     role={buttonLink ? undefined : 'link'}
                     aria-disabled={!buttonLink}
                     className={`inline-flex items-center gap-3.5 text-[#DFDFDF] transition-colors ${

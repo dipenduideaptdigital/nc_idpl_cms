@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { safeHtml } from '../../utils/safeHtml';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Reveal from '../../animations/Reveal';
 import partner1Img from '../../assets/nc_home/partner1.jpg';
@@ -96,11 +97,10 @@ const WhatTheySaySection = ({ data }) => {
 
           <h2 
             className="mb-4 max-w-md break-words font-kanit text-[26px] font-medium leading-[1.2] text-zinc-900 min-[360px]:text-[28px] sm:text-4xl lg:mb-8 lg:max-w-lg lg:text-[40px]"
-            dangerouslySetInnerHTML={{ __html: headline }}
+            dangerouslySetInnerHTML={{ __html: safeHtml(headline) }}
           />
 
           </Reveal>
-          {/* Secondary Card Container - Hidden on smaller screens (`lg:block`) */}
           {testimonials.length > 1 && (
             <div className="hidden lg:block w-full max-w-[360px] relative rounded-xs overflow-hidden shadow-lg group mt-4 sm:mt-6 lg:-mt-4 ml-auto lg:mr-0 z-20">
               <div className="aspect-[4/5] w-full relative">

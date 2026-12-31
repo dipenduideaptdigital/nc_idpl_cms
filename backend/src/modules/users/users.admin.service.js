@@ -7,6 +7,7 @@ import { hashPassword } from "../../shared/utils/password.js";
 import { sendEmail } from "../../shared/services/email.service.js";
 import { normalizeEmail } from "../../shared/utils/normalizeEmail.js";
 import { logger } from "../../config/logger.js";
+import { getRoleSlug, hasPermission } from "../../shared/utils/permissionPolicy.js";
 
 const checkLastSuperAdmin = async (targetUserId) => {
   const targetUser = await prisma.user.findUnique({ where: { id: targetUserId }, include: { systemRole: true } });
@@ -30,7 +31,7 @@ export const changeUserStatus = async ({ actorUserId, targetUserId, newStatus })
 
   const targetUser = await prisma.user.findUnique({
     where: { id: targetUserId },
-    select: { id: true },
+    select: { id: true, email: true },
   });
 
   if (!targetUser) {
@@ -57,6 +58,11 @@ export const changeUserStatus = async ({ actorUserId, targetUserId, newStatus })
   }
 
   transactions.push(userUpdate);
+  if (newStatus !== "ACTIVE") {
+    transactions.push(prisma.adminInvitation.deleteMany({
+      where: { email: targetUser.email },
+    }));
+  }
   const result = await prisma.$transaction(transactions);
   return newStatus !== "ACTIVE" ? result[1] : result[0];
 };
@@ -116,6 +122,11 @@ export const changeUserSystemRole = async ({ actorUserId, targetUserId, roleSlug
     })
   ];
 
+  if (target.systemRoleId !== newRole.id) {
+    transactions.push(prisma.adminInvitation.deleteMany({
+      where: { email: target.email },
+    }));
+  }
   const result = await prisma.$transaction(transactions);
   return result[1];
 };
@@ -331,7 +342,7 @@ export const inviteAdminUser = async ({ name, email, systemRoleSlug, functionalR
   return invitation;
 };
 
-export const getUserDetailedProfile = async (userId) => {
+export const getUserDetailedProfile = async (userId, actor) => {
   const user = await prisma.user.findUnique({
     where: { id: userId },
     include: {
@@ -359,13 +370,24 @@ export const getUserDetailedProfile = async (userId) => {
     });
   });
 
-  // We expand this later to include PageRevisions or ContactLogs
-  const recentActivity = await prisma.blogRevision.findMany({
-    where: { actorId: userId },
-    orderBy: { createdAt: 'desc' },
-    take: 5,
-    include: { blog: { select: { title: true } } }
-  });
+  const canViewAllBlogs = getRoleSlug(actor) === "SUPER_ADMIN" ||
+    (hasPermission(actor, "blog.view") && hasPermission(actor, "blog.edit"));
+  const canViewOwnBlogs = hasPermission(actor, "blog.view");
+  const recentActivity = canViewAllBlogs || canViewOwnBlogs
+    ? await prisma.blogRevision.findMany({
+        where: {
+          actorId: userId,
+          ...(!canViewAllBlogs ? { blog: { authorId: actor.id } } : {}),
+        },
+        orderBy: { createdAt: 'desc' },
+        take: 5,
+        select: {
+          id: true,
+          createdAt: true,
+          blog: { select: { title: true } },
+        },
+      })
+    : [];
 
   const safeUser = { ...user };
 

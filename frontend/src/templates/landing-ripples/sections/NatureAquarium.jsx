@@ -1,4 +1,5 @@
 import React from 'react';
+import { safeHtml } from '../../../utils/safeHtml';
 import { resolveAssetUrl } from '../../shared/utils/assetResolver';
 import PlusIcon from '../../../components/shared/PlusIcon';
 
@@ -18,7 +19,7 @@ const NatureAquarium = ({ data }) => {
             <div className="relative z-10 w-full flex justify-end p-4 xs:p-5 sm:p-8 md:p-12">
               <div className="max-w-full sm:max-w-md space-y-2 xs:space-y-3 sm:space-y-4 text-white">
                 <h3 className="font-kanit text-[15px] xs:text-base sm:text-lg md:text-xl lg:text-[22px] font-bold leading-snug xs:leading-normal sm:leading-snug drop-shadow-sm">{data.card1Title}</h3>
-                <div className="font-kanit text-[13px] xs:text-sm sm:text-[15px] font-light text-zinc-200/90 leading-snug xs:leading-relaxed" dangerouslySetInnerHTML={{ __html: data.card1Description }} />
+                <div className="font-kanit text-[13px] xs:text-sm sm:text-[15px] font-light text-zinc-200/90 leading-snug xs:leading-relaxed" dangerouslySetInnerHTML={{ __html: safeHtml(data.card1Description) }} />
                 <div className="pt-1">
                   <button onClick={() => window.dispatchEvent(new CustomEvent('open-consultation-modal'))} className="group/btn inline-flex items-center gap-2 text-zinc-200 hover:text-[#7BA641] transition-colors cursor-pointer">
                     <div className="w-5 h-5 xs:w-6 xs:h-6 sm:w-7 sm:h-7 rounded-full bg-[#DFDFDF] group-hover/btn:bg-[#4A712E] text-[#6CA844] group-hover/btn:text-white flex items-center justify-center transition-all duration-300 shadow-sm"><PlusIcon className="w-3 h-3 xs:w-3.5 xs:h-3.5 transition-transform duration-300 group-hover/btn:rotate-90" /></div>
@@ -33,7 +34,7 @@ const NatureAquarium = ({ data }) => {
         <div className="space-y-4 sm:space-y-6">
           <div className="space-y-2 sm:space-y-3 ml-0 sm:ml-6 md:ml-10 mb-4 sm:mb-8 md:mb-10">
             <h2 className="font-kanit text-xl xs:text-2xl sm:text-3xl md:text-[32px] font-bold text-zinc-900 tracking-wider uppercase">{data.section2Title}</h2>
-            <div className="font-kanit text-xs xs:text-sm sm:text-base md:text-lg text-zinc-600 font-light max-w-2xl leading-relaxed" dangerouslySetInnerHTML={{ __html: data.section2Description }} />
+            <div className="font-kanit text-xs xs:text-sm sm:text-base md:text-lg text-zinc-600 font-light max-w-2xl leading-relaxed" dangerouslySetInnerHTML={{ __html: safeHtml(data.section2Description) }} />
           </div>
           <div className="relative w-full rounded-sm overflow-hidden shadow-md border border-zinc-100 group h-[220px] xs:h-[260px] sm:h-[320px] md:h-[400px] lg:h-[500px]">
             <img src={card2ImgSrc} alt={data.section2Title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />

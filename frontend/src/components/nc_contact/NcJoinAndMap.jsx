@@ -1,4 +1,5 @@
 import React from 'react';
+import DOMPurify from 'dompurify';
 import teamBanner from '../../assets/nc_contact/team_banner.png';
 import { resolveAssetUrl } from '../../utils/assetResolver';
 
@@ -7,7 +8,26 @@ const NcJoinAndMap = ({ data }) => {
 
   const defaultMapEmbed = `<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d117996.95037632997!2d88.26363953503943!3d22.455246413280048!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a0277f3e8c07659%3A0x6b4458fcc3df8131!2sDhakuria%2C%20Kolkata%2C%20West%20Bengal!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
 
-  const mapEmbedCode = data?.mapEmbedCode || defaultMapEmbed;
+  const extractMapSrc = (html) => {
+    const fragment = DOMPurify.sanitize(
+      typeof html === 'string' ? html : '',
+      {
+        ALLOWED_TAGS: ['iframe'],
+        ALLOWED_ATTR: ['src'],
+        RETURN_DOM_FRAGMENT: true,
+      }
+    );
+    const src = fragment.querySelector('iframe')?.getAttribute('src');
+    if (!src) return null;
+    try {
+      const url = new URL(src);
+      if (url.origin === 'https://www.google.com' &&
+          url.pathname === '/maps/embed') return url.href;
+    } catch {}
+    return null;
+  };
+  const mapSrc = extractMapSrc(data?.mapEmbedCode) ||
+    extractMapSrc(defaultMapEmbed);
 
   return (
     <div className="w-full font-kanit select-none">
@@ -46,10 +66,16 @@ const NcJoinAndMap = ({ data }) => {
       </section>
 
       <section className="w-full h-[clamp(260px,70vw,420px)] md:h-[520px] relative overflow-hidden bg-zinc-100">
-        <div 
-          className="h-full w-full min-w-0 [&_iframe]:block [&_iframe]:h-full! [&_iframe]:w-full! [&_iframe]:border-0"
-          dangerouslySetInnerHTML={{ __html: mapEmbedCode }}
-        />
+        {mapSrc && (
+          <iframe
+            title="NatureCube location"
+            src={mapSrc}
+            className="block h-full w-full min-w-0 border-0"
+            loading="lazy"
+            allowFullScreen
+            referrerPolicy="no-referrer"
+          />
+        )}
       </section>
 
 

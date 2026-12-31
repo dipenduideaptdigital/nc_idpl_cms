@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ChevronDown, ChevronRight, X, Loader2, CheckCircle, AlertCircle } from 'lucide-react';
 import defaultGallery4 from '../../assets/nc_home/plant_hero.jpg';
 import apiClient from '../../api/client';
+import { dynamicFormsApi } from '../../api/dynamicForms';
 
 const getAssetUrl = (path) => {
   if (!path) return '';
@@ -12,7 +13,7 @@ const getAssetUrl = (path) => {
   return `${baseUrl}${path}`;
 };
 
-const GetInTouch = ({ data, isModal = false, onClose }) => {
+const GetInTouch = ({ data, isModal = false, onClose, bookingFormSlug = '' }) => {
   const [popupImage, setPopupImage] = useState(null);
   const image = isModal
     ? (popupImage === null ? null : getAssetUrl(popupImage) || defaultGallery4)
@@ -61,8 +62,78 @@ const GetInTouch = ({ data, isModal = false, onClose }) => {
         message: formData.message
       };
 
-      const response = await apiClient.post('/contacts/submit', payload);
-      const dynamicSuccessMessage = response.data?.data?.successMessage || "Message sent successfully!";
+      let dynamicSuccessMessage = "Message sent successfully!";
+
+      if (isModal && bookingFormSlug) {
+        if (!/^[a-z0-9-]+$/.test(bookingFormSlug)) {
+          setStatus({
+            loading: false,
+            success: false,
+            error: 'This booking form is temporarily unavailable. Please contact us directly.'
+          });
+          return;
+        }
+
+        const response = await dynamicFormsApi.getPublicForm(bookingFormSlug);
+        const fields = response.data?.schema?.fields;
+
+        // Prefer the expected Data Key. Existing builder-generated keys
+        // can also work when there is exactly one matching label and type.
+        const expectedFields = {
+          name: { type: 'text', labels: ['name', 'full name'] },
+          email: { type: 'email', labels: ['email', 'email address'] },
+          phone: { type: 'phone', labels: ['phone', 'phone no', 'phone number', 'mobile', 'mobile no', 'mobile number'] },
+          website: { type: 'text', labels: ['website', 'website url'] },
+          message: { type: 'textarea', labels: ['message', 'your message'] },
+        };
+
+        const normalizeLabel = (label) =>
+          String(label || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+        const mappings = Array.isArray(fields)
+          ? Object.entries(expectedFields).map(([key, { type, labels }]) => {
+              const exact = fields.find(field => field.key === key);
+              const matches = exact
+                ? [exact]
+                : fields.filter(field =>
+                    field.type === type && labels.includes(normalizeLabel(field.label))
+                  );
+              const field = matches.length === 1 && matches[0].type === type
+                ? matches[0]
+                : null;
+              return [key, field];
+            })
+          : [];
+
+        const mappedKeys = mappings.map(([, field]) => field?.key);
+        const isCompatible =
+          mappings.length === Object.keys(expectedFields).length &&
+          mappings.every(([, field]) => Boolean(field?.key)) &&
+          new Set(mappedKeys).size === mappedKeys.length &&
+          fields.every(field => !field.required || mappedKeys.includes(field.key)) &&
+          !mappings.some(([key, field]) => key === 'website' && field.required);
+
+        if (!isCompatible) {
+          setStatus({
+            loading: false,
+            success: false,
+            error: 'This booking form is temporarily unavailable. Please contact us directly.'
+          });
+          return;
+        }
+
+        const mappedPayload = Object.fromEntries(
+          mappings.map(([key, field]) => [field.key, payload[key]])
+        );
+
+        const result = await dynamicFormsApi.submitForm(bookingFormSlug, mappedPayload);
+        dynamicSuccessMessage =
+          result.data?.successAction?.message || dynamicSuccessMessage;
+      } else {
+        const response = await apiClient.post('/contacts/submit', payload);
+        dynamicSuccessMessage =
+          response.data?.data?.successMessage || dynamicSuccessMessage;
+      }
 
       setStatus({ loading: false, success: dynamicSuccessMessage, error: null });
       setFormData({ name: '', email: '', phone: '', website: '', message: '' });

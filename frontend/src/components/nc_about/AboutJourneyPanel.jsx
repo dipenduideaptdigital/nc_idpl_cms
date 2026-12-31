@@ -1,4 +1,5 @@
 import React from 'react';
+import { safeHtml } from '../../utils/safeHtml';
 import leafTexture from '../../assets/nc_logo/Leaf.png';
 import { resolveAssetUrl } from '../../utils/assetResolver';
 
@@ -33,11 +34,11 @@ const AboutJourneyPanel = ({ data }) => {
 
         <div
           className="font-kanit font-normal text-zinc-200 text-[11px] sm:text-xs md:text-sm lg:text-base leading-[1.4] sm:leading-relaxed tracking-wide uppercase [&>p]:mb-0 [overflow-wrap:anywhere]"
-          dangerouslySetInnerHTML={{ __html: paragraph1 }}
+          dangerouslySetInnerHTML={{ __html: safeHtml(paragraph1) }}
         />
         <div
           className="font-kanit font-normal text-zinc-200 text-[11px] sm:text-xs md:text-sm lg:text-base leading-[1.4] sm:leading-relaxed tracking-wide uppercase [&>p]:mb-0 [overflow-wrap:anywhere]"
-          dangerouslySetInnerHTML={{ __html: paragraph2 }}
+          dangerouslySetInnerHTML={{ __html: safeHtml(paragraph2) }}
         />
 
       </div>

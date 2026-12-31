@@ -1,4 +1,5 @@
 import React from 'react';
+import { safeHtml } from '../../utils/safeHtml';
 import * as m from 'motion/react-m';
 import usePhilosophyMotion from '../../animations/usePhilosophyMotion';
 import mandalaImg from '../../assets/nc_mandala/mandala.png';
@@ -71,7 +72,7 @@ const MandalaPanel1 = ({ data, scrollRoot }) => {
             </h2>
             <div 
               className="text-[13px] leading-[1.45] sm:text-sm sm:leading-relaxed text-[#6A6A6A] font-normal text-left tiptap-content [overflow-wrap:anywhere] [&>p]:mb-1 md:[&>p]:mb-0"
-              dangerouslySetInnerHTML={{ __html: data?.rightDesc || "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis." }}
+              dangerouslySetInnerHTML={{ __html: safeHtml(data?.rightDesc || "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis.") }}
             />
           </div>
 

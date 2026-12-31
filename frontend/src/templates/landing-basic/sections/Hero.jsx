@@ -1,4 +1,5 @@
 import React from 'react';
+import { safeHtml } from '../../../utils/safeHtml';
 
 const Hero = ({ data }) => {
   if (!data) return null;
@@ -12,7 +13,7 @@ const Hero = ({ data }) => {
         <h1 className="text-5xl font-bold mb-4">{data.title}</h1>
         <div 
           className="text-lg text-gray-200 prose-p:my-2"
-          dangerouslySetInnerHTML={{ __html: data.description }}
+          dangerouslySetInnerHTML={{ __html: safeHtml(data.description) }}
         />
       </div>
     </div>

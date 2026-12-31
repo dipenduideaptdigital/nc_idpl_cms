@@ -75,7 +75,7 @@ export const inviteAdminController = asyncHandler(async (req, res) => {
 
 
 export const getUserDetailsController = asyncHandler(async (req, res) => {
-  const details = await adminService.getUserDetailedProfile(req.params.id);
+  const details = await adminService.getUserDetailedProfile(req.params.id, req.user);
   sendResponse({ res, statusCode: StatusCodes.OK, data: details });
 });
 

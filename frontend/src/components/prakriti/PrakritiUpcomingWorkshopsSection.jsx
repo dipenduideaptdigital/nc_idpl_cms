@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { safeLinkUrl } from '../../utils/safeHtml';
 import { Link } from 'react-router-dom';
 import DOMPurify from 'dompurify';
 import Reveal from '../../animations/Reveal';
@@ -43,7 +44,7 @@ const PrakritiUpcomingWorkshopsSection = (props) => {
   const workshops = Array.isArray(dynamicWorkshops) ? dynamicWorkshops : [];
   const safeIndex = currentIndex >= workshops.length ? 0 : currentIndex;
   const currentWorkshop = workshops[safeIndex] || workshops[0];
-  const currentWorkshopUrl = currentWorkshop?.url || currentWorkshop?.buttonUrl || '';
+  const currentWorkshopUrl = safeLinkUrl(currentWorkshop?.url || currentWorkshop?.buttonUrl, '');
 
   const handleNext = () => {
     setCurrentIndex((prev) => (prev + 1) % workshops.length);
@@ -106,7 +107,7 @@ const PrakritiUpcomingWorkshopsSection = (props) => {
                 stackStyles = "z-0 -translate-y-8 -translate-x-10 scale-[0.9] opacity-0 pointer-events-none";
               }
 
-              const targetUrl = ws.url || ws.buttonUrl || '';
+              const targetUrl = safeLinkUrl(ws.url || ws.buttonUrl, '');
 
               return (
                 <div 

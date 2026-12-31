@@ -1,4 +1,5 @@
 import React from 'react';
+import { safeHtml } from '../../utils/safeHtml';
 
 const NcProjectOverview = ({ project }) => {
   const sectionTitle = project?.category || "OUR PROJECTS";
@@ -39,7 +40,7 @@ const NcProjectOverview = ({ project }) => {
               </h4>
               <div 
                 className="text-[#6A6A6A] text-sm sm:text-[15px] leading-relaxed font-normal font-kanit max-w-3xl [&>p]:mb-4 last:[&>p]:mb-0"
-                dangerouslySetInnerHTML={{ __html: detailsDescription }}
+                dangerouslySetInnerHTML={{ __html: safeHtml(detailsDescription) }}
               />
             </div>
 

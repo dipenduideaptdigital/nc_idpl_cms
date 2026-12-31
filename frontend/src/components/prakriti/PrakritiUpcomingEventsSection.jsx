@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { safeLinkUrl } from '../../utils/safeHtml';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Reveal from '../../animations/Reveal';
 import useTimedCarousel from '../../animations/useTimedCarousel';
@@ -109,7 +110,7 @@ export default function PrakritiUpcomingEventsSection({ data = {} }) {
                   </div>
                 )}
                 <div className="mt-4 flex flex-wrap gap-3 lg:mt-6">
-                  <Link to={event.url} aria-label={`Explore ${eventTitle}`} className={actionClass}>Explore</Link>
+                  <Link to={safeLinkUrl(event.url)} aria-label={`Explore ${eventTitle}`} className={actionClass}>Explore</Link>
                   <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('open-consultation-modal'))} className={actionClass}>
                     Book your Seat
                   </button>

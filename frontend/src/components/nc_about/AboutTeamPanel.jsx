@@ -1,4 +1,5 @@
 import React from 'react';
+import { safeHtml } from '../../utils/safeHtml';
 import team1Img from '../../assets/nc_about/team1.png';
 import singleBush from '../../assets/nc_logo/bush3.png';
 import { resolveAssetUrl } from '../../utils/assetResolver';
@@ -53,7 +54,7 @@ const AboutTeamPanel = ({ data }) => {
 
         <div
           className="w-[480px] sm:w-[540px] lg:w-auto flex-shrink-0 columns-2 lg:columns-1 gap-5 lg:gap-0 lg:col-span-4 lg:flex lg:flex-col font-kanit font-normal text-[11px] sm:text-xs lg:text-xs xl:text-[13px] text-zinc-500 leading-[1.45] lg:leading-relaxed lg:max-w-lg lg:space-y-3 [&>p]:mb-2.5 lg:[&>p]:mb-3 [overflow-wrap:anywhere]"
-          dangerouslySetInnerHTML={{ __html: description }}
+          dangerouslySetInnerHTML={{ __html: safeHtml(description) }}
         />
 
       </div>

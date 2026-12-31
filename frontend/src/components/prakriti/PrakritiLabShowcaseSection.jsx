@@ -1,4 +1,5 @@
 import React from 'react';
+import { safeHtml } from '../../utils/safeHtml';
 import brush1Img from '../../assets/nc_logo/brush1.png';
 import terraImg from '../../assets/nc_logo/terra.png';
 import paluImg from '../../assets/nc_logo/palu.png';
@@ -67,7 +68,7 @@ const PrakritiLabShowcaseSection = ({ data }) => {
           
           <div 
             className="font-sans text-sm sm:text-base text-zinc-600 max-w-md font-light tiptap-content"
-            dangerouslySetInnerHTML={{ __html: description }}
+            dangerouslySetInnerHTML={{ __html: safeHtml(description) }}
           />
         </div>
 
@@ -95,7 +96,7 @@ const PrakritiLabShowcaseSection = ({ data }) => {
                 
                 <div 
                   className="text-zinc-500 text-xs leading-relaxed font-light tiptap-content"
-                  dangerouslySetInnerHTML={{ __html: item.desc }}
+                  dangerouslySetInnerHTML={{ __html: safeHtml(item.desc) }}
                 />
               </div>
               

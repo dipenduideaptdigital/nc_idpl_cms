@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { safeHtml } from '../../utils/safeHtml';
 import { useInView } from 'motion/react';
 import * as m from 'motion/react-m';
 import usePhilosophyMotion from '../../animations/usePhilosophyMotion';
@@ -83,7 +84,7 @@ const MandalaPanel3 = ({ data, scrollRoot }) => {
 
           <m.div {...text(0.28)}
             className="pl-4 sm:pl-8 md:pl-8 lg:pl-12 xl:pl-16 text-[13px] leading-[1.45] sm:text-sm sm:leading-relaxed text-[#6A6A6A] font-normal text-left tiptap-content [overflow-wrap:anywhere] [&>p]:mb-0"
-            dangerouslySetInnerHTML={{ __html: desc }}
+            dangerouslySetInnerHTML={{ __html: safeHtml(desc) }}
           />
 
           <m.div {...text(0.42)} className="pt-1.5 sm:pt-2 md:pt-4">

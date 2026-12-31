@@ -1,4 +1,5 @@
 import React from 'react';
+import { safeHtml } from '../../../utils/safeHtml';
 import { resolveAssetUrl } from '../../../utils/assetResolver';
 import PlusIcon from '../../../components/shared/PlusIcon';
 
@@ -38,7 +39,7 @@ const Intro = ({ contentData, designData }) => {
               {contentData.description && (
                 <div 
                   className="nc-intro-desc font-kanit text-xs sm:text-sm md:text-base font-light text-[#666666] leading-relaxed max-w-lg whitespace-pre-line prose-p:my-2"
-                  dangerouslySetInnerHTML={{ __html: contentData.description }}
+                  dangerouslySetInnerHTML={{ __html: safeHtml(contentData.description) }}
                 />
               )}
 

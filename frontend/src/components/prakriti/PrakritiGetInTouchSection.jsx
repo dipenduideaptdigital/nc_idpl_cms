@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
+import DynamicFormRenderer from '../dynamic-forms/DynamicFormRenderer';
+import { safeHtml } from '../../utils/safeHtml';
 import trunk from '../../assets/nc_home/trunk.png';
 
 const getAssetUrl = (path) => {
@@ -10,35 +12,8 @@ const getAssetUrl = (path) => {
   return `${baseUrl}${path}`;
 };
 
-const PrakritiGetInTouchSection = ({ data }) => {
-  const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
-    email: '',
-    topic: 'Pricing',
-    message: ''
-  });
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      setFormData({
-        firstName: '',
-        lastName: '',
-        email: '',
-        topic: 'Pricing',
-        message: ''
-      });
-    }, 4000);
-  };
+const PrakritiGetInTouchSection = ({ data, isEditor = false }) => {
+  const formSlug = typeof data?.formSlug === 'string' ? data.formSlug.trim() : '';
 
   const badgeText = data?.badgeText || "Our dedicated team is ready to assist you.";
   const phone = data?.phone || "+ 91-9830086975";
@@ -83,116 +58,24 @@ const PrakritiGetInTouchSection = ({ data }) => {
             </h2>
             <div
               className="font-reem-fun text-sm sm:text-base text-[#6A6A6A] leading-relaxed max-w-xl tiptap-content"
-              dangerouslySetInnerHTML={{ __html: subtext }}
+              dangerouslySetInnerHTML={{ __html: safeHtml(subtext) }}
             />
           </div>
 
-          {submitted ? (
-            <div className="bg-[#7BA641]/10 border border-[#7BA641]/30 p-6 rounded-xl text-center space-y-2 animate-fade-in">
-              <h3 className="font-kanit font-bold text-xl text-[#7BA641]">Thank you for reaching out!</h3>
-              <p className="font-kanit text-sm text-[#555555]">We have received your message and will get back to you shortly.</p>
-            </div>
+          {formSlug ? (
+            <DynamicFormRenderer
+              key={formSlug}
+              slug={formSlug}
+              readOnly={isEditor}
+              showUnavailable
+              className="pt-2"
+            />
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-5 font-sans pt-2">
-              
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-[#333333] tracking-wide block">First name</label>
-                  <input
-                    type="text"
-                    name="firstName"
-                    required
-                    value={formData.firstName}
-                    onChange={handleChange}
-                    placeholder="First name"
-                    className="w-full bg-white border border-zinc-200 rounded-lg p-3.5 text-sm text-zinc-800 placeholder-zinc-400 focus:outline-none focus:border-[#7BA641] focus:ring-1 focus:ring-[#7BA641] transition-all font-sans"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-[#333333] tracking-wide block">Last name</label>
-                  <input
-                    type="text"
-                    name="lastName"
-                    required
-                    value={formData.lastName}
-                    onChange={handleChange}
-                    placeholder="Last name"
-                    className="w-full bg-white border border-zinc-200 rounded-lg p-3.5 text-sm text-zinc-800 placeholder-zinc-400 focus:outline-none focus:border-[#7BA641] focus:ring-1 focus:ring-[#7BA641] transition-all font-sans"
-                  />
-                </div>
-              </div>
-
-              {/* Email */}
-              <div className="space-y-1.5">
-                <label className="text-xs font-bold text-[#333333] tracking-wide block">Email</label>
-                <input
-                  type="email"
-                  name="email"
-                  required
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="you@gmail.com"
-                  className="w-full bg-white border border-zinc-200 rounded-lg p-3.5 text-sm text-zinc-800 placeholder-zinc-400 focus:outline-none focus:border-[#7BA641] focus:ring-1 focus:ring-[#7BA641] transition-all font-sans"
-                />
-              </div>
-
-              {/* Topics Select */}
-              <div className="space-y-1.5">
-                <label className="text-xs font-bold text-[#333333] tracking-wide block">Topics</label>
-                <div className="relative">
-                  <select
-                    name="topic"
-                    value={formData.topic}
-                    onChange={handleChange}
-                    className="w-full bg-white border border-zinc-200 rounded-lg p-3.5 text-sm text-zinc-800 focus:outline-none focus:border-[#7BA641] focus:ring-1 focus:ring-[#7BA641] transition-all appearance-none cursor-pointer pr-10 font-sans"
-                  >
-                    {/* <option value="Pricing">Pricing</option>
-                    <option value="Design Consultation">Design Consultation</option>
-                    <option value="Workshop Inquiry">Workshop Inquiry</option>
-                    <option value="Custom Aquascape">Custom Aquascape</option> */}
-                    <option value="Terrarium Workshop">Terrarium Workshop</option>
-                    <option value="Aquarium Workshop">Aquarium Workshop</option>
-                    <option value="Field Trips">Field Trips</option>
-                    <option value="Community Interaction">Community Interaction</option>
-                    <option value="Gardening">Gardening</option>
-                  </select>
-                  <div className="absolute inset-y-0 right-0 flex items-center pr-3.5 pointer-events-none text-zinc-500">
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-
-              {/* Message */}
-              <div className="space-y-1.5">
-                <label className="text-xs font-bold text-[#333333] tracking-wide block">Message</label>
-                <textarea
-                  name="message"
-                  rows={4}
-                  required
-                  value={formData.message}
-                  onChange={handleChange}
-                  placeholder="Write your message..."
-                  className="w-full bg-white border border-zinc-200 rounded-lg p-3.5 text-sm text-zinc-800 placeholder-zinc-400 focus:outline-none focus:border-[#7BA641] focus:ring-1 focus:ring-[#7BA641] transition-all resize-none font-sans"
-                />
-              </div>
-
-              {/* Submit Button */}
-              <div className="pt-2 sm:w-[300px] xl:w-full sm:ml-10 xl:ml-0">
-                <button
-                  type="submit"
-                  className="w-full bg-[#7CA64E] hover:bg-[#6C9343] text-white font-sans font-bold py-3 px-5 sm:px-6 rounded-2xl flex items-center justify-between transition-all duration-300 shadow-xs hover:shadow-md cursor-pointer group"
-                >
-                  <span className="text-lg font-extrabold  tracking-wide pl-2">Submit</span>
-                  <div className="w-10 h-10 rounded-xl bg-white text-zinc-900 flex items-center justify-center font-bold text-base shadow-xs transform group-hover:translate-x-1 transition-transform">
-                    <svg className="w-4 h-4 text-zinc-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="3">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                    </svg>
-                  </div>
-                </button>
-              </div>
-            </form>
+            <p className="text-sm text-zinc-500" role="status">
+              {isEditor
+                ? 'Select a published form from the right sidebar.'
+                : 'The contact form is currently unavailable. Please contact us by phone.'}
+            </p>
           )}
         </div>
       </div>

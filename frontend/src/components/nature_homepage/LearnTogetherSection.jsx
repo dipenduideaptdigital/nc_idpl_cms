@@ -1,4 +1,5 @@
 import React from 'react';
+import { safeLinkUrl } from '../../utils/safeHtml';
 import { Link } from 'react-router-dom';
 import brush2Img from '../../assets/nc_logo/brush2.png';
 import { resolveAssetUrl } from '../../utils/assetResolver';
@@ -63,7 +64,7 @@ const LearnTogetherSection = ({ data }) => {
 
         {/* Button */}
         <div className="flex w-full max-w-md justify-end pt-4 lg:col-start-1 lg:row-start-3">
-          <Link to={buttonLink} className="group inline-flex items-center gap-3.5 text-[#505A5C] hover:text-[#48682E] transition-colors cursor-pointer">
+          <Link to={safeLinkUrl(buttonLink)} className="group inline-flex items-center gap-3.5 text-[#505A5C] hover:text-[#48682E] transition-colors cursor-pointer">
             <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#DFDFDF] group-hover:bg-[#4A712E] text-[#6CA844] group-hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm group-hover:shadow-[0_2px_12px_rgba(72,104,46,0.35)] group-active:scale-95">
               <PlusIcon className="w-5 h-5 transition-transform duration-300 group-hover:rotate-90" />
             </div>

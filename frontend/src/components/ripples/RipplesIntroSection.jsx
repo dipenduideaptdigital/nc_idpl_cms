@@ -1,4 +1,5 @@
 import React from 'react';
+import { safeHtml } from '../../utils/safeHtml';
 import { useLocation } from 'react-router-dom';
 import personImg from '../../assets/nc_home/person.png';
 import PlusIcon from '../shared/PlusIcon';
@@ -39,19 +40,19 @@ const RipplesIntroSection = ({ data, showQuoteBanner }) => {
           <div className="lg:col-span-6 pr-0">
             <div 
               className="font-kanit lg:mt-10 text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-[80px] font-medium text-[#363636] leading-[1.1] tracking-tight whitespace-pre-line [&>p]:m-0"
-              dangerouslySetInnerHTML={{ __html: data?.mainTitle || 'It is a long<br/>established<br/>fact that a<br/>reader will be<br/>distracted.' }}
+              dangerouslySetInnerHTML={{ __html: safeHtml(data?.mainTitle || 'It is a long<br/>established<br/>fact that a<br/>reader will be<br/>distracted.') }}
             />
           </div>
 
           <div className="lg:col-span-6 lg:col-start-8 space-y-4 sm:space-y-6 lg:pt-4">
             <div 
               className="font-kanit text-base sm:text-xl md:text-2xl lg:text-[35px] font-medium text-[#666666] leading-snug whitespace-pre-line [&>p]:m-0"
-              dangerouslySetInnerHTML={{ __html: data?.subTitle || 'It is a long established fact<br/>that a reader will be<br/>distracted.' }}
+              dangerouslySetInnerHTML={{ __html: safeHtml(data?.subTitle || 'It is a long established fact<br/>that a reader will be<br/>distracted.') }}
             />
 
             <div 
               className="font-kanit text-xs sm:text-sm md:text-base lg:text-[23px] font-light text-[#777777] max-w-lg [&>p]:m-0"
-              dangerouslySetInnerHTML={{ __html: data?.description || "Founded in 2014 with a vision of promoting ethical fish keeping, Ripples brings over 40 years of expertise to hobbyists in Kolkata and India. Specializing in setting up 'Nature Aquariums' and 'Biotopes' that mimic actual fish habitats, we offer international quality brands and exceptional customer service, helping you build and maintain your dream aquarium." }}
+              dangerouslySetInnerHTML={{ __html: safeHtml(data?.description || "Founded in 2014 with a vision of promoting ethical fish keeping, Ripples brings over 40 years of expertise to hobbyists in Kolkata and India. Specializing in setting up 'Nature Aquariums' and 'Biotopes' that mimic actual fish habitats, we offer international quality brands and exceptional customer service, helping you build and maintain your dream aquarium.") }}
             />
 
             <div className="pt-4 lg:pt-6">
@@ -93,11 +94,11 @@ const RipplesIntroSection = ({ data, showQuoteBanner }) => {
               <div className="col-span-7 min-w-0 space-y-2 py-2 pl-1 text-left text-white xs:space-y-3 sm:space-y-4 sm:py-6 sm:pl-4 md:w-full md:min-h-[204px] md:py-10 md:pl-[336px] lg:min-h-[260px] lg:pl-[440px] xl:pl-[36rem] flex flex-col justify-center">
                 <blockquote 
                   className="font-kanit text-sm xs:text-base sm:text-2xl md:text-2xl lg:text-[30px] xl:text-[34px] font-normal leading-snug sm:leading-tight md:font-light tracking-wide whitespace-pre-line [&>p]:m-0"
-                  dangerouslySetInnerHTML={{ __html: data?.quote || '“To know Mother Nature is to love her smallest creations.”' }}
+                  dangerouslySetInnerHTML={{ __html: safeHtml(data?.quote || '“To know Mother Nature is to love her smallest creations.”') }}
                 />
                 <div 
                   className="font-kanit text-xs xs:text-sm sm:text-xl md:text-xl lg:text-2xl font-normal italic tracking-wide text-[#8CB84D] sm:text-zinc-200 whitespace-pre-line pt-1 [&>p]:m-0"
-                  dangerouslySetInnerHTML={{ __html: data?.authorName || '–Takashi Amano' }}
+                  dangerouslySetInnerHTML={{ __html: safeHtml(data?.authorName || '–Takashi Amano') }}
                 />
               </div>
 

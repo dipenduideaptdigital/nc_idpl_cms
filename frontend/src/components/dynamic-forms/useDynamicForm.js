@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { safeNavigationUrl } from '../../utils/safeHtml';
 import { dynamicFormsApi } from '../../api/dynamicForms';
 import { FieldRegistry } from './registry.js';
 
@@ -64,8 +65,9 @@ export const useDynamicForm = (slug) => {
       });
       setFormData(resetData);
 
-      if (settings?.successAction?.type === 'redirect' && settings?.successAction?.redirectUrl) {
-        window.location.href = settings.successAction.redirectUrl;
+      const redirectUrl = safeNavigationUrl(settings?.successAction?.redirectUrl);
+      if (settings?.successAction?.type === 'redirect' && redirectUrl) {
+        window.location.assign(redirectUrl);
       } else {
         setTimeout(() => {
           setStatus(prev => prev.state === 'success' ? { state: 'idle', message: null } : prev);

@@ -1,4 +1,5 @@
 import React from 'react';
+import { safeLinkUrl } from '../../../utils/safeHtml';
 import { Link } from 'react-router-dom';
 
 const CTA = ({ data }) => {
@@ -9,7 +10,7 @@ const CTA = ({ data }) => {
         <h2 className="text-3xl font-bold text-blue-900 mb-6">{data.title}</h2>
         {data.buttonText && (
           <Link 
-            to={data.buttonLink || '#'} 
+            to={safeLinkUrl(data.buttonLink)} 
             className="inline-block px-8 py-3 bg-blue-600 text-white rounded-full font-semibold hover:bg-blue-700 transition-colors"
           >
             {data.buttonText}

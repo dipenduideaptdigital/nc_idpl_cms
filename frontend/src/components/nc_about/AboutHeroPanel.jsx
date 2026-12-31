@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { safeHtml } from '../../utils/safeHtml';
 
 const AnimatedCounter = ({ text }) => {
   const [count, setCount] = useState(0);
@@ -74,7 +75,7 @@ const AboutHeroPanel = ({ data }) => {
 
         <div 
           className="text-[#6A6A6A] font-medium text-[13px] sm:text-lg lg:text-xl max-w-xl leading-relaxed pt-1 md:pt-2 [&>p]:mb-0 tiptap-content [overflow-wrap:anywhere]"
-          dangerouslySetInnerHTML={{ __html: subtext }}
+          dangerouslySetInnerHTML={{ __html: safeHtml(subtext) }}
         />
       </div>
 

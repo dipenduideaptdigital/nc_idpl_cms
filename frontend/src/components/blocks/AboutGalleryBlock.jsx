@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { safeHtml } from '../../utils/safeHtml';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { resolveAssetUrl } from '../../utils/assetResolver';
 
@@ -107,7 +108,7 @@ const AboutGalleryBlock = ({ backgroundImage, badgeText, title, description, gal
             <div 
               className="text-[14px] lg:text-[15px] text-white/90 leading-relaxed max-w-[340px] lg:ml-5 font-normal font-['Outfit',sans-serif] prose prose-sm prose-invert max-w-none prose-p:my-1"
               dangerouslySetInnerHTML={{ 
-                __html: description || '<p>Lorem ipsum dolor sit amet consectetur. Magna nunc porttitor convallis faucibus laoreet.</p>' 
+                __html: safeHtml(description || '<p>Lorem ipsum dolor sit amet consectetur. Magna nunc porttitor convallis faucibus laoreet.</p>') 
               }}
             />
           </div>

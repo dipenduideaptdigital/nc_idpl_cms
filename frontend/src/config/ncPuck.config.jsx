@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { safeHtml, safeLinkUrl } from '../utils/safeHtml';
 import { PROJECTS_LISTING_DEFAULTS } from '../utils/projectsPage';
 import NcProjectsListing from '../components/nc_projects/NcProjectsListing';
 import ProjectCategoriesField from '../components/admin/ProjectCategoriesField';
@@ -56,7 +57,7 @@ import NcProjectsHero from '../components/nc_projects/NcProjectsHero';
 import { dynamicFormsApi } from '../api/dynamicForms';
 import DynamicFormRenderer from '../components/dynamic-forms/DynamicFormRenderer';
 
-const FormSelectorField = ({ value, onChange }) => {
+const FormSelectorField = ({ value, onChange, label = "Select Dynamic Form", allowDefault = false }) => {
   const [forms, setForms] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -77,13 +78,15 @@ const FormSelectorField = ({ value, onChange }) => {
 
   return (
     <div className="mb-4">
-      <label className="block text-sm font-medium text-gray-700 mb-2">Select Dynamic Form</label>
+      <label className="block text-sm font-medium text-gray-700 mb-2">{label}</label>
       <select
         value={value || ''}
         onChange={(e) => onChange(e.target.value)}
         className="w-full px-3 py-2 border border-gray-200 rounded-lg bg-white text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-blue-500"
       >
-        <option value="" disabled>Select a Form</option>
+        <option value="" disabled={!allowDefault}>
+          {allowDefault ? 'Use Existing Consultation Form' : 'Select a Form'}
+        </option>
         {forms.map(form => (
           <option key={form.id} value={form.slug}>
             {form.title} (slug: {form.slug})
@@ -103,7 +106,7 @@ const CollapsibleTiptap = ({ label, value, onChange }) => {
   const getPreviewText = (html) => {
     if (!html) return 'No content added...';
     const temp = document.createElement('div');
-    temp.innerHTML = html;
+    temp.innerHTML = safeHtml(html);
     const text = temp.textContent || temp.innerText || '';
     return text.length > 50 ? text.substring(0, 50) + '...' : text || 'No content added...';
   };
@@ -459,7 +462,7 @@ export const ncPuckConfig = {
         return (
           <div className={`w-full py-8 px-6 flex ${props.alignment}`}>
             <a 
-              href={props.actionType === 'link' ? props.url : '#'} 
+              href={props.actionType === 'link' ? safeLinkUrl(props.url) : '#'} 
               onClick={handleClick}
               className="bg-[#7BA641] hover:bg-[#6b9337] text-white font-kanit font-semibold tracking-wider text-sm uppercase px-8 py-3.5 rounded-md shadow-md transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 cursor-pointer"
             >
@@ -523,7 +526,7 @@ export const ncPuckConfig = {
           <div className="max-w-4xl mx-auto px-4 sm:px-6 w-full">
             <div 
               className="prose prose-invert sm:prose-lg max-w-none w-full mx-auto prose-headings:font-semibold prose-a:text-[#7BA641] hover:prose-a:text-[#6b9337] prose-img:rounded-xl prose-img:w-full break-words overflow-x-auto hide-scrollbar"
-              dangerouslySetInnerHTML={{ __html: props.content || '' }}
+              dangerouslySetInnerHTML={{ __html: safeHtml(props.content || '') }}
             />
           </div>
         </div>
@@ -1063,6 +1066,10 @@ export const ncPuckConfig = {
     prakritiGetInTouch: {
       fields: {
         isVisible: { type: "custom", render: ({ value, onChange }) => <VisibilityToggle value={value} onChange={onChange} /> },
+        formSlug: {
+          type: "custom",
+          render: ({ value, onChange }) => <FormSelectorField value={value} onChange={onChange} />
+        },
         image: { type: "custom", render: ({ value, onChange }) => <ImageField value={value} onChange={onChange} /> },
         badgeText: { type: "text" },
         phone: { type: "text" },
@@ -1074,12 +1081,13 @@ export const ncPuckConfig = {
       },
       defaultProps: {
         isVisible: true,
+        formSlug: "",
         badgeText: "Our dedicated team is ready to assist you.",
         phone: "+ 91-9830086975",
         heading: "Get in touch.",
         subtext: "Reach out to us today to schedule your personalized design consultation and start bringing your vision of nature to life."
       },
-      render: (props) => props.isVisible === false ? <div className="p-6 bg-red-50 text-red-500 text-center font-bold border-2 border-red-200 border-dashed rounded-xl">Hidden: Prakriti Get In Touch</div> : <PrakritiGetInTouchSection data={props} />
+      render: (props) => props.isVisible === false ? <div className="p-6 bg-red-50 text-red-500 text-center font-bold border-2 border-red-200 border-dashed rounded-xl">Hidden: Prakriti Get In Touch</div> : <PrakritiGetInTouchSection data={props} isEditor />
     },
 
     prakritiLetsBegin: {
@@ -1126,6 +1134,18 @@ export const ncPuckConfig = {
         fee: { type: "text" },
         feeSubtext: { type: "text" },
         buttonText: { type: "text" },
+        bookingFormSlug: {
+          type: "custom",
+          label: "Book Now Form",
+          render: ({ value, onChange }) => (
+            <FormSelectorField
+              value={value}
+              onChange={onChange}
+              label="Book Now Form"
+              allowDefault
+            />
+          ),
+        },
         detailsSubtitle: { type: "text" },
         detailsDescription: { 
           type: "custom", 
@@ -1172,6 +1192,7 @@ export const ncPuckConfig = {
         fee: "₹ 8500.00",
         feeSubtext: "inclusive of all taxes",
         buttonText: "BOOK NOW",
+        bookingFormSlug: "",
         detailsSubtitle: "AN ALL-INCLUSIVE WORKSHOP EXPERIENCE",
         detailsDescription: "At Naturecube, we take students from schools and colleges on extensive field tours...",
         highlightsTitle: "HIGHLIGHTS",
@@ -1190,7 +1211,7 @@ export const ncPuckConfig = {
           option1Items: props.option1Items?.map(obj => typeof obj === 'string' ? obj : obj.item) || [],
           option2Items: props.option2Items?.map(obj => typeof obj === 'string' ? obj : obj.item) || []
         };
-        return <WorkshopDetailsSection data={normalizedProps} />;
+        return <WorkshopDetailsSection data={normalizedProps} isEditor />;
       }
     },
 

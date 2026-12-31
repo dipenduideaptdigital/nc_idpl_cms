@@ -1,4 +1,5 @@
 import React from 'react';
+import { safeHtml } from '../../utils/safeHtml';
 import gallery1 from '../../assets/nc_home/gallery1.png';
 import gallery2 from '../../assets/nc_home/gallery2.png';
 
@@ -35,7 +36,7 @@ const PrakritiLetsBeginSection = ({ data }) => {
             
             <div 
               className="text-base sm:text-lg text-[#555a60] font-light leading-relaxed max-w-md tiptap-content"
-              dangerouslySetInnerHTML={{ __html: description }}
+              dangerouslySetInnerHTML={{ __html: safeHtml(description) }}
             />
 
             <div className="flex items-center gap-6 sm:gap-8 flex-wrap pt-4 sm:pt-6">

@@ -1,4 +1,5 @@
 import React from 'react';
+import { safeHtml } from '../../utils/safeHtml';
 import knowledgeIcon from '../../assets/nc_logo/knowledge.png';
 import demoIcon from '../../assets/nc_logo/demo.png';
 import handsIcon from '../../assets/nc_logo/hands.png';
@@ -34,9 +35,17 @@ export const getWorkshopHighlights = (items) =>
       icon: typeof item.icon === 'string' ? item.icon : '',
     }));
 
-const WorkshopDetailsSection = ({ data }) => {
+const WorkshopDetailsSection = ({ data, isEditor = false }) => {
   const handleBookNow = () => {
-    window.dispatchEvent(new CustomEvent('open-consultation-modal'));
+    if (isEditor) return;
+
+    const formSlug = typeof data?.bookingFormSlug === 'string'
+      ? data.bookingFormSlug.trim()
+      : '';
+
+    window.dispatchEvent(new CustomEvent('open-consultation-modal', {
+      detail: { bookingFormSlug: formSlug },
+    }));
   };
 
   const title = data?.title || "TERRARIUM WORKSHOP";
@@ -140,6 +149,7 @@ const WorkshopDetailsSection = ({ data }) => {
 
             <div className="pt-2">
               <button
+                type="button"
                 onClick={handleBookNow}
                 className="w-[350px]  xs:w-full sm:w-auto bg-[#7BA641] hover:bg-[#6b9337] active:scale-[0.98] lg:active:scale-100 text-white font-kanit font-medium text-base sm:text-lg tracking-wider px-8 py-3.5 rounded-xl lg:rounded-none shadow-md transition-all duration-300 hover:shadow-lg uppercase cursor-pointer text-center"
               >
@@ -160,7 +170,7 @@ const WorkshopDetailsSection = ({ data }) => {
               
               <div 
                 className="text-[#6A6A6A] text-sm sm:text-base leading-relaxed max-w-2xl font-kanit font-normal tiptap-content"
-                dangerouslySetInnerHTML={{ __html: detailsDescription }}
+                dangerouslySetInnerHTML={{ __html: safeHtml(detailsDescription) }}
               />
             </div>
 

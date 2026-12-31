@@ -1,4 +1,5 @@
 import React from 'react';
+import { safeHtml } from '../../utils/safeHtml';
 import gallery1 from '../../assets/nc_home/gallery1.png';
 import gallery2 from '../../assets/nc_home/gallery2.png';
 import gallery3 from '../../assets/nc_home/gallery3.png';
@@ -35,7 +36,7 @@ const AboutAwardsPanel = ({ data }) => {
           </h2>
           <div
             className="font-kanit font-normal text-[#6A6A6A] text-[12px] leading-[1.45] sm:text-sm lg:text-base sm:leading-relaxed pt-0.5 md:pt-1 max-w-xl [&>p]:mb-0 [overflow-wrap:anywhere]"
-            dangerouslySetInnerHTML={{ __html: subtext }}
+            dangerouslySetInnerHTML={{ __html: safeHtml(subtext) }}
           />
         </div>
 

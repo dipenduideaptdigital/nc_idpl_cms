@@ -331,19 +331,35 @@ export const setupAdminAccount = async ({ token, password }) => {
 
   const hashedPassword = await hashPassword(password);
 
-  await prisma.$transaction([
-    prisma.user.update({
-      where: { email: invitation.email },
+  await prisma.$transaction(async (tx) => {
+    const activated = await tx.user.updateMany({
+      where: {
+        email: invitation.email,
+        status: "PENDING",
+        isEmailVerified: false,
+        systemRoleId: invitation.systemRoleId,
+      },
       data: {
         password: hashedPassword,
-        status: "ACTIVE",      
-        isEmailVerified: true,   
+        status: "ACTIVE",
+        isEmailVerified: true,
       },
-    }),
-    prisma.adminInvitation.delete({
-      where: { id: invitation.id },
-    }),
-  ]);
+    });
+    if (activated.count !== 1) {
+      throw new AppError("This invitation is no longer valid for this account.", StatusCodes.FORBIDDEN);
+    }
+
+    const consumed = await tx.adminInvitation.deleteMany({
+      where: {
+        id: invitation.id,
+        tokenHash,
+        expiresAt: { gt: new Date() },
+      },
+    });
+    if (consumed.count !== 1) {
+      throw new AppError("Invalid or expired invitation.", StatusCodes.BAD_REQUEST);
+    }
+  });
 
   return true;
 };

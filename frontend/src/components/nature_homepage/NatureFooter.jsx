@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { safeLinkUrl } from '../../utils/safeHtml';
 import leaveIcon from '../../assets/nc_logo/leave.png';
 import bushBg from '../../assets/nc_logo/bush3.png';
 import apiClient from '../../api/client';
@@ -137,7 +138,7 @@ const NatureFooter = ({ stackMobileLinks = false }) => {
                 {col1Links.map((link) => (
                   <a
                     key={link.id}
-                    href={resolveFooterUrl(link)}
+                    href={safeLinkUrl(resolveFooterUrl(link))}
                     className="font-kanit text-sm sm:text-base font-normal tracking-wider text-zinc-200 hover:text-[#6CA844] transition-colors uppercase"
                   >
                     {renderFooterLinkLabel(link)}
@@ -157,7 +158,7 @@ const NatureFooter = ({ stackMobileLinks = false }) => {
                 {col2Links.map((link) => (
                   <a
                     key={link.id}
-                    href={resolveFooterUrl(link)}
+                    href={safeLinkUrl(resolveFooterUrl(link))}
                     className="font-kanit text-sm sm:text-base font-normal tracking-wider text-zinc-200 hover:text-[#6CA844] transition-colors uppercase"
                   >
                     {renderFooterLinkLabel(link)}
@@ -171,7 +172,7 @@ const NatureFooter = ({ stackMobileLinks = false }) => {
                 {socialLinks.map((link) => (
                   <a
                     key={link.id}
-                    href={link.url}
+                    href={safeLinkUrl(link.url)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-kanit text-sm sm:text-base font-normal tracking-wider text-zinc-200 hover:text-[#6CA844] transition-colors uppercase"
@@ -209,10 +210,10 @@ const NatureFooter = ({ stackMobileLinks = false }) => {
 
           {/* Right: Legal links */}
           <div className="flex flex-wrap items-center justify-center lg:justify-self-end gap-x-6 sm:gap-x-8 gap-y-2 tracking-wider">
-            <a href={privacyUrl} className="hover:text-white transition-colors uppercase">
+            <a href={safeLinkUrl(privacyUrl, '/privacy')} className="hover:text-white transition-colors uppercase">
               PRIVACY POLICY
             </a>
-            <a href={termsUrl} className="hover:text-white transition-colors uppercase">
+            <a href={safeLinkUrl(termsUrl, '/terms')} className="hover:text-white transition-colors uppercase">
               TERMS & CONDITIONS
             </a>
           </div>

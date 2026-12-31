@@ -23,6 +23,19 @@ const formSchemaJson = z.object({
   }, { message: "Field keys must be completely unique within the form." })
 });
 
+const isSafeRedirect = (value) => {
+  const raw = value.trim();
+  if (!raw) return true;
+  if (/[\u0000-\u001f\u007f\\]/.test(raw)) return false;
+  try {
+    const url = new URL(raw, "https://nc-cms.invalid/");
+    return ["http:", "https:"].includes(url.protocol) &&
+      !url.username && !url.password;
+  } catch {
+    return false;
+  }
+};
+
 // Validate the settings JSON
 const formSettingsJson = z.object({
   submitButton: z.object({
@@ -32,7 +45,9 @@ const formSettingsJson = z.object({
   successAction: z.object({
     type: z.enum(["message", "redirect"]).default("message"),
     message: z.string().default("Thank you! Your submission has been received."),
-    redirectUrl: z.string().optional()
+    redirectUrl: z.string().trim()
+      .refine(isSafeRedirect, "Invalid redirect URL. Use an HTTP(S) URL or relative path.")
+      .optional()
   }).default({ type: "message", message: "Thank you! Your submission has been received." })
 }).catchall(z.any());
 

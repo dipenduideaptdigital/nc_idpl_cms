@@ -7,6 +7,7 @@ import { findMediaById } from "../blogs/blogs.repository.js";
 import isEqual from "lodash/isEqual.js";
 import * as repo from "./pages.repository.js";
 import { assertPublishAccess } from "../../shared/utils/publishAccess.js";
+import { hasPermission } from "../../shared/utils/permissionPolicy.js";
 
 const MAX_HIERARCHY_DEPTH = 20;
 
@@ -28,6 +29,21 @@ const buildFullPath = async (parentId, slug) => {
   
   const combined = `${parent.fullPath}/${slug}`;
   return combined.replace(/\/\//g, '/');
+};
+
+const assertDescendantPublishAccess = async (pageId, actor) => {
+  if (hasPermission(actor, "page.publish")) return;
+  const pending = [pageId];
+  const seen = new Set(pending);
+  while (pending.length) {
+    const children = await repo.findActiveChildrenByParentId(pending.pop());
+    for (const child of children) {
+      if (seen.has(child.id)) continue;
+      seen.add(child.id);
+      assertPublishAccess(actor, "page.publish", child);
+      pending.push(child.id);
+    }
+  }
 };
 
 const cascadeFullPathUpdate = async (parentId, newParentFullPath, actorId) => {
@@ -153,6 +169,7 @@ export const createNewPage = async (payload, authorId, actor) => {
 export const updateExistingPage = async (id, payload, actorId, actor) => {
   const existingPage = await repo.findPageById(id);
   if (!existingPage) throw new AppError("Page not found", StatusCodes.NOT_FOUND);
+  assertPublishAccess(actor, "page.publish", existingPage, payload);
 
   assertPublishAccess(actor, "page.publish", existingPage, payload);
 
@@ -207,6 +224,10 @@ export const updateExistingPage = async (id, payload, actorId, actor) => {
 
     updateData.slug = await ensureUniqueSiblingSlug(targetParentId, generateSlug(slugSource), id);
     updateData.fullPath = await buildFullPath(targetParentId, updateData.slug);
+
+    if (updateData.fullPath !== existingPage.fullPath) {
+      await assertDescendantPublishAccess(id, actor);
+    }
 
     if (await repo.checkFullPathExists(updateData.fullPath, id)) {
       throw new AppError(`The URL path ${updateData.fullPath} is already in use.`, StatusCodes.CONFLICT);
@@ -398,6 +419,7 @@ export const restorePageToRevision = async (pageId, revisionId, actorId, actor) 
   assertPublishAccess(actor, "page.publish", existingPage, snapshotToRestore);
 
   if (snapshotToRestore.fullPath !== existingPage.fullPath) {
+    await assertDescendantPublishAccess(pageId, actor);
     const isPathTaken = await repo.checkFullPathExists(snapshotToRestore.fullPath, pageId);
     if (isPathTaken) {
       throw new AppError(

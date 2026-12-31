@@ -1,4 +1,5 @@
 import React, { useRef } from 'react';
+import { safeHtml } from '../../utils/safeHtml';
 import DOMPurify from 'dompurify';
 import { Link } from 'react-router-dom';
 import Reveal from '../../animations/Reveal';
@@ -28,24 +29,19 @@ const getAssetUrl = (path) => {
 };
 
 const NatureShowcaseSection = ({ data }) => {
-  // Each showcase row owns its trigger so the following row never starts just
-  // because the previous one has entered the viewport.
   const ripplesTriggerRef = useRef(null);
   const gulmoharTriggerRef = useRef(null);
 
-  // --- ROW 1 DATA ---
   const row1Desc = data?.row1Desc || "NatureCube brings the beauty and tranquility of nature right into your living spaces. We offer a curated selection of products and services designed to create serene and vibrant natural environments within your home.";
   const galleryImages = Array.isArray(data?.galleryImages)
     ? data.galleryImages.filter(image => typeof image === 'string' && image.trim()).map(getAssetUrl)
     : [defaultGallery1, defaultGallery2, defaultGallery3];
 
-  // --- ROW 2 DATA ---
   const row2Logo = data?.row2Logo ? getAssetUrl(data.row2Logo) : defaultRipplesLogo;
   const row2Desc = data?.row2Desc || 'A <b>"Nature Aquarium"</b> To A<br/>Low Maintenance <b>"Biotope"</b>,<br/>We Have Everything Your<br/>Need To Enhance Your Space<br/>And Bring A Touch Of Nature<br/>To Your Life.';
   const row2BtnText = data?.row2BtnText || "explore";
   const row2FloatingImg = data?.row2FloatingImg ? getAssetUrl(data.row2FloatingImg) : defaultFishImg;
 
-  // --- ROW 3 DATA ---
   const row3Logo = data?.row3Logo ? getAssetUrl(data.row3Logo) : defaultGulmoLogo;
   const row3Desc = 'Their Impact Is Crucial. We <b>Offer State-Of-<br/>The-Art Semi-Aquatic And Terrestrial<br/>Terrarium Technologies</b><br/>To Bring A Miniature Rain Forest Into Your<br/>Living Room.';
   const row3BtnText = data?.row3BtnText || "explore";
@@ -54,14 +50,12 @@ const NatureShowcaseSection = ({ data }) => {
   return (
     <section className="relative w-full bg-[#fcfdfc] py-12 sm:py-16 lg:py-20 px-4 sm:px-8 lg:px-12 xl:px-20 overflow-hidden select-none">
 
-      {/* Background Soft Paint Splash */}
       <div className="absolute -top-10 sm:-top-16 lg:-top-50 -left-10 sm:-left-16 lg:-left-75 w-[320px] sm:w-[480px] lg:w-[580px] h-auto pointer-events-none z-0 opacity-100">
         <img src={brush1Img} alt="" className="w-full h-auto object-contain object-left-top" />
       </div>
 
       <div className="w-full relative z-10">
 
-        {/* Row 1: NatureCube Showcase */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-start">
           <div className="lg:col-span-4 xl:col-span-3 space-y-6 md:space-y-8 pr-0 lg:pr-4 xl:pr-6 lg:text-left">
             <Reveal direction="fade" className="mx-auto w-fit lg:mx-0">
@@ -93,7 +87,6 @@ const NatureShowcaseSection = ({ data }) => {
           )}
         </div>
 
-        {/* Row 2: Ripples Aquatic Studio */}
         <div ref={ripplesTriggerRef} className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-4 items-center relative mt-12 lg:mt-16">
           <div className="lg:col-span-4 flex justify-center items-center lg:translate-x-2 xl:translate-x-5">
             <Reveal direction="fade" triggerRef={ripplesTriggerRef} amount={0.3} duration={1.25} className="w-[190px] sm:w-[230px] lg:w-[230px] xl:w-[300px] lg:translate-y-10">
@@ -104,7 +97,7 @@ const NatureShowcaseSection = ({ data }) => {
           <Reveal direction="left" subtle clip={false} triggerRef={ripplesTriggerRef} amount={0.3} delay={0.2} duration={1.25} className="lg:col-span-5 ml-0 lg:ml-2 text-center lg:text-left lg:translate-x-2 xl:translate-x-5 lg:translate-y-12 xl:translate-y-16" contentClassName="space-y-4">
             <p
               className="font-kanit text-base sm:text-lg lg:text-[18px] xl:text-[22px] text-[#676767] leading-relaxed lg:leading-[30px] xl:leading-[37px] tracking-[0%] font-light max-w-md lg:max-w-[300px] mx-auto lg:mx-0 [&>b]:font-medium [&>b]:text-[#676767] [&>strong]:font-bold [&>strong]:text-[#676767]"
-              dangerouslySetInnerHTML={{ __html: row2Desc }}
+              dangerouslySetInnerHTML={{ __html: safeHtml(row2Desc) }}
             />
 
             <div className="flex justify-center pt-2">
@@ -139,7 +132,6 @@ const NatureShowcaseSection = ({ data }) => {
           </Reveal>
         </div>
 
-        {/* Row 3: Gulmohar Concept Gardening */}
         <div ref={gulmoharTriggerRef} className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 xl:gap-12 items-start mt-12 lg:mt-32 pb-12 lg:pb-16">
           <div className="lg:col-span-4 flex justify-center lg:justify-start lg:mt-20">
             <Reveal direction="fade" triggerRef={gulmoharTriggerRef} amount={0.3} duration={1.25} className="w-[180px] sm:w-[220px] lg:w-[270px] xl:w-[380px] pointer-events-none">
@@ -155,7 +147,7 @@ const NatureShowcaseSection = ({ data }) => {
             <Reveal direction="left" triggerRef={gulmoharTriggerRef} amount={0.3} delay={0.2} duration={1.25} contentClassName="space-y-4">
             <p
               className="font-kanit ml-0 lg:ml-8 xl:ml-32 text-base sm:text-lg lg:text-[19px] xl:text-[22px] text-[#676767] leading-relaxed lg:leading-[32px] xl:leading-[37px] tracking-[0%] font-light max-w-md lg:max-w-[450px] mx-auto lg:mx-0"
-              dangerouslySetInnerHTML={{ __html: row3Desc }}
+              dangerouslySetInnerHTML={{ __html: safeHtml(row3Desc) }}
             />
 
             <div className="flex justify-center pr-0 lg:pr-8 xl:pr-16 pt-2">

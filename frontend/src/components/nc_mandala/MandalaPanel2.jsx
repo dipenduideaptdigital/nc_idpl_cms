@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { safeHtml } from '../../utils/safeHtml';
 import { useInView } from 'motion/react';
 import * as m from 'motion/react-m';
 import usePhilosophyMotion from '../../animations/usePhilosophyMotion';
@@ -69,7 +70,7 @@ const MandalaPanel2 = ({ data, scrollRoot }) => {
             <div 
               className="text-[13px] leading-[1.45] sm:text-sm sm:leading-relaxed text-[#6A6A6A] font-normal text-left md:max-w-sm tiptap-content [overflow-wrap:anywhere] [&>p]:mb-0"
               dangerouslySetInnerHTML={{ 
-                __html: data?.desc1 || "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis.</p>" 
+                __html: safeHtml(data?.desc1 || "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis.</p>") 
               }} 
             />
 
@@ -77,7 +78,7 @@ const MandalaPanel2 = ({ data, scrollRoot }) => {
               <div 
                 className="text-[13px] leading-[1.45] sm:text-sm sm:leading-relaxed text-[#6A6A6A] font-normal md:max-w-xs tiptap-content [overflow-wrap:anywhere] [&>p]:mb-0"
                 dangerouslySetInnerHTML={{ 
-                  __html: data?.desc2 || "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>" 
+                  __html: safeHtml(data?.desc2 || "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>") 
                 }} 
               />
             </div>

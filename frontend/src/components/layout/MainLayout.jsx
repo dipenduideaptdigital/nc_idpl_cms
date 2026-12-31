@@ -9,9 +9,14 @@ import GlobalFormModal from '../dynamic-forms/GlobalFormModal';
 
 const MainLayout = ({ children, lightBackground = false, showBreadcrumb = false }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [bookingFormSlug, setBookingFormSlug] = useState('');
 
   useEffect(() => {
-    const handleOpenModal = () => setIsModalOpen(true);
+    const handleOpenModal = (event) => {
+      const slug = event.detail?.bookingFormSlug;
+      setBookingFormSlug(typeof slug === 'string' ? slug.trim() : '');
+      setIsModalOpen(true);
+    };
     const handleCloseModal = () => setIsModalOpen(false);
     
     window.addEventListener('open-consultation-modal', handleOpenModal);
@@ -42,7 +47,12 @@ const MainLayout = ({ children, lightBackground = false, showBreadcrumb = false 
             onClick={() => setIsModalOpen(false)}
           ></div>
           <div data-lenis-prevent className="relative bg-white text-zinc-900 rounded-2xl shadow-2xl max-w-5xl w-full max-h-[92vh] overflow-y-auto z-10 transition-transform duration-300 transform scale-100 flex flex-col">
-            <GetInTouch isModal={true} onClose={() => setIsModalOpen(false)} />
+            <GetInTouch
+              key={`consultation-${bookingFormSlug}`}
+              isModal={true}
+              bookingFormSlug={bookingFormSlug}
+              onClose={() => setIsModalOpen(false)}
+            />
           </div>
         </div>
       )}

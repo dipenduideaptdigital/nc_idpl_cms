@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { safeHtml } from '../../../utils/safeHtml';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { projectsApi } from '../../../api/projects';
 import ImageField from '../../../components/admin/ImageField';
@@ -12,7 +13,7 @@ const CollapsibleTiptap = ({ label, value, onChange }) => {
   const getPreviewText = (html) => {
     if (!html) return 'No content added...';
     const temp = document.createElement('div');
-    temp.innerHTML = html;
+    temp.innerHTML = safeHtml(html);
     const text = temp.textContent || temp.innerText || '';
     return text.length > 60 ? text.substring(0, 60) + '...' : text || 'No content added...';
   };

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { safeHtml } from '../../utils/safeHtml';
 import { Type, Trash, Plus, ChevronDown, ChevronUp, Edit2 } from 'lucide-react';
 import TipTapEditor from './TipTapEditor';
 import ImageField from './ImageField';
@@ -11,7 +12,7 @@ const CollapsibleTiptap = ({ value, onChange }) => {
   const getPreviewText = (html) => {
     if (!html) return 'No content added...';
     const temp = document.createElement('div');
-    temp.innerHTML = html;
+    temp.innerHTML = safeHtml(html);
     const text = temp.textContent || temp.innerText || '';
     return text.length > 60 ? text.substring(0, 60) + '...' : text || 'No content added...';
   };

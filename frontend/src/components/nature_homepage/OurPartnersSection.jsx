@@ -1,4 +1,5 @@
 import DOMPurify from 'dompurify';
+import { safeLinkUrl } from '../../utils/safeHtml';
 import Reveal from '../../animations/Reveal';
 import PartnerColumn from '../../animations/PartnerColumn';
 
@@ -81,7 +82,7 @@ const OurPartnersSection = ({ data }) => {
           />
           <Reveal direction="right" subtle clip={false} amount={0.3} delay={0.3} duration={1.25} className="px-1 pb-1 -mx-1">
             <a
-              href={buttonLink}
+              href={safeLinkUrl(buttonLink)}
               className="mt-1 sm:mt-2 font-kanit inline-flex items-center justify-center bg-[#7BA641] hover:bg-[#6b9337] text-white font-medium text-xs tracking-wider px-7 py-2.5 rounded-sm shadow-md transition-all duration-300 hover:shadow-[0_4px_15px_rgba(123,166,65,0.4)] uppercase"
             >
               {buttonText}

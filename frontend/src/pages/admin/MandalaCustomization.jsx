@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { safeHtml } from '../../utils/safeHtml';
 import { Save, Layout, Type, ArrowLeft, Loader2, CheckCircle, AlertCircle, ChevronDown, ChevronUp, Edit2, Image as ImageIcon } from 'lucide-react';
 import { pagesApi } from '../../api/pages';
 import TipTapEditor from '../../components/admin/TipTapEditor';
@@ -14,7 +15,7 @@ const CollapsibleTiptap = ({ label, value, onChange }) => {
   const getPreviewText = (html) => {
     if (!html) return 'No content added...';
     const temp = document.createElement('div');
-    temp.innerHTML = html;
+    temp.innerHTML = safeHtml(html);
     const text = temp.textContent || temp.innerText || '';
     return text.length > 60 ? text.substring(0, 60) + '...' : text || 'No content added...';
   };

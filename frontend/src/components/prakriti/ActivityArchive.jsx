@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { safeLinkUrl } from '../../utils/safeHtml';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { resolveAssetUrl } from '../../utils/assetResolver';
@@ -30,7 +31,7 @@ export default function ActivityArchive({ title, data, embedded = false, variant
         <div className="max-w-[1080px] space-y-10 lg:space-y-12">
           {itemsToRender.map((item, idx) => {
             const imgUrl = item?.image ? resolveAssetUrl(item.image) : '';
-            const targetUrl = item?.linkUrl || item?.url || item?.buttonUrl || '';
+            const targetUrl = safeLinkUrl(item?.linkUrl || item?.url || item?.buttonUrl, '');
             const ImageWrapper = targetUrl ? Link : 'div';
 
             return (

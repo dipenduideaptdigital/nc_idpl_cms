@@ -1,4 +1,5 @@
 import React from 'react';
+import { safeHtml, safeLinkUrl } from '../../utils/safeHtml';
 import { ArrowRight } from 'lucide-react';
 import { resolveAssetUrl } from '../../utils/assetResolver';
 
@@ -120,11 +121,11 @@ const AboutExperienceBlock = ({
               <div 
                 className="font-['Outfit',sans-serif] text-[#4B5563] leading-relaxed text-[16px] pr-2 text-center lg:text-left prose prose-sm max-w-none prose-p:my-2 prose-strong:font-bold prose-a:text-blue-500"
                 dangerouslySetInnerHTML={{ 
-                  __html: paragraph || '<p>We believe that every space has the power to inspire, and that great design brings that inspiration to life. Our mission is to craft environments that stir creativity, evoke emotion, and reflect the essence of those who inhabit them.</p>' 
+                  __html: safeHtml(paragraph || '<p>We believe that every space has the power to inspire, and that great design brings that inspiration to life. Our mission is to craft environments that stir creativity, evoke emotion, and reflect the essence of those who inhabit them.</p>') 
                 }}
               />
               
-              <a href={buttonLink || '#'} className="mt-8 lg:mt-10 group flex items-center border border-gray-300 rounded-full pl-7 pr-2 py-2 w-max hover:border-[#228BFF] transition-colors duration-300 font-['Outfit',sans-serif]">
+              <a href={safeLinkUrl(buttonLink)} className="mt-8 lg:mt-10 group flex items-center border border-gray-300 rounded-full pl-7 pr-2 py-2 w-max hover:border-[#228BFF] transition-colors duration-300 font-['Outfit',sans-serif]">
                 <span className="font-['Outfit',sans-serif] font-semibold text-[15px] text-[#111827] group-hover:text-[#228BFF] transition-colors">
                   {buttonText || 'Learn More'}
                 </span>
